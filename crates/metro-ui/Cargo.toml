@@ -6,9 +6,17 @@ authors.workspace = true
 license.workspace = true
 description = "Universal, cross-platform Windows 8 Metro / Modern UI engine with full-bleed saturated color blocks, live tiles, and panoramic hubs"
 
+[features]
+default = ["native"]
+native = ["dep:egui"]
+
 [dependencies]
 serde.workspace = true
 serde_json.workspace = true
 anyhow.workspace = true
 
+# Pure Rust cross-platform native UI (macOS, Linux, Windows, BSD - zero WebKit)
+egui = { version = "0.29", optional = true }
+
 [dev-dependencies]
+eframe = { version = "0.29", default-features = false, features = ["glow", "default_fonts"] }

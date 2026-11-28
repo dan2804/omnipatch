@@ -10,12 +10,16 @@ pub mod renderer;
 pub mod store;
 pub mod theme;
 pub mod widget;
+#[cfg(feature = "native")]
+pub mod egui_compat;
 
 pub use layout::{AppBarAction, MetroColumn, MetroHub, MetroPivotItem, MetroTile, SynthCapabilities, TileSize};
 pub use renderer::MetroHtmlRenderer;
 pub use store::{ParamValue, ParameterStore};
 pub use theme::{HardwarePaletteResolver, MetroPalette, MetroTheme, VibrancyMode};
 pub use widget::{ParameterDef, WidgetType};
+#[cfg(feature = "native")]
+pub use egui_compat::native_ui;
 
 /// Roland Juno-106: Polyphonic analog with BBD chorus.
 /// Demonstrates strict feature-flagging: NO arpeggiator and NO multi-mode clutter!
