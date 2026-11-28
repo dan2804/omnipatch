@@ -219,6 +219,8 @@ pub struct MetroTile {
     pub subtitle: Option<String>,
     #[serde(default)]
     pub badge: Option<String>,
+    #[serde(default)]
+    pub glyph: Option<crate::icon::SynthGlyph>,
     pub size: TileSize,
     pub bg_color: String,
     pub text_color: String,
@@ -235,6 +237,7 @@ impl MetroTile {
             title: title.to_string(),
             subtitle: None,
             badge: None,
+            glyph: None,
             size: TileSize::Square1x1,
             bg_color: bg_color.to_string(),
             text_color: text_color.to_string(),
@@ -250,6 +253,11 @@ impl MetroTile {
 
     pub fn large(mut self) -> Self {
         self.size = TileSize::Large2x2;
+        self
+    }
+
+    pub fn with_glyph(mut self, glyph: crate::icon::SynthGlyph) -> Self {
+        self.glyph = Some(glyph);
         self
     }
 

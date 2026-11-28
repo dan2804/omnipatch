@@ -5,6 +5,7 @@
 //! full-bleed saturated color blocks, interactive live tiles, and capability-driven
 //! modular navigation inspired by universal editors.
 
+pub mod icon;
 pub mod layout;
 pub mod renderer;
 pub mod store;
@@ -13,6 +14,7 @@ pub mod widget;
 #[cfg(feature = "native")]
 pub mod egui_compat;
 
+pub use icon::SynthGlyph;
 pub use layout::{AppBarAction, MetroColumn, MetroHub, MetroPivotItem, MetroTile, SynthCapabilities, TileSize};
 pub use renderer::MetroHtmlRenderer;
 pub use store::{ParamValue, ParameterStore};
@@ -79,16 +81,19 @@ pub fn create_juno_106_hub() -> (MetroHub, MetroTheme) {
         MetroTile::new("tile_juno", "Juno-106", &theme.palette.col1, "#ffffff")
             .wide()
             .with_badge("ROLAND")
+            .with_glyph(SynthGlyph::Keyboard)
             .with_subtitle("128 Patches · DCO Poly · IR3109")
     );
     hub.add_tile(
         MetroTile::new("tile_dx7", "DX7-II FD", "#00a499", "#000000")
             .with_badge("YAMAHA")
+            .with_glyph(SynthGlyph::FmAlgorithm)
             .with_subtitle("32 Algs · 6-Op FM")
     );
     hub.add_tile(
         MetroTile::new("tile_nord", "Nord Lead 2X", "#d90429", "#ffffff")
             .with_badge("CLAVIA")
+            .with_glyph(SynthGlyph::CompactLead)
             .with_subtitle("Virtual Analog Poly")
     );
 

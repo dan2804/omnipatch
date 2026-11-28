@@ -31,6 +31,10 @@ impl MetroHtmlRenderer {
                 format!(r#"<span class="text-xs font-black uppercase tracking-widest bg-black text-white px-2 py-0.5 font-mono">{}</span>"#, b)
             }).unwrap_or_default();
 
+            let glyph_html = tile.glyph.map(|g| {
+                format!(r#"<div class="my-auto py-1 opacity-90">{}</div>"#, g.to_svg(42, "currentColor"))
+            }).unwrap_or_default();
+
             let value_html = tile.live_value.as_deref().map(|v| {
                 format!(r#"<div class="text-4xl font-light font-mono my-2">{}</div>"#, v)
             }).unwrap_or_default();
@@ -42,6 +46,7 @@ impl MetroHtmlRenderer {
                     {badge_html}
                     <span class="text-[10px] font-mono font-bold opacity-75">{size_label}</span>
                   </div>
+                  {glyph_html}
                   <div>
                     {value_html}
                     <div class="text-2xl font-light leading-tight">{title}</div>
@@ -54,6 +59,7 @@ impl MetroHtmlRenderer {
                 text = tile.text_color,
                 action = tile.action.as_deref().unwrap_or(""),
                 badge_html = badge_html,
+                glyph_html = glyph_html,
                 size_label = size_label,
                 value_html = value_html,
                 title = tile.title,
