@@ -65,6 +65,20 @@ impl MetroHtmlRenderer {
             format!(r#"<span style="background-color: {}; flex: 1;"></span>"#, c)
         }).collect();
 
+        // RENDER ONLY THE ACTIVE CAPABILITY PIVOTS (No dummy/empty tabs for missing features!)
+        let active_pivots = hub.capabilities.active_pivots();
+        let mut pivot_nav_html = String::new();
+        for (idx, pivot) in active_pivots.iter().enumerate() {
+            let is_first = idx == 0;
+            let active_class = if is_first { "text-white border-b-4 border-white font-bold opacity-100" } else { "text-white/60 hover:text-white border-b-4 border-transparent font-light" };
+            pivot_nav_html.push_str(&format!(
+                r#"<button class="pb-2 text-xl font-light tracking-tight lowercase cursor-pointer transition {active_class}" data-pivot-btn="{id}" onclick="selectPivot('{id}', this)">{label}</button>"#,
+                id = pivot.id_str(),
+                label = pivot.label(),
+                active_class = active_class,
+            ));
+        }
+
         format!(
             r#"<!DOCTYPE html>
 <html lang="en">
@@ -249,8 +263,9 @@ impl MetroHtmlRenderer {
 
   <!-- Main Panoramic Canvas -->
   <main class="flex-1 px-8 pt-5 pb-4 overflow-x-auto">
-    <div id="view-hub" class="space-y-6">
-      <div class="flex items-baseline justify-between border-b border-white/15 pb-4">
+    <div id="view-hub" class="space-y-4">
+      <!-- Title & Active Patch Strip -->
+      <div class="flex items-baseline justify-between border-b border-white/15 pb-3">
         <div class="flex items-baseline gap-4">
           <h1 class="metro-title-huge">{title}</h1>
           <span class="text-xl font-light font-mono uppercase opacity-90">{subtitle}</span>
@@ -261,8 +276,14 @@ impl MetroHtmlRenderer {
         </div>
       </div>
 
+      <!-- METRO CAPABILITY PIVOT BAR (SoundDiver Modular Architecture) -->
+      <!-- Only renders modules this specific synthesizer actually possesses! -->
+      <nav class="flex items-center gap-8 border-b border-white/10 pb-1" id="metro-pivot-bar">
+        {pivot_nav_html}
+      </nav>
+
       <!-- Panoramic Columns -->
-      <div class="flex gap-6 pb-6 pt-1">
+      <div class="flex gap-6 pb-6 pt-2" id="metro-columns-container">
         {columns_html}
       </div>
     </div>
@@ -298,6 +319,24 @@ impl MetroHtmlRenderer {
       }}
     }}
 
+    function selectPivot(pivotId, btnEl) {{
+      // Update pivot active tab highlight
+      document.querySelectorAll('#metro-pivot-bar button').forEach(b => {{
+        b.className = 'pb-2 text-xl font-light tracking-tight lowercase cursor-pointer transition text-white/60 hover:text-white border-b-4 border-transparent font-light';
+      }});
+      btnEl.className = 'pb-2 text-xl font-light tracking-tight lowercase cursor-pointer transition text-white border-b-4 border-white font-bold opacity-100';
+
+      // Filter columns: if a column has data-pivot matching, highlight or filter
+      document.querySelectorAll('.metro-col-surface').forEach(col => {{
+        const colPivot = col.getAttribute('data-pivot');
+        if (!colPivot || colPivot === pivotId || pivotId === 'all') {{
+          col.style.display = 'flex';
+        }} else {{
+          col.style.display = 'none';
+        }}
+      }});
+    }}
+
     function toggleSwitch(el) {{
       el.classList.toggle('is-on');
     }}
@@ -324,6 +363,7 @@ impl MetroHtmlRenderer {
             page_bg = theme.palette.page_bg,
             accent = theme.palette.accent_primary,
             stripes_html = stripes_html,
+            pivot_nav_html = pivot_nav_html,
             columns_html = columns_html,
             tiles_html = tiles_html,
         )
@@ -347,9 +387,11 @@ impl MetroHtmlRenderer {
             String::new()
         };
 
+        let pivot_id = col.pivot_class.map(|p| p.id_str()).unwrap_or("voice");
+
         format!(
             r#"
-            <div class="metro-col-surface p-5 flex flex-col justify-between flex-shrink-0" style="--col-bg: {color}; --col-text: {text_color}; width: {width}px;">
+            <div class="metro-col-surface p-5 flex flex-col justify-between flex-shrink-0" data-pivot="{pivot_id}" style="--col-bg: {color}; --col-text: {text_color}; width: {width}px;">
               <div>
                 <div class="flex justify-between items-baseline mb-4 border-b border-current/30 pb-2">
                   <h2 class="text-2xl font-light tracking-tight lowercase">{title}</h2>
@@ -362,6 +404,7 @@ impl MetroHtmlRenderer {
               {footer_html}
             </div>
             "#,
+            pivot_id = pivot_id,
             color = col.color,
             text_color = col.text_color,
             width = col.width_px,

@@ -181,8 +181,9 @@
 
   <!-- Main Panoramic Canvas -->
   <main class="flex-1 px-8 pt-5 pb-4 overflow-x-auto">
-    <div id="view-hub" class="space-y-6">
-      <div class="flex items-baseline justify-between border-b border-white/15 pb-4">
+    <div id="view-hub" class="space-y-4">
+      <!-- Title & Active Patch Strip -->
+      <div class="flex items-baseline justify-between border-b border-white/15 pb-3">
         <div class="flex items-baseline gap-4">
           <h1 class="metro-title-huge">juno 106</h1>
           <span class="text-xl font-light font-mono uppercase opacity-90">polyphonic synthesizer</span>
@@ -193,10 +194,16 @@
         </div>
       </div>
 
+      <!-- METRO CAPABILITY PIVOT BAR (SoundDiver Modular Architecture) -->
+      <!-- Only renders modules this specific synthesizer actually possesses! -->
+      <nav class="flex items-center gap-8 border-b border-white/10 pb-1" id="metro-pivot-bar">
+        <button class="pb-2 text-xl font-light tracking-tight lowercase cursor-pointer transition text-white border-b-4 border-white font-bold opacity-100" data-pivot-btn="voice" onclick="selectPivot('voice', this)">voice edit</button><button class="pb-2 text-xl font-light tracking-tight lowercase cursor-pointer transition text-white/60 hover:text-white border-b-4 border-transparent font-light" data-pivot-btn="fx" onclick="selectPivot('fx', this)">effects routing</button><button class="pb-2 text-xl font-light tracking-tight lowercase cursor-pointer transition text-white/60 hover:text-white border-b-4 border-transparent font-light" data-pivot-btn="global" onclick="selectPivot('global', this)">system / global</button>
+      </nav>
+
       <!-- Panoramic Columns -->
-      <div class="flex gap-6 pb-6 pt-1">
+      <div class="flex gap-6 pb-6 pt-2" id="metro-columns-container">
         
-            <div class="metro-col-surface p-5 flex flex-col justify-between flex-shrink-0" style="--col-bg: #ff5500; --col-text: #ffffff; width: 320px;">
+            <div class="metro-col-surface p-5 flex flex-col justify-between flex-shrink-0" data-pivot="voice" style="--col-bg: #ff5500; --col-text: #ffffff; width: 320px;">
               <div>
                 <div class="flex justify-between items-baseline mb-4 border-b border-current/30 pb-2">
                   <h2 class="text-2xl font-light tracking-tight lowercase">dco oscillators</h2>
@@ -261,7 +268,7 @@
                    </div>
             </div>
             
-            <div class="metro-col-surface p-5 flex flex-col justify-between flex-shrink-0" style="--col-bg: #0078d7; --col-text: #ffffff; width: 320px;">
+            <div class="metro-col-surface p-5 flex flex-col justify-between flex-shrink-0" data-pivot="voice" style="--col-bg: #0078d7; --col-text: #ffffff; width: 320px;">
               <div>
                 <div class="flex justify-between items-baseline mb-4 border-b border-current/30 pb-2">
                   <h2 class="text-2xl font-light tracking-tight lowercase">filter & vcf</h2>
@@ -317,7 +324,7 @@
                    </div>
             </div>
             
-            <div class="metro-col-surface p-5 flex flex-col justify-between flex-shrink-0" style="--col-bg: #f59e0b; --col-text: #000000; width: 340px;">
+            <div class="metro-col-surface p-5 flex flex-col justify-between flex-shrink-0" data-pivot="voice" style="--col-bg: #f59e0b; --col-text: #000000; width: 340px;">
               <div>
                 <div class="flex justify-between items-baseline mb-4 border-b border-current/30 pb-2">
                   <h2 class="text-2xl font-light tracking-tight lowercase">envelope adsr</h2>
@@ -377,105 +384,37 @@
                    </div>
             </div>
             
-            <div class="metro-col-surface p-5 flex flex-col justify-between flex-shrink-0" style="--col-bg: #008a00; --col-text: #ffffff; width: 360px;">
+            <div class="metro-col-surface p-5 flex flex-col justify-between flex-shrink-0" data-pivot="fx" style="--col-bg: #008a00; --col-text: #ffffff; width: 320px;">
               <div>
                 <div class="flex justify-between items-baseline mb-4 border-b border-current/30 pb-2">
-                  <h2 class="text-2xl font-light tracking-tight lowercase">phrase arpeggiator</h2>
-                  <span class="text-xs font-mono font-bold uppercase opacity-80">clock sync</span>
+                  <h2 class="text-2xl font-light tracking-tight lowercase">bbd stereo chorus</h2>
+                  <span class="text-xs font-mono font-bold uppercase opacity-80">mn3009</span>
                 </div>
                 <div class="space-y-4">
                   
-                    <div class="flex items-center justify-between p-2.5 metro-card-panel">
-                      <span class="text-xs font-bold">Arpeggiator Enable</span>
-                      <div class="flex items-center gap-2">
-                        <div class="metro-toggle-box is-on" onclick="toggleSwitch(this)">
-                          <div class="thumb"></div>
-                        </div>
-                        <span class="text-xs font-bold uppercase">ON</span>
-                      </div>
-                    </div>
-                    
                     <div>
-                      <span class="text-xs font-bold uppercase tracking-wider block mb-2 opacity-90">Motif Direction</span>
+                      <span class="text-xs font-bold uppercase tracking-wider block mb-2 opacity-90">Chorus Mode</span>
                       <div class="grid grid-cols-4 gap-1">
-                        <button class="py-2 text-xs font-bold cursor-pointer border-2 border-white bg-white text-black font-black">UP</button><button class="py-2 text-xs font-bold cursor-pointer border border-current bg-black/20 hover:bg-black/40">DOWN</button><button class="py-2 text-xs font-bold cursor-pointer border border-current bg-black/20 hover:bg-black/40">U/D</button><button class="py-2 text-xs font-bold cursor-pointer border border-current bg-black/20 hover:bg-black/40">RANDOM</button>
+                        <button class="py-2 text-xs font-bold cursor-pointer border-2 border-white bg-white text-black font-black">OFF</button><button class="py-2 text-xs font-bold cursor-pointer border border-current bg-black/20 hover:bg-black/40">I</button><button class="py-2 text-xs font-bold cursor-pointer border border-current bg-black/20 hover:bg-black/40">II</button><button class="py-2 text-xs font-bold cursor-pointer border border-current bg-black/20 hover:bg-black/40">I+II</button>
                       </div>
                     </div>
                     
                     <div>
                       <div class="flex justify-between text-xs font-bold mb-1">
-                        <span>Clock Rate / Tempo</span>
-                        <span class="font-mono text-sm font-black" id="val-arp_rate">120BPM</span>
+                        <span>VCA Master Level</span>
+                        <span class="font-mono text-sm font-black" id="val-vca_level">100</span>
                       </div>
-                      <div class="metro-slider-bar" onclick="setSlider(event, 'arp_rate', 240)">
-                        <div class="metro-slider-fill" id="fill-arp_rate" style="width: 40%;"></div>
-                        <div class="metro-slider-thumb" id="thumb-arp_rate" style="left: calc(40% - 7px);"></div>
-                      </div>
-                    </div>
-                    
-                    <div class="p-3 metro-card-panel">
-                      <div class="flex justify-between items-center mb-2">
-                        <span class="text-xs font-bold uppercase">16-Step Pattern</span>
-                        <span class="text-[10px] font-mono opacity-80">gate · velocity</span>
-                      </div>
-                      <div class="grid grid-cols-8 gap-1">
-                        <div class="p-2 border border-current text-center cursor-pointer bg-white text-black font-black">
-                             <div class="text-[10px]">1</div>
-                             <div class="h-6 mt-1 bg-current opacity-60"></div>
-                           </div><div class="p-2 border border-current text-center cursor-pointer bg-black/30 text-white font-bold">
-                             <div class="text-[10px]">2</div>
-                             <div class="h-6 mt-1 bg-current opacity-60"></div>
-                           </div><div class="p-2 border border-current text-center cursor-pointer bg-black/30 text-white font-bold">
-                             <div class="text-[10px]">3</div>
-                             <div class="h-6 mt-1 bg-current opacity-60"></div>
-                           </div><div class="p-2 border border-current text-center cursor-pointer bg-black/30 text-white font-bold">
-                             <div class="text-[10px]">4</div>
-                             <div class="h-6 mt-1 bg-current opacity-60"></div>
-                           </div><div class="p-2 border border-current text-center cursor-pointer bg-white text-black font-black">
-                             <div class="text-[10px]">5</div>
-                             <div class="h-6 mt-1 bg-current opacity-60"></div>
-                           </div><div class="p-2 border border-current text-center cursor-pointer bg-black/30 text-white font-bold">
-                             <div class="text-[10px]">6</div>
-                             <div class="h-6 mt-1 bg-current opacity-60"></div>
-                           </div><div class="p-2 border border-current text-center cursor-pointer bg-black/30 text-white font-bold">
-                             <div class="text-[10px]">7</div>
-                             <div class="h-6 mt-1 bg-current opacity-60"></div>
-                           </div><div class="p-2 border border-current text-center cursor-pointer bg-black/30 text-white font-bold">
-                             <div class="text-[10px]">8</div>
-                             <div class="h-6 mt-1 bg-current opacity-60"></div>
-                           </div><div class="p-2 border border-current text-center cursor-pointer bg-white text-black font-black">
-                             <div class="text-[10px]">9</div>
-                             <div class="h-6 mt-1 bg-current opacity-60"></div>
-                           </div><div class="p-2 border border-current text-center cursor-pointer bg-black/30 text-white font-bold">
-                             <div class="text-[10px]">10</div>
-                             <div class="h-6 mt-1 bg-current opacity-60"></div>
-                           </div><div class="p-2 border border-current text-center cursor-pointer bg-black/30 text-white font-bold">
-                             <div class="text-[10px]">11</div>
-                             <div class="h-6 mt-1 bg-current opacity-60"></div>
-                           </div><div class="p-2 border border-current text-center cursor-pointer bg-black/30 text-white font-bold">
-                             <div class="text-[10px]">12</div>
-                             <div class="h-6 mt-1 bg-current opacity-60"></div>
-                           </div><div class="p-2 border border-current text-center cursor-pointer bg-white text-black font-black">
-                             <div class="text-[10px]">13</div>
-                             <div class="h-6 mt-1 bg-current opacity-60"></div>
-                           </div><div class="p-2 border border-current text-center cursor-pointer bg-black/30 text-white font-bold">
-                             <div class="text-[10px]">14</div>
-                             <div class="h-6 mt-1 bg-current opacity-60"></div>
-                           </div><div class="p-2 border border-current text-center cursor-pointer bg-black/30 text-white font-bold">
-                             <div class="text-[10px]">15</div>
-                             <div class="h-6 mt-1 bg-current opacity-60"></div>
-                           </div><div class="p-2 border border-current text-center cursor-pointer bg-black/30 text-white font-bold">
-                             <div class="text-[10px]">16</div>
-                             <div class="h-6 mt-1 bg-current opacity-60"></div>
-                           </div>
+                      <div class="metro-slider-bar" onclick="setSlider(event, 'vca_level', 127)">
+                        <div class="metro-slider-fill" id="fill-vca_level" style="width: 78%;"></div>
+                        <div class="metro-slider-thumb" id="thumb-vca_level" style="left: calc(78% - 7px);"></div>
                       </div>
                     </div>
                     
                 </div>
               </div>
               <div class="mt-4 pt-3 border-t border-current/20 flex justify-between text-[11px] font-mono opacity-80">
-                     <span>STEP MATRIX</span>
-                     <span>16 STEPS</span>
+                     <span>STEREO BBD</span>
+                     <span>DUAL LINE</span>
                    </div>
             </div>
             
@@ -526,18 +465,6 @@
                   </div>
                 </div>
                 
-                <div class="metro-tile " style="background-color: #ffe600; color: #000000;" onclick="">
-                  <div class="flex justify-between items-start">
-                    <span class="text-xs font-black uppercase tracking-widest bg-black text-white px-2 py-0.5 font-mono">E-MU</span>
-                    <span class="text-[10px] font-mono font-bold opacity-75">1x1</span>
-                  </div>
-                  <div>
-                    
-                    <div class="text-2xl font-light leading-tight">Orbit-3 / XL-1</div>
-                    <div class="text-xs opacity-90 mt-1">Z-Plane Morphing</div>
-                  </div>
-                </div>
-                
       </div>
     </div>
   </main>
@@ -559,6 +486,24 @@
         hub.classList.add('hidden');
         tiles.classList.remove('hidden');
       }
+    }
+
+    function selectPivot(pivotId, btnEl) {
+      // Update pivot active tab highlight
+      document.querySelectorAll('#metro-pivot-bar button').forEach(b => {
+        b.className = 'pb-2 text-xl font-light tracking-tight lowercase cursor-pointer transition text-white/60 hover:text-white border-b-4 border-transparent font-light';
+      });
+      btnEl.className = 'pb-2 text-xl font-light tracking-tight lowercase cursor-pointer transition text-white border-b-4 border-white font-bold opacity-100';
+
+      // Filter columns: if a column has data-pivot matching, highlight or filter
+      document.querySelectorAll('.metro-col-surface').forEach(col => {
+        const colPivot = col.getAttribute('data-pivot');
+        if (!colPivot || colPivot === pivotId || pivotId === 'all') {
+          col.style.display = 'flex';
+        } else {
+          col.style.display = 'none';
+        }
+      });
     }
 
     function toggleSwitch(el) {
