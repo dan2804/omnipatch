@@ -110,18 +110,45 @@ mod tests {
 
     #[test]
     fn test_hardware_palette_resolver() {
-        let roland = HardwarePaletteResolver::resolve("Roland", "Juno-106");
-        assert_eq!(roland.manufacturer_badge, "ROLAND");
-        assert_eq!(roland.palette.col1, "#ff5500");
+        // Roland model divergence: Juno (Orange) vs 303 (Silver Acid) vs 808 (Red/Orange Matrix) vs JP-8 (Yellow/Green)
+        let juno = HardwarePaletteResolver::resolve("Roland", "Juno-106");
+        assert_eq!(juno.id, "roland_juno_106");
+        assert_eq!(juno.palette.col1, "#ff5500");
 
-        let moog = HardwarePaletteResolver::resolve("Moog", "Subsequent 37");
-        assert_eq!(moog.manufacturer_badge, "MOOG");
-        assert_eq!(moog.palette.col1, "#f97316");
+        let tb303 = HardwarePaletteResolver::resolve("Roland", "TB-303");
+        assert_eq!(tb303.id, "roland_tb_303");
+        assert_eq!(tb303.palette.col1, "#94a3b8"); // Silver aluminum
 
-        let waldorf = HardwarePaletteResolver::resolve("Waldorf", "Microwave II");
-        assert_eq!(waldorf.palette.col1, "#eab308");
+        let tr808 = HardwarePaletteResolver::resolve("Roland", "TR-808");
+        assert_eq!(tr808.id, "roland_tr_808");
+        assert_eq!(tr808.palette.col1, "#dc2626"); // 808 Step Red
 
-        let nord = HardwarePaletteResolver::resolve("Clavia", "Nord Lead 2X");
-        assert_eq!(nord.palette.col1, "#d90429");
+        let jp8 = HardwarePaletteResolver::resolve("Roland", "Jupiter-8");
+        assert_eq!(jp8.id, "roland_jupiter_8");
+        assert_eq!(jp8.palette.col1, "#eab308"); // JP-8 Yellow
+
+        // Yamaha model divergence: DX7 (Jade Teal) vs AN1x (Ultramarine Blue) vs CS-80 (Rocker Red)
+        let dx7 = HardwarePaletteResolver::resolve("Yamaha", "DX7-II FD");
+        assert_eq!(dx7.palette.col1, "#00a499");
+
+        let an1x = HardwarePaletteResolver::resolve("Yamaha", "AN1x");
+        assert_eq!(an1x.palette.col1, "#1e40af"); // Ultramarine
+
+        // Korg model divergence: MS-20 (Patchbay Slate/Amber) vs Wavestation (Vector Blue) vs Triton (Touchview Cyan)
+        let ms20 = HardwarePaletteResolver::resolve("Korg", "MS-20");
+        assert_eq!(ms20.palette.col1, "#27272a");
+
+        let ws = HardwarePaletteResolver::resolve("Korg", "Wavestation");
+        assert_eq!(ws.palette.col1, "#1d4ed8");
+
+        let triton = HardwarePaletteResolver::resolve("Korg", "Triton Classic");
+        assert_eq!(triton.palette.col1, "#06b6d4");
+
+        // Casio model divergence: CZ-101 (Casio Blue) vs RZ-1 (Mint Green Drum Pad)
+        let cz101 = HardwarePaletteResolver::resolve("Casio", "CZ-101");
+        assert_eq!(cz101.palette.col1, "#0284c7");
+
+        let rz1 = HardwarePaletteResolver::resolve("Casio", "RZ-1");
+        assert_eq!(rz1.palette.col1, "#10b981"); // Mint Green Pad
     }
 }

@@ -255,12 +255,17 @@
 
       <!-- HARDWARE PALETTE SWITCHER -->
       <div class="flex items-center gap-1.5 flex-wrap">
-        <span class="text-[11px] font-bold uppercase opacity-75 mr-1">Hardware:</span>
-        <button class="px-3 py-1 font-bold text-xs uppercase cursor-pointer border-2 border-white text-white shadow-sm" style="background-color: #ff5500;" onclick="selectHardware('juno')">Juno-106 Rainbow</button>
-        <button class="px-3 py-1 font-bold text-xs uppercase cursor-pointer text-black" style="background-color: #00a499;" onclick="selectHardware('dx7')">DX7 FM Jade</button>
-        <button class="px-3 py-1 font-bold text-xs uppercase cursor-pointer text-white" style="background-color: #d90429;" onclick="selectHardware('nord')">Nord Fire Red</button>
-        <button class="px-3 py-1 font-bold text-xs uppercase cursor-pointer text-black" style="background-color: #ffe600;" onclick="selectHardware('orbit')">E-MU Acid Neon</button>
-        <button class="px-3 py-1 font-bold text-xs uppercase cursor-pointer text-white" style="background-color: #0284c7;" onclick="selectHardware('casio')">Casio Tri-Color</button>
+        <span class="text-[11px] font-bold uppercase opacity-75 mr-1">Model Theme:</span>
+        <button class="px-2.5 py-1 font-bold text-xs uppercase cursor-pointer border-2 border-white text-white shadow-sm" style="background-color: #ff5500;" onclick="selectHardware('juno')">Juno-106</button>
+        <button class="px-2.5 py-1 font-bold text-xs uppercase cursor-pointer text-black" style="background-color: #cbd5e1;" onclick="selectHardware('tb303')">TB-303 Silver</button>
+        <button class="px-2.5 py-1 font-bold text-xs uppercase cursor-pointer text-white" style="background-color: #dc2626;" onclick="selectHardware('tr808')">TR-808 Rhythm</button>
+        <button class="px-2.5 py-1 font-bold text-xs uppercase cursor-pointer text-black" style="background-color: #00a499;" onclick="selectHardware('dx7')">DX7 FM Jade</button>
+        <button class="px-2.5 py-1 font-bold text-xs uppercase cursor-pointer text-white" style="background-color: #1e40af;" onclick="selectHardware('an1x')">AN1x Ultramarine</button>
+        <button class="px-2.5 py-1 font-bold text-xs uppercase cursor-pointer text-black" style="background-color: #f59e0b;" onclick="selectHardware('ms20')">MS-20 Lab</button>
+        <button class="px-2.5 py-1 font-bold text-xs uppercase cursor-pointer text-white" style="background-color: #b91c1c;" onclick="selectHardware('prophet')">Prophet-5</button>
+        <button class="px-2.5 py-1 font-bold text-xs uppercase cursor-pointer text-black" style="background-color: #f97316;" onclick="selectHardware('sub37')">Sub 37 Tangerine</button>
+        <button class="px-2.5 py-1 font-bold text-xs uppercase cursor-pointer text-white" style="background-color: #4c1d95;" onclick="selectHardware('fizmo')">Fizmo Chameleon</button>
+        <button class="px-2.5 py-1 font-bold text-xs uppercase cursor-pointer text-black" style="background-color: #10b981;" onclick="selectHardware('rz1')">RZ-1 Mint</button>
       </div>
     </div>
 
@@ -836,7 +841,7 @@
   <!-- LIVE JAVASCRIPT & WEB AUDIO ENGINE                             -->
   <!-- ============================================================== -->
   <script>
-    // --- VIBRANT HARDWARE PALETTES ---
+    // --- VIBRANT HARDWARE PALETTES (Model-Specific Authentic Colors) ---
     const HARDWARE_CONFIGS = {
       juno: {
         badge: "ROLAND",
@@ -854,6 +859,42 @@
         c4: "#008a00", // Roland Emerald (Chorus)
         c4Text: "#ffffff",
         c5: "#8a2be2", // Roland Violet (LFO)
+        c5Text: "#ffffff"
+      },
+      tb303: {
+        badge: "ROLAND",
+        title: "tb 303",
+        sub: "bassline computer",
+        patch: "PATTERN 01 ACID LEAD",
+        rainbow: ["#ef4444", "#cbd5e1", "#475569", "#dc2626"],
+        pageBg: "#18181b",
+        c1: "#94a3b8", // Silver Aluminum VCO
+        c1Text: "#000000",
+        c2: "#dc2626", // Acid Filter Red
+        c2Text: "#ffffff",
+        c3: "#f59e0b", // Accent Amber
+        c3Text: "#000000",
+        c4: "#334155", // Step Sequencer Slate
+        c4Text: "#ffffff",
+        c5: "#64748b", // Tempo Gray
+        c5Text: "#ffffff"
+      },
+      tr808: {
+        badge: "ROLAND",
+        title: "tr 808",
+        sub: "rhythm composer",
+        patch: "BASIC PATTERN 01 A",
+        rainbow: ["#dc2626", "#ea580c", "#eab308", "#f5f5f4"],
+        pageBg: "#181412",
+        c1: "#dc2626", // 808 Step Red
+        c1Text: "#ffffff",
+        c2: "#ea580c", // 808 Step Orange
+        c2Text: "#ffffff",
+        c3: "#eab308", // 808 Step Yellow
+        c3Text: "#000000",
+        c4: "#f5f5f4", // 808 Step Cream White
+        c4Text: "#000000",
+        c5: "#78716c", // 808 Charcoal Chassis
         c5Text: "#ffffff"
       },
       dx7: {
@@ -874,58 +915,112 @@
         c5: "#7c3aed", // Digital Purple
         c5Text: "#ffffff"
       },
-      nord: {
-        badge: "CLAVIA",
-        title: "nord lead 2x",
-        sub: "virtual analog system",
-        patch: "01 POP SYNTH LEAD",
-        rainbow: ["#d90429", "#ef233c", "#f59e0b", "#d90429", "#111116"],
-        pageBg: "#1c0d10",
-        c1: "#d90429", // Nord Red
+      an1x: {
+        badge: "YAMAHA",
+        title: "an1x control",
+        sub: "analog physical modeling",
+        patch: "USER 01 AN LEAD SYNTH",
+        rainbow: ["#1e40af", "#fb923c", "#22d3ee", "#4f46e5"],
+        pageBg: "#0f1c3f",
+        c1: "#1e40af", // Ultramarine Blue
         c1Text: "#ffffff",
-        c2: "#ff4d6d", // Salmon Coral
+        c2: "#fb923c", // Fluorescent Orange Wheel
         c2Text: "#000000",
-        c3: "#f59e0b", // Gold
+        c3: "#22d3ee", // Cyan LED
         c3Text: "#000000",
-        c4: "#b5179e", // Magenta
+        c4: "#4f46e5", // Matrix Indigo
         c4Text: "#ffffff",
-        c5: "#d90429", // Red
+        c5: "#3b82f6", // Ribbon Blue
         c5Text: "#ffffff"
       },
-      orbit: {
-        badge: "E-MU",
-        title: "orbit-3 dance",
-        sub: "z-plane morphing synth",
-        patch: "001 PLANET DANCE HIT",
-        rainbow: ["#ffe600", "#10b981", "#a855f7", "#06b6d4", "#ec4899"],
-        pageBg: "#161608",
-        c1: "#ffe600", // Acid Yellow
-        c1Text: "#000000",
-        c2: "#10b981", // Acid Emerald
-        c2Text: "#000000",
-        c3: "#a855f7", // Techno Purple
-        c3Text: "#ffffff",
-        c4: "#06b6d4", // Electric Cyan
-        c4Text: "#000000",
-        c5: "#ec4899", // Hot Pink
-        c5Text: "#ffffff"
-      },
-      casio: {
-        badge: "CASIO",
-        title: "cz-101 / rz-1",
-        sub: "phase distortion & pcm",
-        patch: "01 SYNTH BRASS 1",
-        rainbow: ["#0284c7", "#ef4444", "#eab308", "#10b981", "#6366f1"],
-        pageBg: "#0c131a",
-        c1: "#0284c7", // Casio Blue
+      ms20: {
+        badge: "KORG",
+        title: "ms-20 semi-modular",
+        sub: "laboratory synthesizer",
+        patch: "PATCH 01 SCREAMING BASS",
+        rainbow: ["#f59e0b", "#ffffff", "#10b981", "#27272a"],
+        pageBg: "#111215",
+        c1: "#27272a", // Patchbay Slate
         c1Text: "#ffffff",
-        c2: "#ef4444", // Casio Red
+        c2: "#f59e0b", // Filter Scream Amber
+        c2Text: "#000000",
+        c3: "#10b981", // Scope Emerald
+        c3Text: "#000000",
+        c4: "#3b82f6", // Ring Mod Sky
+        c4Text: "#ffffff",
+        c5: "#eab308", // Banana Yellow
+        c5Text: "#000000"
+      },
+      prophet: {
+        badge: "SEQUENTIAL",
+        title: "prophet-5 rev 4",
+        sub: "analog polyphonic",
+        patch: "PRESET 11 PROPHET BRASS",
+        rainbow: ["#b91c1c", "#78350f", "#ea580c", "#262626"],
+        pageBg: "#180f11",
+        c1: "#b91c1c", // Ruby Red LED
+        c1Text: "#ffffff",
+        c2: "#78350f", // African Mahogany Wood
         c2Text: "#ffffff",
-        c3: "#eab308", // Casio Yellow
-        c3Text: "#000000",
-        c4: "#10b981", // Casio Green
+        c3: "#ea580c", // Vintage Copper
+        c3Text: "#ffffff",
+        c4: "#dc2626", // Poly Mod Scarlet
         c4Text: "#ffffff",
-        c5: "#6366f1", // Casio Indigo
+        c5: "#262626", // Obsidian Faceplate
+        c5Text: "#ffffff"
+      },
+      sub37: {
+        badge: "MOOG",
+        title: "subsequent 37",
+        sub: "paraphonic analog",
+        patch: "PRESET 01 HEAVY MONO BASS",
+        rainbow: ["#f97316", "#dc2626", "#2563eb", "#27272a"],
+        pageBg: "#141416",
+        c1: "#f97316", // Tangerine Backlit Wheel
+        c1Text: "#000000",
+        c2: "#dc2626", // Multidrive Distortion
+        c2Text: "#ffffff",
+        c3: "#2563eb", // Mod Matrix Blue
+        c3Text: "#ffffff",
+        c4: "#eab308", // Ladder Amber
+        c4Text: "#000000",
+        c5: "#27272a", // Industrial Black Steel
+        c5Text: "#ffffff"
+      },
+      fizmo: {
+        badge: "ENSONIQ",
+        title: "fizmo transwave",
+        sub: "real-time interactive wave",
+        patch: "01 PLANET CHAMELEON PAD",
+        rainbow: ["#4c1d95", "#2dd4bf", "#facc15", "#0284c7"],
+        pageBg: "#160a2b",
+        c1: "#4c1d95", // Iridescent Chameleon Purple
+        c1Text: "#ffffff",
+        c2: "#2dd4bf", // Turquoise Transwave Knob
+        c2Text: "#000000",
+        c3: "#facc15", // FIZ Graphic Yellow
+        c3Text: "#000000",
+        c4: "#0284c7", // Shifting Sky Blue
+        c4Text: "#ffffff",
+        c5: "#db2777", // Resonant Pink
+        c5Text: "#ffffff"
+      },
+      rz1: {
+        badge: "CASIO",
+        title: "rz-1 sampling",
+        sub: "sampling rhythm composer",
+        patch: "PATTERN 01 ELECTRO BEAT",
+        rainbow: ["#10b981", "#06b6d4", "#f59e0b", "#27272a"],
+        pageBg: "#18181b",
+        c1: "#10b981", // Mint Green Pad
+        c1Text: "#000000",
+        c2: "#06b6d4", // Cyan Trigger Key
+        c2Text: "#000000",
+        c3: "#f59e0b", // Amber Rec LED
+        c3Text: "#000000",
+        c4: "#3f3f46", // Drum Slate
+        c4Text: "#ffffff",
+        c5: "#27272a", // Dark Chassis
         c5Text: "#ffffff"
       }
     };
