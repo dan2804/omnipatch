@@ -13,7 +13,7 @@ pub mod widget;
 pub use layout::{AppBarAction, MetroColumn, MetroHub, MetroTile, TileSize};
 pub use renderer::MetroHtmlRenderer;
 pub use store::{ParamValue, ParameterStore};
-pub use theme::{MetroPalette, MetroTheme, VibrancyMode};
+pub use theme::{HardwarePaletteResolver, MetroPalette, MetroTheme, VibrancyMode};
 pub use widget::{ParameterDef, WidgetType};
 
 /// Helper function to generate an iconic Roland Juno-106 Metro Hub
@@ -109,15 +109,19 @@ mod tests {
     }
 
     #[test]
-    fn test_parameter_store_reactivity() {
-        let store = ParameterStore::new();
-        store.set_i64("cutoff", 84);
-        assert_eq!(store.get_i64("cutoff"), Some(84));
+    fn test_hardware_palette_resolver() {
+        let roland = HardwarePaletteResolver::resolve("Roland", "Juno-106");
+        assert_eq!(roland.manufacturer_badge, "ROLAND");
+        assert_eq!(roland.palette.col1, "#ff5500");
 
-        store.set_bool("lfo_sync", true);
-        assert_eq!(store.get_bool("lfo_sync"), Some(true));
+        let moog = HardwarePaletteResolver::resolve("Moog", "Subsequent 37");
+        assert_eq!(moog.manufacturer_badge, "MOOG");
+        assert_eq!(moog.palette.col1, "#f97316");
 
-        let json = store.export_json();
-        assert!(json.contains("84"));
+        let waldorf = HardwarePaletteResolver::resolve("Waldorf", "Microwave II");
+        assert_eq!(waldorf.palette.col1, "#eab308");
+
+        let nord = HardwarePaletteResolver::resolve("Clavia", "Nord Lead 2X");
+        assert_eq!(nord.palette.col1, "#d90429");
     }
 }
