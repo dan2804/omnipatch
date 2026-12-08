@@ -9,7 +9,7 @@ pub enum ChecksumType {
     Roland,
     /// Yamaha DX/TX series: 2's complement of 7-bit sum ((-sum) & 0x7F)
     Yamaha,
-    /// Waldor / Kawai / Korg specific
+    /// Waldorf / Kawai / Korg specific
     None,
 }
 

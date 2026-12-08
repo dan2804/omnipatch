@@ -6,7 +6,7 @@ use std::collections::HashMap;
 pub enum PresetEntry {
     Simple(String),
     Detailed {
-        #[serde(default)]
+        #[serde(default, alias = "program", alias = "number")]
         index: Option<u32>,
         name: String,
         #[serde(default)]
@@ -92,7 +92,7 @@ pub struct MidiConfig {
     #[serde(default)]
     pub device_id: Option<u8>,
     #[serde(default)]
-    pub model_id: Option<u8>,
+    pub model_id: Option<serde_yaml::Value>,
     #[serde(default)]
     pub channel: Option<u8>,
     #[serde(default)]
@@ -126,7 +126,7 @@ pub struct ParameterDef {
     pub range: Option<Vec<i32>>,
 
     #[serde(default)]
-    pub default: Option<i32>,
+    pub default: Option<serde_yaml::Value>,
 
     #[serde(default)]
     pub unit: Option<String>,

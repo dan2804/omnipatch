@@ -92,14 +92,16 @@ impl eframe::App for MetroDesktopApp {
                             self.current_model = model.to_string();
                             self.theme = HardwarePaletteResolver::resolve(mfg, model);
 
-                            // Switch hub architecture if full workstation vs analog
+                            // Switch hub architecture if full workstation vs analog and apply model theme
                             if model == "Triton Classic" {
-                                let (new_hub, _) = create_triton_hub();
+                                let (mut new_hub, _) = create_triton_hub();
+                                new_hub.apply_theme(&self.theme);
                                 self.hub = new_hub;
                             } else {
                                 let (mut new_hub, _) = create_juno_106_hub();
                                 new_hub.title = model.to_lowercase();
                                 new_hub.manufacturer_badge = mfg.to_uppercase();
+                                new_hub.apply_theme(&self.theme);
                                 self.hub = new_hub;
                             }
                         }

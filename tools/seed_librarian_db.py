@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
 OmniPatch SQLite Librarian Database Seeder
-Builds and populates omnipatch_library.db with all 34 synthesizers and 3,700+ presets,
-creating normalized devices, banks, patches, and high-performance FTS5 full-text search indexes.
+Builds and populates omnipatch_library.db from all device profiles and factory_presets.json
+files under devices/, creating normalized devices, banks, patches, and FTS5 full-text indexes.
 """
 
 import os

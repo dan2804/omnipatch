@@ -9,15 +9,17 @@ pub mod icon;
 pub mod layout;
 pub mod renderer;
 pub mod store;
+pub mod studio;
 pub mod theme;
 pub mod widget;
 #[cfg(feature = "native")]
 pub mod egui_compat;
 
-pub use icon::SynthGlyph;
+pub use icon::{SynthGlyph, SynthHardwareGraphic};
 pub use layout::{AppBarAction, MetroColumn, MetroHub, MetroPivotItem, MetroTile, SynthCapabilities, TileSize};
 pub use renderer::MetroHtmlRenderer;
 pub use store::{ParamValue, ParameterStore};
+pub use studio::{CatalogEntry, DeviceConnectionStatus, StudioDevice, StudioWorkspace};
 pub use theme::{HardwarePaletteResolver, MetroPalette, MetroTheme, VibrancyMode};
 pub use widget::{ParameterDef, WidgetType};
 #[cfg(feature = "native")]
@@ -59,6 +61,7 @@ pub fn create_juno_106_hub() -> (MetroHub, MetroTheme) {
         .with_pivot(MetroPivotItem::Voice)
         .with_width(340)
         .with_subtitle("transient")
+        .add_param(ParameterDef::new_envelope("adsr_curve", "ADSR Envelope", "adsr_att", "adsr_dec", "adsr_sus", "adsr_rel"))
         .add_param(ParameterDef::new_slider("adsr_att", "Attack Time", 0, 127, 15, Some("ms")))
         .add_param(ParameterDef::new_slider("adsr_dec", "Decay Time", 0, 127, 65, Some("ms")))
         .add_param(ParameterDef::new_slider("adsr_sus", "Sustain Level", 0, 127, 95, None))
@@ -76,24 +79,25 @@ pub fn create_juno_106_hub() -> (MetroHub, MetroTheme) {
         .with_footer("STEREO BBD", "DUAL LINE");
     hub.add_column(col4);
 
-    // Add Live Tiles for the Start Screen view
+    // Add Live Tiles for the Start Screen view with authentic real-life hardware graphics
     hub.add_tile(
         MetroTile::new("tile_juno", "Juno-106", &theme.palette.col1, "#ffffff")
             .wide()
             .with_badge("ROLAND")
-            .with_glyph(SynthGlyph::Keyboard)
+            .with_hardware_graphic(SynthHardwareGraphic::RolandJuno106)
             .with_subtitle("128 Patches · DCO Poly · IR3109")
     );
     hub.add_tile(
         MetroTile::new("tile_dx7", "DX7-II FD", "#00a499", "#000000")
+            .wide()
             .with_badge("YAMAHA")
-            .with_glyph(SynthGlyph::FmAlgorithm)
+            .with_hardware_graphic(SynthHardwareGraphic::YamahaDx7)
             .with_subtitle("32 Algs · 6-Op FM")
     );
     hub.add_tile(
         MetroTile::new("tile_nord", "Nord Lead 2X", "#d90429", "#ffffff")
             .with_badge("CLAVIA")
-            .with_glyph(SynthGlyph::CompactLead)
+            .with_hardware_graphic(SynthHardwareGraphic::ClaviaNordLead)
             .with_subtitle("Virtual Analog Poly")
     );
 
@@ -196,5 +200,70 @@ mod tests {
 
         let cz101 = HardwarePaletteResolver::resolve("Casio", "CZ-101");
         assert_eq!(cz101.palette.col1, "#0284c7");
+    }
+
+    #[test]
+    fn test_synth_hardware_graphic_mapping_and_svg() {
+        let juno = SynthHardwareGraphic::for_model("Roland", "Juno-106");
+        assert_eq!(juno, SynthHardwareGraphic::RolandJuno106);
+        let svg = juno.to_svg(180, 72);
+        assert!(svg.contains("JUNO-106"));
+        assert!(svg.contains("#ff5500"));
+
+        let tb303 = SynthHardwareGraphic::for_model("Roland", "TB-303");
+        assert_eq!(tb303, SynthHardwareGraphic::RolandTb303);
+        let svg303 = tb303.to_svg(180, 72);
+        assert!(svg303.contains("Bass Line"));
+
+        let tr808 = SynthHardwareGraphic::for_model("Roland", "TR-808");
+        assert_eq!(tr808, SynthHardwareGraphic::RolandTr808);
+        let svg808 = tr808.to_svg(180, 72);
+        assert!(svg808.contains("Rhythm Composer"));
+        assert!(svg808.contains("#dc2626"));
+
+        let dx7 = SynthHardwareGraphic::for_model("Yamaha", "DX7-II");
+        assert_eq!(dx7, SynthHardwareGraphic::YamahaDx7);
+        let svg_dx = dx7.to_svg(180, 72);
+        assert!(svg_dx.contains("32 ALGORITHMS"));
+
+        let ms20 = SynthHardwareGraphic::for_model("Korg", "MS-20");
+        assert_eq!(ms20, SynthHardwareGraphic::KorgMs20);
+        let svg_ms = ms20.to_svg(180, 72);
+        assert!(svg_ms.contains("PATCH PANEL"));
+
+        let p5 = SynthHardwareGraphic::for_model("Sequential", "Prophet-5");
+        assert_eq!(p5, SynthHardwareGraphic::SequentialProphet5);
+        let svg_p5 = p5.to_svg(180, 72);
+        assert!(svg_p5.contains("Prophet-5"));
+    }
+
+    #[test]
+    fn test_studio_workspace_lifecycle() {
+        let mut studio = StudioWorkspace::default_studio();
+        assert_eq!(studio.device_count(), 6);
+        assert_eq!(studio.online_count(), 6);
+
+        // Add a new instrument from the catalog
+        let blofeld = StudioDevice::new("blofeld1", "Waldorf", "Blofeld", "USB MIDI 3", "USB MIDI 3", 6, 1)
+            .with_alias("Blofeld Desktop")
+            .with_status(DeviceConnectionStatus::Online);
+        studio.add_device(blofeld);
+        assert_eq!(studio.device_count(), 7);
+
+        // Convert to Metro Live Tiles
+        let tiles = studio.to_metro_tiles();
+        assert_eq!(tiles.len(), 7);
+        assert!(tiles.iter().any(|t| t.title.contains("Blofeld")));
+
+        // JSON serialization & round-trip
+        let json = studio.to_json().expect("Failed to serialize studio");
+        assert!(json.contains("Blofeld Desktop"));
+        let restored = StudioWorkspace::from_json(&json).expect("Failed to deserialize studio");
+        assert_eq!(restored.device_count(), 7);
+
+        // Remove device
+        let removed = studio.remove_device("blofeld1");
+        assert!(removed.is_some());
+        assert_eq!(studio.device_count(), 6);
     }
 }

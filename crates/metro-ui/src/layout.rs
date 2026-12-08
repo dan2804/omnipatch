@@ -124,6 +124,22 @@ impl SynthCapabilities {
         }
     }
 
+    /// Automatically resolves capabilities from the instrument model
+    pub fn for_model(model: &str) -> Self {
+        let mdl = model.to_lowercase();
+        if mdl.contains("808") || mdl.contains("909") || mdl.contains("rz-1") || mdl.contains("drum") || mdl.contains("mpc") {
+            Self::drum_machine()
+        } else if mdl.contains("triton") || mdl.contains("motif") || mdl.contains("fantom") || mdl.contains("workstation") {
+            Self::full_workstation()
+        } else if mdl.contains("juno") {
+            Self::analog_with_effects()
+        } else if mdl.contains("sub 37") || mdl.contains("subsequent") || mdl.contains("prophet") || mdl.contains("jupiter") {
+            Self::with_arpeggiator()
+        } else {
+            Self::pure_analog()
+        }
+    }
+
     /// Returns the active pivot items in canonical display order
     pub fn active_pivots(&self) -> Vec<MetroPivotItem> {
         let mut list = Vec::new();
@@ -196,18 +212,13 @@ impl MetroColumn {
 }
 
 /// Windows 8 Live Tile size specifications
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Default, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum TileSize {
+    #[default]
     Square1x1,
     Wide2x1,
     Large2x2,
-}
-
-impl Default for TileSize {
-    fn default() -> Self {
-        Self::Square1x1
-    }
 }
 
 /// A Windows 8 Live Tile
@@ -221,6 +232,8 @@ pub struct MetroTile {
     pub badge: Option<String>,
     #[serde(default)]
     pub glyph: Option<crate::icon::SynthGlyph>,
+    #[serde(default)]
+    pub hardware_graphic: Option<crate::icon::SynthHardwareGraphic>,
     pub size: TileSize,
     pub bg_color: String,
     pub text_color: String,
@@ -238,6 +251,7 @@ impl MetroTile {
             subtitle: None,
             badge: None,
             glyph: None,
+            hardware_graphic: None,
             size: TileSize::Square1x1,
             bg_color: bg_color.to_string(),
             text_color: text_color.to_string(),
@@ -261,6 +275,11 @@ impl MetroTile {
         self
     }
 
+    pub fn with_hardware_graphic(mut self, graphic: crate::icon::SynthHardwareGraphic) -> Self {
+        self.hardware_graphic = Some(graphic);
+        self
+    }
+
     pub fn with_badge(mut self, badge: &str) -> Self {
         self.badge = Some(badge.to_string());
         self
@@ -273,6 +292,11 @@ impl MetroTile {
 
     pub fn with_value(mut self, val: &str) -> Self {
         self.live_value = Some(val.to_string());
+        self
+    }
+
+    pub fn with_action(mut self, action: &str) -> Self {
+        self.action = Some(action.to_string());
         self
     }
 }
@@ -335,5 +359,21 @@ impl MetroHub {
 
     pub fn add_tile(&mut self, tile: MetroTile) {
         self.tiles.push(tile);
+    }
+
+    /// Re-applies a `MetroTheme`'s column palette to all columns in this hub
+    pub fn apply_theme(&mut self, theme: &crate::theme::MetroTheme) {
+        let palette_slots = [
+            (&theme.palette.col1, &theme.palette.col1_text),
+            (&theme.palette.col2, &theme.palette.col2_text),
+            (&theme.palette.col3, &theme.palette.col3_text),
+            (&theme.palette.col4, &theme.palette.col4_text),
+            (&theme.palette.col5, &theme.palette.col5_text),
+        ];
+        for (idx, col) in self.columns.iter_mut().enumerate() {
+            let (bg, fg) = palette_slots[idx % palette_slots.len()];
+            col.color = bg.clone();
+            col.text_color = fg.clone();
+        }
     }
 }

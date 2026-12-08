@@ -4,12 +4,12 @@ pub mod native_ui {
         pos2, vec2, Color32, Context, Rect, Response, Rounding,
         Sense, Stroke, Ui, Visuals,
     };
-    use crate::layout::{MetroColumn, MetroHub, MetroPivotItem};
+    use crate::layout::{MetroColumn, MetroHub};
     use crate::store::ParameterStore;
     use crate::theme::{MetroTheme, VibrancyMode};
     use crate::widget::WidgetType;
 
-    /// Converts a hex color string like "#ff5500" or "#1c1527" into `egui::Color32`
+    /// Converts a hex color string like "#ff5500" or "#1c1527ff" into `egui::Color32`
     pub fn hex_to_color32(hex: &str) -> Color32 {
         let hex = hex.trim().trim_start_matches('#');
         if hex.len() == 6 {
@@ -22,7 +22,7 @@ pub mod native_ui {
             let g = u8::from_str_radix(&hex[2..4], 16).unwrap_or(255);
             let b = u8::from_str_radix(&hex[4..6], 16).unwrap_or(255);
             let a = u8::from_str_radix(&hex[6..8], 16).unwrap_or(255);
-            Color32::from_rgba_premultiplied(r, g, b, a)
+            Color32::from_rgba_unmultiplied(r, g, b, a)
         } else {
             Color32::WHITE
         }
@@ -93,7 +93,7 @@ pub mod native_ui {
 
             // Slider Track Geometry
             let desired_size = vec2(ui.available_width(), 16.0);
-            let (rect, response) = ui.allocate_exact_size(desired_size, Sense::click_and_drag());
+            let (rect, mut response) = ui.allocate_exact_size(desired_size, Sense::click_and_drag());
 
             let painter = ui.painter();
             let track_height = 8.0;
@@ -104,10 +104,14 @@ pub mod native_ui {
             painter.rect_filled(track_rect, Rounding::ZERO, Color32::from_black_alpha(100));
 
             // Handle user interaction
-            if response.clicked() || response.dragged() {
+            if (response.clicked() || response.dragged()) && rect.width() > 0.0 {
                 if let Some(mouse_pos) = response.interact_pointer_pos() {
                     let pct = ((mouse_pos.x - rect.min.x) / rect.width()).clamp(0.0, 1.0);
-                    *value = min + (pct as f64 * (max - min) as f64).round() as i64;
+                    let new_val = (min + (pct as f64 * (max - min) as f64).round() as i64).clamp(min, max);
+                    if new_val != *value {
+                        *value = new_val;
+                        response.mark_changed();
+                    }
                 }
             }
 
@@ -123,7 +127,7 @@ pub mod native_ui {
             let fill_rect = Rect::from_min_size(pos2(rect.min.x, track_y), vec2(fill_width, track_height));
             painter.rect_filled(fill_rect, Rounding::ZERO, Color32::WHITE);
 
-            // Rectangular Metro Thumb (14x24px)
+            // Rectangular Metro Thumb (12x22px)
             let thumb_width = 12.0;
             let thumb_height = 22.0;
             let thumb_x = rect.min.x + fill_width - (thumb_width / 2.0);
@@ -140,7 +144,8 @@ pub mod native_ui {
 
             ui.add_space(6.0);
             response
-        }).inner
+        })
+        .inner
     }
 
     /// Native Windows 8 WinRT Toggle Switch
@@ -154,10 +159,11 @@ pub mod native_ui {
             ui.label(egui::RichText::new(label).strong().size(12.0));
             ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                 let box_size = vec2(46.0, 22.0);
-                let (rect, response) = ui.allocate_exact_size(box_size, Sense::click());
+                let (rect, mut response) = ui.allocate_exact_size(box_size, Sense::click());
 
                 if response.clicked() {
                     *value = !*value;
+                    response.mark_changed();
                 }
 
                 let painter = ui.painter();
@@ -178,18 +184,21 @@ pub mod native_ui {
                 let status_text = if *value { "ON" } else { "OFF" };
                 ui.label(egui::RichText::new(status_text).strong().size(11.0));
                 response
-            }).inner
-        }).inner
+            })
+            .inner
+        })
+        .inner
     }
 
-    /// Native Metro Segmented Button Group
+    /// Native Metro Segmented Button Group; returns `true` if selection changed
     pub fn metro_segmented_buttons(
         ui: &mut Ui,
         label: &str,
         options: &[String],
         selected_idx: &mut usize,
         _accent_color: Color32,
-    ) {
+    ) -> bool {
+        let mut changed = false;
         ui.vertical(|ui| {
             ui.label(egui::RichText::new(label).strong().size(11.0).color(Color32::from_gray(210)));
             ui.add_space(2.0);
@@ -212,16 +221,19 @@ pub mod native_ui {
                     .rounding(Rounding::ZERO)
                     .min_size(vec2(btn_width, 28.0));
 
-                    if ui.add(btn).clicked() {
+                    if ui.add(btn).clicked() && *selected_idx != idx {
                         *selected_idx = idx;
+                        changed = true;
                     }
                 }
             });
             ui.add_space(6.0);
         });
+        changed
     }
 
     /// Native Interactive ADSR Envelope Canvas
+    /// Decomposes the fill into convex segments so concave decay-to-sustain dips render cleanly.
     pub fn metro_envelope_curve(
         ui: &mut Ui,
         att: i64,
@@ -239,30 +251,109 @@ pub mod native_ui {
         painter.rect_stroke(rect, Rounding::ZERO, Stroke::new(1.5f32, curve_color));
 
         let pad = 8.0;
-        let w = rect.width() - (pad * 2.0);
-        let h = rect.height() - (pad * 2.0);
+        let w = (rect.width() - (pad * 2.0)).max(1.0);
+        let h = (rect.height() - (pad * 2.0)).max(1.0);
+        let base_y = rect.max.y - pad;
 
-        let a_x = rect.min.x + pad + ((att as f32 / 127.0) * (w * 0.25));
-        let d_x = a_x + ((dec as f32 / 127.0) * (w * 0.25));
-        let s_y = rect.max.y - pad - ((sus as f32 / 127.0) * h);
-        let r_start_x = rect.max.x - pad - ((rel as f32 / 127.0) * (w * 0.35));
+        let att_n = (att.clamp(0, 127) as f32) / 127.0;
+        let dec_n = (dec.clamp(0, 127) as f32) / 127.0;
+        let sus_n = (sus.clamp(0, 127) as f32) / 127.0;
+        let rel_n = (rel.clamp(0, 127) as f32) / 127.0;
 
-        let p_start = pos2(rect.min.x + pad, rect.max.y - pad);
+        let a_x = rect.min.x + pad + (att_n * (w * 0.25));
+        let d_x = a_x + (dec_n * (w * 0.25));
+        let s_y = base_y - (sus_n * h);
+        let r_start_x = (rect.max.x - pad - (rel_n * (w * 0.35))).max(d_x);
+
+        let p_start = pos2(rect.min.x + pad, base_y);
         let p_peak = pos2(a_x, rect.min.y + pad);
+        let p_a_base = pos2(a_x, base_y);
         let p_sus_start = pos2(d_x, s_y);
-        let p_sus_end = pos2(r_start_x.max(d_x), s_y);
-        let p_end = pos2(rect.max.x - pad, rect.max.y - pad);
+        let p_d_base = pos2(d_x, base_y);
+        let p_sus_end = pos2(r_start_x, s_y);
+        let p_r_base = pos2(r_start_x, base_y);
+        let p_end = pos2(rect.max.x - pad, base_y);
 
-        // Draw curve lines
+        // Convex segment fills (avoids concave polygon artifacts when sustain < 127)
+        let fill_color = Color32::from_white_alpha(40);
+        painter.add(egui::epaint::PathShape::convex_polygon(
+            vec![p_start, p_peak, p_a_base],
+            fill_color,
+            Stroke::NONE,
+        ));
+        painter.add(egui::epaint::PathShape::convex_polygon(
+            vec![p_a_base, p_peak, p_sus_start, p_d_base],
+            fill_color,
+            Stroke::NONE,
+        ));
+        painter.add(egui::epaint::PathShape::convex_polygon(
+            vec![p_d_base, p_sus_start, p_sus_end, p_r_base],
+            fill_color,
+            Stroke::NONE,
+        ));
+        painter.add(egui::epaint::PathShape::convex_polygon(
+            vec![p_r_base, p_sus_end, p_end],
+            fill_color,
+            Stroke::NONE,
+        ));
+
+        // Draw crisp white envelope outline
         painter.line_segment([p_start, p_peak], Stroke::new(3.0f32, Color32::WHITE));
         painter.line_segment([p_peak, p_sus_start], Stroke::new(3.0f32, Color32::WHITE));
         painter.line_segment([p_sus_start, p_sus_end], Stroke::new(3.0f32, Color32::WHITE));
         painter.line_segment([p_sus_end, p_end], Stroke::new(3.0f32, Color32::WHITE));
+    }
 
-        // Translucent fill
-        let fill_color = Color32::from_white_alpha(40);
-        let points = vec![p_start, p_peak, p_sus_start, p_sus_end, p_end];
-        painter.add(egui::epaint::PathShape::convex_polygon(points, fill_color, Stroke::NONE));
+    /// Native Metro Step Sequencer Grid (for arpeggiator / rhythm steps)
+    pub fn metro_step_sequencer(
+        ui: &mut Ui,
+        id: &str,
+        label: &str,
+        steps: usize,
+        store: &ParameterStore,
+    ) {
+        ui.vertical(|ui| {
+            ui.label(egui::RichText::new(label).strong().size(11.0).color(Color32::from_gray(220)));
+            ui.add_space(4.0);
+            let cols = 8usize;
+            let rows = steps.div_ceil(cols);
+            let cell_w = ((ui.available_width() - ((cols - 1) as f32 * 4.0)) / cols as f32).max(24.0);
+
+            for row in 0..rows {
+                ui.horizontal(|ui| {
+                    for c in 0..cols {
+                        let step_idx = row * cols + c;
+                        if step_idx >= steps {
+                            break;
+                        }
+                        let step_key = format!("{}_step_{}", id, step_idx);
+                        let is_active = store.get_bool(&step_key).unwrap_or(step_idx.is_multiple_of(4));
+                        let (fill, text_color) = if is_active {
+                            (Color32::WHITE, Color32::BLACK)
+                        } else {
+                            (Color32::from_black_alpha(90), Color32::WHITE)
+                        };
+                        let btn = egui::Button::new(
+                            egui::RichText::new(format!("{}", step_idx + 1))
+                                .monospace()
+                                .strong()
+                                .size(11.0)
+                                .color(text_color),
+                        )
+                        .fill(fill)
+                        .stroke(Stroke::new(1.0f32, Color32::from_gray(140)))
+                        .rounding(Rounding::ZERO)
+                        .min_size(vec2(cell_w, 28.0));
+
+                        if ui.add(btn).clicked() {
+                            store.set_bool(&step_key, !is_active);
+                        }
+                    }
+                });
+                ui.add_space(3.0);
+            }
+            ui.add_space(6.0);
+        });
     }
 
     /// Renders a single Metro panoramic column natively
@@ -328,8 +419,19 @@ pub mod native_ui {
                         }
                     }
                     WidgetType::SegmentGroup { options } => {
-                        let mut sel = 0;
-                        metro_segmented_buttons(ui, &param.name, options, &mut sel, col_bg);
+                        let default_idx = param
+                            .default_value
+                            .as_str()
+                            .and_then(|s| options.iter().position(|o| o == s))
+                            .or_else(|| param.default_value.as_u64().map(|n| n as usize))
+                            .unwrap_or(0);
+                        let mut sel = store
+                            .get_i64(&param.id)
+                            .map(|v| (v as usize).min(options.len().saturating_sub(1)))
+                            .unwrap_or(default_idx);
+                        if metro_segmented_buttons(ui, &param.name, options, &mut sel, col_bg) {
+                            store.set_i64(&param.id, sel as i64);
+                        }
                     }
                     WidgetType::Envelope { attack_id, decay_id, sustain_id, release_id, .. } => {
                         let att = store.get_i64(attack_id).unwrap_or(15);
@@ -337,8 +439,26 @@ pub mod native_ui {
                         let sus = store.get_i64(sustain_id).unwrap_or(95);
                         let rel = store.get_i64(release_id).unwrap_or(45);
                         metro_envelope_curve(ui, att, dec, sus, rel, col_bg);
+                        ui.add_space(8.0);
                     }
-                    _ => {}
+                    WidgetType::StepSequencer { steps, .. } => {
+                        metro_step_sequencer(ui, &param.id, &param.name, *steps, store);
+                    }
+                    WidgetType::ValueTile { unit, caption } => {
+                        let val = store.get_i64(&param.id).unwrap_or(
+                            param.default_value.as_i64().unwrap_or(0),
+                        );
+                        let readout = match unit {
+                            Some(u) => format!("{}{}", val, u),
+                            None => format!("{}", val),
+                        };
+                        ui.label(egui::RichText::new(&param.name).strong().size(12.0).color(text_color));
+                        ui.label(egui::RichText::new(readout).monospace().size(36.0).color(text_color));
+                        if let Some(cap) = caption {
+                            ui.label(egui::RichText::new(cap).size(11.0).color(text_color));
+                        }
+                        ui.add_space(8.0);
+                    }
                 }
             }
 
@@ -435,13 +555,12 @@ pub mod native_ui {
         ui.separator();
         ui.add_space(8.0);
 
-        // Horizontal Panoramic Scroll Area for Columns
+        // Horizontal Panoramic Scroll Area for Columns matching the active pivot
         egui::ScrollArea::horizontal().show(ui, |ui| {
             ui.horizontal(|ui| {
                 for col in &hub.columns {
-                    // Check if column matches active pivot
                     if let Some(pivot) = col.pivot_class {
-                        if pivot != hub.active_pivot && hub.active_pivot != MetroPivotItem::Voice {
+                        if pivot != hub.active_pivot {
                             continue;
                         }
                     }

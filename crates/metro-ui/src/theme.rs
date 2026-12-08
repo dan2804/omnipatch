@@ -2,21 +2,16 @@ use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 
 /// Vibrancy modes for Windows 8 Metro UI styling
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Default, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum VibrancyMode {
     /// Full solid color blocks across entire module panels (authentic saturated Metro)
+    #[default]
     SolidColor,
     /// Pure white canvas with vivid neon accent headers and controls (Surface RT style)
     SurfaceLight,
     /// Deep dark studio background with fluorescent glowing tracks and accents
     NeonDark,
-}
-
-impl Default for VibrancyMode {
-    fn default() -> Self {
-        Self::SolidColor
-    }
 }
 
 /// A comprehensive color palette for Metro UI layouts
@@ -1321,24 +1316,18 @@ impl HardwarePaletteResolver {
         }
 
         // Ensoniq specific models
-        if mfg.contains("ensoniq") {
-            if mdl.contains("fizmo") {
-                return MetroTheme::ensoniq_fizmo();
-            }
+        if mfg.contains("ensoniq") && mdl.contains("fizmo") {
+            return MetroTheme::ensoniq_fizmo();
         }
 
         // Novation specific models
-        if mfg.contains("novation") {
-            if mdl.contains("bass station") || mdl.contains("circuit") {
-                return MetroTheme::novation_bass_station();
-            }
+        if mfg.contains("novation") && (mdl.contains("bass station") || mdl.contains("circuit")) {
+            return MetroTheme::novation_bass_station();
         }
 
         // Akai specific models
-        if mfg.contains("akai") {
-            if mdl.contains("mpc") {
-                return MetroTheme::akai_mpc3000();
-            }
+        if mfg.contains("akai") && mdl.contains("mpc") {
+            return MetroTheme::akai_mpc3000();
         }
 
         // Oberheim specific models

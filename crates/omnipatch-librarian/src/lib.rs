@@ -156,21 +156,54 @@ impl LibrarianDb {
         Ok(self.conn.last_insert_rowid())
     }
 
+    /// Format a user query safely for SQLite FTS5 `MATCH`, escaping punctuation like hyphens
+    /// (e.g. `"TB-303"`, `"DX7-II"`) so FTS5 does not interpret `-` as the `NOT` operator.
+    fn format_fts_query(query: &str) -> Option<String> {
+        let trimmed = query.trim();
+        if trimmed.is_empty() {
+            return None;
+        }
+        // If the user explicitly wrote FTS5 quotes or boolean operators, preserve as-is
+        if trimmed.contains('"') || trimmed.contains(" OR ") || trimmed.contains(" AND ") {
+            return Some(trimmed.to_string());
+        }
+
+        let terms: Vec<String> = trimmed
+            .split_whitespace()
+            .filter_map(|raw| {
+                let is_prefix = raw.ends_with('*');
+                let core = raw.trim_end_matches('*').replace('"', "\"\"");
+                if core.is_empty() {
+                    return None;
+                }
+                if is_prefix || trimmed.split_whitespace().count() == 1 {
+                    Some(format!("\"{}\"*", core))
+                } else {
+                    Some(format!("\"{}\"", core))
+                }
+            })
+            .collect();
+
+        if terms.is_empty() {
+            None
+        } else {
+            Some(terms.join(" "))
+        }
+    }
+
     /// Fast tokenized search across all fields using SQLite FTS5 engine
     pub fn search_fts(&self, query: &str) -> std::result::Result<Vec<PatchRecord>, LibrarianError> {
+        let Some(formatted_query) = Self::format_fts_query(query) else {
+            return Ok(Vec::new());
+        };
+
         let mut stmt = self.conn.prepare(
             "SELECT p.id, p.device_name, p.bank_name, p.patch_number, p.patch_name, p.category, p.tags, p.sysex_data, p.rating, p.notes
              FROM patches_fts f
              JOIN patches p ON p.id = f.rowid
-             WHERE patches_fts MATCH :query
+             WHERE patches_fts MATCH ?1
              ORDER BY rank"
         )?;
-
-        let formatted_query = if query.contains(' ') || query.contains('*') {
-            query.to_string()
-        } else {
-            format!("{}*", query) // Prefix match for real-time typeahead
-        };
 
         let rows = stmt.query_map(params![formatted_query], |row| {
             let tags_str: String = row.get(6)?;
@@ -303,5 +336,11 @@ mod tests {
         // Test FTS5 instant search across tags
         let fts_trance = db.search_fts("trance").unwrap();
         assert_eq!(fts_trance.len(), 1);
+
+        // Test FTS5 hyphenated & empty queries do not crash with syntax errors
+        let fts_hyphen = db.search_fts("phase-distortion").unwrap();
+        assert_eq!(fts_hyphen.len(), 1);
+        assert_eq!(fts_hyphen[0].device_name, "Casio CZ-1");
+        assert!(db.search_fts("   ").unwrap().is_empty());
     }
 }

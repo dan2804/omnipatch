@@ -31,9 +31,18 @@ impl MetroHtmlRenderer {
                 format!(r#"<span class="text-xs font-black uppercase tracking-widest bg-black text-white px-2 py-0.5 font-mono">{}</span>"#, b)
             }).unwrap_or_default();
 
-            let glyph_html = tile.glyph.map(|g| {
+            let graphic_html = if let Some(hw) = tile.hardware_graphic {
+                let (w, h) = match tile.size {
+                    TileSize::Square1x1 => (128, 52),
+                    TileSize::Wide2x1 => (160, 64),
+                    TileSize::Large2x2 => (220, 88),
+                };
+                format!(r#"<div class="my-auto py-1 opacity-95">{}</div>"#, hw.to_svg(w, h))
+            } else if let Some(g) = tile.glyph {
                 format!(r#"<div class="my-auto py-1 opacity-90">{}</div>"#, g.to_svg(42, "currentColor"))
-            }).unwrap_or_default();
+            } else {
+                String::new()
+            };
 
             let value_html = tile.live_value.as_deref().map(|v| {
                 format!(r#"<div class="text-4xl font-light font-mono my-2">{}</div>"#, v)
@@ -46,7 +55,7 @@ impl MetroHtmlRenderer {
                     {badge_html}
                     <span class="text-[10px] font-mono font-bold opacity-75">{size_label}</span>
                   </div>
-                  {glyph_html}
+                  {graphic_html}
                   <div>
                     {value_html}
                     <div class="text-2xl font-light leading-tight">{title}</div>
@@ -59,7 +68,7 @@ impl MetroHtmlRenderer {
                 text = tile.text_color,
                 action = tile.action.as_deref().unwrap_or(""),
                 badge_html = badge_html,
-                glyph_html = glyph_html,
+                graphic_html = graphic_html,
                 size_label = size_label,
                 value_html = value_html,
                 title = tile.title,
@@ -347,16 +356,23 @@ impl MetroHtmlRenderer {
       el.classList.toggle('is-on');
     }}
 
-    function setSlider(e, id, max) {{
+    function setSlider(e, id, min, max) {{
       const rect = e.currentTarget.getBoundingClientRect();
       const pct = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
-      const val = Math.round(pct * max);
+      const val = Math.round(min + pct * (max - min));
       const fill = document.getElementById('fill-' + id);
       const thumb = document.getElementById('thumb-' + id);
       const label = document.getElementById('val-' + id);
       if (fill) fill.style.width = (pct * 100) + '%';
       if (thumb) thumb.style.left = 'calc(' + (pct * 100) + '% - 7px)';
       if (label) label.innerText = val;
+    }}
+
+    function selectSegment(groupEl, btnEl) {{
+      groupEl.querySelectorAll('button').forEach(b => {{
+        b.className = 'py-2 text-xs font-bold cursor-pointer border border-current bg-black/20 hover:bg-black/40';
+      }});
+      btnEl.className = 'py-2 text-xs font-bold cursor-pointer border-2 border-white bg-white text-black font-black';
     }}
   </script>
 </body>
@@ -435,7 +451,7 @@ impl MetroHtmlRenderer {
                         <span>{name}</span>
                         <span class="font-mono text-sm font-black" id="val-{id}">{val}{unit}</span>
                       </div>
-                      <div class="metro-slider-bar" onclick="setSlider(event, '{id}', {max})">
+                      <div class="metro-slider-bar" onclick="setSlider(event, '{id}', {min}, {max})">
                         <div class="metro-slider-fill" id="fill-{id}" style="width: {pct}%;"></div>
                         <div class="metro-slider-thumb" id="thumb-{id}" style="left: calc({pct}% - 7px);"></div>
                       </div>
@@ -445,6 +461,7 @@ impl MetroHtmlRenderer {
                     id = param.id,
                     val = default_val,
                     unit = unit_str,
+                    min = min,
                     max = max,
                     pct = pct,
                 )
@@ -470,14 +487,20 @@ impl MetroHtmlRenderer {
                 )
             }
             WidgetType::SegmentGroup { options } => {
+                let default_idx = param
+                    .default_value
+                    .as_str()
+                    .and_then(|s| options.iter().position(|o| o == s))
+                    .or_else(|| param.default_value.as_u64().map(|n| n as usize))
+                    .unwrap_or(0);
                 let buttons_html: String = options.iter().enumerate().map(|(idx, opt)| {
-                    let is_active = idx == 0;
+                    let is_active = idx == default_idx;
                     let style = if is_active {
                         "border-2 border-white bg-white text-black font-black"
                     } else {
                         "border border-current bg-black/20 hover:bg-black/40"
                     };
-                    format!(r#"<button class="py-2 text-xs font-bold cursor-pointer {style}">{opt}</button>"#)
+                    format!(r#"<button class="py-2 text-xs font-bold cursor-pointer {style}" onclick="selectSegment(this.parentElement, this)">{opt}</button>"#)
                 }).collect();
 
                 format!(

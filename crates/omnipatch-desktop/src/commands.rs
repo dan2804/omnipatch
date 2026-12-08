@@ -74,11 +74,7 @@ pub fn get_device_detail(name: &str, devices_dir: Option<&str>) -> Option<Device
     let mut registry = ProfileRegistry::new();
     let _ = registry.load_dir(Path::new(dir));
 
-    let norm = name.to_lowercase().replace(['-', '_', ' '], "");
-    registry.all().into_iter().find(|p| {
-        let p_norm = p.name.to_lowercase().replace(['-', '_', ' '], "");
-        p_norm.contains(&norm) || norm.contains(&p_norm)
-    }).cloned()
+    registry.find_by_name(name).cloned()
 }
 
 /// Format parameter change SysEx dynamically using profile templates

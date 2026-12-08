@@ -1,5 +1,5 @@
-use thiserror::Error;
 use omnipatch_core::throttle::PacingConfig;
+use thiserror::Error;
 
 #[derive(Error, Debug)]
 pub enum MidiError {
@@ -41,8 +41,8 @@ impl MidiManager {
     #[cfg(not(feature = "native-midi"))]
     pub fn list_output_ports(&self) -> Result<Vec<(usize, String)>, MidiError> {
         Ok(vec![
-            (0, "SynthQuest Virtual Output Loopback 1".to_string()),
-            (1, "SynthQuest USB-MIDI Interface 2".to_string()),
+            (0, "OmniPatch Virtual Output Loopback 1".to_string()),
+            (1, "OmniPatch USB-MIDI Interface 2".to_string()),
         ])
     }
 
@@ -61,27 +61,41 @@ impl MidiManager {
 
     #[cfg(not(feature = "native-midi"))]
     pub fn list_input_ports(&self) -> Result<Vec<(usize, String)>, MidiError> {
-        Ok(vec![
-            (0, "SynthQuest Virtual Input Loopback 1".to_string()),
-        ])
+        Ok(vec![(0, "OmniPatch Virtual Input Loopback 1".to_string())])
     }
 
     /// Transmit raw byte packet to destination MIDI port
+    #[cfg(feature = "native-midi")]
+    pub fn send_raw(&self, port_index: usize, data: &[u8]) -> Result<(), MidiError> {
+        let midi_out = midir::MidiOutput::new(&self.client_name)
+            .map_err(|e| MidiError::InitError(e.to_string()))?;
+        let ports = midi_out.ports();
+        let port = ports
+            .get(port_index)
+            .ok_or_else(|| MidiError::PortNotFound(format!("Output port index {}", port_index)))?;
+        let mut conn = midi_out
+            .connect(port, &self.client_name)
+            .map_err(|e| MidiError::ConnectionError(e.to_string()))?;
+        conn.send(data)
+            .map_err(|e| MidiError::SendError(e.to_string()))?;
+        Ok(())
+    }
+
+    /// Transmit raw byte packet in virtual/non-native mode
+    #[cfg(not(feature = "native-midi"))]
     pub fn send_raw(&self, _port_index: usize, _data: &[u8]) -> Result<(), MidiError> {
-        // In native mode with midir connection, sends bytes; in non-native / loopback mode logs or acts as virtual pipe
         Ok(())
     }
 }
 
+#[derive(Default)]
 pub struct VirtualMidiOutput {
     pub sent_messages: Vec<Vec<u8>>,
 }
 
 impl VirtualMidiOutput {
     pub fn new() -> Self {
-        Self {
-            sent_messages: Vec::new(),
-        }
+        Self::default()
     }
 
     pub fn send(&mut self, bytes: &[u8]) -> Result<(), MidiError> {

@@ -112,7 +112,7 @@ fn main() -> Result<()> {
             DevicesCommands::Show { name, dir } => {
                 let mut registry = ProfileRegistry::new();
                 registry.load_dir(&dir)?;
-                if let Some(prof) = registry.get(&name) {
+                if let Some(prof) = registry.find_by_name(&name) {
                     println!("{}", format!("=== {} ===", prof.name).cyan().bold());
                     println!("Manufacturer: {}", prof.manufacturer);
                     println!("Category:     {}", prof.category);
@@ -172,23 +172,20 @@ fn main() -> Result<()> {
             SysexCommands::ParamEdit { device, param_id, value } => {
                 println!("{}", format!("Generating parameter edit for {} -> {} = {}", device, param_id, value).cyan());
 
-                let pid: u32 = if param_id.starts_with("0x") || param_id.starts_with("0X") {
-                    u32::from_str_radix(&param_id[2..], 16).unwrap_or(0)
+                let pid: u32 = if let Some(hex_part) = param_id.strip_prefix("0x").or_else(|| param_id.strip_prefix("0X")) {
+                    u32::from_str_radix(hex_part, 16)
+                        .map_err(|_| anyhow::anyhow!("Invalid hex parameter ID: '{}'", param_id))?
                 } else {
-                    param_id.parse().unwrap_or(0)
+                    param_id
+                        .parse()
+                        .map_err(|_| anyhow::anyhow!("Invalid numeric parameter ID: '{}'", param_id))?
                 };
 
-                // Dynamic Declarative Profile Lookup (Scales to 500+ synths)
+                // Dynamic Declarative Profile Lookup
                 let mut registry = ProfileRegistry::new();
-                let _ = registry.load_dir(std::path::Path::new("devices"));
+                let loaded_count = registry.load_dir(std::path::Path::new("devices")).unwrap_or(0);
 
-                let dev_norm = device.to_lowercase().replace(['-', '_', ' '], "");
-                let matched = registry.all().into_iter().find(|p| {
-                    let p_norm = p.name.to_lowercase().replace(['-', '_', ' '], "");
-                    p_norm.contains(&dev_norm) || dev_norm.contains(&p_norm)
-                });
-
-                if let Some(profile) = matched {
+                if let Some(profile) = registry.find_by_name(&device) {
                     if let Some(format_str) = profile.parameter_edit_format() {
                         let chk = match profile.checksum_type() {
                             "sum_7bit" => ChecksumType::Sum7bit,
@@ -206,8 +203,8 @@ fn main() -> Result<()> {
                             }
                         }
                     } else if profile.control_protocol.as_deref() == Some("midi_cc") || device.to_lowercase().contains("ax60") {
-                        let cc: u8 = pid as u8;
-                        println!("{} (Tauntek CC Control):", profile.name.bright_green());
+                        let cc: u8 = (pid & 0x7F) as u8;
+                        println!("{} (MIDI CC Control):", profile.name.bright_green());
                         println!("Raw MIDI:   {}", format!("B0 {:02X} {:02X}", cc, value & 0x7F).bright_yellow().bold());
                         return Ok(());
                     }
@@ -215,7 +212,7 @@ fn main() -> Result<()> {
 
                 // Fallback for custom / unprofiled legacy targets
                 if device.to_lowercase().contains("virus") {
-                    let p_idx: u8 = pid as u8;
+                    let p_idx: u8 = (pid & 0x7F) as u8;
                     let val: u8 = (value as u8) & 0x7F;
                     let msg = SysExMessage::new_unchecked(vec![
                         0xF0, 0x00, 0x20, 0x33, 0x01, 0x10, 0x70, 0x40, p_idx, val, 0xF7,
@@ -223,11 +220,14 @@ fn main() -> Result<()> {
                     println!("Raw SysEx:  {}", msg.to_hex_string().bright_yellow().bold());
                     println!("Parsed Msg: Manufacturer ID: Access Music (00 20 33)");
                 } else if device.to_lowercase().contains("ax60") {
-                    let cc: u8 = pid as u8;
+                    let cc: u8 = (pid & 0x7F) as u8;
                     println!("AX60 (Tauntek): Real-time parameter transmitted via MIDI CC:");
                     println!("Raw MIDI:   {}", format!("B0 {:02X} {:02X}", cc, value & 0x7F).bright_yellow().bold());
                 } else {
-                    println!("Unknown device: {}. Run 'omnipatch devices list' to see all 27 supported instruments.", device);
+                    println!(
+                        "Unknown device: '{}'. Run 'omnipatch devices list' to browse all {} loaded instruments.",
+                        device, loaded_count
+                    );
                 }
             }
         },

@@ -1,15 +1,14 @@
 #!/usr/bin/env python3
 """
-SynthQuest PDF Manual Ingestion Tool
+OmniPatch PDF Manual Ingestion Tool
 Extracts MIDI Implementation Charts, SysEx tables, and Factory Preset lists from synthesizer PDF manuals.
 """
 
-import sys
-import os
-import re
-import json
-import subprocess
 import argparse
+import os
+import subprocess
+import sys
+
 
 def extract_text_from_pdf(pdf_path, layout=True):
     cmd = ["pdftotext"]
@@ -18,6 +17,7 @@ def extract_text_from_pdf(pdf_path, layout=True):
     cmd.extend([pdf_path, "-"])
     res = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, errors="replace")
     return res.stdout
+
 
 def scan_midi_keywords(text):
     keywords = ["Exclusive", "SysEx", "F0", "F7", "Checksum", "Parameter", "Bank Select", "CC#", "Control Change"]
@@ -29,12 +29,13 @@ def scan_midi_keywords(text):
             scores[i + 1] = score
     return scores
 
+
 def main():
-    parser = argparse.ArgumentParser(description="SynthQuest Synth PDF Manual Ingestion Tool")
+    parser = argparse.ArgumentParser(description="OmniPatch Synthesizer PDF Manual Ingestion Tool")
     parser.add_argument("pdf", help="Path to synthesizer manual PDF")
     parser.add_argument("--scan-midi", action="store_true", help="Locate MIDI and SysEx pages")
     parser.add_argument("--extract-text", help="Save extracted text to file")
-    
+
     args = parser.parse_args()
     if not os.path.exists(args.pdf):
         print(f"Error: {args.pdf} not found", file=sys.stderr)
@@ -55,6 +56,7 @@ def main():
         with open(args.extract_text, "w", encoding="utf-8") as f:
             f.write(text)
         print(f"[+] Saved extracted text to {args.extract_text}")
+
 
 if __name__ == "__main__":
     main()
