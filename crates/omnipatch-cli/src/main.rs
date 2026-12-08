@@ -123,15 +123,24 @@ fn main() -> Result<()> {
                         println!("Control Mode: {}", proto.bright_magenta());
                     }
                     println!("Parameters:   {}", prof.parameters.len());
-                    println!("\nFirst 10 parameters:");
-                    for (i, p) in prof.parameters.iter().take(10).enumerate() {
-                        let addr = match (p.cc, p.index, p.param_id) {
-                            (Some(cc), _, _) => format!("CC #{}", cc),
-                            (_, Some(idx), _) => format!("Index {}", idx),
-                            (_, _, Some(pid)) => format!("0x{:04X}", pid),
-                            _ => "-".to_string(),
-                        };
-                        println!("  {:2}. {:<25} [{}]", i + 1, p.name.white(), addr.bright_yellow());
+                    if !prof.parameters.is_empty() {
+                        println!("\nFirst 10 parameters:");
+                        for (i, p) in prof.parameters.iter().take(10).enumerate() {
+                            let addr = match (p.cc, p.index, p.param_id) {
+                                (Some(cc), _, _) => format!("CC #{}", cc),
+                                (_, Some(idx), _) => format!("Index {}", idx),
+                                (_, _, Some(pid)) => format!("0x{:04X}", pid),
+                                _ => "-".to_string(),
+                            };
+                            println!("  {:2}. {:<25} [{}]", i + 1, p.name.white(), addr.bright_yellow());
+                        }
+                    } else if let Some(ref cc_map) = prof.midi.cc_map {
+                        let mut entries: Vec<_> = cc_map.iter().collect();
+                        entries.sort_by_key(|&(_, cc)| *cc);
+                        println!("MIDI CC Map:  {} controls", entries.len());
+                        for (i, (param_name, cc)) in entries.into_iter().take(16).enumerate() {
+                            println!("  {:2}. {:<25} [{}]", i + 1, param_name.white(), format!("CC #{}", cc).bright_yellow());
+                        }
                     }
                 } else {
                     eprintln!("Device '{}' not found.", name);

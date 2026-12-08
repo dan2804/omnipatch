@@ -1,15 +1,74 @@
 use serde::{Deserialize, Serialize};
 use crate::widget::ParameterDef;
 
-/// Discrete module classes a synthesizer hardware model may or may not support
+/// High-level studio hardware classification so Synths, Guitar Pedals,
+/// MIDI Rack FX units, and Digital Mixers are all first-class citizens.
+#[derive(Debug, Default, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum DeviceClass {
+    #[default]
+    Synthesizer,
+    DrumMachine,
+    GuitarPedal,
+    RackEffects,
+    DigitalMixer,
+    MidiUtility,
+}
+
+impl DeviceClass {
+    pub fn label(&self) -> &'static str {
+        match self {
+            DeviceClass::Synthesizer => "Synthesizer",
+            DeviceClass::DrumMachine => "Drum Machine",
+            DeviceClass::GuitarPedal => "Guitar Pedal",
+            DeviceClass::RackEffects => "Rack Effects",
+            DeviceClass::DigitalMixer => "Digital Mixer",
+            DeviceClass::MidiUtility => "MIDI Utility",
+        }
+    }
+
+    pub fn short_badge(&self) -> &'static str {
+        match self {
+            DeviceClass::Synthesizer => "SYNTH",
+            DeviceClass::DrumMachine => "DRUM",
+            DeviceClass::GuitarPedal => "PEDAL",
+            DeviceClass::RackEffects => "RACK FX",
+            DeviceClass::DigitalMixer => "MIXER",
+            DeviceClass::MidiUtility => "MIDI",
+        }
+    }
+
+    /// Infer the hardware class from a device model name and optional category string
+    /// via the unified declarative `HardwareRegistry`.
+    pub fn for_device(category: &str, model: &str) -> Self {
+        crate::registry::HardwareRegistry::resolve("", model, category).device_class
+    }
+
+    pub fn for_model(model: &str) -> Self {
+        Self::for_device("", model)
+    }
+}
+
+/// Discrete module classes a hardware device may or may not support
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum MetroPivotItem {
+    // Synthesizer & Drum Machine pivots
     Voice,
     MultiPerformance,
     Arpeggiator,
     Effects,
     DrumKit,
+    // Guitar Pedal pivots
+    PedalEngine,
+    FootswitchExp,
+    // Rack FX pivots
+    SignalRouting,
+    // Digital Mixer & Studio Processor pivots
+    MixerChannels,
+    EqDynamics,
+    AuxMaster,
+    // Universal system / MIDI pivot
     Global,
 }
 
@@ -21,6 +80,12 @@ impl MetroPivotItem {
             MetroPivotItem::Arpeggiator => "arpeggiator / seq",
             MetroPivotItem::Effects => "effects routing",
             MetroPivotItem::DrumKit => "drum matrix",
+            MetroPivotItem::PedalEngine => "tone / engine",
+            MetroPivotItem::FootswitchExp => "switches & exp",
+            MetroPivotItem::SignalRouting => "routing / i/o",
+            MetroPivotItem::MixerChannels => "channel strips",
+            MetroPivotItem::EqDynamics => "eq & dynamics",
+            MetroPivotItem::AuxMaster => "aux & master",
             MetroPivotItem::Global => "system / global",
         }
     }
@@ -32,14 +97,20 @@ impl MetroPivotItem {
             MetroPivotItem::Arpeggiator => "arp",
             MetroPivotItem::Effects => "fx",
             MetroPivotItem::DrumKit => "drum",
+            MetroPivotItem::PedalEngine => "pedal_engine",
+            MetroPivotItem::FootswitchExp => "footswitch_exp",
+            MetroPivotItem::SignalRouting => "routing",
+            MetroPivotItem::MixerChannels => "mixer_ch",
+            MetroPivotItem::EqDynamics => "eq_dyn",
+            MetroPivotItem::AuxMaster => "aux_master",
             MetroPivotItem::Global => "global",
         }
     }
 }
 
-/// Explicit hardware feature flags determining what is shown in the UI
-/// If a synth lacks a capability (e.g. no arpeggiator or no multi-mode),
-/// it is completely hidden to keep the UI clean and authentic.
+/// Explicit hardware feature flags determining what is shown in the UI.
+/// If a device lacks a capability (e.g. no arpeggiator on a Juno-106, or no oscillators
+/// on a Strymon BigSky or Yamaha 02R), it is completely hidden to keep the UI authentic.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct SynthCapabilities {
     pub has_voice_edit: bool,
@@ -47,8 +118,23 @@ pub struct SynthCapabilities {
     pub has_arpeggiator: bool,
     pub has_effects: bool,
     pub has_drum_kits: bool,
+    #[serde(default)]
+    pub has_pedal_engine: bool,
+    #[serde(default)]
+    pub has_footswitch_exp: bool,
+    #[serde(default)]
+    pub has_signal_routing: bool,
+    #[serde(default)]
+    pub has_mixer_channels: bool,
+    #[serde(default)]
+    pub has_eq_dynamics: bool,
+    #[serde(default)]
+    pub has_aux_master: bool,
     pub has_global: bool,
 }
+
+/// Alias emphasizing support across synths, pedals, rack FX, and mixers
+pub type DeviceCapabilities = SynthCapabilities;
 
 impl Default for SynthCapabilities {
     fn default() -> Self {
@@ -58,6 +144,12 @@ impl Default for SynthCapabilities {
             has_arpeggiator: false,
             has_effects: false,
             has_drum_kits: false,
+            has_pedal_engine: false,
+            has_footswitch_exp: false,
+            has_signal_routing: false,
+            has_mixer_channels: false,
+            has_eq_dynamics: false,
+            has_aux_master: false,
             has_global: true,
         }
     }
@@ -66,41 +158,27 @@ impl Default for SynthCapabilities {
 impl SynthCapabilities {
     /// Pure analog synth with no arp or multi (e.g. Minimoog, Pro-One)
     pub fn pure_analog() -> Self {
-        Self {
-            has_voice_edit: true,
-            has_multi_performance: false,
-            has_arpeggiator: false,
-            has_effects: false,
-            has_drum_kits: false,
-            has_global: true,
-        }
+        Self::default()
     }
 
     /// Analog poly with on-board effects only (e.g. Roland Juno-106)
     pub fn analog_with_effects() -> Self {
         Self {
-            has_voice_edit: true,
-            has_multi_performance: false,
-            has_arpeggiator: false,
             has_effects: true,
-            has_drum_kits: false,
-            has_global: true,
+            ..Self::default()
         }
     }
 
     /// Synth with arpeggiator/sequencer (e.g. Roland Jupiter-8, Novation Bass Station, Subsequent 37)
     pub fn with_arpeggiator() -> Self {
         Self {
-            has_voice_edit: true,
-            has_multi_performance: false,
             has_arpeggiator: true,
             has_effects: true,
-            has_drum_kits: false,
-            has_global: true,
+            ..Self::default()
         }
     }
 
-    /// Full-featured workstation with all subsystems (e.g. Korg Triton, Roland JV-1080, Yamaha Motif)
+    /// Full-featured workstation with all synth subsystems (e.g. Korg Triton, Roland JV-1080, Yamaha Motif)
     pub fn full_workstation() -> Self {
         Self {
             has_voice_edit: true,
@@ -109,6 +187,7 @@ impl SynthCapabilities {
             has_effects: true,
             has_drum_kits: true,
             has_global: true,
+            ..Self::default()
         }
     }
 
@@ -116,28 +195,79 @@ impl SynthCapabilities {
     pub fn drum_machine() -> Self {
         Self {
             has_voice_edit: false,
-            has_multi_performance: false,
             has_arpeggiator: true, // Step Sequencer
-            has_effects: false,
             has_drum_kits: true,
             has_global: true,
+            ..Self::default()
+        }
+    }
+
+    /// MIDI Guitar Pedal / Stompbox (e.g. Strymon BigSky, Chase Bliss CXM 1978, Eventide H90, Boss DD-500)
+    pub fn guitar_pedal() -> Self {
+        Self {
+            has_voice_edit: false,
+            has_pedal_engine: true,
+            has_footswitch_exp: true,
+            has_global: true,
+            ..Self::default()
+        }
+    }
+
+    /// Studio MIDI Rack Effects Processor (e.g. Eventide H3000, Lexicon PCM90, TC 2290, Ensoniq DP/4)
+    pub fn rack_effects() -> Self {
+        Self {
+            has_voice_edit: false,
+            has_signal_routing: true,
+            has_effects: true,
+            has_eq_dynamics: true,
+            has_global: true,
+            ..Self::default()
+        }
+    }
+
+    /// Digital Mixing Console (e.g. Yamaha 02R, 01V, Behringer X32, Allen & Heath SQ-5)
+    pub fn digital_mixer() -> Self {
+        Self {
+            has_voice_edit: false,
+            has_mixer_channels: true,
+            has_eq_dynamics: true,
+            has_aux_master: true,
+            has_global: true,
+            ..Self::default()
+        }
+    }
+
+    /// Automatically resolves capabilities from device category and model name
+    pub fn for_device(category: &str, model: &str) -> Self {
+        match DeviceClass::for_device(category, model) {
+            DeviceClass::GuitarPedal => Self::guitar_pedal(),
+            DeviceClass::RackEffects => Self::rack_effects(),
+            DeviceClass::DigitalMixer => Self::digital_mixer(),
+            DeviceClass::DrumMachine => Self::drum_machine(),
+            DeviceClass::MidiUtility => Self {
+                has_voice_edit: false,
+                has_signal_routing: true,
+                has_global: true,
+                ..Self::default()
+            },
+            DeviceClass::Synthesizer => {
+                let mdl = model.to_lowercase();
+                if mdl.contains("triton") || mdl.contains("motif") || mdl.contains("fantom") || mdl.contains("workstation") {
+                    Self::full_workstation()
+                } else if mdl.contains("juno") {
+                    Self::analog_with_effects()
+                } else if mdl.contains("sub 37") || mdl.contains("subsequent") || mdl.contains("prophet") || mdl.contains("jupiter") {
+                    Self::with_arpeggiator()
+                } else {
+                    Self::pure_analog()
+                }
+            }
         }
     }
 
     /// Automatically resolves capabilities from the instrument model
     pub fn for_model(model: &str) -> Self {
-        let mdl = model.to_lowercase();
-        if mdl.contains("808") || mdl.contains("909") || mdl.contains("rz-1") || mdl.contains("drum") || mdl.contains("mpc") {
-            Self::drum_machine()
-        } else if mdl.contains("triton") || mdl.contains("motif") || mdl.contains("fantom") || mdl.contains("workstation") {
-            Self::full_workstation()
-        } else if mdl.contains("juno") {
-            Self::analog_with_effects()
-        } else if mdl.contains("sub 37") || mdl.contains("subsequent") || mdl.contains("prophet") || mdl.contains("jupiter") {
-            Self::with_arpeggiator()
-        } else {
-            Self::pure_analog()
-        }
+        Self::for_device("", model)
     }
 
     /// Returns the active pivot items in canonical display order
@@ -146,7 +276,13 @@ impl SynthCapabilities {
         if self.has_voice_edit { list.push(MetroPivotItem::Voice); }
         if self.has_multi_performance { list.push(MetroPivotItem::MultiPerformance); }
         if self.has_arpeggiator { list.push(MetroPivotItem::Arpeggiator); }
+        if self.has_pedal_engine { list.push(MetroPivotItem::PedalEngine); }
+        if self.has_footswitch_exp { list.push(MetroPivotItem::FootswitchExp); }
+        if self.has_signal_routing { list.push(MetroPivotItem::SignalRouting); }
+        if self.has_mixer_channels { list.push(MetroPivotItem::MixerChannels); }
         if self.has_effects { list.push(MetroPivotItem::Effects); }
+        if self.has_eq_dynamics { list.push(MetroPivotItem::EqDynamics); }
+        if self.has_aux_master { list.push(MetroPivotItem::AuxMaster); }
         if self.has_drum_kits { list.push(MetroPivotItem::DrumKit); }
         if self.has_global { list.push(MetroPivotItem::Global); }
         list
@@ -316,6 +452,8 @@ pub struct MetroHub {
     pub subtitle: String,
     pub manufacturer_badge: String,
     pub active_patch_name: String,
+    #[serde(default)]
+    pub device_class: DeviceClass,
     pub capabilities: SynthCapabilities,
     pub active_pivot: MetroPivotItem,
     pub columns: Vec<MetroColumn>,
@@ -330,6 +468,7 @@ impl MetroHub {
             subtitle: subtitle.to_string(),
             manufacturer_badge: badge.to_string(),
             active_patch_name: "DEFAULT PRESET".to_string(),
+            device_class: DeviceClass::Synthesizer,
             capabilities: SynthCapabilities::default(),
             active_pivot: MetroPivotItem::Voice,
             columns: Vec::new(),
@@ -343,11 +482,14 @@ impl MetroHub {
         }
     }
 
+    pub fn with_device_class(mut self, class: DeviceClass) -> Self {
+        self.device_class = class;
+        self
+    }
+
     pub fn with_capabilities(mut self, caps: SynthCapabilities) -> Self {
-        if !caps.has_voice_edit && caps.has_drum_kits {
-            self.active_pivot = MetroPivotItem::DrumKit;
-        } else if !caps.has_voice_edit && caps.has_arpeggiator {
-            self.active_pivot = MetroPivotItem::Arpeggiator;
+        if let Some(first_pivot) = caps.active_pivots().first().copied() {
+            self.active_pivot = first_pivot;
         }
         self.capabilities = caps;
         self

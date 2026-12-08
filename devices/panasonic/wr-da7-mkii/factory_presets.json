@@ -1,0 +1,974 @@
+[
+  {
+    "number": 1,
+    "name": "Initial Flat Console",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "panasonic",
+      "digital-mixer",
+      "wr-da7-mkii",
+      "scene"
+    ],
+    "sysex_dump": "F0 54 12 45 20 53 00 00 00 F7"
+  },
+  {
+    "number": 2,
+    "name": "24-Track Analog / ADAT Tracking",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "panasonic",
+      "digital-mixer",
+      "wr-da7-mkii",
+      "scene"
+    ],
+    "sysex_dump": "F0 54 12 45 20 53 00 01 00 F7"
+  },
+  {
+    "number": 3,
+    "name": "Hardware Synth Rig Submix",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "panasonic",
+      "digital-mixer",
+      "wr-da7-mkii",
+      "scene"
+    ],
+    "sysex_dump": "F0 54 12 45 20 53 00 02 00 F7"
+  },
+  {
+    "number": 4,
+    "name": "Vocal & Acoustic Overdub",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "panasonic",
+      "digital-mixer",
+      "wr-da7-mkii",
+      "scene"
+    ],
+    "sysex_dump": "F0 54 12 45 20 53 00 03 00 F7"
+  },
+  {
+    "number": 5,
+    "name": "Drum Kit Stem Compression",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "panasonic",
+      "digital-mixer",
+      "wr-da7-mkii",
+      "scene"
+    ],
+    "sysex_dump": "F0 54 12 45 20 53 00 04 00 F7"
+  },
+  {
+    "number": 6,
+    "name": "5.1 Surround Post-Production",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "panasonic",
+      "digital-mixer",
+      "wr-da7-mkii",
+      "scene"
+    ],
+    "sysex_dump": "F0 54 12 45 20 53 00 05 00 F7"
+  },
+  {
+    "number": 7,
+    "name": "DAW Hybrid HUI / MIDI Remote Layer",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "panasonic",
+      "digital-mixer",
+      "wr-da7-mkii",
+      "scene"
+    ],
+    "sysex_dump": "F0 54 12 45 20 53 00 06 00 F7"
+  },
+  {
+    "number": 8,
+    "name": "Broadcast & Live Recording Mix",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "panasonic",
+      "digital-mixer",
+      "wr-da7-mkii",
+      "scene"
+    ],
+    "sysex_dump": "F0 54 12 45 20 53 00 07 00 F7"
+  },
+  {
+    "number": 9,
+    "name": "Mastering & 8-Bus Stem Summing",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "panasonic",
+      "digital-mixer",
+      "wr-da7-mkii",
+      "scene"
+    ],
+    "sysex_dump": "F0 54 12 45 20 53 00 08 00 F7"
+  },
+  {
+    "number": 10,
+    "name": "Automation & Snapshot Recall Demo",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "panasonic",
+      "digital-mixer",
+      "wr-da7-mkii",
+      "scene"
+    ],
+    "sysex_dump": "F0 54 12 45 20 53 00 09 00 F7"
+  },
+  {
+    "number": 11,
+    "name": "WR-DA7 MkII Scene 11",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "panasonic",
+      "digital-mixer",
+      "wr-da7-mkii",
+      "scene"
+    ],
+    "sysex_dump": "F0 54 12 45 20 53 00 0A 00 F7"
+  },
+  {
+    "number": 12,
+    "name": "WR-DA7 MkII Scene 12",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "panasonic",
+      "digital-mixer",
+      "wr-da7-mkii",
+      "scene"
+    ],
+    "sysex_dump": "F0 54 12 45 20 53 00 0B 00 F7"
+  },
+  {
+    "number": 13,
+    "name": "WR-DA7 MkII Scene 13",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "panasonic",
+      "digital-mixer",
+      "wr-da7-mkii",
+      "scene"
+    ],
+    "sysex_dump": "F0 54 12 45 20 53 00 0C 00 F7"
+  },
+  {
+    "number": 14,
+    "name": "WR-DA7 MkII Scene 14",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "panasonic",
+      "digital-mixer",
+      "wr-da7-mkii",
+      "scene"
+    ],
+    "sysex_dump": "F0 54 12 45 20 53 00 0D 00 F7"
+  },
+  {
+    "number": 15,
+    "name": "WR-DA7 MkII Scene 15",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "panasonic",
+      "digital-mixer",
+      "wr-da7-mkii",
+      "scene"
+    ],
+    "sysex_dump": "F0 54 12 45 20 53 00 0E 00 F7"
+  },
+  {
+    "number": 16,
+    "name": "WR-DA7 MkII Scene 16",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "panasonic",
+      "digital-mixer",
+      "wr-da7-mkii",
+      "scene"
+    ],
+    "sysex_dump": "F0 54 12 45 20 53 00 0F 00 F7"
+  },
+  {
+    "number": 17,
+    "name": "WR-DA7 MkII Scene 17",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "panasonic",
+      "digital-mixer",
+      "wr-da7-mkii",
+      "scene"
+    ],
+    "sysex_dump": "F0 54 12 45 20 53 00 10 00 F7"
+  },
+  {
+    "number": 18,
+    "name": "WR-DA7 MkII Scene 18",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "panasonic",
+      "digital-mixer",
+      "wr-da7-mkii",
+      "scene"
+    ],
+    "sysex_dump": "F0 54 12 45 20 53 00 11 00 F7"
+  },
+  {
+    "number": 19,
+    "name": "WR-DA7 MkII Scene 19",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "panasonic",
+      "digital-mixer",
+      "wr-da7-mkii",
+      "scene"
+    ],
+    "sysex_dump": "F0 54 12 45 20 53 00 12 00 F7"
+  },
+  {
+    "number": 20,
+    "name": "WR-DA7 MkII Scene 20",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "panasonic",
+      "digital-mixer",
+      "wr-da7-mkii",
+      "scene"
+    ],
+    "sysex_dump": "F0 54 12 45 20 53 00 13 00 F7"
+  },
+  {
+    "number": 21,
+    "name": "WR-DA7 MkII Scene 21",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "panasonic",
+      "digital-mixer",
+      "wr-da7-mkii",
+      "scene"
+    ],
+    "sysex_dump": "F0 54 12 45 20 53 00 14 00 F7"
+  },
+  {
+    "number": 22,
+    "name": "WR-DA7 MkII Scene 22",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "panasonic",
+      "digital-mixer",
+      "wr-da7-mkii",
+      "scene"
+    ],
+    "sysex_dump": "F0 54 12 45 20 53 00 15 00 F7"
+  },
+  {
+    "number": 23,
+    "name": "WR-DA7 MkII Scene 23",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "panasonic",
+      "digital-mixer",
+      "wr-da7-mkii",
+      "scene"
+    ],
+    "sysex_dump": "F0 54 12 45 20 53 00 16 00 F7"
+  },
+  {
+    "number": 24,
+    "name": "WR-DA7 MkII Scene 24",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "panasonic",
+      "digital-mixer",
+      "wr-da7-mkii",
+      "scene"
+    ],
+    "sysex_dump": "F0 54 12 45 20 53 00 17 00 F7"
+  },
+  {
+    "number": 25,
+    "name": "WR-DA7 MkII Scene 25",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "panasonic",
+      "digital-mixer",
+      "wr-da7-mkii",
+      "scene"
+    ],
+    "sysex_dump": "F0 54 12 45 20 53 00 18 00 F7"
+  },
+  {
+    "number": 26,
+    "name": "WR-DA7 MkII Scene 26",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "panasonic",
+      "digital-mixer",
+      "wr-da7-mkii",
+      "scene"
+    ],
+    "sysex_dump": "F0 54 12 45 20 53 00 19 00 F7"
+  },
+  {
+    "number": 27,
+    "name": "WR-DA7 MkII Scene 27",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "panasonic",
+      "digital-mixer",
+      "wr-da7-mkii",
+      "scene"
+    ],
+    "sysex_dump": "F0 54 12 45 20 53 00 1A 00 F7"
+  },
+  {
+    "number": 28,
+    "name": "WR-DA7 MkII Scene 28",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "panasonic",
+      "digital-mixer",
+      "wr-da7-mkii",
+      "scene"
+    ],
+    "sysex_dump": "F0 54 12 45 20 53 00 1B 00 F7"
+  },
+  {
+    "number": 29,
+    "name": "WR-DA7 MkII Scene 29",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "panasonic",
+      "digital-mixer",
+      "wr-da7-mkii",
+      "scene"
+    ],
+    "sysex_dump": "F0 54 12 45 20 53 00 1C 00 F7"
+  },
+  {
+    "number": 30,
+    "name": "WR-DA7 MkII Scene 30",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "panasonic",
+      "digital-mixer",
+      "wr-da7-mkii",
+      "scene"
+    ],
+    "sysex_dump": "F0 54 12 45 20 53 00 1D 00 F7"
+  },
+  {
+    "number": 31,
+    "name": "WR-DA7 MkII Scene 31",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "panasonic",
+      "digital-mixer",
+      "wr-da7-mkii",
+      "scene"
+    ],
+    "sysex_dump": "F0 54 12 45 20 53 00 1E 00 F7"
+  },
+  {
+    "number": 32,
+    "name": "WR-DA7 MkII Scene 32",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "panasonic",
+      "digital-mixer",
+      "wr-da7-mkii",
+      "scene"
+    ],
+    "sysex_dump": "F0 54 12 45 20 53 00 1F 00 F7"
+  },
+  {
+    "number": 33,
+    "name": "WR-DA7 MkII Scene 33",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "panasonic",
+      "digital-mixer",
+      "wr-da7-mkii",
+      "scene"
+    ],
+    "sysex_dump": "F0 54 12 45 20 53 00 20 00 F7"
+  },
+  {
+    "number": 34,
+    "name": "WR-DA7 MkII Scene 34",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "panasonic",
+      "digital-mixer",
+      "wr-da7-mkii",
+      "scene"
+    ],
+    "sysex_dump": "F0 54 12 45 20 53 00 21 00 F7"
+  },
+  {
+    "number": 35,
+    "name": "WR-DA7 MkII Scene 35",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "panasonic",
+      "digital-mixer",
+      "wr-da7-mkii",
+      "scene"
+    ],
+    "sysex_dump": "F0 54 12 45 20 53 00 22 00 F7"
+  },
+  {
+    "number": 36,
+    "name": "WR-DA7 MkII Scene 36",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "panasonic",
+      "digital-mixer",
+      "wr-da7-mkii",
+      "scene"
+    ],
+    "sysex_dump": "F0 54 12 45 20 53 00 23 00 F7"
+  },
+  {
+    "number": 37,
+    "name": "WR-DA7 MkII Scene 37",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "panasonic",
+      "digital-mixer",
+      "wr-da7-mkii",
+      "scene"
+    ],
+    "sysex_dump": "F0 54 12 45 20 53 00 24 00 F7"
+  },
+  {
+    "number": 38,
+    "name": "WR-DA7 MkII Scene 38",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "panasonic",
+      "digital-mixer",
+      "wr-da7-mkii",
+      "scene"
+    ],
+    "sysex_dump": "F0 54 12 45 20 53 00 25 00 F7"
+  },
+  {
+    "number": 39,
+    "name": "WR-DA7 MkII Scene 39",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "panasonic",
+      "digital-mixer",
+      "wr-da7-mkii",
+      "scene"
+    ],
+    "sysex_dump": "F0 54 12 45 20 53 00 26 00 F7"
+  },
+  {
+    "number": 40,
+    "name": "WR-DA7 MkII Scene 40",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "panasonic",
+      "digital-mixer",
+      "wr-da7-mkii",
+      "scene"
+    ],
+    "sysex_dump": "F0 54 12 45 20 53 00 27 00 F7"
+  },
+  {
+    "number": 41,
+    "name": "WR-DA7 MkII Scene 41",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "panasonic",
+      "digital-mixer",
+      "wr-da7-mkii",
+      "scene"
+    ],
+    "sysex_dump": "F0 54 12 45 20 53 00 28 00 F7"
+  },
+  {
+    "number": 42,
+    "name": "WR-DA7 MkII Scene 42",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "panasonic",
+      "digital-mixer",
+      "wr-da7-mkii",
+      "scene"
+    ],
+    "sysex_dump": "F0 54 12 45 20 53 00 29 00 F7"
+  },
+  {
+    "number": 43,
+    "name": "WR-DA7 MkII Scene 43",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "panasonic",
+      "digital-mixer",
+      "wr-da7-mkii",
+      "scene"
+    ],
+    "sysex_dump": "F0 54 12 45 20 53 00 2A 00 F7"
+  },
+  {
+    "number": 44,
+    "name": "WR-DA7 MkII Scene 44",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "panasonic",
+      "digital-mixer",
+      "wr-da7-mkii",
+      "scene"
+    ],
+    "sysex_dump": "F0 54 12 45 20 53 00 2B 00 F7"
+  },
+  {
+    "number": 45,
+    "name": "WR-DA7 MkII Scene 45",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "panasonic",
+      "digital-mixer",
+      "wr-da7-mkii",
+      "scene"
+    ],
+    "sysex_dump": "F0 54 12 45 20 53 00 2C 00 F7"
+  },
+  {
+    "number": 46,
+    "name": "WR-DA7 MkII Scene 46",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "panasonic",
+      "digital-mixer",
+      "wr-da7-mkii",
+      "scene"
+    ],
+    "sysex_dump": "F0 54 12 45 20 53 00 2D 00 F7"
+  },
+  {
+    "number": 47,
+    "name": "WR-DA7 MkII Scene 47",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "panasonic",
+      "digital-mixer",
+      "wr-da7-mkii",
+      "scene"
+    ],
+    "sysex_dump": "F0 54 12 45 20 53 00 2E 00 F7"
+  },
+  {
+    "number": 48,
+    "name": "WR-DA7 MkII Scene 48",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "panasonic",
+      "digital-mixer",
+      "wr-da7-mkii",
+      "scene"
+    ],
+    "sysex_dump": "F0 54 12 45 20 53 00 2F 00 F7"
+  },
+  {
+    "number": 49,
+    "name": "WR-DA7 MkII Scene 49",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "panasonic",
+      "digital-mixer",
+      "wr-da7-mkii",
+      "scene"
+    ],
+    "sysex_dump": "F0 54 12 45 20 53 00 30 00 F7"
+  },
+  {
+    "number": 50,
+    "name": "WR-DA7 MkII Scene 50",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "panasonic",
+      "digital-mixer",
+      "wr-da7-mkii",
+      "scene"
+    ],
+    "sysex_dump": "F0 54 12 45 20 53 00 31 00 F7"
+  },
+  {
+    "number": 1,
+    "name": "Kick Drum 60Hz Punch",
+    "bank": "EQ Library",
+    "category": "4-Band Parametric EQ Preset",
+    "tags": [
+      "panasonic",
+      "wr-da7-mkii",
+      "eq",
+      "drums",
+      "kick"
+    ],
+    "sysex_dump": "F0 54 12 45 02 00 F7"
+  },
+  {
+    "number": 2,
+    "name": "Snare Crack 200Hz/5kHz",
+    "bank": "EQ Library",
+    "category": "4-Band Parametric EQ Preset",
+    "tags": [
+      "panasonic",
+      "wr-da7-mkii",
+      "eq",
+      "drums",
+      "snare"
+    ],
+    "sysex_dump": "F0 54 12 45 02 01 F7"
+  },
+  {
+    "number": 3,
+    "name": "Overhead Air Shelf",
+    "bank": "EQ Library",
+    "category": "4-Band Parametric EQ Preset",
+    "tags": [
+      "panasonic",
+      "wr-da7-mkii",
+      "eq",
+      "drums",
+      "overheads"
+    ],
+    "sysex_dump": "F0 54 12 45 02 02 F7"
+  },
+  {
+    "number": 4,
+    "name": "Electric Bass Warm",
+    "bank": "EQ Library",
+    "category": "4-Band Parametric EQ Preset",
+    "tags": [
+      "panasonic",
+      "wr-da7-mkii",
+      "eq",
+      "bass",
+      "warm"
+    ],
+    "sysex_dump": "F0 54 12 45 02 03 F7"
+  },
+  {
+    "number": 5,
+    "name": "Acoustic Guitar Bright",
+    "bank": "EQ Library",
+    "category": "4-Band Parametric EQ Preset",
+    "tags": [
+      "panasonic",
+      "wr-da7-mkii",
+      "eq",
+      "guitar",
+      "acoustic"
+    ],
+    "sysex_dump": "F0 54 12 45 02 04 F7"
+  },
+  {
+    "number": 6,
+    "name": "Electric Guitar Bite",
+    "bank": "EQ Library",
+    "category": "4-Band Parametric EQ Preset",
+    "tags": [
+      "panasonic",
+      "wr-da7-mkii",
+      "eq",
+      "guitar",
+      "electric"
+    ],
+    "sysex_dump": "F0 54 12 45 02 05 F7"
+  },
+  {
+    "number": 7,
+    "name": "Grand Piano Open",
+    "bank": "EQ Library",
+    "category": "4-Band Parametric EQ Preset",
+    "tags": [
+      "panasonic",
+      "wr-da7-mkii",
+      "eq",
+      "keys",
+      "piano"
+    ],
+    "sysex_dump": "F0 54 12 45 02 06 F7"
+  },
+  {
+    "number": 8,
+    "name": "Synth Pad Wide Air",
+    "bank": "EQ Library",
+    "category": "4-Band Parametric EQ Preset",
+    "tags": [
+      "panasonic",
+      "wr-da7-mkii",
+      "eq",
+      "synth",
+      "pad"
+    ],
+    "sysex_dump": "F0 54 12 45 02 07 F7"
+  },
+  {
+    "number": 9,
+    "name": "Lead Vocal Presence",
+    "bank": "EQ Library",
+    "category": "4-Band Parametric EQ Preset",
+    "tags": [
+      "panasonic",
+      "wr-da7-mkii",
+      "eq",
+      "vocal",
+      "lead"
+    ],
+    "sysex_dump": "F0 54 12 45 02 08 F7"
+  },
+  {
+    "number": 10,
+    "name": "Broadcast Announcer",
+    "bank": "EQ Library",
+    "category": "4-Band Parametric EQ Preset",
+    "tags": [
+      "panasonic",
+      "wr-da7-mkii",
+      "eq",
+      "voice",
+      "broadcast"
+    ],
+    "sysex_dump": "F0 54 12 45 02 09 F7"
+  },
+  {
+    "number": 11,
+    "name": "Master Bus Tilt",
+    "bank": "EQ Library",
+    "category": "4-Band Parametric EQ Preset",
+    "tags": [
+      "panasonic",
+      "wr-da7-mkii",
+      "eq",
+      "master",
+      "stereo"
+    ],
+    "sysex_dump": "F0 54 12 45 02 0A F7"
+  },
+  {
+    "number": 1,
+    "name": "Kick Tight Gate",
+    "bank": "Dynamics Library",
+    "category": "Gate / Compressor / Limiter Preset",
+    "tags": [
+      "panasonic",
+      "wr-da7-mkii",
+      "dynamics",
+      "gate",
+      "kick"
+    ],
+    "sysex_dump": "F0 54 12 45 03 00 F7"
+  },
+  {
+    "number": 2,
+    "name": "Snare Fast Gate",
+    "bank": "Dynamics Library",
+    "category": "Gate / Compressor / Limiter Preset",
+    "tags": [
+      "panasonic",
+      "wr-da7-mkii",
+      "dynamics",
+      "gate",
+      "snare"
+    ],
+    "sysex_dump": "F0 54 12 45 03 01 F7"
+  },
+  {
+    "number": 3,
+    "name": "Vocal Opto Comp 3:1",
+    "bank": "Dynamics Library",
+    "category": "Gate / Compressor / Limiter Preset",
+    "tags": [
+      "panasonic",
+      "wr-da7-mkii",
+      "dynamics",
+      "compressor",
+      "vocal"
+    ],
+    "sysex_dump": "F0 54 12 45 03 02 F7"
+  },
+  {
+    "number": 4,
+    "name": "Bass Firm Leveler",
+    "bank": "Dynamics Library",
+    "category": "Gate / Compressor / Limiter Preset",
+    "tags": [
+      "panasonic",
+      "wr-da7-mkii",
+      "dynamics",
+      "compressor",
+      "bass"
+    ],
+    "sysex_dump": "F0 54 12 45 03 03 F7"
+  },
+  {
+    "number": 5,
+    "name": "Drum Bus Glue 4:1",
+    "bank": "Dynamics Library",
+    "category": "Gate / Compressor / Limiter Preset",
+    "tags": [
+      "panasonic",
+      "wr-da7-mkii",
+      "dynamics",
+      "compressor",
+      "bus"
+    ],
+    "sysex_dump": "F0 54 12 45 03 04 F7"
+  },
+  {
+    "number": 6,
+    "name": "Master Brickwall Limiter",
+    "bank": "Dynamics Library",
+    "category": "Gate / Compressor / Limiter Preset",
+    "tags": [
+      "panasonic",
+      "wr-da7-mkii",
+      "dynamics",
+      "limiter",
+      "master"
+    ],
+    "sysex_dump": "F0 54 12 45 03 05 F7"
+  },
+  {
+    "number": 1,
+    "name": "5.1 Film Front LCR Focus",
+    "bank": "Surround & Routing Library",
+    "category": "Ramsa 5.1 Surround & Routing",
+    "tags": [
+      "panasonic",
+      "wr-da7-mkii",
+      "surround",
+      "5.1",
+      "film"
+    ],
+    "sysex_dump": "F0 54 12 45 04 00 F7"
+  },
+  {
+    "number": 2,
+    "name": "5.1 Concert Hall Immersion",
+    "bank": "Surround & Routing Library",
+    "category": "Ramsa 5.1 Surround & Routing",
+    "tags": [
+      "panasonic",
+      "wr-da7-mkii",
+      "surround",
+      "5.1",
+      "concert"
+    ],
+    "sysex_dump": "F0 54 12 45 04 01 F7"
+  },
+  {
+    "number": 3,
+    "name": "5.1 Wide Synth Orbit",
+    "bank": "Surround & Routing Library",
+    "category": "Ramsa 5.1 Surround & Routing",
+    "tags": [
+      "panasonic",
+      "wr-da7-mkii",
+      "surround",
+      "5.1",
+      "synth"
+    ],
+    "sysex_dump": "F0 54 12 45 04 02 F7"
+  },
+  {
+    "number": 4,
+    "name": "DAW MIDI Remote Layer 1-16",
+    "bank": "Surround & Routing Library",
+    "category": "Ramsa 5.1 Surround & Routing",
+    "tags": [
+      "panasonic",
+      "wr-da7-mkii",
+      "daw",
+      "midi-remote",
+      "pro-tools"
+    ],
+    "sysex_dump": "F0 54 12 45 04 03 F7"
+  },
+  {
+    "number": 5,
+    "name": "8-Bus Analog Tape Stem Bus",
+    "bank": "Surround & Routing Library",
+    "category": "Ramsa 5.1 Surround & Routing",
+    "tags": [
+      "panasonic",
+      "wr-da7-mkii",
+      "routing",
+      "8-bus",
+      "stems"
+    ],
+    "sysex_dump": "F0 54 12 45 04 04 F7"
+  },
+  {
+    "number": 6,
+    "name": "Dual Tandem 64-Ch Link",
+    "bank": "Surround & Routing Library",
+    "category": "Ramsa 5.1 Surround & Routing",
+    "tags": [
+      "panasonic",
+      "wr-da7-mkii",
+      "routing",
+      "tandem",
+      "64ch"
+    ],
+    "sysex_dump": "F0 54 12 45 04 05 F7"
+  }
+]

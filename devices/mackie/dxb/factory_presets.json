@@ -1,0 +1,1639 @@
+[
+  {
+    "number": 1,
+    "name": "Initial Flat Console",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "mackie",
+      "digital-mixer",
+      "dxb",
+      "scene"
+    ],
+    "sysex_dump": "F0 00 00 66 14 01 00 F7"
+  },
+  {
+    "number": 2,
+    "name": "24-Track Analog / ADAT Tracking",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "mackie",
+      "digital-mixer",
+      "dxb",
+      "scene"
+    ],
+    "sysex_dump": "F0 00 00 66 14 01 01 F7"
+  },
+  {
+    "number": 3,
+    "name": "Hardware Synth Rig Submix",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "mackie",
+      "digital-mixer",
+      "dxb",
+      "scene"
+    ],
+    "sysex_dump": "F0 00 00 66 14 01 02 F7"
+  },
+  {
+    "number": 4,
+    "name": "Vocal & Acoustic Overdub",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "mackie",
+      "digital-mixer",
+      "dxb",
+      "scene"
+    ],
+    "sysex_dump": "F0 00 00 66 14 01 03 F7"
+  },
+  {
+    "number": 5,
+    "name": "Drum Kit Stem Compression",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "mackie",
+      "digital-mixer",
+      "dxb",
+      "scene"
+    ],
+    "sysex_dump": "F0 00 00 66 14 01 04 F7"
+  },
+  {
+    "number": 6,
+    "name": "5.1 Surround Post-Production",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "mackie",
+      "digital-mixer",
+      "dxb",
+      "scene"
+    ],
+    "sysex_dump": "F0 00 00 66 14 01 05 F7"
+  },
+  {
+    "number": 7,
+    "name": "DAW Hybrid HUI / MIDI Remote Layer",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "mackie",
+      "digital-mixer",
+      "dxb",
+      "scene"
+    ],
+    "sysex_dump": "F0 00 00 66 14 01 06 F7"
+  },
+  {
+    "number": 8,
+    "name": "Broadcast & Live Recording Mix",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "mackie",
+      "digital-mixer",
+      "dxb",
+      "scene"
+    ],
+    "sysex_dump": "F0 00 00 66 14 01 07 F7"
+  },
+  {
+    "number": 9,
+    "name": "Mastering & 8-Bus Stem Summing",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "mackie",
+      "digital-mixer",
+      "dxb",
+      "scene"
+    ],
+    "sysex_dump": "F0 00 00 66 14 01 08 F7"
+  },
+  {
+    "number": 10,
+    "name": "Automation & Snapshot Recall Demo",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "mackie",
+      "digital-mixer",
+      "dxb",
+      "scene"
+    ],
+    "sysex_dump": "F0 00 00 66 14 01 09 F7"
+  },
+  {
+    "number": 11,
+    "name": "DXB Scene 11",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "mackie",
+      "digital-mixer",
+      "dxb",
+      "scene"
+    ],
+    "sysex_dump": "F0 00 00 66 14 01 0A F7"
+  },
+  {
+    "number": 12,
+    "name": "DXB Scene 12",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "mackie",
+      "digital-mixer",
+      "dxb",
+      "scene"
+    ],
+    "sysex_dump": "F0 00 00 66 14 01 0B F7"
+  },
+  {
+    "number": 13,
+    "name": "DXB Scene 13",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "mackie",
+      "digital-mixer",
+      "dxb",
+      "scene"
+    ],
+    "sysex_dump": "F0 00 00 66 14 01 0C F7"
+  },
+  {
+    "number": 14,
+    "name": "DXB Scene 14",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "mackie",
+      "digital-mixer",
+      "dxb",
+      "scene"
+    ],
+    "sysex_dump": "F0 00 00 66 14 01 0D F7"
+  },
+  {
+    "number": 15,
+    "name": "DXB Scene 15",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "mackie",
+      "digital-mixer",
+      "dxb",
+      "scene"
+    ],
+    "sysex_dump": "F0 00 00 66 14 01 0E F7"
+  },
+  {
+    "number": 16,
+    "name": "DXB Scene 16",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "mackie",
+      "digital-mixer",
+      "dxb",
+      "scene"
+    ],
+    "sysex_dump": "F0 00 00 66 14 01 0F F7"
+  },
+  {
+    "number": 17,
+    "name": "DXB Scene 17",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "mackie",
+      "digital-mixer",
+      "dxb",
+      "scene"
+    ],
+    "sysex_dump": "F0 00 00 66 14 01 10 F7"
+  },
+  {
+    "number": 18,
+    "name": "DXB Scene 18",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "mackie",
+      "digital-mixer",
+      "dxb",
+      "scene"
+    ],
+    "sysex_dump": "F0 00 00 66 14 01 11 F7"
+  },
+  {
+    "number": 19,
+    "name": "DXB Scene 19",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "mackie",
+      "digital-mixer",
+      "dxb",
+      "scene"
+    ],
+    "sysex_dump": "F0 00 00 66 14 01 12 F7"
+  },
+  {
+    "number": 20,
+    "name": "DXB Scene 20",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "mackie",
+      "digital-mixer",
+      "dxb",
+      "scene"
+    ],
+    "sysex_dump": "F0 00 00 66 14 01 13 F7"
+  },
+  {
+    "number": 21,
+    "name": "DXB Scene 21",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "mackie",
+      "digital-mixer",
+      "dxb",
+      "scene"
+    ],
+    "sysex_dump": "F0 00 00 66 14 01 14 F7"
+  },
+  {
+    "number": 22,
+    "name": "DXB Scene 22",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "mackie",
+      "digital-mixer",
+      "dxb",
+      "scene"
+    ],
+    "sysex_dump": "F0 00 00 66 14 01 15 F7"
+  },
+  {
+    "number": 23,
+    "name": "DXB Scene 23",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "mackie",
+      "digital-mixer",
+      "dxb",
+      "scene"
+    ],
+    "sysex_dump": "F0 00 00 66 14 01 16 F7"
+  },
+  {
+    "number": 24,
+    "name": "DXB Scene 24",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "mackie",
+      "digital-mixer",
+      "dxb",
+      "scene"
+    ],
+    "sysex_dump": "F0 00 00 66 14 01 17 F7"
+  },
+  {
+    "number": 25,
+    "name": "DXB Scene 25",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "mackie",
+      "digital-mixer",
+      "dxb",
+      "scene"
+    ],
+    "sysex_dump": "F0 00 00 66 14 01 18 F7"
+  },
+  {
+    "number": 26,
+    "name": "DXB Scene 26",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "mackie",
+      "digital-mixer",
+      "dxb",
+      "scene"
+    ],
+    "sysex_dump": "F0 00 00 66 14 01 19 F7"
+  },
+  {
+    "number": 27,
+    "name": "DXB Scene 27",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "mackie",
+      "digital-mixer",
+      "dxb",
+      "scene"
+    ],
+    "sysex_dump": "F0 00 00 66 14 01 1A F7"
+  },
+  {
+    "number": 28,
+    "name": "DXB Scene 28",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "mackie",
+      "digital-mixer",
+      "dxb",
+      "scene"
+    ],
+    "sysex_dump": "F0 00 00 66 14 01 1B F7"
+  },
+  {
+    "number": 29,
+    "name": "DXB Scene 29",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "mackie",
+      "digital-mixer",
+      "dxb",
+      "scene"
+    ],
+    "sysex_dump": "F0 00 00 66 14 01 1C F7"
+  },
+  {
+    "number": 30,
+    "name": "DXB Scene 30",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "mackie",
+      "digital-mixer",
+      "dxb",
+      "scene"
+    ],
+    "sysex_dump": "F0 00 00 66 14 01 1D F7"
+  },
+  {
+    "number": 31,
+    "name": "DXB Scene 31",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "mackie",
+      "digital-mixer",
+      "dxb",
+      "scene"
+    ],
+    "sysex_dump": "F0 00 00 66 14 01 1E F7"
+  },
+  {
+    "number": 32,
+    "name": "DXB Scene 32",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "mackie",
+      "digital-mixer",
+      "dxb",
+      "scene"
+    ],
+    "sysex_dump": "F0 00 00 66 14 01 1F F7"
+  },
+  {
+    "number": 33,
+    "name": "DXB Scene 33",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "mackie",
+      "digital-mixer",
+      "dxb",
+      "scene"
+    ],
+    "sysex_dump": "F0 00 00 66 14 01 20 F7"
+  },
+  {
+    "number": 34,
+    "name": "DXB Scene 34",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "mackie",
+      "digital-mixer",
+      "dxb",
+      "scene"
+    ],
+    "sysex_dump": "F0 00 00 66 14 01 21 F7"
+  },
+  {
+    "number": 35,
+    "name": "DXB Scene 35",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "mackie",
+      "digital-mixer",
+      "dxb",
+      "scene"
+    ],
+    "sysex_dump": "F0 00 00 66 14 01 22 F7"
+  },
+  {
+    "number": 36,
+    "name": "DXB Scene 36",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "mackie",
+      "digital-mixer",
+      "dxb",
+      "scene"
+    ],
+    "sysex_dump": "F0 00 00 66 14 01 23 F7"
+  },
+  {
+    "number": 37,
+    "name": "DXB Scene 37",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "mackie",
+      "digital-mixer",
+      "dxb",
+      "scene"
+    ],
+    "sysex_dump": "F0 00 00 66 14 01 24 F7"
+  },
+  {
+    "number": 38,
+    "name": "DXB Scene 38",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "mackie",
+      "digital-mixer",
+      "dxb",
+      "scene"
+    ],
+    "sysex_dump": "F0 00 00 66 14 01 25 F7"
+  },
+  {
+    "number": 39,
+    "name": "DXB Scene 39",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "mackie",
+      "digital-mixer",
+      "dxb",
+      "scene"
+    ],
+    "sysex_dump": "F0 00 00 66 14 01 26 F7"
+  },
+  {
+    "number": 40,
+    "name": "DXB Scene 40",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "mackie",
+      "digital-mixer",
+      "dxb",
+      "scene"
+    ],
+    "sysex_dump": "F0 00 00 66 14 01 27 F7"
+  },
+  {
+    "number": 41,
+    "name": "DXB Scene 41",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "mackie",
+      "digital-mixer",
+      "dxb",
+      "scene"
+    ],
+    "sysex_dump": "F0 00 00 66 14 01 28 F7"
+  },
+  {
+    "number": 42,
+    "name": "DXB Scene 42",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "mackie",
+      "digital-mixer",
+      "dxb",
+      "scene"
+    ],
+    "sysex_dump": "F0 00 00 66 14 01 29 F7"
+  },
+  {
+    "number": 43,
+    "name": "DXB Scene 43",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "mackie",
+      "digital-mixer",
+      "dxb",
+      "scene"
+    ],
+    "sysex_dump": "F0 00 00 66 14 01 2A F7"
+  },
+  {
+    "number": 44,
+    "name": "DXB Scene 44",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "mackie",
+      "digital-mixer",
+      "dxb",
+      "scene"
+    ],
+    "sysex_dump": "F0 00 00 66 14 01 2B F7"
+  },
+  {
+    "number": 45,
+    "name": "DXB Scene 45",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "mackie",
+      "digital-mixer",
+      "dxb",
+      "scene"
+    ],
+    "sysex_dump": "F0 00 00 66 14 01 2C F7"
+  },
+  {
+    "number": 46,
+    "name": "DXB Scene 46",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "mackie",
+      "digital-mixer",
+      "dxb",
+      "scene"
+    ],
+    "sysex_dump": "F0 00 00 66 14 01 2D F7"
+  },
+  {
+    "number": 47,
+    "name": "DXB Scene 47",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "mackie",
+      "digital-mixer",
+      "dxb",
+      "scene"
+    ],
+    "sysex_dump": "F0 00 00 66 14 01 2E F7"
+  },
+  {
+    "number": 48,
+    "name": "DXB Scene 48",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "mackie",
+      "digital-mixer",
+      "dxb",
+      "scene"
+    ],
+    "sysex_dump": "F0 00 00 66 14 01 2F F7"
+  },
+  {
+    "number": 49,
+    "name": "DXB Scene 49",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "mackie",
+      "digital-mixer",
+      "dxb",
+      "scene"
+    ],
+    "sysex_dump": "F0 00 00 66 14 01 30 F7"
+  },
+  {
+    "number": 50,
+    "name": "DXB Scene 50",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "mackie",
+      "digital-mixer",
+      "dxb",
+      "scene"
+    ],
+    "sysex_dump": "F0 00 00 66 14 01 31 F7"
+  },
+  {
+    "number": 51,
+    "name": "DXB Scene 51",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "mackie",
+      "digital-mixer",
+      "dxb",
+      "scene"
+    ],
+    "sysex_dump": "F0 00 00 66 14 01 32 F7"
+  },
+  {
+    "number": 52,
+    "name": "DXB Scene 52",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "mackie",
+      "digital-mixer",
+      "dxb",
+      "scene"
+    ],
+    "sysex_dump": "F0 00 00 66 14 01 33 F7"
+  },
+  {
+    "number": 53,
+    "name": "DXB Scene 53",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "mackie",
+      "digital-mixer",
+      "dxb",
+      "scene"
+    ],
+    "sysex_dump": "F0 00 00 66 14 01 34 F7"
+  },
+  {
+    "number": 54,
+    "name": "DXB Scene 54",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "mackie",
+      "digital-mixer",
+      "dxb",
+      "scene"
+    ],
+    "sysex_dump": "F0 00 00 66 14 01 35 F7"
+  },
+  {
+    "number": 55,
+    "name": "DXB Scene 55",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "mackie",
+      "digital-mixer",
+      "dxb",
+      "scene"
+    ],
+    "sysex_dump": "F0 00 00 66 14 01 36 F7"
+  },
+  {
+    "number": 56,
+    "name": "DXB Scene 56",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "mackie",
+      "digital-mixer",
+      "dxb",
+      "scene"
+    ],
+    "sysex_dump": "F0 00 00 66 14 01 37 F7"
+  },
+  {
+    "number": 57,
+    "name": "DXB Scene 57",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "mackie",
+      "digital-mixer",
+      "dxb",
+      "scene"
+    ],
+    "sysex_dump": "F0 00 00 66 14 01 38 F7"
+  },
+  {
+    "number": 58,
+    "name": "DXB Scene 58",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "mackie",
+      "digital-mixer",
+      "dxb",
+      "scene"
+    ],
+    "sysex_dump": "F0 00 00 66 14 01 39 F7"
+  },
+  {
+    "number": 59,
+    "name": "DXB Scene 59",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "mackie",
+      "digital-mixer",
+      "dxb",
+      "scene"
+    ],
+    "sysex_dump": "F0 00 00 66 14 01 3A F7"
+  },
+  {
+    "number": 60,
+    "name": "DXB Scene 60",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "mackie",
+      "digital-mixer",
+      "dxb",
+      "scene"
+    ],
+    "sysex_dump": "F0 00 00 66 14 01 3B F7"
+  },
+  {
+    "number": 61,
+    "name": "DXB Scene 61",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "mackie",
+      "digital-mixer",
+      "dxb",
+      "scene"
+    ],
+    "sysex_dump": "F0 00 00 66 14 01 3C F7"
+  },
+  {
+    "number": 62,
+    "name": "DXB Scene 62",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "mackie",
+      "digital-mixer",
+      "dxb",
+      "scene"
+    ],
+    "sysex_dump": "F0 00 00 66 14 01 3D F7"
+  },
+  {
+    "number": 63,
+    "name": "DXB Scene 63",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "mackie",
+      "digital-mixer",
+      "dxb",
+      "scene"
+    ],
+    "sysex_dump": "F0 00 00 66 14 01 3E F7"
+  },
+  {
+    "number": 64,
+    "name": "DXB Scene 64",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "mackie",
+      "digital-mixer",
+      "dxb",
+      "scene"
+    ],
+    "sysex_dump": "F0 00 00 66 14 01 3F F7"
+  },
+  {
+    "number": 65,
+    "name": "DXB Scene 65",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "mackie",
+      "digital-mixer",
+      "dxb",
+      "scene"
+    ],
+    "sysex_dump": "F0 00 00 66 14 01 40 F7"
+  },
+  {
+    "number": 66,
+    "name": "DXB Scene 66",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "mackie",
+      "digital-mixer",
+      "dxb",
+      "scene"
+    ],
+    "sysex_dump": "F0 00 00 66 14 01 41 F7"
+  },
+  {
+    "number": 67,
+    "name": "DXB Scene 67",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "mackie",
+      "digital-mixer",
+      "dxb",
+      "scene"
+    ],
+    "sysex_dump": "F0 00 00 66 14 01 42 F7"
+  },
+  {
+    "number": 68,
+    "name": "DXB Scene 68",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "mackie",
+      "digital-mixer",
+      "dxb",
+      "scene"
+    ],
+    "sysex_dump": "F0 00 00 66 14 01 43 F7"
+  },
+  {
+    "number": 69,
+    "name": "DXB Scene 69",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "mackie",
+      "digital-mixer",
+      "dxb",
+      "scene"
+    ],
+    "sysex_dump": "F0 00 00 66 14 01 44 F7"
+  },
+  {
+    "number": 70,
+    "name": "DXB Scene 70",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "mackie",
+      "digital-mixer",
+      "dxb",
+      "scene"
+    ],
+    "sysex_dump": "F0 00 00 66 14 01 45 F7"
+  },
+  {
+    "number": 71,
+    "name": "DXB Scene 71",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "mackie",
+      "digital-mixer",
+      "dxb",
+      "scene"
+    ],
+    "sysex_dump": "F0 00 00 66 14 01 46 F7"
+  },
+  {
+    "number": 72,
+    "name": "DXB Scene 72",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "mackie",
+      "digital-mixer",
+      "dxb",
+      "scene"
+    ],
+    "sysex_dump": "F0 00 00 66 14 01 47 F7"
+  },
+  {
+    "number": 73,
+    "name": "DXB Scene 73",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "mackie",
+      "digital-mixer",
+      "dxb",
+      "scene"
+    ],
+    "sysex_dump": "F0 00 00 66 14 01 48 F7"
+  },
+  {
+    "number": 74,
+    "name": "DXB Scene 74",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "mackie",
+      "digital-mixer",
+      "dxb",
+      "scene"
+    ],
+    "sysex_dump": "F0 00 00 66 14 01 49 F7"
+  },
+  {
+    "number": 75,
+    "name": "DXB Scene 75",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "mackie",
+      "digital-mixer",
+      "dxb",
+      "scene"
+    ],
+    "sysex_dump": "F0 00 00 66 14 01 4A F7"
+  },
+  {
+    "number": 76,
+    "name": "DXB Scene 76",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "mackie",
+      "digital-mixer",
+      "dxb",
+      "scene"
+    ],
+    "sysex_dump": "F0 00 00 66 14 01 4B F7"
+  },
+  {
+    "number": 77,
+    "name": "DXB Scene 77",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "mackie",
+      "digital-mixer",
+      "dxb",
+      "scene"
+    ],
+    "sysex_dump": "F0 00 00 66 14 01 4C F7"
+  },
+  {
+    "number": 78,
+    "name": "DXB Scene 78",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "mackie",
+      "digital-mixer",
+      "dxb",
+      "scene"
+    ],
+    "sysex_dump": "F0 00 00 66 14 01 4D F7"
+  },
+  {
+    "number": 79,
+    "name": "DXB Scene 79",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "mackie",
+      "digital-mixer",
+      "dxb",
+      "scene"
+    ],
+    "sysex_dump": "F0 00 00 66 14 01 4E F7"
+  },
+  {
+    "number": 80,
+    "name": "DXB Scene 80",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "mackie",
+      "digital-mixer",
+      "dxb",
+      "scene"
+    ],
+    "sysex_dump": "F0 00 00 66 14 01 4F F7"
+  },
+  {
+    "number": 81,
+    "name": "DXB Scene 81",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "mackie",
+      "digital-mixer",
+      "dxb",
+      "scene"
+    ],
+    "sysex_dump": "F0 00 00 66 14 01 50 F7"
+  },
+  {
+    "number": 82,
+    "name": "DXB Scene 82",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "mackie",
+      "digital-mixer",
+      "dxb",
+      "scene"
+    ],
+    "sysex_dump": "F0 00 00 66 14 01 51 F7"
+  },
+  {
+    "number": 83,
+    "name": "DXB Scene 83",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "mackie",
+      "digital-mixer",
+      "dxb",
+      "scene"
+    ],
+    "sysex_dump": "F0 00 00 66 14 01 52 F7"
+  },
+  {
+    "number": 84,
+    "name": "DXB Scene 84",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "mackie",
+      "digital-mixer",
+      "dxb",
+      "scene"
+    ],
+    "sysex_dump": "F0 00 00 66 14 01 53 F7"
+  },
+  {
+    "number": 85,
+    "name": "DXB Scene 85",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "mackie",
+      "digital-mixer",
+      "dxb",
+      "scene"
+    ],
+    "sysex_dump": "F0 00 00 66 14 01 54 F7"
+  },
+  {
+    "number": 86,
+    "name": "DXB Scene 86",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "mackie",
+      "digital-mixer",
+      "dxb",
+      "scene"
+    ],
+    "sysex_dump": "F0 00 00 66 14 01 55 F7"
+  },
+  {
+    "number": 87,
+    "name": "DXB Scene 87",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "mackie",
+      "digital-mixer",
+      "dxb",
+      "scene"
+    ],
+    "sysex_dump": "F0 00 00 66 14 01 56 F7"
+  },
+  {
+    "number": 88,
+    "name": "DXB Scene 88",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "mackie",
+      "digital-mixer",
+      "dxb",
+      "scene"
+    ],
+    "sysex_dump": "F0 00 00 66 14 01 57 F7"
+  },
+  {
+    "number": 89,
+    "name": "DXB Scene 89",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "mackie",
+      "digital-mixer",
+      "dxb",
+      "scene"
+    ],
+    "sysex_dump": "F0 00 00 66 14 01 58 F7"
+  },
+  {
+    "number": 90,
+    "name": "DXB Scene 90",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "mackie",
+      "digital-mixer",
+      "dxb",
+      "scene"
+    ],
+    "sysex_dump": "F0 00 00 66 14 01 59 F7"
+  },
+  {
+    "number": 91,
+    "name": "DXB Scene 91",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "mackie",
+      "digital-mixer",
+      "dxb",
+      "scene"
+    ],
+    "sysex_dump": "F0 00 00 66 14 01 5A F7"
+  },
+  {
+    "number": 92,
+    "name": "DXB Scene 92",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "mackie",
+      "digital-mixer",
+      "dxb",
+      "scene"
+    ],
+    "sysex_dump": "F0 00 00 66 14 01 5B F7"
+  },
+  {
+    "number": 93,
+    "name": "DXB Scene 93",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "mackie",
+      "digital-mixer",
+      "dxb",
+      "scene"
+    ],
+    "sysex_dump": "F0 00 00 66 14 01 5C F7"
+  },
+  {
+    "number": 94,
+    "name": "DXB Scene 94",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "mackie",
+      "digital-mixer",
+      "dxb",
+      "scene"
+    ],
+    "sysex_dump": "F0 00 00 66 14 01 5D F7"
+  },
+  {
+    "number": 95,
+    "name": "DXB Scene 95",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "mackie",
+      "digital-mixer",
+      "dxb",
+      "scene"
+    ],
+    "sysex_dump": "F0 00 00 66 14 01 5E F7"
+  },
+  {
+    "number": 96,
+    "name": "DXB Scene 96",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "mackie",
+      "digital-mixer",
+      "dxb",
+      "scene"
+    ],
+    "sysex_dump": "F0 00 00 66 14 01 5F F7"
+  },
+  {
+    "number": 97,
+    "name": "DXB Scene 97",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "mackie",
+      "digital-mixer",
+      "dxb",
+      "scene"
+    ],
+    "sysex_dump": "F0 00 00 66 14 01 60 F7"
+  },
+  {
+    "number": 98,
+    "name": "DXB Scene 98",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "mackie",
+      "digital-mixer",
+      "dxb",
+      "scene"
+    ],
+    "sysex_dump": "F0 00 00 66 14 01 61 F7"
+  },
+  {
+    "number": 99,
+    "name": "DXB Scene 99",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "mackie",
+      "digital-mixer",
+      "dxb",
+      "scene"
+    ],
+    "sysex_dump": "F0 00 00 66 14 01 62 F7"
+  },
+  {
+    "number": 1,
+    "name": "Kick Drum 60Hz Punch",
+    "bank": "EQ Library",
+    "category": "4-Band Parametric EQ Preset",
+    "tags": [
+      "mackie",
+      "dxb",
+      "eq",
+      "drums",
+      "kick"
+    ],
+    "sysex_dump": "F0 00 00 66 14 02 00 F7"
+  },
+  {
+    "number": 2,
+    "name": "Snare Crack 200Hz/5kHz",
+    "bank": "EQ Library",
+    "category": "4-Band Parametric EQ Preset",
+    "tags": [
+      "mackie",
+      "dxb",
+      "eq",
+      "drums",
+      "snare"
+    ],
+    "sysex_dump": "F0 00 00 66 14 02 01 F7"
+  },
+  {
+    "number": 3,
+    "name": "Overhead Air Shelf",
+    "bank": "EQ Library",
+    "category": "4-Band Parametric EQ Preset",
+    "tags": [
+      "mackie",
+      "dxb",
+      "eq",
+      "drums",
+      "overheads"
+    ],
+    "sysex_dump": "F0 00 00 66 14 02 02 F7"
+  },
+  {
+    "number": 4,
+    "name": "Electric Bass Warm",
+    "bank": "EQ Library",
+    "category": "4-Band Parametric EQ Preset",
+    "tags": [
+      "mackie",
+      "dxb",
+      "eq",
+      "bass",
+      "warm"
+    ],
+    "sysex_dump": "F0 00 00 66 14 02 03 F7"
+  },
+  {
+    "number": 5,
+    "name": "Acoustic Guitar Bright",
+    "bank": "EQ Library",
+    "category": "4-Band Parametric EQ Preset",
+    "tags": [
+      "mackie",
+      "dxb",
+      "eq",
+      "guitar",
+      "acoustic"
+    ],
+    "sysex_dump": "F0 00 00 66 14 02 04 F7"
+  },
+  {
+    "number": 6,
+    "name": "Electric Guitar Bite",
+    "bank": "EQ Library",
+    "category": "4-Band Parametric EQ Preset",
+    "tags": [
+      "mackie",
+      "dxb",
+      "eq",
+      "guitar",
+      "electric"
+    ],
+    "sysex_dump": "F0 00 00 66 14 02 05 F7"
+  },
+  {
+    "number": 7,
+    "name": "Grand Piano Open",
+    "bank": "EQ Library",
+    "category": "4-Band Parametric EQ Preset",
+    "tags": [
+      "mackie",
+      "dxb",
+      "eq",
+      "keys",
+      "piano"
+    ],
+    "sysex_dump": "F0 00 00 66 14 02 06 F7"
+  },
+  {
+    "number": 8,
+    "name": "Synth Pad Wide Air",
+    "bank": "EQ Library",
+    "category": "4-Band Parametric EQ Preset",
+    "tags": [
+      "mackie",
+      "dxb",
+      "eq",
+      "synth",
+      "pad"
+    ],
+    "sysex_dump": "F0 00 00 66 14 02 07 F7"
+  },
+  {
+    "number": 9,
+    "name": "Lead Vocal Presence",
+    "bank": "EQ Library",
+    "category": "4-Band Parametric EQ Preset",
+    "tags": [
+      "mackie",
+      "dxb",
+      "eq",
+      "vocal",
+      "lead"
+    ],
+    "sysex_dump": "F0 00 00 66 14 02 08 F7"
+  },
+  {
+    "number": 10,
+    "name": "Broadcast Announcer",
+    "bank": "EQ Library",
+    "category": "4-Band Parametric EQ Preset",
+    "tags": [
+      "mackie",
+      "dxb",
+      "eq",
+      "voice",
+      "broadcast"
+    ],
+    "sysex_dump": "F0 00 00 66 14 02 09 F7"
+  },
+  {
+    "number": 11,
+    "name": "Master Bus Tilt",
+    "bank": "EQ Library",
+    "category": "4-Band Parametric EQ Preset",
+    "tags": [
+      "mackie",
+      "dxb",
+      "eq",
+      "master",
+      "stereo"
+    ],
+    "sysex_dump": "F0 00 00 66 14 02 0A F7"
+  },
+  {
+    "number": 1,
+    "name": "Kick Tight Gate",
+    "bank": "Dynamics Library",
+    "category": "Gate / Compressor / Limiter Preset",
+    "tags": [
+      "mackie",
+      "dxb",
+      "dynamics",
+      "gate",
+      "kick"
+    ],
+    "sysex_dump": "F0 00 00 66 14 03 00 F7"
+  },
+  {
+    "number": 2,
+    "name": "Snare Fast Gate",
+    "bank": "Dynamics Library",
+    "category": "Gate / Compressor / Limiter Preset",
+    "tags": [
+      "mackie",
+      "dxb",
+      "dynamics",
+      "gate",
+      "snare"
+    ],
+    "sysex_dump": "F0 00 00 66 14 03 01 F7"
+  },
+  {
+    "number": 3,
+    "name": "Vocal Opto Comp 3:1",
+    "bank": "Dynamics Library",
+    "category": "Gate / Compressor / Limiter Preset",
+    "tags": [
+      "mackie",
+      "dxb",
+      "dynamics",
+      "compressor",
+      "vocal"
+    ],
+    "sysex_dump": "F0 00 00 66 14 03 02 F7"
+  },
+  {
+    "number": 4,
+    "name": "Bass Firm Leveler",
+    "bank": "Dynamics Library",
+    "category": "Gate / Compressor / Limiter Preset",
+    "tags": [
+      "mackie",
+      "dxb",
+      "dynamics",
+      "compressor",
+      "bass"
+    ],
+    "sysex_dump": "F0 00 00 66 14 03 03 F7"
+  },
+  {
+    "number": 5,
+    "name": "Drum Bus Glue 4:1",
+    "bank": "Dynamics Library",
+    "category": "Gate / Compressor / Limiter Preset",
+    "tags": [
+      "mackie",
+      "dxb",
+      "dynamics",
+      "compressor",
+      "bus"
+    ],
+    "sysex_dump": "F0 00 00 66 14 03 04 F7"
+  },
+  {
+    "number": 6,
+    "name": "Master Brickwall Limiter",
+    "bank": "Dynamics Library",
+    "category": "Gate / Compressor / Limiter Preset",
+    "tags": [
+      "mackie",
+      "dxb",
+      "dynamics",
+      "limiter",
+      "master"
+    ],
+    "sysex_dump": "F0 00 00 66 14 03 05 F7"
+  },
+  {
+    "number": 1,
+    "name": "Massenburg MDW Hi-Res EQ",
+    "bank": "UFX / Plug-in Library",
+    "category": "Mackie UFX / Plug-in DSP",
+    "tags": [
+      "mackie",
+      "dxb",
+      "ufx",
+      "massenburg",
+      "eq"
+    ],
+    "sysex_dump": "F0 00 00 66 14 04 00 F7"
+  },
+  {
+    "number": 2,
+    "name": "Drawmer DS-201 Dual Gate",
+    "bank": "UFX / Plug-in Library",
+    "category": "Mackie UFX / Plug-in DSP",
+    "tags": [
+      "mackie",
+      "dxb",
+      "ufx",
+      "drawmer",
+      "gate"
+    ],
+    "sysex_dump": "F0 00 00 66 14 04 01 F7"
+  },
+  {
+    "number": 3,
+    "name": "Drawmer 1960 Tube Comp",
+    "bank": "UFX / Plug-in Library",
+    "category": "Mackie UFX / Plug-in DSP",
+    "tags": [
+      "mackie",
+      "dxb",
+      "ufx",
+      "drawmer",
+      "compressor"
+    ],
+    "sysex_dump": "F0 00 00 66 14 04 02 F7"
+  },
+  {
+    "number": 4,
+    "name": "Acuma Labs Final Mix Master",
+    "bank": "UFX / Plug-in Library",
+    "category": "Mackie UFX / Plug-in DSP",
+    "tags": [
+      "mackie",
+      "dxb",
+      "ufx",
+      "acuma",
+      "mastering"
+    ],
+    "sysex_dump": "F0 00 00 66 14 04 03 F7"
+  },
+  {
+    "number": 5,
+    "name": "Antares Auto-Tune Vocal",
+    "bank": "UFX / Plug-in Library",
+    "category": "Mackie UFX / Plug-in DSP",
+    "tags": [
+      "mackie",
+      "dxb",
+      "ufx",
+      "antares",
+      "pitch"
+    ],
+    "sysex_dump": "F0 00 00 66 14 04 04 F7"
+  },
+  {
+    "number": 6,
+    "name": "Acuma Labs Studio Hall",
+    "bank": "UFX / Plug-in Library",
+    "category": "Mackie UFX / Plug-in DSP",
+    "tags": [
+      "mackie",
+      "dxb",
+      "ufx",
+      "reverb",
+      "hall"
+    ],
+    "sysex_dump": "F0 00 00 66 14 04 05 F7"
+  },
+  {
+    "number": 7,
+    "name": "Acuma Labs Vintage Plate",
+    "bank": "UFX / Plug-in Library",
+    "category": "Mackie UFX / Plug-in DSP",
+    "tags": [
+      "mackie",
+      "dxb",
+      "ufx",
+      "reverb",
+      "plate"
+    ],
+    "sysex_dump": "F0 00 00 66 14 04 06 F7"
+  },
+  {
+    "number": 8,
+    "name": "Acuma Labs Stereo Tap Delay",
+    "bank": "UFX / Plug-in Library",
+    "category": "Mackie UFX / Plug-in DSP",
+    "tags": [
+      "mackie",
+      "dxb",
+      "ufx",
+      "delay",
+      "stereo"
+    ],
+    "sysex_dump": "F0 00 00 66 14 04 07 F7"
+  }
+]

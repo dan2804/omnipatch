@@ -1,0 +1,965 @@
+[
+  {
+    "id": "roland_juno_106",
+    "name": "Juno-106 Rainbow",
+    "manufacturer_badge": "ROLAND",
+    "mode": "solid_color",
+    "palette": {
+      "page_bg": "#1c1527",
+      "card_bg": "rgba(0, 0, 0, 0.2)",
+      "text_primary": "#ffffff",
+      "text_secondary": "#d4d4d8",
+      "accent_primary": "#ff5500",
+      "col1": "#ff5500",
+      "col1_text": "#ffffff",
+      "col2": "#0078d7",
+      "col2_text": "#ffffff",
+      "col3": "#f59e0b",
+      "col3_text": "#000000",
+      "col4": "#008a00",
+      "col4_text": "#ffffff",
+      "col5": "#8a2be2",
+      "col5_text": "#ffffff",
+      "stripes": [
+        "#e51400",
+        "#ff5500",
+        "#f59e0b",
+        "#008a00",
+        "#0078d7"
+      ]
+    }
+  },
+  {
+    "id": "roland_tb_303",
+    "name": "TB-303 Silver Acid",
+    "manufacturer_badge": "ROLAND",
+    "mode": "solid_color",
+    "palette": {
+      "page_bg": "#18181b",
+      "card_bg": "rgba(0, 0, 0, 0.35)",
+      "text_primary": "#ffffff",
+      "text_secondary": "#cbd5e1",
+      "accent_primary": "#ef4444",
+      "col1": "#94a3b8",
+      "col1_text": "#000000",
+      "col2": "#dc2626",
+      "col2_text": "#ffffff",
+      "col3": "#f59e0b",
+      "col3_text": "#000000",
+      "col4": "#334155",
+      "col4_text": "#ffffff",
+      "col5": "#64748b",
+      "col5_text": "#ffffff",
+      "stripes": [
+        "#ef4444",
+        "#cbd5e1",
+        "#475569",
+        "#dc2626"
+      ]
+    }
+  },
+  {
+    "id": "roland_tr_808",
+    "name": "TR-808 Rhythm Matrix",
+    "manufacturer_badge": "ROLAND",
+    "mode": "solid_color",
+    "palette": {
+      "page_bg": "#181412",
+      "card_bg": "rgba(0, 0, 0, 0.3)",
+      "text_primary": "#ffffff",
+      "text_secondary": "#fdba74",
+      "accent_primary": "#ea580c",
+      "col1": "#dc2626",
+      "col1_text": "#ffffff",
+      "col2": "#ea580c",
+      "col2_text": "#ffffff",
+      "col3": "#eab308",
+      "col3_text": "#000000",
+      "col4": "#f5f5f4",
+      "col4_text": "#000000",
+      "col5": "#78716c",
+      "col5_text": "#ffffff",
+      "stripes": [
+        "#dc2626",
+        "#ea580c",
+        "#eab308",
+        "#f5f5f4"
+      ]
+    }
+  },
+  {
+    "id": "roland_tr_909",
+    "name": "TR-909 Bone & Cherry",
+    "manufacturer_badge": "ROLAND",
+    "mode": "solid_color",
+    "palette": {
+      "page_bg": "#1c1917",
+      "card_bg": "rgba(0, 0, 0, 0.25)",
+      "text_primary": "#ffffff",
+      "text_secondary": "#e7e5e4",
+      "accent_primary": "#f97316",
+      "col1": "#e7e5e4",
+      "col1_text": "#000000",
+      "col2": "#991b1b",
+      "col2_text": "#ffffff",
+      "col3": "#f97316",
+      "col3_text": "#000000",
+      "col4": "#44403c",
+      "col4_text": "#ffffff",
+      "col5": "#292524",
+      "col5_text": "#ffffff",
+      "stripes": [
+        "#991b1b",
+        "#f97316",
+        "#e7e5e4",
+        "#44403c"
+      ]
+    }
+  },
+  {
+    "id": "roland_jupiter_8",
+    "name": "Jupiter-8 Multi-Color",
+    "manufacturer_badge": "ROLAND",
+    "mode": "solid_color",
+    "palette": {
+      "page_bg": "#10141d",
+      "card_bg": "rgba(0, 0, 0, 0.25)",
+      "text_primary": "#ffffff",
+      "text_secondary": "#bfdbfe",
+      "accent_primary": "#2563eb",
+      "col1": "#eab308",
+      "col1_text": "#000000",
+      "col2": "#16a34a",
+      "col2_text": "#ffffff",
+      "col3": "#ea580c",
+      "col3_text": "#ffffff",
+      "col4": "#2563eb",
+      "col4_text": "#ffffff",
+      "col5": "#334155",
+      "col5_text": "#ffffff",
+      "stripes": [
+        "#eab308",
+        "#16a34a",
+        "#ea580c",
+        "#2563eb"
+      ]
+    }
+  },
+  {
+    "id": "roland_jd_800",
+    "name": "JD-800 Slider Matrix",
+    "manufacturer_badge": "ROLAND",
+    "mode": "solid_color",
+    "palette": {
+      "page_bg": "#0f0f12",
+      "card_bg": "rgba(255, 255, 255, 0.04)",
+      "text_primary": "#ffffff",
+      "text_secondary": "#fed7aa",
+      "accent_primary": "#ff6b00",
+      "col1": "#ff6b00",
+      "col1_text": "#000000",
+      "col2": "#06b6d4",
+      "col2_text": "#000000",
+      "col3": "#7c3aed",
+      "col3_text": "#ffffff",
+      "col4": "#22c55e",
+      "col4_text": "#000000",
+      "col5": "#27272a",
+      "col5_text": "#ffffff",
+      "stripes": [
+        "#ff6b00",
+        "#06b6d4",
+        "#7c3aed",
+        "#22c55e"
+      ]
+    }
+  },
+  {
+    "id": "roland_d_50",
+    "name": "D-50 Linear LA",
+    "manufacturer_badge": "ROLAND",
+    "mode": "solid_color",
+    "palette": {
+      "page_bg": "#131518",
+      "card_bg": "rgba(0, 0, 0, 0.25)",
+      "text_primary": "#ffffff",
+      "text_secondary": "#99f6e4",
+      "accent_primary": "#0d9488",
+      "col1": "#0d9488",
+      "col1_text": "#000000",
+      "col2": "#d97706",
+      "col2_text": "#ffffff",
+      "col3": "#475569",
+      "col3_text": "#ffffff",
+      "col4": "#2563eb",
+      "col4_text": "#ffffff",
+      "col5": "#1e293b",
+      "col5_text": "#ffffff",
+      "stripes": [
+        "#0d9488",
+        "#d97706",
+        "#475569",
+        "#2563eb"
+      ]
+    }
+  },
+  {
+    "id": "yamaha_dx7",
+    "name": "DX7 FM Jade Teal",
+    "manufacturer_badge": "YAMAHA",
+    "mode": "solid_color",
+    "palette": {
+      "page_bg": "#0c1716",
+      "card_bg": "rgba(0, 0, 0, 0.25)",
+      "text_primary": "#ffffff",
+      "text_secondary": "#a7f3d0",
+      "accent_primary": "#00a499",
+      "col1": "#00a499",
+      "col1_text": "#000000",
+      "col2": "#059669",
+      "col2_text": "#ffffff",
+      "col3": "#d97706",
+      "col3_text": "#ffffff",
+      "col4": "#0284c7",
+      "col4_text": "#ffffff",
+      "col5": "#7c3aed",
+      "col5_text": "#ffffff",
+      "stripes": [
+        "#00a499",
+        "#059669",
+        "#10b981",
+        "#d97706",
+        "#0284c7"
+      ]
+    }
+  },
+  {
+    "id": "yamaha_an1x",
+    "name": "AN1x Ultramarine VA",
+    "manufacturer_badge": "YAMAHA",
+    "mode": "solid_color",
+    "palette": {
+      "page_bg": "#0f1c3f",
+      "card_bg": "rgba(0, 0, 0, 0.25)",
+      "text_primary": "#ffffff",
+      "text_secondary": "#fed7aa",
+      "accent_primary": "#fb923c",
+      "col1": "#1e40af",
+      "col1_text": "#ffffff",
+      "col2": "#fb923c",
+      "col2_text": "#000000",
+      "col3": "#22d3ee",
+      "col3_text": "#000000",
+      "col4": "#4f46e5",
+      "col4_text": "#ffffff",
+      "col5": "#3b82f6",
+      "col5_text": "#ffffff",
+      "stripes": [
+        "#1e40af",
+        "#fb923c",
+        "#22d3ee",
+        "#4f46e5"
+      ]
+    }
+  },
+  {
+    "id": "yamaha_cs80",
+    "name": "CS-80 Polyphonic Rocker",
+    "manufacturer_badge": "YAMAHA",
+    "mode": "solid_color",
+    "palette": {
+      "page_bg": "#151515",
+      "card_bg": "rgba(255, 255, 255, 0.04)",
+      "text_primary": "#ffffff",
+      "text_secondary": "#fed7aa",
+      "accent_primary": "#dc2626",
+      "col1": "#dc2626",
+      "col1_text": "#ffffff",
+      "col2": "#2563eb",
+      "col2_text": "#ffffff",
+      "col3": "#f5f5f4",
+      "col3_text": "#000000",
+      "col4": "#15803d",
+      "col4_text": "#ffffff",
+      "col5": "#ca8a04",
+      "col5_text": "#000000",
+      "stripes": [
+        "#dc2626",
+        "#2563eb",
+        "#f5f5f4",
+        "#15803d"
+      ]
+    }
+  },
+  {
+    "id": "yamaha_sy77",
+    "name": "SY77 RCM Hybrid",
+    "manufacturer_badge": "YAMAHA",
+    "mode": "solid_color",
+    "palette": {
+      "page_bg": "#0f172a",
+      "card_bg": "rgba(0, 0, 0, 0.25)",
+      "text_primary": "#ffffff",
+      "text_secondary": "#a7f3d0",
+      "accent_primary": "#10b981",
+      "col1": "#10b981",
+      "col1_text": "#000000",
+      "col2": "#6366f1",
+      "col2_text": "#ffffff",
+      "col3": "#0284c7",
+      "col3_text": "#ffffff",
+      "col4": "#f59e0b",
+      "col4_text": "#000000",
+      "col5": "#334155",
+      "col5_text": "#ffffff",
+      "stripes": [
+        "#10b981",
+        "#6366f1",
+        "#0284c7",
+        "#f59e0b"
+      ]
+    }
+  },
+  {
+    "id": "korg_ms20",
+    "name": "Korg MS-20 Industrial",
+    "manufacturer_badge": "KORG",
+    "mode": "solid_color",
+    "palette": {
+      "page_bg": "#111215",
+      "card_bg": "rgba(255, 255, 255, 0.05)",
+      "text_primary": "#ffffff",
+      "text_secondary": "#e2e8f0",
+      "accent_primary": "#f59e0b",
+      "col1": "#27272a",
+      "col1_text": "#ffffff",
+      "col2": "#f59e0b",
+      "col2_text": "#000000",
+      "col3": "#10b981",
+      "col3_text": "#000000",
+      "col4": "#3b82f6",
+      "col4_text": "#ffffff",
+      "col5": "#eab308",
+      "col5_text": "#000000",
+      "stripes": [
+        "#f59e0b",
+        "#ffffff",
+        "#10b981",
+        "#27272a"
+      ]
+    }
+  },
+  {
+    "id": "korg_wavestation",
+    "name": "Wavestation Vector Wave",
+    "manufacturer_badge": "KORG",
+    "mode": "solid_color",
+    "palette": {
+      "page_bg": "#0c1220",
+      "card_bg": "rgba(0, 0, 0, 0.3)",
+      "text_primary": "#ffffff",
+      "text_secondary": "#bae6fd",
+      "accent_primary": "#2563eb",
+      "col1": "#1d4ed8",
+      "col1_text": "#ffffff",
+      "col2": "#22c55e",
+      "col2_text": "#000000",
+      "col3": "#8b5cf6",
+      "col3_text": "#ffffff",
+      "col4": "#0284c7",
+      "col4_text": "#ffffff",
+      "col5": "#334155",
+      "col5_text": "#ffffff",
+      "stripes": [
+        "#1d4ed8",
+        "#22c55e",
+        "#8b5cf6",
+        "#0284c7"
+      ]
+    }
+  },
+  {
+    "id": "korg_triton",
+    "name": "Korg Triton Silver & Cyan",
+    "manufacturer_badge": "KORG",
+    "mode": "solid_color",
+    "palette": {
+      "page_bg": "#141824",
+      "card_bg": "rgba(0, 0, 0, 0.25)",
+      "text_primary": "#ffffff",
+      "text_secondary": "#cffafe",
+      "accent_primary": "#06b6d4",
+      "col1": "#06b6d4",
+      "col1_text": "#000000",
+      "col2": "#4f46e5",
+      "col2_text": "#ffffff",
+      "col3": "#10b981",
+      "col3_text": "#000000",
+      "col4": "#0284c7",
+      "col4_text": "#ffffff",
+      "col5": "#94a3b8",
+      "col5_text": "#000000",
+      "stripes": [
+        "#06b6d4",
+        "#4f46e5",
+        "#10b981",
+        "#94a3b8"
+      ]
+    }
+  },
+  {
+    "id": "korg_m1",
+    "name": "M1 AI Workstation",
+    "manufacturer_badge": "KORG",
+    "mode": "solid_color",
+    "palette": {
+      "page_bg": "#121214",
+      "card_bg": "rgba(255, 255, 255, 0.05)",
+      "text_primary": "#ffffff",
+      "text_secondary": "#a7f3d0",
+      "accent_primary": "#10b981",
+      "col1": "#10b981",
+      "col1_text": "#000000",
+      "col2": "#dc2626",
+      "col2_text": "#ffffff",
+      "col3": "#3b82f6",
+      "col3_text": "#ffffff",
+      "col4": "#d97706",
+      "col4_text": "#ffffff",
+      "col5": "#27272a",
+      "col5_text": "#ffffff",
+      "stripes": [
+        "#10b981",
+        "#dc2626",
+        "#3b82f6",
+        "#27272a"
+      ]
+    }
+  },
+  {
+    "id": "korg_microkorg",
+    "name": "microKORG Champagne & Wood",
+    "manufacturer_badge": "KORG",
+    "mode": "solid_color",
+    "palette": {
+      "page_bg": "#241f1c",
+      "card_bg": "rgba(0, 0, 0, 0.25)",
+      "text_primary": "#ffffff",
+      "text_secondary": "#fef3c7",
+      "accent_primary": "#dc2626",
+      "col1": "#d4ceb8",
+      "col1_text": "#000000",
+      "col2": "#78350f",
+      "col2_text": "#ffffff",
+      "col3": "#dc2626",
+      "col3_text": "#ffffff",
+      "col4": "#22c55e",
+      "col4_text": "#000000",
+      "col5": "#1c1917",
+      "col5_text": "#ffffff",
+      "stripes": [
+        "#d4ceb8",
+        "#78350f",
+        "#dc2626",
+        "#22c55e"
+      ]
+    }
+  },
+  {
+    "id": "moog_minimoog",
+    "name": "Minimoog Model D Walnut",
+    "manufacturer_badge": "MOOG",
+    "mode": "solid_color",
+    "palette": {
+      "page_bg": "#1c120c",
+      "card_bg": "rgba(0, 0, 0, 0.3)",
+      "text_primary": "#ffffff",
+      "text_secondary": "#fed7aa",
+      "accent_primary": "#ea580c",
+      "col1": "#cbd5e1",
+      "col1_text": "#000000",
+      "col2": "#1e40af",
+      "col2_text": "#ffffff",
+      "col3": "#dc2626",
+      "col3_text": "#ffffff",
+      "col4": "#78350f",
+      "col4_text": "#ffffff",
+      "col5": "#ea580c",
+      "col5_text": "#ffffff",
+      "stripes": [
+        "#78350f",
+        "#cbd5e1",
+        "#1e40af",
+        "#dc2626"
+      ]
+    }
+  },
+  {
+    "id": "moog_subsequent_37",
+    "name": "Subsequent 37 Tangerine",
+    "manufacturer_badge": "MOOG",
+    "mode": "solid_color",
+    "palette": {
+      "page_bg": "#141416",
+      "card_bg": "rgba(0, 0, 0, 0.3)",
+      "text_primary": "#ffffff",
+      "text_secondary": "#fed7aa",
+      "accent_primary": "#f97316",
+      "col1": "#f97316",
+      "col1_text": "#000000",
+      "col2": "#dc2626",
+      "col2_text": "#ffffff",
+      "col3": "#2563eb",
+      "col3_text": "#ffffff",
+      "col4": "#eab308",
+      "col4_text": "#000000",
+      "col5": "#27272a",
+      "col5_text": "#ffffff",
+      "stripes": [
+        "#f97316",
+        "#dc2626",
+        "#2563eb",
+        "#27272a"
+      ]
+    }
+  },
+  {
+    "id": "sequential_prophet_5",
+    "name": "Prophet-5 Mahogany & Ruby",
+    "manufacturer_badge": "SEQUENTIAL",
+    "mode": "solid_color",
+    "palette": {
+      "page_bg": "#180f11",
+      "card_bg": "rgba(0, 0, 0, 0.3)",
+      "text_primary": "#ffffff",
+      "text_secondary": "#fecdd3",
+      "accent_primary": "#b91c1c",
+      "col1": "#b91c1c",
+      "col1_text": "#ffffff",
+      "col2": "#78350f",
+      "col2_text": "#ffffff",
+      "col3": "#ea580c",
+      "col3_text": "#ffffff",
+      "col4": "#dc2626",
+      "col4_text": "#ffffff",
+      "col5": "#262626",
+      "col5_text": "#ffffff",
+      "stripes": [
+        "#b91c1c",
+        "#78350f",
+        "#ea580c",
+        "#262626"
+      ]
+    }
+  },
+  {
+    "id": "sequential_pro_one",
+    "name": "Pro-One Monophonic Cherry",
+    "manufacturer_badge": "SEQUENTIAL",
+    "mode": "solid_color",
+    "palette": {
+      "page_bg": "#121214",
+      "card_bg": "rgba(255, 255, 255, 0.05)",
+      "text_primary": "#ffffff",
+      "text_secondary": "#fecdd3",
+      "accent_primary": "#dc2626",
+      "col1": "#dc2626",
+      "col1_text": "#ffffff",
+      "col2": "#f5f5f4",
+      "col2_text": "#000000",
+      "col3": "#ea580c",
+      "col3_text": "#000000",
+      "col4": "#3b82f6",
+      "col4_text": "#ffffff",
+      "col5": "#262626",
+      "col5_text": "#ffffff",
+      "stripes": [
+        "#dc2626",
+        "#f5f5f4",
+        "#ea580c",
+        "#262626"
+      ]
+    }
+  },
+  {
+    "id": "waldorf_microwave",
+    "name": "Waldorf Electric Yellow",
+    "manufacturer_badge": "WALDORF",
+    "mode": "solid_color",
+    "palette": {
+      "page_bg": "#14151a",
+      "card_bg": "rgba(0, 0, 0, 0.25)",
+      "text_primary": "#ffffff",
+      "text_secondary": "#fef08a",
+      "accent_primary": "#eab308",
+      "col1": "#eab308",
+      "col1_text": "#000000",
+      "col2": "#1e3a8a",
+      "col2_text": "#ffffff",
+      "col3": "#22c55e",
+      "col3_text": "#000000",
+      "col4": "#ef4444",
+      "col4_text": "#ffffff",
+      "col5": "#8b5cf6",
+      "col5_text": "#ffffff",
+      "stripes": [
+        "#eab308",
+        "#1e3a8a",
+        "#22c55e",
+        "#ef4444"
+      ]
+    }
+  },
+  {
+    "id": "waldorf_blofeld",
+    "name": "Blofeld Clinical White",
+    "manufacturer_badge": "WALDORF",
+    "mode": "surface_light",
+    "palette": {
+      "page_bg": "#f8fafc",
+      "card_bg": "#ffffff",
+      "text_primary": "#0f172a",
+      "text_secondary": "#0284c7",
+      "accent_primary": "#0284c7",
+      "col1": "#0284c7",
+      "col1_text": "#ffffff",
+      "col2": "#64748b",
+      "col2_text": "#ffffff",
+      "col3": "#f59e0b",
+      "col3_text": "#000000",
+      "col4": "#10b981",
+      "col4_text": "#ffffff",
+      "col5": "#0f172a",
+      "col5_text": "#ffffff",
+      "stripes": [
+        "#0284c7",
+        "#64748b",
+        "#0f172a",
+        "#f8fafc"
+      ]
+    }
+  },
+  {
+    "id": "access_virus_ti",
+    "name": "Virus TI Stealth Red",
+    "manufacturer_badge": "ACCESS",
+    "mode": "solid_color",
+    "palette": {
+      "page_bg": "#120a0d",
+      "card_bg": "rgba(0, 0, 0, 0.35)",
+      "text_primary": "#ffffff",
+      "text_secondary": "#fecdd3",
+      "accent_primary": "#e11d48",
+      "col1": "#e11d48",
+      "col1_text": "#ffffff",
+      "col2": "#7c3aed",
+      "col2_text": "#ffffff",
+      "col3": "#f43f5e",
+      "col3_text": "#ffffff",
+      "col4": "#0f172a",
+      "col4_text": "#ffffff",
+      "col5": "#475569",
+      "col5_text": "#ffffff",
+      "stripes": [
+        "#e11d48",
+        "#7c3aed",
+        "#f43f5e",
+        "#1e293b"
+      ]
+    }
+  },
+  {
+    "id": "nord_lead",
+    "name": "Nord Fire Red",
+    "manufacturer_badge": "CLAVIA",
+    "mode": "solid_color",
+    "palette": {
+      "page_bg": "#1c0d10",
+      "card_bg": "rgba(0, 0, 0, 0.25)",
+      "text_primary": "#ffffff",
+      "text_secondary": "#fecdd3",
+      "accent_primary": "#d90429",
+      "col1": "#d90429",
+      "col1_text": "#ffffff",
+      "col2": "#ff4d6d",
+      "col2_text": "#000000",
+      "col3": "#f59e0b",
+      "col3_text": "#000000",
+      "col4": "#b5179e",
+      "col4_text": "#ffffff",
+      "col5": "#ef233c",
+      "col5_text": "#ffffff",
+      "stripes": [
+        "#d90429",
+        "#ef233c",
+        "#f59e0b",
+        "#d90429",
+        "#111116"
+      ]
+    }
+  },
+  {
+    "id": "emu_orbit_3",
+    "name": "E-MU Acid Neon",
+    "manufacturer_badge": "E-MU",
+    "mode": "solid_color",
+    "palette": {
+      "page_bg": "#161608",
+      "card_bg": "rgba(0, 0, 0, 0.3)",
+      "text_primary": "#ffffff",
+      "text_secondary": "#fef08a",
+      "accent_primary": "#ffe600",
+      "col1": "#ffe600",
+      "col1_text": "#000000",
+      "col2": "#10b981",
+      "col2_text": "#000000",
+      "col3": "#a855f7",
+      "col3_text": "#ffffff",
+      "col4": "#06b6d4",
+      "col4_text": "#000000",
+      "col5": "#ec4899",
+      "col5_text": "#ffffff",
+      "stripes": [
+        "#ffe600",
+        "#10b981",
+        "#a855f7",
+        "#06b6d4",
+        "#ec4899"
+      ]
+    }
+  },
+  {
+    "id": "emu_planet_phatt",
+    "name": "Planet Phatt Royal Violet",
+    "manufacturer_badge": "E-MU",
+    "mode": "solid_color",
+    "palette": {
+      "page_bg": "#1a0b2e",
+      "card_bg": "rgba(0, 0, 0, 0.3)",
+      "text_primary": "#ffffff",
+      "text_secondary": "#fde68a",
+      "accent_primary": "#f59e0b",
+      "col1": "#581c87",
+      "col1_text": "#ffffff",
+      "col2": "#f59e0b",
+      "col2_text": "#000000",
+      "col3": "#06b6d4",
+      "col3_text": "#000000",
+      "col4": "#9333ea",
+      "col4_text": "#ffffff",
+      "col5": "#3b0764",
+      "col5_text": "#ffffff",
+      "stripes": [
+        "#581c87",
+        "#f59e0b",
+        "#06b6d4",
+        "#9333ea"
+      ]
+    }
+  },
+  {
+    "id": "casio_cz_101",
+    "name": "Casio CZ Tri-Color",
+    "manufacturer_badge": "CASIO",
+    "mode": "solid_color",
+    "palette": {
+      "page_bg": "#0c131a",
+      "card_bg": "rgba(0, 0, 0, 0.25)",
+      "text_primary": "#ffffff",
+      "text_secondary": "#bae6fd",
+      "accent_primary": "#0284c7",
+      "col1": "#0284c7",
+      "col1_text": "#ffffff",
+      "col2": "#ef4444",
+      "col2_text": "#ffffff",
+      "col3": "#eab308",
+      "col3_text": "#000000",
+      "col4": "#10b981",
+      "col4_text": "#ffffff",
+      "col5": "#6366f1",
+      "col5_text": "#ffffff",
+      "stripes": [
+        "#0284c7",
+        "#ef4444",
+        "#eab308",
+        "#10b981",
+        "#6366f1"
+      ]
+    }
+  },
+  {
+    "id": "casio_rz_1",
+    "name": "RZ-1 Sampling Pad Charcoal",
+    "manufacturer_badge": "CASIO",
+    "mode": "solid_color",
+    "palette": {
+      "page_bg": "#18181b",
+      "card_bg": "rgba(0, 0, 0, 0.3)",
+      "text_primary": "#ffffff",
+      "text_secondary": "#a7f3d0",
+      "accent_primary": "#10b981",
+      "col1": "#10b981",
+      "col1_text": "#000000",
+      "col2": "#06b6d4",
+      "col2_text": "#000000",
+      "col3": "#f59e0b",
+      "col3_text": "#000000",
+      "col4": "#3f3f46",
+      "col4_text": "#ffffff",
+      "col5": "#27272a",
+      "col5_text": "#ffffff",
+      "stripes": [
+        "#10b981",
+        "#06b6d4",
+        "#f59e0b",
+        "#27272a"
+      ]
+    }
+  },
+  {
+    "id": "ensoniq_fizmo",
+    "name": "Fizmo Chameleon Transwave",
+    "manufacturer_badge": "ENSONIQ",
+    "mode": "solid_color",
+    "palette": {
+      "page_bg": "#160a2b",
+      "card_bg": "rgba(0, 0, 0, 0.3)",
+      "text_primary": "#ffffff",
+      "text_secondary": "#99f6e4",
+      "accent_primary": "#2dd4bf",
+      "col1": "#4c1d95",
+      "col1_text": "#ffffff",
+      "col2": "#2dd4bf",
+      "col2_text": "#000000",
+      "col3": "#facc15",
+      "col3_text": "#000000",
+      "col4": "#0284c7",
+      "col4_text": "#ffffff",
+      "col5": "#db2777",
+      "col5_text": "#ffffff",
+      "stripes": [
+        "#4c1d95",
+        "#2dd4bf",
+        "#facc15",
+        "#0284c7"
+      ]
+    }
+  },
+  {
+    "id": "novation_bass_station",
+    "name": "Bass Station Anodized Cyan",
+    "manufacturer_badge": "NOVATION",
+    "mode": "solid_color",
+    "palette": {
+      "page_bg": "#081b24",
+      "card_bg": "rgba(0, 0, 0, 0.25)",
+      "text_primary": "#ffffff",
+      "text_secondary": "#bef264",
+      "accent_primary": "#06b6d4",
+      "col1": "#06b6d4",
+      "col1_text": "#000000",
+      "col2": "#84cc16",
+      "col2_text": "#000000",
+      "col3": "#2563eb",
+      "col3_text": "#ffffff",
+      "col4": "#0f172a",
+      "col4_text": "#ffffff",
+      "col5": "#475569",
+      "col5_text": "#ffffff",
+      "stripes": [
+        "#06b6d4",
+        "#84cc16",
+        "#2563eb",
+        "#0f172a"
+      ]
+    }
+  },
+  {
+    "id": "akai_mpc3000",
+    "name": "Akai MPC Roger Linn Cream",
+    "manufacturer_badge": "AKAI PRO",
+    "mode": "solid_color",
+    "palette": {
+      "page_bg": "#19191c",
+      "card_bg": "rgba(0, 0, 0, 0.25)",
+      "text_primary": "#ffffff",
+      "text_secondary": "#fed7aa",
+      "accent_primary": "#ea580c",
+      "col1": "#ea580c",
+      "col1_text": "#ffffff",
+      "col2": "#64748b",
+      "col2_text": "#ffffff",
+      "col3": "#e2e8f0",
+      "col3_text": "#000000",
+      "col4": "#1e293b",
+      "col4_text": "#ffffff",
+      "col5": "#dc2626",
+      "col5_text": "#ffffff",
+      "stripes": [
+        "#ea580c",
+        "#64748b",
+        "#e2e8f0",
+        "#dc2626"
+      ]
+    }
+  },
+  {
+    "id": "oberheim_ob_xa",
+    "name": "Oberheim OB-Xa Blue Pinstripe",
+    "manufacturer_badge": "OBERHEIM",
+    "mode": "solid_color",
+    "palette": {
+      "page_bg": "#101622",
+      "card_bg": "rgba(0, 0, 0, 0.25)",
+      "text_primary": "#ffffff",
+      "text_secondary": "#bfdbfe",
+      "accent_primary": "#2563eb",
+      "col1": "#2563eb",
+      "col1_text": "#ffffff",
+      "col2": "#f5f5f4",
+      "col2_text": "#000000",
+      "col3": "#f97316",
+      "col3_text": "#000000",
+      "col4": "#1d4ed8",
+      "col4_text": "#ffffff",
+      "col5": "#64748b",
+      "col5_text": "#ffffff",
+      "stripes": [
+        "#2563eb",
+        "#ffffff",
+        "#2563eb",
+        "#f97316"
+      ]
+    }
+  },
+  {
+    "id": "win8_cobalt",
+    "name": "Windows 8 Cobalt",
+    "manufacturer_badge": "MODERN",
+    "mode": "solid_color",
+    "palette": {
+      "page_bg": "#001e54",
+      "card_bg": "rgba(0, 0, 0, 0.2)",
+      "text_primary": "#ffffff",
+      "text_secondary": "#bfdbfe",
+      "accent_primary": "#0078d7",
+      "col1": "#0050ef",
+      "col1_text": "#ffffff",
+      "col2": "#00aba9",
+      "col2_text": "#ffffff",
+      "col3": "#6a00ff",
+      "col3_text": "#ffffff",
+      "col4": "#d80073",
+      "col4_text": "#ffffff",
+      "col5": "#a4c400",
+      "col5_text": "#000000",
+      "stripes": [
+        "#0050ef",
+        "#00aba9",
+        "#6a00ff",
+        "#d80073",
+        "#a4c400"
+      ]
+    }
+  }
+]

@@ -547,6 +547,88 @@ impl MetroHtmlRenderer {
                     pads = pads_html,
                 )
             }
+            WidgetType::Footswitch { led_color, caption, .. } => {
+                let is_on = param.default_value.as_bool().unwrap_or(true);
+                let state_txt = if is_on { "ENGAGED" } else { "BYPASSED" };
+                format!(
+                    r#"
+                    <div class="p-3 metro-card-panel flex items-center justify-between cursor-pointer" style="border-top: 4px solid {led};">
+                      <div>
+                        <div class="text-sm font-bold">{name}</div>
+                        <div class="text-[10px] font-mono opacity-80">{caption} · {state_txt}</div>
+                      </div>
+                      <div class="w-7 h-7 border-2 border-white flex items-center justify-center bg-black/50">
+                        <div class="w-3 h-3" style="background-color: {led};"></div>
+                      </div>
+                    </div>
+                    "#,
+                    led = led_color,
+                    name = param.name,
+                    caption = caption,
+                    state_txt = state_txt,
+                )
+            }
+            WidgetType::FaderStrip { channel_num, min_db, max_db, .. } => {
+                let default_db = param.default_value.as_i64().unwrap_or(0);
+                let pct = if *max_db > *min_db {
+                    ((default_db - *min_db) as f64 / (*max_db - *min_db) as f64 * 100.0).clamp(0.0, 100.0) as i64
+                } else {
+                    75
+                };
+                format!(
+                    r#"
+                    <div class="p-2.5 metro-card-panel flex items-center justify-between gap-3">
+                      <span class="text-xs font-mono font-bold">CH {ch:02} · {name}</span>
+                      <div class="flex-1 metro-slider-bar" onclick="setSlider(event, '{id}', {min}, {max})">
+                        <div class="metro-slider-fill" id="fill-{id}" style="width: {pct}%;"></div>
+                        <div class="metro-slider-thumb" id="thumb-{id}" style="left: calc({pct}% - 7px);"></div>
+                      </div>
+                      <span class="text-xs font-mono font-black" id="val-{id}">{val} dB</span>
+                    </div>
+                    "#,
+                    ch = channel_num,
+                    name = param.name,
+                    id = param.id,
+                    min = min_db,
+                    max = max_db,
+                    pct = pct,
+                    val = default_db,
+                )
+            }
+            WidgetType::ParametricEq { .. } => {
+                format!(
+                    r##"
+                    <div class="p-3 metro-card-panel">
+                      <div class="text-xs font-bold uppercase mb-2">{name}</div>
+                      <svg viewBox="0 0 260 72" width="100%" height="72" style="background: rgba(0,0,0,0.35); display: block;">
+                        <line x1="8" y1="36" x2="252" y2="36" stroke="rgba(255,255,255,0.35)" stroke-width="1" />
+                        <polyline points="8,36 45,28 105,42 175,24 230,20 252,32" fill="none" stroke="#ffffff" stroke-width="2.5" />
+                      </svg>
+                    </div>
+                    "##,
+                    name = param.name,
+                )
+            }
+            WidgetType::RoutingMatrix { topologies } => {
+                let buttons_html: String = topologies.iter().enumerate().map(|(idx, opt)| {
+                    let style = if idx == 0 {
+                        "border-2 border-white bg-white text-black font-black"
+                    } else {
+                        "border border-current bg-black/20 hover:bg-black/40"
+                    };
+                    format!(r#"<button class="py-1.5 text-[11px] font-bold cursor-pointer {style}" onclick="selectSegment(this.parentElement, this)">{opt}</button>"#)
+                }).collect();
+                format!(
+                    r#"
+                    <div class="p-3 metro-card-panel space-y-2">
+                      <div class="text-xs font-bold uppercase">{name}</div>
+                      <div class="grid grid-cols-2 gap-1">{buttons}</div>
+                    </div>
+                    "#,
+                    name = param.name,
+                    buttons = buttons_html,
+                )
+            }
             _ => String::new(),
         }
     }

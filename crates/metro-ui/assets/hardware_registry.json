@@ -1,0 +1,589 @@
+[
+  {
+    "id": "panasonic_wrda7",
+    "any_mfg": ["panasonic", "ramsa"],
+    "any_model": ["wr-da7", "da7"],
+    "any_category": ["ramsa"],
+    "device_class": "digital_mixer",
+    "glyph": "digital_mixer",
+    "graphic": "panasonic_wr_da7",
+    "theme_id": "panasonic_wrda7"
+  },
+  {
+    "id": "mackie_tt24",
+    "any_model": ["tt24"],
+    "device_class": "digital_mixer",
+    "glyph": "digital_mixer",
+    "graphic": "mackie_tt24",
+    "theme_id": "mackie_tt24"
+  },
+  {
+    "id": "mackie_dxb",
+    "any_model": ["dxb"],
+    "device_class": "digital_mixer",
+    "glyph": "digital_mixer",
+    "graphic": "mackie_dxb",
+    "theme_id": "mackie_dxb"
+  },
+  {
+    "id": "mackie_d8b",
+    "any_mfg": ["mackie"],
+    "any_model": ["d8b"],
+    "device_class": "digital_mixer",
+    "glyph": "digital_mixer",
+    "graphic": "mackie_d8b",
+    "theme_id": "mackie_d8b"
+  },
+  {
+    "id": "roland_m480",
+    "any_model": ["m-480", "m-400", "m-380", "m-300"],
+    "any_category": ["v-mixer"],
+    "exclude_model": ["dm-"],
+    "device_class": "digital_mixer",
+    "glyph": "digital_mixer",
+    "graphic": "roland_m480",
+    "theme_id": "roland_m480"
+  },
+  {
+    "id": "roland_vs2480",
+    "any_model": ["vs-2480", "vs2480"],
+    "device_class": "digital_mixer",
+    "glyph": "digital_mixer",
+    "graphic": "roland_vs2480",
+    "theme_id": "roland_vs2480"
+  },
+  {
+    "id": "roland_vs1680",
+    "any_model": ["vs-1680", "vs1680", "vs-1880"],
+    "device_class": "digital_mixer",
+    "glyph": "digital_mixer",
+    "graphic": "roland_vs1680",
+    "theme_id": "roland_vs1680"
+  },
+  {
+    "id": "roland_vmc7200",
+    "any_model": ["vm-c7200", "vm-7200"],
+    "device_class": "digital_mixer",
+    "glyph": "digital_mixer",
+    "graphic": "roland_vm_c7200",
+    "theme_id": "roland_vmc7200"
+  },
+  {
+    "id": "roland_vmc7100",
+    "any_model": ["vm-c7100", "vm-7100"],
+    "device_class": "digital_mixer",
+    "glyph": "digital_mixer",
+    "graphic": "roland_vm_c7100",
+    "theme_id": "roland_vmc7100"
+  },
+  {
+    "id": "roland_vm3100",
+    "any_model": ["vm-3100", "vm3100"],
+    "any_category": ["v-mixing"],
+    "device_class": "digital_mixer",
+    "glyph": "digital_mixer",
+    "graphic": "roland_vm3100",
+    "theme_id": "roland_vm3100"
+  },
+  {
+    "id": "tascam_tmd8000",
+    "any_model": ["tm-d8000", "tmd8000"],
+    "device_class": "digital_mixer",
+    "glyph": "digital_mixer",
+    "graphic": "tascam_tm_d8000",
+    "theme_id": "tascam_tmd8000"
+  },
+  {
+    "id": "tascam_dm4800",
+    "any_model": ["dm-4800", "dm4800"],
+    "device_class": "digital_mixer",
+    "glyph": "digital_mixer",
+    "graphic": "tascam_dm4800",
+    "theme_id": "tascam_dm4800"
+  },
+  {
+    "id": "tascam_dm3200",
+    "any_model": ["dm-3200", "dm3200"],
+    "device_class": "digital_mixer",
+    "glyph": "digital_mixer",
+    "graphic": "tascam_dm3200",
+    "theme_id": "tascam_dm3200"
+  },
+  {
+    "id": "tascam_dm24",
+    "any_model": ["dm-24", "dm24"],
+    "device_class": "digital_mixer",
+    "glyph": "digital_mixer",
+    "graphic": "tascam_dm24",
+    "theme_id": "tascam_dm24"
+  },
+  {
+    "id": "tascam_tmd4000",
+    "any_model": ["tm-d4000", "tmd4000"],
+    "device_class": "digital_mixer",
+    "glyph": "digital_mixer",
+    "graphic": "tascam_tm_d4000",
+    "theme_id": "tascam_tmd4000"
+  },
+  {
+    "id": "tascam_tmd1000",
+    "any_model": ["tm-d1000", "tmd1000"],
+    "device_class": "digital_mixer",
+    "glyph": "digital_mixer",
+    "graphic": "tascam_tm_d1000",
+    "theme_id": "tascam_tmd1000"
+  },
+  {
+    "id": "yamaha_dm2000",
+    "any_model": ["dm2000"],
+    "device_class": "digital_mixer",
+    "glyph": "digital_mixer",
+    "graphic": "yamaha_dm2000",
+    "theme_id": "yamaha_dm2000"
+  },
+  {
+    "id": "yamaha_dm1000",
+    "any_model": ["dm1000"],
+    "device_class": "digital_mixer",
+    "glyph": "digital_mixer",
+    "graphic": "yamaha_dm1000",
+    "theme_id": "yamaha_dm1000"
+  },
+  {
+    "id": "yamaha_02r96",
+    "any_model": ["02r96", "o2r96"],
+    "device_class": "digital_mixer",
+    "glyph": "digital_mixer",
+    "graphic": "yamaha_02r96",
+    "theme_id": "yamaha_02r96"
+  },
+  {
+    "id": "yamaha_01v96",
+    "any_model": ["01v", "o1v", "01r", "o1r", "01x", "promix"],
+    "device_class": "digital_mixer",
+    "glyph": "digital_mixer",
+    "graphic": "yamaha_01v96",
+    "theme_id": "yamaha_01v96"
+  },
+  {
+    "id": "yamaha_03d",
+    "any_model": ["03d", "o3d"],
+    "device_class": "digital_mixer",
+    "glyph": "digital_mixer",
+    "graphic": "yamaha_03d",
+    "theme_id": "yamaha_03d"
+  },
+  {
+    "id": "yamaha_02r",
+    "any_model": ["02r", "o2r", "dm3"],
+    "device_class": "digital_mixer",
+    "glyph": "digital_mixer",
+    "graphic": "yamaha_02r",
+    "theme_id": "yamaha_02r"
+  },
+  {
+    "id": "behringer_x32",
+    "any_model": ["x32", "m32", "xr18", "wing", "sq-5", "sq5", "qu-16", "ui24"],
+    "device_class": "digital_mixer",
+    "glyph": "digital_mixer",
+    "graphic": "behringer_x32",
+    "theme_id": "behringer_x32"
+  },
+  {
+    "id": "generic_mixer",
+    "any_model": ["bluebox", "mixer"],
+    "any_category": ["mixing console", "production console", "recording console", "digital mixer"],
+    "device_class": "digital_mixer",
+    "glyph": "digital_mixer",
+    "graphic": "yamaha_02r",
+    "theme_id": "yamaha_02r"
+  },
+  {
+    "id": "midi_utility",
+    "any_model": ["a-880", "drehbank"],
+    "any_category": ["patchbay", "patcher"],
+    "device_class": "midi_utility",
+    "glyph": "rack_module",
+    "graphic": "emu_orbit3",
+    "theme_id": "win8_cobalt"
+  },
+  {
+    "id": "chase_bliss_cxm1978",
+    "any_mfg": ["chase bliss"],
+    "any_model": ["cxm", "automatone", "mood", "blooper"],
+    "device_class": "guitar_pedal",
+    "glyph": "guitar_pedal",
+    "graphic": "chase_bliss_cxm1978",
+    "theme_id": "chase_bliss_cxm1978"
+  },
+  {
+    "id": "strymon_bigsky",
+    "any_mfg": ["strymon", "meris"],
+    "any_model": ["bigsky", "timeline", "mobius", "nightsky", "volante", "iridium", "enzo", "lvx", "mercury"],
+    "device_class": "guitar_pedal",
+    "glyph": "guitar_pedal",
+    "graphic": "strymon_bigsky",
+    "theme_id": "strymon_bigsky"
+  },
+  {
+    "id": "eventide_pedal",
+    "any_model": ["h90", "timefactor"],
+    "device_class": "guitar_pedal",
+    "glyph": "guitar_pedal",
+    "graphic": "strymon_bigsky",
+    "theme_id": "eventide_h3000"
+  },
+  {
+    "id": "generic_pedal",
+    "any_model": ["dd-500", "rv-500", "md-500", "gt-5", "gt-6", "gt-1000", "hx stomp", "helix", "whammy", "pod", "zoia", "microcosm", "adrenalinn", "biscuit", "pedal"],
+    "any_category": ["pedal", "stomp", "guitar"],
+    "device_class": "guitar_pedal",
+    "glyph": "guitar_pedal",
+    "graphic": "strymon_bigsky",
+    "theme_id": "strymon_bigsky"
+  },
+  {
+    "id": "eventide_h3000",
+    "any_mfg": ["eventide"],
+    "any_model": ["h3000", "dsp4000", "eclipse"],
+    "device_class": "rack_effects",
+    "glyph": "rack_effects",
+    "graphic": "eventide_h3000",
+    "theme_id": "eventide_h3000"
+  },
+  {
+    "id": "lexicon_pcm90",
+    "any_mfg": ["lexicon"],
+    "any_model": ["pcm70", "pcm80", "pcm90", "pcm", "300l", "lxp", "mpx"],
+    "device_class": "rack_effects",
+    "glyph": "rack_effects",
+    "graphic": "lexicon_pcm90",
+    "theme_id": "lexicon_pcm90"
+  },
+  {
+    "id": "tc_2290",
+    "any_mfg": ["tc electronic"],
+    "any_model": ["2290", "fireworx", "d-two", "finalizer"],
+    "device_class": "rack_effects",
+    "glyph": "rack_effects",
+    "graphic": "tc_electronic_2290",
+    "theme_id": "tc_2290"
+  },
+  {
+    "id": "generic_rack_fx",
+    "any_model": ["spx", "dp/4", "dp/2", "dp pro", "quadraverb", "srv-2000", "srv-3030", "dep-5", "se-50", "se-70", "sx-700", "tsr-24", "studio quad", "virtualizer", "multiverb"],
+    "any_category": ["reverb", "multi-effects", "harmonizer", "effects processor"],
+    "device_class": "rack_effects",
+    "glyph": "rack_effects",
+    "graphic": "tc_electronic_2290",
+    "theme_id": "tc_2290"
+  },
+  {
+    "id": "roland_tr808",
+    "any_model": ["tr-808", "tr808", "808"],
+    "exclude_model": ["mc-808"],
+    "device_class": "drum_machine",
+    "glyph": "drum_machine",
+    "graphic": "roland_tr808",
+    "theme_id": "roland_tr_808"
+  },
+  {
+    "id": "roland_tr909",
+    "any_model": ["tr-909", "tr909", "909"],
+    "device_class": "drum_machine",
+    "glyph": "drum_machine",
+    "graphic": "roland_tr808",
+    "theme_id": "roland_tr_909"
+  },
+  {
+    "id": "casio_rz1",
+    "any_model": ["rz-1", "rz1"],
+    "device_class": "drum_machine",
+    "glyph": "drum_machine",
+    "graphic": "casio_rz1",
+    "theme_id": "casio_rz_1"
+  },
+  {
+    "id": "akai_mpc3000",
+    "any_model": ["mpc"],
+    "device_class": "drum_machine",
+    "glyph": "drum_machine",
+    "graphic": "casio_rz1",
+    "theme_id": "akai_mpc3000"
+  },
+  {
+    "id": "generic_drum",
+    "any_model": ["tr-606", "tr-707", "drum"],
+    "any_category": ["drum machine", "rhythm composer"],
+    "device_class": "drum_machine",
+    "glyph": "drum_machine",
+    "graphic": "roland_tr808",
+    "theme_id": "roland_tr_808"
+  },
+  {
+    "id": "roland_tb303",
+    "any_model": ["303", "bass line"],
+    "device_class": "synthesizer",
+    "glyph": "bass_computer",
+    "graphic": "roland_tb303",
+    "theme_id": "roland_tb_303"
+  },
+  {
+    "id": "roland_jupiter8",
+    "any_model": ["jupiter"],
+    "device_class": "synthesizer",
+    "glyph": "keyboard",
+    "graphic": "roland_juno106",
+    "theme_id": "roland_jupiter_8"
+  },
+  {
+    "id": "roland_jd800",
+    "any_model": ["jd-800", "jd800"],
+    "device_class": "synthesizer",
+    "glyph": "keyboard",
+    "graphic": "roland_juno106",
+    "theme_id": "roland_jd_800"
+  },
+  {
+    "id": "roland_d50",
+    "any_model": ["d-50", "d50", "d-05"],
+    "device_class": "synthesizer",
+    "glyph": "keyboard",
+    "graphic": "roland_juno106",
+    "theme_id": "roland_d_50"
+  },
+  {
+    "id": "roland_juno",
+    "any_model": ["juno", "jx-3p", "jx-8p"],
+    "device_class": "synthesizer",
+    "glyph": "keyboard",
+    "graphic": "roland_juno106",
+    "theme_id": "roland_juno_106"
+  },
+  {
+    "id": "yamaha_an1x",
+    "any_model": ["an1x", "cs2x"],
+    "device_class": "synthesizer",
+    "glyph": "keyboard",
+    "graphic": "yamaha_dx7",
+    "theme_id": "yamaha_an1x"
+  },
+  {
+    "id": "yamaha_cs80",
+    "any_model": ["cs-80", "cs80"],
+    "device_class": "synthesizer",
+    "glyph": "keyboard",
+    "graphic": "yamaha_dx7",
+    "theme_id": "yamaha_cs80"
+  },
+  {
+    "id": "yamaha_sy77",
+    "any_model": ["sy77", "sy99", "sy85"],
+    "device_class": "synthesizer",
+    "glyph": "keyboard",
+    "graphic": "yamaha_dx7",
+    "theme_id": "yamaha_sy77"
+  },
+  {
+    "id": "yamaha_dx7",
+    "any_model": ["dx7", "tx802", "tx81z", "dx1", "dx5", "fm"],
+    "device_class": "synthesizer",
+    "glyph": "fm_algorithm",
+    "graphic": "yamaha_dx7",
+    "theme_id": "yamaha_dx7"
+  },
+  {
+    "id": "korg_ms20",
+    "any_model": ["ms-20", "ms20", "ms-10", "monologue", "2600", "modular"],
+    "device_class": "synthesizer",
+    "glyph": "modular_patchbay",
+    "graphic": "korg_ms20",
+    "theme_id": "korg_ms20"
+  },
+  {
+    "id": "korg_wavestation",
+    "any_model": ["wavestation", "vector"],
+    "device_class": "synthesizer",
+    "glyph": "vector_joystick",
+    "graphic": "korg_ms20",
+    "theme_id": "korg_wavestation"
+  },
+  {
+    "id": "korg_microkorg",
+    "any_model": ["microkorg"],
+    "device_class": "synthesizer",
+    "glyph": "compact_lead",
+    "graphic": "korg_ms20",
+    "theme_id": "korg_microkorg"
+  },
+  {
+    "id": "korg_m1",
+    "mfg_must_match": ["korg"],
+    "any_model": ["m1", "01/w", "t1"],
+    "device_class": "synthesizer",
+    "glyph": "keyboard",
+    "graphic": "korg_ms20",
+    "theme_id": "korg_m1"
+  },
+  {
+    "id": "korg_triton",
+    "any_model": ["triton", "trinity"],
+    "device_class": "synthesizer",
+    "glyph": "keyboard",
+    "graphic": "korg_ms20",
+    "theme_id": "korg_triton"
+  },
+  {
+    "id": "moog_subsequent37",
+    "any_model": ["subsequent", "sub 37", "sub 25"],
+    "device_class": "synthesizer",
+    "glyph": "compact_lead",
+    "graphic": "moog_subsequent37",
+    "theme_id": "moog_subsequent_37"
+  },
+  {
+    "id": "moog_minimoog",
+    "any_mfg": ["moog"],
+    "any_model": ["minimoog", "voyager"],
+    "device_class": "synthesizer",
+    "glyph": "compact_lead",
+    "graphic": "moog_subsequent37",
+    "theme_id": "moog_minimoog"
+  },
+  {
+    "id": "sequential_pro_one",
+    "any_model": ["pro-one", "pro one", "pro-3"],
+    "device_class": "synthesizer",
+    "glyph": "compact_lead",
+    "graphic": "sequential_prophet5",
+    "theme_id": "sequential_pro_one"
+  },
+  {
+    "id": "sequential_prophet5",
+    "any_mfg": ["sequential", "dave smith"],
+    "any_model": ["prophet"],
+    "device_class": "synthesizer",
+    "glyph": "keyboard",
+    "graphic": "sequential_prophet5",
+    "theme_id": "sequential_prophet_5"
+  },
+  {
+    "id": "waldorf_blofeld",
+    "any_model": ["blofeld"],
+    "device_class": "synthesizer",
+    "glyph": "keyboard",
+    "graphic": "waldorf_blofeld",
+    "theme_id": "waldorf_blofeld"
+  },
+  {
+    "id": "waldorf_microwave",
+    "any_mfg": ["waldorf"],
+    "any_model": ["microwave", "pulse"],
+    "device_class": "synthesizer",
+    "glyph": "rack_module",
+    "graphic": "waldorf_blofeld",
+    "theme_id": "waldorf_microwave"
+  },
+  {
+    "id": "emu_planet_phatt",
+    "any_model": ["planet phatt", "phatt"],
+    "device_class": "synthesizer",
+    "glyph": "rack_module",
+    "graphic": "emu_orbit3",
+    "theme_id": "emu_planet_phatt"
+  },
+  {
+    "id": "emu_orbit",
+    "any_mfg": ["e-mu", "emu"],
+    "any_model": ["orbit", "proteus", "audity"],
+    "device_class": "synthesizer",
+    "glyph": "rack_module",
+    "graphic": "emu_orbit3",
+    "theme_id": "emu_orbit_3"
+  },
+  {
+    "id": "casio_cz",
+    "any_mfg": ["casio"],
+    "any_model": ["cz-101", "cz101", "cz-1"],
+    "device_class": "synthesizer",
+    "glyph": "keyboard",
+    "graphic": "casio_rz1",
+    "theme_id": "casio_cz_101"
+  },
+  {
+    "id": "ensoniq_fizmo",
+    "any_model": ["fizmo", "transwave", "vfx", "asr"],
+    "device_class": "synthesizer",
+    "glyph": "keyboard",
+    "graphic": "ensoniq_fizmo",
+    "theme_id": "ensoniq_fizmo"
+  },
+  {
+    "id": "novation_bass_station",
+    "any_mfg": ["novation"],
+    "any_model": ["bass station", "circuit"],
+    "device_class": "synthesizer",
+    "glyph": "compact_lead",
+    "graphic": "generic_keyboard",
+    "theme_id": "novation_bass_station"
+  },
+  {
+    "id": "oberheim_ob_xa",
+    "any_mfg": ["oberheim"],
+    "any_model": ["ob-xa", "ob-8", "matrix-12"],
+    "device_class": "synthesizer",
+    "glyph": "keyboard",
+    "graphic": "generic_keyboard",
+    "theme_id": "oberheim_ob_xa"
+  },
+  {
+    "id": "access_virus",
+    "any_mfg": ["access"],
+    "any_model": ["virus"],
+    "device_class": "synthesizer",
+    "glyph": "keyboard",
+    "graphic": "generic_keyboard",
+    "theme_id": "access_virus_ti"
+  },
+  {
+    "id": "nord_lead",
+    "any_mfg": ["clavia", "nord"],
+    "any_model": ["nord", "lead"],
+    "device_class": "synthesizer",
+    "glyph": "keyboard",
+    "graphic": "clavia_nord_lead",
+    "theme_id": "nord_lead"
+  },
+  {
+    "id": "rack_synth_module",
+    "any_model": ["jv-1080", "jv-2080", "m1r", "rack"],
+    "device_class": "synthesizer",
+    "glyph": "rack_module",
+    "graphic": "emu_orbit3",
+    "theme_id": "roland_juno_106"
+  },
+  {
+    "id": "brand_roland",
+    "mfg_must_match": ["roland"],
+    "device_class": "synthesizer",
+    "glyph": "keyboard",
+    "graphic": "roland_juno106",
+    "theme_id": "roland_juno_106"
+  },
+  {
+    "id": "brand_yamaha",
+    "mfg_must_match": ["yamaha"],
+    "device_class": "synthesizer",
+    "glyph": "keyboard",
+    "graphic": "yamaha_dx7",
+    "theme_id": "yamaha_dx7"
+  },
+  {
+    "id": "brand_korg",
+    "mfg_must_match": ["korg"],
+    "device_class": "synthesizer",
+    "glyph": "keyboard",
+    "graphic": "korg_ms20",
+    "theme_id": "korg_triton"
+  }
+]

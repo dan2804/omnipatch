@@ -1333,6 +1333,7 @@ dependencies = [
  "anyhow",
  "eframe",
  "egui",
+ "omnipatch-profile",
  "serde",
  "serde_json",
 ]

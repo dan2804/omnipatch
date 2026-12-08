@@ -33,13 +33,13 @@ pub enum WidgetType {
         sustain_id: String,
         release_id: String,
         #[serde(default)]
-        curve_type: String, // "analog_exponential", "linear", etc.
+        curve_type: String,
     },
     /// 16 or 32-step rhythmic gate / velocity sequencer for arpeggiators
     StepSequencer {
         steps: usize,
         #[serde(default = "default_tracks")]
-        tracks: Vec<String>, // e.g. ["gate", "velocity", "pitch"]
+        tracks: Vec<String>,
     },
     /// Large Segoe UI Light hero digit readout (e.g. 48px live meter)
     ValueTile {
@@ -48,12 +48,45 @@ pub enum WidgetType {
         #[serde(default)]
         caption: Option<String>,
     },
+    /// Vertical channel fader strip with dB meter, pan, mute, and solo (for digital mixers)
+    FaderStrip {
+        channel_num: u8,
+        min_db: i64,
+        max_db: i64,
+        pan_id: String,
+        mute_id: String,
+        solo_id: String,
+        #[serde(default = "default_meter")]
+        meter_level: u8,
+    },
+    /// Tactile guitar pedal stomp footswitch with bright LED status indicator
+    Footswitch {
+        #[serde(default = "default_led_color")]
+        led_color: String,
+        #[serde(default)]
+        momentary: bool,
+        #[serde(default)]
+        caption: String,
+    },
+    /// Interactive 4-band Parametric EQ frequency response curve (for mixers & rack FX)
+    ParametricEq {
+        low_gain_id: String,
+        low_mid_gain_id: String,
+        high_mid_gain_id: String,
+        high_gain_id: String,
+    },
+    /// Signal routing block diagram & topology selector (Series / Parallel / Dual-Stereo)
+    RoutingMatrix {
+        topologies: Vec<String>,
+    },
 }
 
 fn default_step() -> i64 { 1 }
 fn default_on_label() -> String { "ON".to_string() }
 fn default_off_label() -> String { "OFF".to_string() }
 fn default_tracks() -> Vec<String> { vec!["gate".to_string(), "velocity".to_string()] }
+fn default_meter() -> u8 { 72 }
+fn default_led_color() -> String { "#22c55e".to_string() }
 
 /// Definition of an editable parameter in a Metro UI view
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -104,7 +137,7 @@ impl ParameterDef {
 
     pub fn new_segment(id: &str, name: &str, options: &[&str], default_idx: usize) -> Self {
         let opts: Vec<String> = options.iter().map(|s| s.to_string()).collect();
-        let default_val = opts.get(default_idx).cloned().unwrap_or_else(|| "".to_string());
+        let default_val = opts.get(default_idx).cloned().unwrap_or_default();
         Self {
             id: id.to_string(),
             name: name.to_string(),
@@ -147,5 +180,86 @@ impl ParameterDef {
             }),
             midi_binding: None,
         }
+    }
+
+    pub fn new_fader_strip(
+        id: &str,
+        channel_name: &str,
+        channel_num: u8,
+        default_db: i64,
+        meter_level: u8,
+    ) -> Self {
+        Self {
+            id: id.to_string(),
+            name: channel_name.to_string(),
+            subtitle: Some(format!("CH {:02}", channel_num)),
+            widget: WidgetType::FaderStrip {
+                channel_num,
+                min_db: -60,
+                max_db: 10,
+                pan_id: format!("{}_pan", id),
+                mute_id: format!("{}_mute", id),
+                solo_id: format!("{}_solo", id),
+                meter_level,
+            },
+            default_value: serde_json::json!(default_db),
+            midi_binding: None,
+        }
+    }
+
+    pub fn new_footswitch(id: &str, name: &str, led_color: &str, default_active: bool, caption: &str) -> Self {
+        Self {
+            id: id.to_string(),
+            name: name.to_string(),
+            subtitle: Some(caption.to_string()),
+            widget: WidgetType::Footswitch {
+                led_color: led_color.to_string(),
+                momentary: false,
+                caption: caption.to_string(),
+            },
+            default_value: serde_json::json!(default_active),
+            midi_binding: None,
+        }
+    }
+
+    pub fn new_parametric_eq(
+        id: &str,
+        name: &str,
+        low_id: &str,
+        low_mid_id: &str,
+        high_mid_id: &str,
+        high_id: &str,
+    ) -> Self {
+        Self {
+            id: id.to_string(),
+            name: name.to_string(),
+            subtitle: Some("4-BAND PARAMETRIC EQ".to_string()),
+            widget: WidgetType::ParametricEq {
+                low_gain_id: low_id.to_string(),
+                low_mid_gain_id: low_mid_id.to_string(),
+                high_mid_gain_id: high_mid_id.to_string(),
+                high_gain_id: high_id.to_string(),
+            },
+            default_value: serde_json::json!({}),
+            midi_binding: None,
+        }
+    }
+
+    pub fn new_routing_matrix(id: &str, name: &str, topologies: &[&str], default_idx: usize) -> Self {
+        let opts: Vec<String> = topologies.iter().map(|s| s.to_string()).collect();
+        let default_val = opts.get(default_idx).cloned().unwrap_or_default();
+        Self {
+            id: id.to_string(),
+            name: name.to_string(),
+            subtitle: Some("SIGNAL TOPOLOGY".to_string()),
+            widget: WidgetType::RoutingMatrix { topologies: opts },
+            default_value: serde_json::json!(default_val),
+            midi_binding: None,
+        }
+    }
+
+    pub fn with_midi_cc(mut self, cc: u8) -> Self {
+        self.midi_binding = Some(serde_json::json!({ "type": "cc", "cc": cc }));
+        self
     }
 }

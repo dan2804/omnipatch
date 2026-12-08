@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 72">
+<!-- Strymon BigSky Real Life Metro Illustration -->
+  <!-- Top Audio / MIDI / Power Jack Nubs -->
+  <rect x="44" y="2" width="5" height="3" fill="#94a3b8" /><rect x="54" y="2" width="5" height="3" fill="#94a3b8" />
+  <rect x="121" y="2" width="5" height="3" fill="#94a3b8" /><rect x="131" y="2" width="5" height="3" fill="#94a3b8" />
+  <!-- Anodized Cobalt Blue Brushed Aluminum Enclosure -->
+  <rect x="30" y="5" width="120" height="63" fill="#0052b4" stroke="#002b66" stroke-width="1.8" />
+  <rect x="33" y="8" width="114" height="57" fill="#0060cc" />
+  <!-- Subtle Top Bevel & Stompbox Silkscreen Divider -->
+  <line x1="33" y1="43" x2="147" y2="43" stroke="#38bdf8" stroke-width="0.6" opacity="0.45" />
+  <!-- Top-Left Iconic TYPE Selector with 12 Reverb Machine Dots Ring -->
+  <circle cx="48" cy="21" r="10.5" fill="none" stroke="#bae6fd" stroke-width="0.9" stroke-dasharray="1.3,3.9" />
+  <circle cx="48" cy="21" r="6.2" fill="#0f172a" stroke="#e2e8f0" stroke-width="1.1" />
+  <line x1="48" y1="21" x2="52" y2="17" stroke="#ffffff" stroke-width="1.6" />
+  <text x="41.5" y="36" fill="#e0f2fe" font-size="3" font-family="sans-serif" font-weight="bold">TYPE</text>
+  <!-- Center-Left VALUE Encoder + Iconic Dark Green/Cyan 3-Char LED Display -->
+  <circle cx="67" cy="17" r="4" fill="#0f172a" stroke="#cbd5e1" stroke-width="0.9" />
+  <line x1="67" y1="17" x2="67" y2="13.8" stroke="#ffffff" stroke-width="1.2" />
+  <rect x="75" y="10" width="24" height="10" fill="#020617" stroke="#60a5fa" stroke-width="0.8" />
+  <text x="77.5" y="17.2" fill="#67e8f9" font-size="5.5" font-family="monospace" font-weight="bold">12A</text>
+  <text x="103" y="14.5" fill="#e0f2fe" font-size="3.6" font-family="sans-serif" font-style="italic" font-weight="bold">strymon</text>
+  <text x="122" y="14.5" fill="#ffffff" font-size="4.4" font-family="sans-serif" font-weight="900">BigSky</text>
+  <!-- Upper Row: 5 White Strymon Pointer Knobs (Decay, Pre-Delay, Mix, Tone, Mod) -->
+  <circle cx="106" cy="24" r="4.2" fill="#f8fafc" stroke="#0f172a" stroke-width="0.9" /><line x1="106" y1="24" x2="108.5" y2="21" stroke="#0f172a" stroke-width="1.4" />
+  <circle cx="118" cy="24" r="4.2" fill="#f8fafc" stroke="#0f172a" stroke-width="0.9" /><line x1="118" y1="24" x2="115.5" y2="21" stroke="#0f172a" stroke-width="1.4" />
+  <circle cx="130" cy="24" r="4.2" fill="#f8fafc" stroke="#0f172a" stroke-width="0.9" /><line x1="130" y1="24" x2="132.5" y2="21" stroke="#0f172a" stroke-width="1.4" />
+  <circle cx="141" cy="24" r="4.2" fill="#f8fafc" stroke="#0f172a" stroke-width="0.9" /><line x1="141" y1="24" x2="141" y2="20" stroke="#0f172a" stroke-width="1.4" />
+  <!-- Lower Row: Param 1, Param 2 & Mod White Pointer Knobs -->
+  <circle cx="72" cy="34" r="4.2" fill="#f8fafc" stroke="#0f172a" stroke-width="0.9" /><line x1="72" y1="34" x2="74.5" y2="31" stroke="#0f172a" stroke-width="1.4" />
+  <circle cx="88" cy="34" r="4.2" fill="#f8fafc" stroke="#0f172a" stroke-width="0.9" /><line x1="88" y1="34" x2="88" y2="30" stroke="#0f172a" stroke-width="1.4" />
+  <circle cx="104" cy="36" r="4.2" fill="#f8fafc" stroke="#0f172a" stroke-width="0.9" /><line x1="104" y1="36" x2="106.5" y2="33" stroke="#0f172a" stroke-width="1.4" />
+  <circle cx="122" cy="36" r="4.2" fill="#f8fafc" stroke="#0f172a" stroke-width="0.9" /><line x1="122" y1="36" x2="120" y2="33" stroke="#0f172a" stroke-width="1.4" />
+  <!-- Bank Down / Bank Up Bracket Silkscreen -->
+  <polyline points="55,61 55,63 87,63 87,61" fill="none" stroke="#bae6fd" stroke-width="0.8" />
+  <polyline points="93,61 93,63 125,63 125,61" fill="none" stroke="#bae6fd" stroke-width="0.8" />
+  <text x="64" y="61.5" fill="#bae6fd" font-size="2.6" font-family="monospace">BANK DN</text>
+  <text x="102" y="61.5" fill="#bae6fd" font-size="2.6" font-family="monospace">BANK UP</text>
+  <!-- 3 Brushed Chrome Stomp Footswitches (A, B, C) with Red Status LEDs -->
+  <circle cx="52" cy="47" r="1.9" fill="#ef4444" /><circle cx="52" cy="54.5" r="5.2" fill="#e2e8f0" stroke="#1e293b" stroke-width="1.2" /><circle cx="52" cy="54.5" r="2.4" fill="#ffffff" stroke="#64748b" stroke-width="0.8" />
+  <text x="44" y="56" fill="#ffffff" font-size="3.5" font-family="sans-serif" font-weight="bold">A</text>
+  <circle cx="90" cy="47" r="1.9" fill="#7f1d1d" stroke="#ef4444" stroke-width="0.5" /><circle cx="90" cy="54.5" r="5.2" fill="#e2e8f0" stroke="#1e293b" stroke-width="1.2" /><circle cx="90" cy="54.5" r="2.4" fill="#ffffff" stroke="#64748b" stroke-width="0.8" />
+  <text x="82" y="56" fill="#ffffff" font-size="3.5" font-family="sans-serif" font-weight="bold">B</text>
+  <circle cx="128" cy="47" r="1.9" fill="#22c55e" /><circle cx="128" cy="54.5" r="5.2" fill="#e2e8f0" stroke="#1e293b" stroke-width="1.2" /><circle cx="128" cy="54.5" r="2.4" fill="#ffffff" stroke="#64748b" stroke-width="0.8" />
+  <text x="135" y="56" fill="#ffffff" font-size="3.5" font-family="sans-serif" font-weight="bold">C</text>
+</svg>

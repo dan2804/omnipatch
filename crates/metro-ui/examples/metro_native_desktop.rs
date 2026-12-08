@@ -1,8 +1,10 @@
 use eframe::egui;
 use metro_ui::{
-    create_juno_106_hub, create_triton_hub,
+    create_eventide_h3000_hub, create_juno_106_hub, create_mackie_d8b_hub,
+    create_panasonic_wrda7_hub, create_roland_vmc7200_hub, create_strymon_bigsky_hub,
+    create_tascam_dm4800_hub, create_triton_hub, create_yamaha_02r_hub, create_yamaha_dm2000_hub,
     native_ui::{apply_metro_style, render_native_hub},
-    HardwarePaletteResolver, MetroHub, MetroTheme, ParameterStore,
+    DeviceClass, HardwarePaletteResolver, MetroHub, MetroTheme, ParameterStore,
 };
 
 struct MetroDesktopApp {
@@ -30,15 +32,15 @@ impl eframe::App for MetroDesktopApp {
         // Enforce Windows 8 Metro geometry globally (0px border radius)
         apply_metro_style(ctx, &self.theme);
 
-        // Top Command Bar: Model switcher
+        // Top Command Bar: Multi-discipline hardware switcher (Synths, Pedals, Rack FX, Mixers)
         egui::TopBottomPanel::top("metro_top_bar")
             .frame(
                 egui::Frame::none()
-                    .fill(egui::Color32::from_black_alpha(180))
+                    .fill(egui::Color32::from_black_alpha(190))
                     .inner_margin(egui::Margin::symmetric(16.0, 10.0)),
             )
             .show(ctx, |ui| {
-                ui.horizontal(|ui| {
+                ui.horizontal_wrapped(|ui| {
                     ui.label(
                         egui::RichText::new("OMNIPATCH METRO")
                             .monospace()
@@ -47,26 +49,55 @@ impl eframe::App for MetroDesktopApp {
                             .color(egui::Color32::WHITE),
                     );
 
-                    ui.add_space(20.0);
+                    ui.add_space(12.0);
+                    let badge_bg = match self.hub.device_class {
+                        DeviceClass::GuitarPedal => egui::Color32::from_rgb(0, 87, 184),
+                        DeviceClass::RackEffects => egui::Color32::from_rgb(16, 185, 129),
+                        DeviceClass::DigitalMixer => egui::Color32::from_rgb(217, 119, 6),
+                        _ => egui::Color32::from_rgb(255, 85, 0),
+                    };
                     ui.label(
-                        egui::RichText::new("Hardware Model:")
+                        egui::RichText::new(format!(" {} ", self.hub.device_class.short_badge()))
+                            .monospace()
                             .strong()
                             .size(11.0)
-                            .color(egui::Color32::from_gray(180)),
+                            .color(egui::Color32::WHITE)
+                            .background_color(badge_bg),
                     );
+
+                    ui.add_space(12.0);
 
                     let models = [
                         ("Roland", "Juno-106"),
-                        ("Roland", "TB-303"),
                         ("Roland", "TR-808"),
                         ("Yamaha", "DX7-II FD"),
-                        ("Yamaha", "AN1x"),
-                        ("Korg", "MS-20"),
                         ("Korg", "Triton Classic"),
-                        ("Moog", "Subsequent 37"),
-                        ("Sequential", "Prophet-5"),
-                        ("Ensoniq", "Fizmo"),
-                        ("Casio", "RZ-1"),
+                        ("Strymon", "Strymon BigSky"),
+                        ("Chase Bliss", "CXM 1978"),
+                        ("Eventide", "Eventide H3000"),
+                        ("Lexicon", "Lexicon PCM90"),
+                        ("TC Electronic", "TC 2290"),
+                        ("Yamaha", "03D"),
+                        ("Yamaha", "01V96i"),
+                        ("Yamaha", "02R"),
+                        ("Yamaha", "02R96VCM"),
+                        ("Yamaha", "DM1000VCM"),
+                        ("Yamaha", "DM2000VCM"),
+                        ("Tascam", "TM-D1000"),
+                        ("Tascam", "TM-D8000"),
+                        ("Tascam", "DM-24"),
+                        ("Tascam", "DM-3200"),
+                        ("Tascam", "DM-4800"),
+                        ("Roland", "VM-3100Pro"),
+                        ("Roland", "VM-C7200"),
+                        ("Roland", "VS-1680"),
+                        ("Roland", "VS-2480"),
+                        ("Roland", "M-480"),
+                        ("Mackie", "d8b V5"),
+                        ("Mackie", "DXB"),
+                        ("Mackie", "TT24"),
+                        ("Panasonic", "WR-DA7 MkII"),
+                        ("Behringer", "X32"),
                     ];
 
                     for (mfg, model) in models {
@@ -79,7 +110,7 @@ impl eframe::App for MetroDesktopApp {
                         let fill = if is_active {
                             egui::Color32::WHITE
                         } else {
-                            egui::Color32::from_black_alpha(80)
+                            egui::Color32::from_black_alpha(90)
                         };
 
                         let btn = egui::Button::new(
@@ -92,18 +123,51 @@ impl eframe::App for MetroDesktopApp {
                             self.current_model = model.to_string();
                             self.theme = HardwarePaletteResolver::resolve(mfg, model);
 
-                            // Switch hub architecture if full workstation vs analog and apply model theme
-                            if model == "Triton Classic" {
-                                let (mut new_hub, _) = create_triton_hub();
-                                new_hub.apply_theme(&self.theme);
-                                self.hub = new_hub;
-                            } else {
-                                let (mut new_hub, _) = create_juno_106_hub();
-                                new_hub.title = model.to_lowercase();
-                                new_hub.manufacturer_badge = mfg.to_uppercase();
-                                new_hub.apply_theme(&self.theme);
-                                self.hub = new_hub;
-                            }
+                            let mut new_hub = match DeviceClass::for_model(model) {
+                                DeviceClass::GuitarPedal => {
+                                    let (mut h, _) = create_strymon_bigsky_hub();
+                                    h.title = model.to_lowercase();
+                                    h.manufacturer_badge = mfg.to_uppercase();
+                                    h
+                                }
+                                DeviceClass::RackEffects => {
+                                    let (mut h, _) = create_eventide_h3000_hub();
+                                    h.title = model.to_lowercase();
+                                    h.manufacturer_badge = mfg.to_uppercase();
+                                    h
+                                }
+                                DeviceClass::DigitalMixer => {
+                                    let lower = model.to_lowercase();
+                                    let (mut h, _) = if mfg.eq_ignore_ascii_case("Mackie") {
+                                        create_mackie_d8b_hub()
+                                    } else if mfg.eq_ignore_ascii_case("Panasonic") {
+                                        create_panasonic_wrda7_hub()
+                                    } else if mfg.eq_ignore_ascii_case("Roland") {
+                                        create_roland_vmc7200_hub()
+                                    } else if mfg.eq_ignore_ascii_case("Tascam") {
+                                        create_tascam_dm4800_hub()
+                                    } else if lower.contains("dm2000")
+                                        || lower.contains("dm1000")
+                                        || lower.contains("96")
+                                    {
+                                        create_yamaha_dm2000_hub()
+                                    } else {
+                                        create_yamaha_02r_hub()
+                                    };
+                                    h.title = format!("{} {}", mfg.to_lowercase(), lower);
+                                    h.manufacturer_badge = mfg.to_uppercase();
+                                    h
+                                }
+                                _ if model == "Triton Classic" => create_triton_hub().0,
+                                _ => {
+                                    let (mut h, _) = create_juno_106_hub();
+                                    h.title = model.to_lowercase();
+                                    h.manufacturer_badge = mfg.to_uppercase();
+                                    h
+                                }
+                            };
+                            new_hub.apply_theme(&self.theme);
+                            self.hub = new_hub;
                         }
                     }
                 });
@@ -132,7 +196,7 @@ impl eframe::App for MetroDesktopApp {
 
                     ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                         ui.label(
-                            egui::RichText::new("NATIVE RUST ENGINE · CROSS-PLATFORM (MACOS/LINUX/WIN/BSD)")
+                            egui::RichText::new("SYNTHS · PEDALS · RACK FX · MIXERS · NATIVE RUST ENGINE")
                                 .monospace()
                                 .size(11.0)
                                 .color(egui::Color32::from_gray(160)),
@@ -151,9 +215,9 @@ impl eframe::App for MetroDesktopApp {
 fn main() -> eframe::Result<()> {
     let native_options = eframe::NativeOptions {
         viewport: egui::ViewportBuilder::default()
-            .with_title("OmniPatch Metro — Native Rust Synthesizer Studio")
-            .with_inner_size([1280.0, 720.0])
-            .with_min_inner_size([960.0, 540.0]),
+            .with_title("OmniPatch Metro — Synths, Pedals, Rack FX & Mixers")
+            .with_inner_size([1360.0, 780.0])
+            .with_min_inner_size([960.0, 560.0]),
         ..Default::default()
     };
 

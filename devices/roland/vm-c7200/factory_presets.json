@@ -1,0 +1,1747 @@
+[
+  {
+    "number": 1,
+    "name": "Initial Flat Console",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-c7200",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 00 00 00 00 00 00 F7"
+  },
+  {
+    "number": 2,
+    "name": "EZ Routing: 16-Track Band Mix",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-c7200",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 00 00 00 00 01 00 F7"
+  },
+  {
+    "number": 3,
+    "name": "Hardware Synth Rig & Drum Bus",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-c7200",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 00 00 00 00 02 00 F7"
+  },
+  {
+    "number": 4,
+    "name": "Vocal Tracking + COSM Tube Mic",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-c7200",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 00 00 00 00 03 00 F7"
+  },
+  {
+    "number": 5,
+    "name": "Acoustic & Piano Live Session",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-c7200",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 00 00 00 00 04 00 F7"
+  },
+  {
+    "number": 6,
+    "name": "Broadcast Dialogue & Stems",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-c7200",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 00 00 00 00 05 00 F7"
+  },
+  {
+    "number": 7,
+    "name": "Drum Stem Parallel Punch",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-c7200",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 00 00 00 00 06 00 F7"
+  },
+  {
+    "number": 8,
+    "name": "Mastering Tool Kit Stereo Bus",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-c7200",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 00 00 00 00 07 00 F7"
+  },
+  {
+    "number": 9,
+    "name": "RSS 3D Spatial Surround",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-c7200",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 00 00 00 00 08 00 F7"
+  },
+  {
+    "number": 10,
+    "name": "MIDI Scene Automation Showcase",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-c7200",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 00 00 00 00 09 00 F7"
+  },
+  {
+    "number": 11,
+    "name": "VM-C7200 Scene 11",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-c7200",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 00 00 00 00 0A 00 F7"
+  },
+  {
+    "number": 12,
+    "name": "VM-C7200 Scene 12",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-c7200",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 00 00 00 00 0B 00 F7"
+  },
+  {
+    "number": 13,
+    "name": "VM-C7200 Scene 13",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-c7200",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 00 00 00 00 0C 00 F7"
+  },
+  {
+    "number": 14,
+    "name": "VM-C7200 Scene 14",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-c7200",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 00 00 00 00 0D 00 F7"
+  },
+  {
+    "number": 15,
+    "name": "VM-C7200 Scene 15",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-c7200",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 00 00 00 00 0E 00 F7"
+  },
+  {
+    "number": 16,
+    "name": "VM-C7200 Scene 16",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-c7200",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 00 00 00 00 0F 00 F7"
+  },
+  {
+    "number": 17,
+    "name": "VM-C7200 Scene 17",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-c7200",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 00 00 00 00 10 00 F7"
+  },
+  {
+    "number": 18,
+    "name": "VM-C7200 Scene 18",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-c7200",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 00 00 00 00 11 00 F7"
+  },
+  {
+    "number": 19,
+    "name": "VM-C7200 Scene 19",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-c7200",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 00 00 00 00 12 00 F7"
+  },
+  {
+    "number": 20,
+    "name": "VM-C7200 Scene 20",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-c7200",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 00 00 00 00 13 00 F7"
+  },
+  {
+    "number": 21,
+    "name": "VM-C7200 Scene 21",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-c7200",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 00 00 00 00 14 00 F7"
+  },
+  {
+    "number": 22,
+    "name": "VM-C7200 Scene 22",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-c7200",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 00 00 00 00 15 00 F7"
+  },
+  {
+    "number": 23,
+    "name": "VM-C7200 Scene 23",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-c7200",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 00 00 00 00 16 00 F7"
+  },
+  {
+    "number": 24,
+    "name": "VM-C7200 Scene 24",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-c7200",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 00 00 00 00 17 00 F7"
+  },
+  {
+    "number": 25,
+    "name": "VM-C7200 Scene 25",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-c7200",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 00 00 00 00 18 00 F7"
+  },
+  {
+    "number": 26,
+    "name": "VM-C7200 Scene 26",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-c7200",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 00 00 00 00 19 00 F7"
+  },
+  {
+    "number": 27,
+    "name": "VM-C7200 Scene 27",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-c7200",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 00 00 00 00 1A 00 F7"
+  },
+  {
+    "number": 28,
+    "name": "VM-C7200 Scene 28",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-c7200",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 00 00 00 00 1B 00 F7"
+  },
+  {
+    "number": 29,
+    "name": "VM-C7200 Scene 29",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-c7200",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 00 00 00 00 1C 00 F7"
+  },
+  {
+    "number": 30,
+    "name": "VM-C7200 Scene 30",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-c7200",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 00 00 00 00 1D 00 F7"
+  },
+  {
+    "number": 31,
+    "name": "VM-C7200 Scene 31",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-c7200",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 00 00 00 00 1E 00 F7"
+  },
+  {
+    "number": 32,
+    "name": "VM-C7200 Scene 32",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-c7200",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 00 00 00 00 1F 00 F7"
+  },
+  {
+    "number": 33,
+    "name": "VM-C7200 Scene 33",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-c7200",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 00 00 00 00 20 00 F7"
+  },
+  {
+    "number": 34,
+    "name": "VM-C7200 Scene 34",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-c7200",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 00 00 00 00 21 00 F7"
+  },
+  {
+    "number": 35,
+    "name": "VM-C7200 Scene 35",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-c7200",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 00 00 00 00 22 00 F7"
+  },
+  {
+    "number": 36,
+    "name": "VM-C7200 Scene 36",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-c7200",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 00 00 00 00 23 00 F7"
+  },
+  {
+    "number": 37,
+    "name": "VM-C7200 Scene 37",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-c7200",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 00 00 00 00 24 00 F7"
+  },
+  {
+    "number": 38,
+    "name": "VM-C7200 Scene 38",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-c7200",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 00 00 00 00 25 00 F7"
+  },
+  {
+    "number": 39,
+    "name": "VM-C7200 Scene 39",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-c7200",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 00 00 00 00 26 00 F7"
+  },
+  {
+    "number": 40,
+    "name": "VM-C7200 Scene 40",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-c7200",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 00 00 00 00 27 00 F7"
+  },
+  {
+    "number": 41,
+    "name": "VM-C7200 Scene 41",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-c7200",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 00 00 00 00 28 00 F7"
+  },
+  {
+    "number": 42,
+    "name": "VM-C7200 Scene 42",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-c7200",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 00 00 00 00 29 00 F7"
+  },
+  {
+    "number": 43,
+    "name": "VM-C7200 Scene 43",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-c7200",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 00 00 00 00 2A 00 F7"
+  },
+  {
+    "number": 44,
+    "name": "VM-C7200 Scene 44",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-c7200",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 00 00 00 00 2B 00 F7"
+  },
+  {
+    "number": 45,
+    "name": "VM-C7200 Scene 45",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-c7200",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 00 00 00 00 2C 00 F7"
+  },
+  {
+    "number": 46,
+    "name": "VM-C7200 Scene 46",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-c7200",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 00 00 00 00 2D 00 F7"
+  },
+  {
+    "number": 47,
+    "name": "VM-C7200 Scene 47",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-c7200",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 00 00 00 00 2E 00 F7"
+  },
+  {
+    "number": 48,
+    "name": "VM-C7200 Scene 48",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-c7200",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 00 00 00 00 2F 00 F7"
+  },
+  {
+    "number": 49,
+    "name": "VM-C7200 Scene 49",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-c7200",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 00 00 00 00 30 00 F7"
+  },
+  {
+    "number": 50,
+    "name": "VM-C7200 Scene 50",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-c7200",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 00 00 00 00 31 00 F7"
+  },
+  {
+    "number": 51,
+    "name": "VM-C7200 Scene 51",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-c7200",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 00 00 00 00 32 00 F7"
+  },
+  {
+    "number": 52,
+    "name": "VM-C7200 Scene 52",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-c7200",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 00 00 00 00 33 00 F7"
+  },
+  {
+    "number": 53,
+    "name": "VM-C7200 Scene 53",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-c7200",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 00 00 00 00 34 00 F7"
+  },
+  {
+    "number": 54,
+    "name": "VM-C7200 Scene 54",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-c7200",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 00 00 00 00 35 00 F7"
+  },
+  {
+    "number": 55,
+    "name": "VM-C7200 Scene 55",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-c7200",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 00 00 00 00 36 00 F7"
+  },
+  {
+    "number": 56,
+    "name": "VM-C7200 Scene 56",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-c7200",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 00 00 00 00 37 00 F7"
+  },
+  {
+    "number": 57,
+    "name": "VM-C7200 Scene 57",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-c7200",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 00 00 00 00 38 00 F7"
+  },
+  {
+    "number": 58,
+    "name": "VM-C7200 Scene 58",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-c7200",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 00 00 00 00 39 00 F7"
+  },
+  {
+    "number": 59,
+    "name": "VM-C7200 Scene 59",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-c7200",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 00 00 00 00 3A 00 F7"
+  },
+  {
+    "number": 60,
+    "name": "VM-C7200 Scene 60",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-c7200",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 00 00 00 00 3B 00 F7"
+  },
+  {
+    "number": 61,
+    "name": "VM-C7200 Scene 61",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-c7200",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 00 00 00 00 3C 00 F7"
+  },
+  {
+    "number": 62,
+    "name": "VM-C7200 Scene 62",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-c7200",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 00 00 00 00 3D 00 F7"
+  },
+  {
+    "number": 63,
+    "name": "VM-C7200 Scene 63",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-c7200",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 00 00 00 00 3E 00 F7"
+  },
+  {
+    "number": 64,
+    "name": "VM-C7200 Scene 64",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-c7200",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 00 00 00 00 3F 00 F7"
+  },
+  {
+    "number": 65,
+    "name": "VM-C7200 Scene 65",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-c7200",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 00 00 00 00 40 00 F7"
+  },
+  {
+    "number": 66,
+    "name": "VM-C7200 Scene 66",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-c7200",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 00 00 00 00 41 00 F7"
+  },
+  {
+    "number": 67,
+    "name": "VM-C7200 Scene 67",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-c7200",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 00 00 00 00 42 00 F7"
+  },
+  {
+    "number": 68,
+    "name": "VM-C7200 Scene 68",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-c7200",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 00 00 00 00 43 00 F7"
+  },
+  {
+    "number": 69,
+    "name": "VM-C7200 Scene 69",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-c7200",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 00 00 00 00 44 00 F7"
+  },
+  {
+    "number": 70,
+    "name": "VM-C7200 Scene 70",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-c7200",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 00 00 00 00 45 00 F7"
+  },
+  {
+    "number": 71,
+    "name": "VM-C7200 Scene 71",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-c7200",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 00 00 00 00 46 00 F7"
+  },
+  {
+    "number": 72,
+    "name": "VM-C7200 Scene 72",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-c7200",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 00 00 00 00 47 00 F7"
+  },
+  {
+    "number": 73,
+    "name": "VM-C7200 Scene 73",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-c7200",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 00 00 00 00 48 00 F7"
+  },
+  {
+    "number": 74,
+    "name": "VM-C7200 Scene 74",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-c7200",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 00 00 00 00 49 00 F7"
+  },
+  {
+    "number": 75,
+    "name": "VM-C7200 Scene 75",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-c7200",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 00 00 00 00 4A 00 F7"
+  },
+  {
+    "number": 76,
+    "name": "VM-C7200 Scene 76",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-c7200",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 00 00 00 00 4B 00 F7"
+  },
+  {
+    "number": 77,
+    "name": "VM-C7200 Scene 77",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-c7200",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 00 00 00 00 4C 00 F7"
+  },
+  {
+    "number": 78,
+    "name": "VM-C7200 Scene 78",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-c7200",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 00 00 00 00 4D 00 F7"
+  },
+  {
+    "number": 79,
+    "name": "VM-C7200 Scene 79",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-c7200",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 00 00 00 00 4E 00 F7"
+  },
+  {
+    "number": 80,
+    "name": "VM-C7200 Scene 80",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-c7200",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 00 00 00 00 4F 00 F7"
+  },
+  {
+    "number": 81,
+    "name": "VM-C7200 Scene 81",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-c7200",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 00 00 00 00 50 00 F7"
+  },
+  {
+    "number": 82,
+    "name": "VM-C7200 Scene 82",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-c7200",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 00 00 00 00 51 00 F7"
+  },
+  {
+    "number": 83,
+    "name": "VM-C7200 Scene 83",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-c7200",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 00 00 00 00 52 00 F7"
+  },
+  {
+    "number": 84,
+    "name": "VM-C7200 Scene 84",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-c7200",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 00 00 00 00 53 00 F7"
+  },
+  {
+    "number": 85,
+    "name": "VM-C7200 Scene 85",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-c7200",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 00 00 00 00 54 00 F7"
+  },
+  {
+    "number": 86,
+    "name": "VM-C7200 Scene 86",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-c7200",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 00 00 00 00 55 00 F7"
+  },
+  {
+    "number": 87,
+    "name": "VM-C7200 Scene 87",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-c7200",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 00 00 00 00 56 00 F7"
+  },
+  {
+    "number": 88,
+    "name": "VM-C7200 Scene 88",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-c7200",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 00 00 00 00 57 00 F7"
+  },
+  {
+    "number": 89,
+    "name": "VM-C7200 Scene 89",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-c7200",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 00 00 00 00 58 00 F7"
+  },
+  {
+    "number": 90,
+    "name": "VM-C7200 Scene 90",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-c7200",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 00 00 00 00 59 00 F7"
+  },
+  {
+    "number": 91,
+    "name": "VM-C7200 Scene 91",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-c7200",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 00 00 00 00 5A 00 F7"
+  },
+  {
+    "number": 92,
+    "name": "VM-C7200 Scene 92",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-c7200",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 00 00 00 00 5B 00 F7"
+  },
+  {
+    "number": 93,
+    "name": "VM-C7200 Scene 93",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-c7200",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 00 00 00 00 5C 00 F7"
+  },
+  {
+    "number": 94,
+    "name": "VM-C7200 Scene 94",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-c7200",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 00 00 00 00 5D 00 F7"
+  },
+  {
+    "number": 95,
+    "name": "VM-C7200 Scene 95",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-c7200",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 00 00 00 00 5E 00 F7"
+  },
+  {
+    "number": 96,
+    "name": "VM-C7200 Scene 96",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-c7200",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 00 00 00 00 5F 00 F7"
+  },
+  {
+    "number": 97,
+    "name": "VM-C7200 Scene 97",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-c7200",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 00 00 00 00 60 00 F7"
+  },
+  {
+    "number": 98,
+    "name": "VM-C7200 Scene 98",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-c7200",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 00 00 00 00 61 00 F7"
+  },
+  {
+    "number": 99,
+    "name": "VM-C7200 Scene 99",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-c7200",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 00 00 00 00 62 00 F7"
+  },
+  {
+    "number": 100,
+    "name": "VM-C7200 Scene 100",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-c7200",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 00 00 00 00 63 00 F7"
+  },
+  {
+    "number": 1,
+    "name": "Kick Drum Punch",
+    "bank": "EQ Library",
+    "category": "4-Band Parametric EQ Preset",
+    "tags": [
+      "roland",
+      "vm-c7200",
+      "eq",
+      "drums",
+      "kick"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 01 00 00 00 00 F7"
+  },
+  {
+    "number": 2,
+    "name": "Snare Tight Crack",
+    "bank": "EQ Library",
+    "category": "4-Band Parametric EQ Preset",
+    "tags": [
+      "roland",
+      "vm-c7200",
+      "eq",
+      "drums",
+      "snare"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 01 00 00 01 00 F7"
+  },
+  {
+    "number": 3,
+    "name": "Cymbal Overhead Air",
+    "bank": "EQ Library",
+    "category": "4-Band Parametric EQ Preset",
+    "tags": [
+      "roland",
+      "vm-c7200",
+      "eq",
+      "drums",
+      "overheads"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 01 00 00 02 00 F7"
+  },
+  {
+    "number": 4,
+    "name": "Fingered Bass Warm",
+    "bank": "EQ Library",
+    "category": "4-Band Parametric EQ Preset",
+    "tags": [
+      "roland",
+      "vm-c7200",
+      "eq",
+      "bass",
+      "warm"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 01 00 00 03 00 F7"
+  },
+  {
+    "number": 5,
+    "name": "Acoustic Guitar Bright",
+    "bank": "EQ Library",
+    "category": "4-Band Parametric EQ Preset",
+    "tags": [
+      "roland",
+      "vm-c7200",
+      "eq",
+      "guitar",
+      "acoustic"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 01 00 00 04 00 F7"
+  },
+  {
+    "number": 6,
+    "name": "Electric Guitar Crunch",
+    "bank": "EQ Library",
+    "category": "4-Band Parametric EQ Preset",
+    "tags": [
+      "roland",
+      "vm-c7200",
+      "eq",
+      "guitar",
+      "electric"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 01 00 00 05 00 F7"
+  },
+  {
+    "number": 7,
+    "name": "Roland Synth Pad Wide",
+    "bank": "EQ Library",
+    "category": "4-Band Parametric EQ Preset",
+    "tags": [
+      "roland",
+      "vm-c7200",
+      "eq",
+      "synth",
+      "pad"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 01 00 00 06 00 F7"
+  },
+  {
+    "number": 8,
+    "name": "Grand Piano Concert",
+    "bank": "EQ Library",
+    "category": "4-Band Parametric EQ Preset",
+    "tags": [
+      "roland",
+      "vm-c7200",
+      "eq",
+      "keys",
+      "piano"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 01 00 00 07 00 F7"
+  },
+  {
+    "number": 9,
+    "name": "Lead Vocal Presence",
+    "bank": "EQ Library",
+    "category": "4-Band Parametric EQ Preset",
+    "tags": [
+      "roland",
+      "vm-c7200",
+      "eq",
+      "vocal",
+      "lead"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 01 00 00 08 00 F7"
+  },
+  {
+    "number": 10,
+    "name": "Speech Clarity HPF",
+    "bank": "EQ Library",
+    "category": "4-Band Parametric EQ Preset",
+    "tags": [
+      "roland",
+      "vm-c7200",
+      "eq",
+      "voice",
+      "live"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 01 00 00 09 00 F7"
+  },
+  {
+    "number": 11,
+    "name": "Brass Section Bite",
+    "bank": "EQ Library",
+    "category": "4-Band Parametric EQ Preset",
+    "tags": [
+      "roland",
+      "vm-c7200",
+      "eq",
+      "brass"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 01 00 00 0A 00 F7"
+  },
+  {
+    "number": 12,
+    "name": "Master Stereo Polish",
+    "bank": "EQ Library",
+    "category": "4-Band Parametric EQ Preset",
+    "tags": [
+      "roland",
+      "vm-c7200",
+      "eq",
+      "master",
+      "stereo"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 01 00 00 0B 00 F7"
+  },
+  {
+    "number": 1,
+    "name": "Kick Gate Fast",
+    "bank": "Dynamics Library",
+    "category": "Gate / Compressor / Limiter Preset",
+    "tags": [
+      "roland",
+      "vm-c7200",
+      "dynamics",
+      "gate",
+      "kick"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 02 00 00 00 00 F7"
+  },
+  {
+    "number": 2,
+    "name": "Snare Gate & Comp",
+    "bank": "Dynamics Library",
+    "category": "Gate / Compressor / Limiter Preset",
+    "tags": [
+      "roland",
+      "vm-c7200",
+      "dynamics",
+      "gate",
+      "snare"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 02 00 00 01 00 F7"
+  },
+  {
+    "number": 3,
+    "name": "Vocal Smooth Leveler",
+    "bank": "Dynamics Library",
+    "category": "Gate / Compressor / Limiter Preset",
+    "tags": [
+      "roland",
+      "vm-c7200",
+      "dynamics",
+      "compressor",
+      "vocal"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 02 00 00 02 00 F7"
+  },
+  {
+    "number": 4,
+    "name": "Bass Slap Limiter",
+    "bank": "Dynamics Library",
+    "category": "Gate / Compressor / Limiter Preset",
+    "tags": [
+      "roland",
+      "vm-c7200",
+      "dynamics",
+      "limiter",
+      "bass"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 02 00 00 03 00 F7"
+  },
+  {
+    "number": 5,
+    "name": "Drum Bus Punch 4:1",
+    "bank": "Dynamics Library",
+    "category": "Gate / Compressor / Limiter Preset",
+    "tags": [
+      "roland",
+      "vm-c7200",
+      "dynamics",
+      "compressor",
+      "bus"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 02 00 00 04 00 F7"
+  },
+  {
+    "number": 6,
+    "name": "Acoustic Guitar Opto",
+    "bank": "Dynamics Library",
+    "category": "Gate / Compressor / Limiter Preset",
+    "tags": [
+      "roland",
+      "vm-c7200",
+      "dynamics",
+      "compressor",
+      "guitar"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 02 00 00 05 00 F7"
+  },
+  {
+    "number": 7,
+    "name": "Mastering Multiband Comp",
+    "bank": "Dynamics Library",
+    "category": "Gate / Compressor / Limiter Preset",
+    "tags": [
+      "roland",
+      "vm-c7200",
+      "dynamics",
+      "mastering",
+      "multiband"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 02 00 00 06 00 F7"
+  },
+  {
+    "number": 8,
+    "name": "Broadcast Brickwall",
+    "bank": "Dynamics Library",
+    "category": "Gate / Compressor / Limiter Preset",
+    "tags": [
+      "roland",
+      "vm-c7200",
+      "dynamics",
+      "limiter",
+      "broadcast"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 02 00 00 07 00 F7"
+  },
+  {
+    "number": 1,
+    "name": "COSM Mic: Large Condenser",
+    "bank": "COSM & VS8F-2 FX",
+    "category": "COSM Modeling & VS8F-2 DSP",
+    "tags": [
+      "roland",
+      "vm-c7200",
+      "cosm",
+      "mic-modeling",
+      "condenser"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 03 00 00 00 00 F7"
+  },
+  {
+    "number": 2,
+    "name": "COSM Mic: Vintage Tube",
+    "bank": "COSM & VS8F-2 FX",
+    "category": "COSM Modeling & VS8F-2 DSP",
+    "tags": [
+      "roland",
+      "vm-c7200",
+      "cosm",
+      "mic-modeling",
+      "tube"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 03 00 00 01 00 F7"
+  },
+  {
+    "number": 3,
+    "name": "COSM Mic: Dynamic Studio",
+    "bank": "COSM & VS8F-2 FX",
+    "category": "COSM Modeling & VS8F-2 DSP",
+    "tags": [
+      "roland",
+      "vm-c7200",
+      "cosm",
+      "mic-modeling",
+      "dynamic"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 03 00 00 02 00 F7"
+  },
+  {
+    "number": 4,
+    "name": "COSM Speaker: Nearfield Ref",
+    "bank": "COSM & VS8F-2 FX",
+    "category": "COSM Modeling & VS8F-2 DSP",
+    "tags": [
+      "roland",
+      "vm-c7200",
+      "cosm",
+      "speaker-modeling",
+      "studio"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 03 00 00 03 00 F7"
+  },
+  {
+    "number": 5,
+    "name": "COSM Speaker: Boombox Check",
+    "bank": "COSM & VS8F-2 FX",
+    "category": "COSM Modeling & VS8F-2 DSP",
+    "tags": [
+      "roland",
+      "vm-c7200",
+      "cosm",
+      "speaker-modeling",
+      "check"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 03 00 00 04 00 F7"
+  },
+  {
+    "number": 6,
+    "name": "COSM Guitar: JC-120 Clean",
+    "bank": "COSM & VS8F-2 FX",
+    "category": "COSM Modeling & VS8F-2 DSP",
+    "tags": [
+      "roland",
+      "vm-c7200",
+      "cosm",
+      "amp",
+      "jc-120"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 03 00 00 05 00 F7"
+  },
+  {
+    "number": 7,
+    "name": "COSM Guitar: British Stack",
+    "bank": "COSM & VS8F-2 FX",
+    "category": "COSM Modeling & VS8F-2 DSP",
+    "tags": [
+      "roland",
+      "vm-c7200",
+      "cosm",
+      "amp",
+      "rock"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 03 00 00 06 00 F7"
+  },
+  {
+    "number": 8,
+    "name": "RSS 3D Sound Space Pan",
+    "bank": "COSM & VS8F-2 FX",
+    "category": "COSM Modeling & VS8F-2 DSP",
+    "tags": [
+      "roland",
+      "vm-c7200",
+      "rss",
+      "3d",
+      "spatial"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 03 00 00 07 00 F7"
+  },
+  {
+    "number": 9,
+    "name": "Mastering Tool Kit Warm",
+    "bank": "COSM & VS8F-2 FX",
+    "category": "COSM Modeling & VS8F-2 DSP",
+    "tags": [
+      "roland",
+      "vm-c7200",
+      "mastering",
+      "mtk",
+      "warm"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 03 00 00 08 00 F7"
+  },
+  {
+    "number": 10,
+    "name": "Roland Studio Hall Reverb",
+    "bank": "COSM & VS8F-2 FX",
+    "category": "COSM Modeling & VS8F-2 DSP",
+    "tags": [
+      "roland",
+      "vm-c7200",
+      "reverb",
+      "hall"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 03 00 00 09 00 F7"
+  },
+  {
+    "number": 11,
+    "name": "Roland Vintage Plate Reverb",
+    "bank": "COSM & VS8F-2 FX",
+    "category": "COSM Modeling & VS8F-2 DSP",
+    "tags": [
+      "roland",
+      "vm-c7200",
+      "reverb",
+      "plate"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 03 00 00 0A 00 F7"
+  },
+  {
+    "number": 12,
+    "name": "Roland Dimension D Chorus",
+    "bank": "COSM & VS8F-2 FX",
+    "category": "COSM Modeling & VS8F-2 DSP",
+    "tags": [
+      "roland",
+      "vm-c7200",
+      "modulation",
+      "chorus",
+      "dimension"
+    ],
+    "sysex_dump": "F0 41 10 00 1E 12 03 00 00 0B 00 F7"
+  }
+]

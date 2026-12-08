@@ -1,0 +1,47 @@
+manufacturer: Behringer
+model: Behringer X32
+type: 40-Input 25-Bus Digital Mixing Console
+year: 2012
+control_protocol: midi_cc
+midi:
+  channels: 16
+  cc_map:
+    ch1_fader: 0
+    ch2_fader: 1
+    ch3_fader: 2
+    ch4_fader: 3
+    ch5_fader: 4
+    ch6_fader: 5
+    ch7_fader: 6
+    ch8_fader: 7
+    bus1_fader: 32
+    bus2_fader: 33
+    main_lr_fader: 70
+    ch1_mute: 80
+    ch2_mute: 81
+parameters:
+  - id: x32_ch1
+    name: Channel 01 Fader
+    cc: 0
+    range: [0, 127]
+    default: 96
+  - id: x32_ch2
+    name: Channel 02 Fader
+    cc: 1
+    range: [0, 127]
+    default: 92
+  - id: x32_ch3
+    name: Channel 03 Fader
+    cc: 2
+    range: [0, 127]
+    default: 94
+  - id: x32_ch4
+    name: Channel 04 Fader
+    cc: 3
+    range: [0, 127]
+    default: 88
+  - id: x32_main_lr
+    name: Main LR Master Fader
+    cc: 70
+    range: [0, 127]
+    default: 100

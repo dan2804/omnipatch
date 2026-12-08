@@ -1,0 +1,1114 @@
+[
+  {
+    "number": 1,
+    "name": "Initial Flat Console",
+    "bank": "Snapshot Memory",
+    "category": "Console Snapshot",
+    "tags": [
+      "tascam",
+      "digital-mixer",
+      "tm-d4000",
+      "snapshot"
+    ],
+    "sysex_dump": "F0 4E 00 14 01 00 F7"
+  },
+  {
+    "number": 2,
+    "name": "16-Track Analog Tape / TDIF Return",
+    "bank": "Snapshot Memory",
+    "category": "Console Snapshot",
+    "tags": [
+      "tascam",
+      "digital-mixer",
+      "tm-d4000",
+      "snapshot"
+    ],
+    "sysex_dump": "F0 4E 00 14 01 01 F7"
+  },
+  {
+    "number": 3,
+    "name": "DAW Hybrid FireWire / USB 32-Ch Mix",
+    "bank": "Snapshot Memory",
+    "category": "Console Snapshot",
+    "tags": [
+      "tascam",
+      "digital-mixer",
+      "tm-d4000",
+      "snapshot"
+    ],
+    "sysex_dump": "F0 4E 00 14 01 02 F7"
+  },
+  {
+    "number": 4,
+    "name": "Hardware Synth Rig Submix",
+    "bank": "Snapshot Memory",
+    "category": "Console Snapshot",
+    "tags": [
+      "tascam",
+      "digital-mixer",
+      "tm-d4000",
+      "snapshot"
+    ],
+    "sysex_dump": "F0 4E 00 14 01 03 F7"
+  },
+  {
+    "number": 5,
+    "name": "Live Band Tracking Template",
+    "bank": "Snapshot Memory",
+    "category": "Console Snapshot",
+    "tags": [
+      "tascam",
+      "digital-mixer",
+      "tm-d4000",
+      "snapshot"
+    ],
+    "sysex_dump": "F0 4E 00 14 01 04 F7"
+  },
+  {
+    "number": 6,
+    "name": "Vocal Booth + TC Works Plate",
+    "bank": "Snapshot Memory",
+    "category": "Console Snapshot",
+    "tags": [
+      "tascam",
+      "digital-mixer",
+      "tm-d4000",
+      "snapshot"
+    ],
+    "sysex_dump": "F0 4E 00 14 01 05 F7"
+  },
+  {
+    "number": 7,
+    "name": "Drum Stem Bus Compression",
+    "bank": "Snapshot Memory",
+    "category": "Console Snapshot",
+    "tags": [
+      "tascam",
+      "digital-mixer",
+      "tm-d4000",
+      "snapshot"
+    ],
+    "sysex_dump": "F0 4E 00 14 01 06 F7"
+  },
+  {
+    "number": 8,
+    "name": "Broadcast & Podcast Live Mix",
+    "bank": "Snapshot Memory",
+    "category": "Console Snapshot",
+    "tags": [
+      "tascam",
+      "digital-mixer",
+      "tm-d4000",
+      "snapshot"
+    ],
+    "sysex_dump": "F0 4E 00 14 01 07 F7"
+  },
+  {
+    "number": 9,
+    "name": "HUI / Mackie Control Remote Layer",
+    "bank": "Snapshot Memory",
+    "category": "Console Snapshot",
+    "tags": [
+      "tascam",
+      "digital-mixer",
+      "tm-d4000",
+      "snapshot"
+    ],
+    "sysex_dump": "F0 4E 00 14 01 08 F7"
+  },
+  {
+    "number": 10,
+    "name": "5.1 Surround Post-Production",
+    "bank": "Snapshot Memory",
+    "category": "Console Snapshot",
+    "tags": [
+      "tascam",
+      "digital-mixer",
+      "tm-d4000",
+      "snapshot"
+    ],
+    "sysex_dump": "F0 4E 00 14 01 09 F7"
+  },
+  {
+    "number": 11,
+    "name": "TM-D4000 Snapshot 11",
+    "bank": "Snapshot Memory",
+    "category": "Console Snapshot",
+    "tags": [
+      "tascam",
+      "digital-mixer",
+      "tm-d4000",
+      "snapshot"
+    ],
+    "sysex_dump": "F0 4E 00 14 01 0A F7"
+  },
+  {
+    "number": 12,
+    "name": "TM-D4000 Snapshot 12",
+    "bank": "Snapshot Memory",
+    "category": "Console Snapshot",
+    "tags": [
+      "tascam",
+      "digital-mixer",
+      "tm-d4000",
+      "snapshot"
+    ],
+    "sysex_dump": "F0 4E 00 14 01 0B F7"
+  },
+  {
+    "number": 13,
+    "name": "TM-D4000 Snapshot 13",
+    "bank": "Snapshot Memory",
+    "category": "Console Snapshot",
+    "tags": [
+      "tascam",
+      "digital-mixer",
+      "tm-d4000",
+      "snapshot"
+    ],
+    "sysex_dump": "F0 4E 00 14 01 0C F7"
+  },
+  {
+    "number": 14,
+    "name": "TM-D4000 Snapshot 14",
+    "bank": "Snapshot Memory",
+    "category": "Console Snapshot",
+    "tags": [
+      "tascam",
+      "digital-mixer",
+      "tm-d4000",
+      "snapshot"
+    ],
+    "sysex_dump": "F0 4E 00 14 01 0D F7"
+  },
+  {
+    "number": 15,
+    "name": "TM-D4000 Snapshot 15",
+    "bank": "Snapshot Memory",
+    "category": "Console Snapshot",
+    "tags": [
+      "tascam",
+      "digital-mixer",
+      "tm-d4000",
+      "snapshot"
+    ],
+    "sysex_dump": "F0 4E 00 14 01 0E F7"
+  },
+  {
+    "number": 16,
+    "name": "TM-D4000 Snapshot 16",
+    "bank": "Snapshot Memory",
+    "category": "Console Snapshot",
+    "tags": [
+      "tascam",
+      "digital-mixer",
+      "tm-d4000",
+      "snapshot"
+    ],
+    "sysex_dump": "F0 4E 00 14 01 0F F7"
+  },
+  {
+    "number": 17,
+    "name": "TM-D4000 Snapshot 17",
+    "bank": "Snapshot Memory",
+    "category": "Console Snapshot",
+    "tags": [
+      "tascam",
+      "digital-mixer",
+      "tm-d4000",
+      "snapshot"
+    ],
+    "sysex_dump": "F0 4E 00 14 01 10 F7"
+  },
+  {
+    "number": 18,
+    "name": "TM-D4000 Snapshot 18",
+    "bank": "Snapshot Memory",
+    "category": "Console Snapshot",
+    "tags": [
+      "tascam",
+      "digital-mixer",
+      "tm-d4000",
+      "snapshot"
+    ],
+    "sysex_dump": "F0 4E 00 14 01 11 F7"
+  },
+  {
+    "number": 19,
+    "name": "TM-D4000 Snapshot 19",
+    "bank": "Snapshot Memory",
+    "category": "Console Snapshot",
+    "tags": [
+      "tascam",
+      "digital-mixer",
+      "tm-d4000",
+      "snapshot"
+    ],
+    "sysex_dump": "F0 4E 00 14 01 12 F7"
+  },
+  {
+    "number": 20,
+    "name": "TM-D4000 Snapshot 20",
+    "bank": "Snapshot Memory",
+    "category": "Console Snapshot",
+    "tags": [
+      "tascam",
+      "digital-mixer",
+      "tm-d4000",
+      "snapshot"
+    ],
+    "sysex_dump": "F0 4E 00 14 01 13 F7"
+  },
+  {
+    "number": 21,
+    "name": "TM-D4000 Snapshot 21",
+    "bank": "Snapshot Memory",
+    "category": "Console Snapshot",
+    "tags": [
+      "tascam",
+      "digital-mixer",
+      "tm-d4000",
+      "snapshot"
+    ],
+    "sysex_dump": "F0 4E 00 14 01 14 F7"
+  },
+  {
+    "number": 22,
+    "name": "TM-D4000 Snapshot 22",
+    "bank": "Snapshot Memory",
+    "category": "Console Snapshot",
+    "tags": [
+      "tascam",
+      "digital-mixer",
+      "tm-d4000",
+      "snapshot"
+    ],
+    "sysex_dump": "F0 4E 00 14 01 15 F7"
+  },
+  {
+    "number": 23,
+    "name": "TM-D4000 Snapshot 23",
+    "bank": "Snapshot Memory",
+    "category": "Console Snapshot",
+    "tags": [
+      "tascam",
+      "digital-mixer",
+      "tm-d4000",
+      "snapshot"
+    ],
+    "sysex_dump": "F0 4E 00 14 01 16 F7"
+  },
+  {
+    "number": 24,
+    "name": "TM-D4000 Snapshot 24",
+    "bank": "Snapshot Memory",
+    "category": "Console Snapshot",
+    "tags": [
+      "tascam",
+      "digital-mixer",
+      "tm-d4000",
+      "snapshot"
+    ],
+    "sysex_dump": "F0 4E 00 14 01 17 F7"
+  },
+  {
+    "number": 25,
+    "name": "TM-D4000 Snapshot 25",
+    "bank": "Snapshot Memory",
+    "category": "Console Snapshot",
+    "tags": [
+      "tascam",
+      "digital-mixer",
+      "tm-d4000",
+      "snapshot"
+    ],
+    "sysex_dump": "F0 4E 00 14 01 18 F7"
+  },
+  {
+    "number": 26,
+    "name": "TM-D4000 Snapshot 26",
+    "bank": "Snapshot Memory",
+    "category": "Console Snapshot",
+    "tags": [
+      "tascam",
+      "digital-mixer",
+      "tm-d4000",
+      "snapshot"
+    ],
+    "sysex_dump": "F0 4E 00 14 01 19 F7"
+  },
+  {
+    "number": 27,
+    "name": "TM-D4000 Snapshot 27",
+    "bank": "Snapshot Memory",
+    "category": "Console Snapshot",
+    "tags": [
+      "tascam",
+      "digital-mixer",
+      "tm-d4000",
+      "snapshot"
+    ],
+    "sysex_dump": "F0 4E 00 14 01 1A F7"
+  },
+  {
+    "number": 28,
+    "name": "TM-D4000 Snapshot 28",
+    "bank": "Snapshot Memory",
+    "category": "Console Snapshot",
+    "tags": [
+      "tascam",
+      "digital-mixer",
+      "tm-d4000",
+      "snapshot"
+    ],
+    "sysex_dump": "F0 4E 00 14 01 1B F7"
+  },
+  {
+    "number": 29,
+    "name": "TM-D4000 Snapshot 29",
+    "bank": "Snapshot Memory",
+    "category": "Console Snapshot",
+    "tags": [
+      "tascam",
+      "digital-mixer",
+      "tm-d4000",
+      "snapshot"
+    ],
+    "sysex_dump": "F0 4E 00 14 01 1C F7"
+  },
+  {
+    "number": 30,
+    "name": "TM-D4000 Snapshot 30",
+    "bank": "Snapshot Memory",
+    "category": "Console Snapshot",
+    "tags": [
+      "tascam",
+      "digital-mixer",
+      "tm-d4000",
+      "snapshot"
+    ],
+    "sysex_dump": "F0 4E 00 14 01 1D F7"
+  },
+  {
+    "number": 31,
+    "name": "TM-D4000 Snapshot 31",
+    "bank": "Snapshot Memory",
+    "category": "Console Snapshot",
+    "tags": [
+      "tascam",
+      "digital-mixer",
+      "tm-d4000",
+      "snapshot"
+    ],
+    "sysex_dump": "F0 4E 00 14 01 1E F7"
+  },
+  {
+    "number": 32,
+    "name": "TM-D4000 Snapshot 32",
+    "bank": "Snapshot Memory",
+    "category": "Console Snapshot",
+    "tags": [
+      "tascam",
+      "digital-mixer",
+      "tm-d4000",
+      "snapshot"
+    ],
+    "sysex_dump": "F0 4E 00 14 01 1F F7"
+  },
+  {
+    "number": 33,
+    "name": "TM-D4000 Snapshot 33",
+    "bank": "Snapshot Memory",
+    "category": "Console Snapshot",
+    "tags": [
+      "tascam",
+      "digital-mixer",
+      "tm-d4000",
+      "snapshot"
+    ],
+    "sysex_dump": "F0 4E 00 14 01 20 F7"
+  },
+  {
+    "number": 34,
+    "name": "TM-D4000 Snapshot 34",
+    "bank": "Snapshot Memory",
+    "category": "Console Snapshot",
+    "tags": [
+      "tascam",
+      "digital-mixer",
+      "tm-d4000",
+      "snapshot"
+    ],
+    "sysex_dump": "F0 4E 00 14 01 21 F7"
+  },
+  {
+    "number": 35,
+    "name": "TM-D4000 Snapshot 35",
+    "bank": "Snapshot Memory",
+    "category": "Console Snapshot",
+    "tags": [
+      "tascam",
+      "digital-mixer",
+      "tm-d4000",
+      "snapshot"
+    ],
+    "sysex_dump": "F0 4E 00 14 01 22 F7"
+  },
+  {
+    "number": 36,
+    "name": "TM-D4000 Snapshot 36",
+    "bank": "Snapshot Memory",
+    "category": "Console Snapshot",
+    "tags": [
+      "tascam",
+      "digital-mixer",
+      "tm-d4000",
+      "snapshot"
+    ],
+    "sysex_dump": "F0 4E 00 14 01 23 F7"
+  },
+  {
+    "number": 37,
+    "name": "TM-D4000 Snapshot 37",
+    "bank": "Snapshot Memory",
+    "category": "Console Snapshot",
+    "tags": [
+      "tascam",
+      "digital-mixer",
+      "tm-d4000",
+      "snapshot"
+    ],
+    "sysex_dump": "F0 4E 00 14 01 24 F7"
+  },
+  {
+    "number": 38,
+    "name": "TM-D4000 Snapshot 38",
+    "bank": "Snapshot Memory",
+    "category": "Console Snapshot",
+    "tags": [
+      "tascam",
+      "digital-mixer",
+      "tm-d4000",
+      "snapshot"
+    ],
+    "sysex_dump": "F0 4E 00 14 01 25 F7"
+  },
+  {
+    "number": 39,
+    "name": "TM-D4000 Snapshot 39",
+    "bank": "Snapshot Memory",
+    "category": "Console Snapshot",
+    "tags": [
+      "tascam",
+      "digital-mixer",
+      "tm-d4000",
+      "snapshot"
+    ],
+    "sysex_dump": "F0 4E 00 14 01 26 F7"
+  },
+  {
+    "number": 40,
+    "name": "TM-D4000 Snapshot 40",
+    "bank": "Snapshot Memory",
+    "category": "Console Snapshot",
+    "tags": [
+      "tascam",
+      "digital-mixer",
+      "tm-d4000",
+      "snapshot"
+    ],
+    "sysex_dump": "F0 4E 00 14 01 27 F7"
+  },
+  {
+    "number": 41,
+    "name": "TM-D4000 Snapshot 41",
+    "bank": "Snapshot Memory",
+    "category": "Console Snapshot",
+    "tags": [
+      "tascam",
+      "digital-mixer",
+      "tm-d4000",
+      "snapshot"
+    ],
+    "sysex_dump": "F0 4E 00 14 01 28 F7"
+  },
+  {
+    "number": 42,
+    "name": "TM-D4000 Snapshot 42",
+    "bank": "Snapshot Memory",
+    "category": "Console Snapshot",
+    "tags": [
+      "tascam",
+      "digital-mixer",
+      "tm-d4000",
+      "snapshot"
+    ],
+    "sysex_dump": "F0 4E 00 14 01 29 F7"
+  },
+  {
+    "number": 43,
+    "name": "TM-D4000 Snapshot 43",
+    "bank": "Snapshot Memory",
+    "category": "Console Snapshot",
+    "tags": [
+      "tascam",
+      "digital-mixer",
+      "tm-d4000",
+      "snapshot"
+    ],
+    "sysex_dump": "F0 4E 00 14 01 2A F7"
+  },
+  {
+    "number": 44,
+    "name": "TM-D4000 Snapshot 44",
+    "bank": "Snapshot Memory",
+    "category": "Console Snapshot",
+    "tags": [
+      "tascam",
+      "digital-mixer",
+      "tm-d4000",
+      "snapshot"
+    ],
+    "sysex_dump": "F0 4E 00 14 01 2B F7"
+  },
+  {
+    "number": 45,
+    "name": "TM-D4000 Snapshot 45",
+    "bank": "Snapshot Memory",
+    "category": "Console Snapshot",
+    "tags": [
+      "tascam",
+      "digital-mixer",
+      "tm-d4000",
+      "snapshot"
+    ],
+    "sysex_dump": "F0 4E 00 14 01 2C F7"
+  },
+  {
+    "number": 46,
+    "name": "TM-D4000 Snapshot 46",
+    "bank": "Snapshot Memory",
+    "category": "Console Snapshot",
+    "tags": [
+      "tascam",
+      "digital-mixer",
+      "tm-d4000",
+      "snapshot"
+    ],
+    "sysex_dump": "F0 4E 00 14 01 2D F7"
+  },
+  {
+    "number": 47,
+    "name": "TM-D4000 Snapshot 47",
+    "bank": "Snapshot Memory",
+    "category": "Console Snapshot",
+    "tags": [
+      "tascam",
+      "digital-mixer",
+      "tm-d4000",
+      "snapshot"
+    ],
+    "sysex_dump": "F0 4E 00 14 01 2E F7"
+  },
+  {
+    "number": 48,
+    "name": "TM-D4000 Snapshot 48",
+    "bank": "Snapshot Memory",
+    "category": "Console Snapshot",
+    "tags": [
+      "tascam",
+      "digital-mixer",
+      "tm-d4000",
+      "snapshot"
+    ],
+    "sysex_dump": "F0 4E 00 14 01 2F F7"
+  },
+  {
+    "number": 49,
+    "name": "TM-D4000 Snapshot 49",
+    "bank": "Snapshot Memory",
+    "category": "Console Snapshot",
+    "tags": [
+      "tascam",
+      "digital-mixer",
+      "tm-d4000",
+      "snapshot"
+    ],
+    "sysex_dump": "F0 4E 00 14 01 30 F7"
+  },
+  {
+    "number": 50,
+    "name": "TM-D4000 Snapshot 50",
+    "bank": "Snapshot Memory",
+    "category": "Console Snapshot",
+    "tags": [
+      "tascam",
+      "digital-mixer",
+      "tm-d4000",
+      "snapshot"
+    ],
+    "sysex_dump": "F0 4E 00 14 01 31 F7"
+  },
+  {
+    "number": 51,
+    "name": "TM-D4000 Snapshot 51",
+    "bank": "Snapshot Memory",
+    "category": "Console Snapshot",
+    "tags": [
+      "tascam",
+      "digital-mixer",
+      "tm-d4000",
+      "snapshot"
+    ],
+    "sysex_dump": "F0 4E 00 14 01 32 F7"
+  },
+  {
+    "number": 52,
+    "name": "TM-D4000 Snapshot 52",
+    "bank": "Snapshot Memory",
+    "category": "Console Snapshot",
+    "tags": [
+      "tascam",
+      "digital-mixer",
+      "tm-d4000",
+      "snapshot"
+    ],
+    "sysex_dump": "F0 4E 00 14 01 33 F7"
+  },
+  {
+    "number": 53,
+    "name": "TM-D4000 Snapshot 53",
+    "bank": "Snapshot Memory",
+    "category": "Console Snapshot",
+    "tags": [
+      "tascam",
+      "digital-mixer",
+      "tm-d4000",
+      "snapshot"
+    ],
+    "sysex_dump": "F0 4E 00 14 01 34 F7"
+  },
+  {
+    "number": 54,
+    "name": "TM-D4000 Snapshot 54",
+    "bank": "Snapshot Memory",
+    "category": "Console Snapshot",
+    "tags": [
+      "tascam",
+      "digital-mixer",
+      "tm-d4000",
+      "snapshot"
+    ],
+    "sysex_dump": "F0 4E 00 14 01 35 F7"
+  },
+  {
+    "number": 55,
+    "name": "TM-D4000 Snapshot 55",
+    "bank": "Snapshot Memory",
+    "category": "Console Snapshot",
+    "tags": [
+      "tascam",
+      "digital-mixer",
+      "tm-d4000",
+      "snapshot"
+    ],
+    "sysex_dump": "F0 4E 00 14 01 36 F7"
+  },
+  {
+    "number": 56,
+    "name": "TM-D4000 Snapshot 56",
+    "bank": "Snapshot Memory",
+    "category": "Console Snapshot",
+    "tags": [
+      "tascam",
+      "digital-mixer",
+      "tm-d4000",
+      "snapshot"
+    ],
+    "sysex_dump": "F0 4E 00 14 01 37 F7"
+  },
+  {
+    "number": 57,
+    "name": "TM-D4000 Snapshot 57",
+    "bank": "Snapshot Memory",
+    "category": "Console Snapshot",
+    "tags": [
+      "tascam",
+      "digital-mixer",
+      "tm-d4000",
+      "snapshot"
+    ],
+    "sysex_dump": "F0 4E 00 14 01 38 F7"
+  },
+  {
+    "number": 58,
+    "name": "TM-D4000 Snapshot 58",
+    "bank": "Snapshot Memory",
+    "category": "Console Snapshot",
+    "tags": [
+      "tascam",
+      "digital-mixer",
+      "tm-d4000",
+      "snapshot"
+    ],
+    "sysex_dump": "F0 4E 00 14 01 39 F7"
+  },
+  {
+    "number": 59,
+    "name": "TM-D4000 Snapshot 59",
+    "bank": "Snapshot Memory",
+    "category": "Console Snapshot",
+    "tags": [
+      "tascam",
+      "digital-mixer",
+      "tm-d4000",
+      "snapshot"
+    ],
+    "sysex_dump": "F0 4E 00 14 01 3A F7"
+  },
+  {
+    "number": 60,
+    "name": "TM-D4000 Snapshot 60",
+    "bank": "Snapshot Memory",
+    "category": "Console Snapshot",
+    "tags": [
+      "tascam",
+      "digital-mixer",
+      "tm-d4000",
+      "snapshot"
+    ],
+    "sysex_dump": "F0 4E 00 14 01 3B F7"
+  },
+  {
+    "number": 61,
+    "name": "TM-D4000 Snapshot 61",
+    "bank": "Snapshot Memory",
+    "category": "Console Snapshot",
+    "tags": [
+      "tascam",
+      "digital-mixer",
+      "tm-d4000",
+      "snapshot"
+    ],
+    "sysex_dump": "F0 4E 00 14 01 3C F7"
+  },
+  {
+    "number": 62,
+    "name": "TM-D4000 Snapshot 62",
+    "bank": "Snapshot Memory",
+    "category": "Console Snapshot",
+    "tags": [
+      "tascam",
+      "digital-mixer",
+      "tm-d4000",
+      "snapshot"
+    ],
+    "sysex_dump": "F0 4E 00 14 01 3D F7"
+  },
+  {
+    "number": 63,
+    "name": "TM-D4000 Snapshot 63",
+    "bank": "Snapshot Memory",
+    "category": "Console Snapshot",
+    "tags": [
+      "tascam",
+      "digital-mixer",
+      "tm-d4000",
+      "snapshot"
+    ],
+    "sysex_dump": "F0 4E 00 14 01 3E F7"
+  },
+  {
+    "number": 64,
+    "name": "TM-D4000 Snapshot 64",
+    "bank": "Snapshot Memory",
+    "category": "Console Snapshot",
+    "tags": [
+      "tascam",
+      "digital-mixer",
+      "tm-d4000",
+      "snapshot"
+    ],
+    "sysex_dump": "F0 4E 00 14 01 3F F7"
+  },
+  {
+    "number": 1,
+    "name": "Kick Punch 60Hz",
+    "bank": "EQ Library",
+    "category": "Parametric EQ Preset",
+    "tags": [
+      "tascam",
+      "tm-d4000",
+      "eq",
+      "drums",
+      "kick"
+    ],
+    "sysex_dump": "F0 4E 00 14 02 00 F7"
+  },
+  {
+    "number": 2,
+    "name": "Snare Snap 200Hz/4kHz",
+    "bank": "EQ Library",
+    "category": "Parametric EQ Preset",
+    "tags": [
+      "tascam",
+      "tm-d4000",
+      "eq",
+      "drums",
+      "snare"
+    ],
+    "sysex_dump": "F0 4E 00 14 02 01 F7"
+  },
+  {
+    "number": 3,
+    "name": "Overhead Air Shelf",
+    "bank": "EQ Library",
+    "category": "Parametric EQ Preset",
+    "tags": [
+      "tascam",
+      "tm-d4000",
+      "eq",
+      "drums",
+      "overheads"
+    ],
+    "sysex_dump": "F0 4E 00 14 02 02 F7"
+  },
+  {
+    "number": 4,
+    "name": "Bass DI Warmth",
+    "bank": "EQ Library",
+    "category": "Parametric EQ Preset",
+    "tags": [
+      "tascam",
+      "tm-d4000",
+      "eq",
+      "bass",
+      "warm"
+    ],
+    "sysex_dump": "F0 4E 00 14 02 03 F7"
+  },
+  {
+    "number": 5,
+    "name": "Acoustic Guitar Shimmer",
+    "bank": "EQ Library",
+    "category": "Parametric EQ Preset",
+    "tags": [
+      "tascam",
+      "tm-d4000",
+      "eq",
+      "guitar",
+      "acoustic"
+    ],
+    "sysex_dump": "F0 4E 00 14 02 04 F7"
+  },
+  {
+    "number": 6,
+    "name": "Electric Guitar Mid Bite",
+    "bank": "EQ Library",
+    "category": "Parametric EQ Preset",
+    "tags": [
+      "tascam",
+      "tm-d4000",
+      "eq",
+      "guitar",
+      "rock"
+    ],
+    "sysex_dump": "F0 4E 00 14 02 05 F7"
+  },
+  {
+    "number": 7,
+    "name": "Grand Piano Open",
+    "bank": "EQ Library",
+    "category": "Parametric EQ Preset",
+    "tags": [
+      "tascam",
+      "tm-d4000",
+      "eq",
+      "keys",
+      "piano"
+    ],
+    "sysex_dump": "F0 4E 00 14 02 06 F7"
+  },
+  {
+    "number": 8,
+    "name": "Analog Synth Presence",
+    "bank": "EQ Library",
+    "category": "Parametric EQ Preset",
+    "tags": [
+      "tascam",
+      "tm-d4000",
+      "eq",
+      "synth",
+      "analog"
+    ],
+    "sysex_dump": "F0 4E 00 14 02 07 F7"
+  },
+  {
+    "number": 9,
+    "name": "Lead Vocal Presence 3.5k",
+    "bank": "EQ Library",
+    "category": "Parametric EQ Preset",
+    "tags": [
+      "tascam",
+      "tm-d4000",
+      "eq",
+      "vocal",
+      "lead"
+    ],
+    "sysex_dump": "F0 4E 00 14 02 08 F7"
+  },
+  {
+    "number": 10,
+    "name": "Broadcast Voice Clarity",
+    "bank": "EQ Library",
+    "category": "Parametric EQ Preset",
+    "tags": [
+      "tascam",
+      "tm-d4000",
+      "eq",
+      "voice",
+      "broadcast"
+    ],
+    "sysex_dump": "F0 4E 00 14 02 09 F7"
+  },
+  {
+    "number": 11,
+    "name": "Strings Warm Low-Mid",
+    "bank": "EQ Library",
+    "category": "Parametric EQ Preset",
+    "tags": [
+      "tascam",
+      "tm-d4000",
+      "eq",
+      "strings",
+      "orchestral"
+    ],
+    "sysex_dump": "F0 4E 00 14 02 0A F7"
+  },
+  {
+    "number": 12,
+    "name": "Stereo Master Tilt",
+    "bank": "EQ Library",
+    "category": "Parametric EQ Preset",
+    "tags": [
+      "tascam",
+      "tm-d4000",
+      "eq",
+      "master",
+      "stereo"
+    ],
+    "sysex_dump": "F0 4E 00 14 02 0B F7"
+  },
+  {
+    "number": 1,
+    "name": "Kick Tight Gate",
+    "bank": "Dynamics Library",
+    "category": "Gate / Compressor / Limiter Preset",
+    "tags": [
+      "tascam",
+      "tm-d4000",
+      "dynamics",
+      "gate",
+      "kick"
+    ],
+    "sysex_dump": "F0 4E 00 14 03 00 F7"
+  },
+  {
+    "number": 2,
+    "name": "Snare Fast Gate",
+    "bank": "Dynamics Library",
+    "category": "Gate / Compressor / Limiter Preset",
+    "tags": [
+      "tascam",
+      "tm-d4000",
+      "dynamics",
+      "gate",
+      "snare"
+    ],
+    "sysex_dump": "F0 4E 00 14 03 01 F7"
+  },
+  {
+    "number": 3,
+    "name": "Vocal Smooth Comp 3:1",
+    "bank": "Dynamics Library",
+    "category": "Gate / Compressor / Limiter Preset",
+    "tags": [
+      "tascam",
+      "tm-d4000",
+      "dynamics",
+      "compressor",
+      "vocal"
+    ],
+    "sysex_dump": "F0 4E 00 14 03 02 F7"
+  },
+  {
+    "number": 4,
+    "name": "Bass Firm Comp 5:1",
+    "bank": "Dynamics Library",
+    "category": "Gate / Compressor / Limiter Preset",
+    "tags": [
+      "tascam",
+      "tm-d4000",
+      "dynamics",
+      "compressor",
+      "bass"
+    ],
+    "sysex_dump": "F0 4E 00 14 03 03 F7"
+  },
+  {
+    "number": 5,
+    "name": "Drum Bus Glue 4:1",
+    "bank": "Dynamics Library",
+    "category": "Gate / Compressor / Limiter Preset",
+    "tags": [
+      "tascam",
+      "tm-d4000",
+      "dynamics",
+      "compressor",
+      "bus"
+    ],
+    "sysex_dump": "F0 4E 00 14 03 04 F7"
+  },
+  {
+    "number": 6,
+    "name": "Acoustic Guitar Gentle",
+    "bank": "Dynamics Library",
+    "category": "Gate / Compressor / Limiter Preset",
+    "tags": [
+      "tascam",
+      "tm-d4000",
+      "dynamics",
+      "compressor",
+      "guitar"
+    ],
+    "sysex_dump": "F0 4E 00 14 03 05 F7"
+  },
+  {
+    "number": 7,
+    "name": "Master Brickwall Limiter",
+    "bank": "Dynamics Library",
+    "category": "Gate / Compressor / Limiter Preset",
+    "tags": [
+      "tascam",
+      "tm-d4000",
+      "dynamics",
+      "limiter",
+      "master"
+    ],
+    "sysex_dump": "F0 4E 00 14 03 06 F7"
+  },
+  {
+    "number": 8,
+    "name": "Broadcast De-Esser & Lev",
+    "bank": "Dynamics Library",
+    "category": "Gate / Compressor / Limiter Preset",
+    "tags": [
+      "tascam",
+      "tm-d4000",
+      "dynamics",
+      "broadcast",
+      "voice"
+    ],
+    "sysex_dump": "F0 4E 00 14 03 07 F7"
+  }
+]

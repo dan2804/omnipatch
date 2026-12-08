@@ -356,6 +356,413 @@ pub mod native_ui {
         });
     }
 
+    /// Native Metro Vertical Channel Fader Strip (for Digital Mixers)
+    /// Includes vertical fader track, segmented LED dB meter, Pan slider, Mute (Red) & Solo (Amber).
+    #[allow(clippy::too_many_arguments)]
+    pub fn metro_fader_strip(
+        ui: &mut Ui,
+        id: &str,
+        label: &str,
+        channel_num: u8,
+        min_db: i64,
+        max_db: i64,
+        pan_id: &str,
+        mute_id: &str,
+        solo_id: &str,
+        meter_level: u8,
+        default_db: i64,
+        store: &ParameterStore,
+    ) {
+        let mut db_val = store.get_i64(id).unwrap_or(default_db);
+        let muted = store.get_bool(mute_id).unwrap_or(false);
+        let soloed = store.get_bool(solo_id).unwrap_or(false);
+        let mut pan = store.get_i64(pan_id).unwrap_or(0);
+
+        egui::Frame::none()
+            .fill(Color32::from_black_alpha(95))
+            .stroke(Stroke::new(1.0f32, Color32::from_white_alpha(45)))
+            .inner_margin(egui::Margin::same(8.0))
+            .rounding(Rounding::ZERO)
+            .show(ui, |ui| {
+                ui.set_width(74.0);
+                ui.vertical_centered(|ui| {
+                    // Channel badge & name
+                    ui.label(
+                        egui::RichText::new(format!("CH {:02}", channel_num))
+                            .monospace()
+                            .size(10.0)
+                            .color(Color32::from_gray(190)),
+                    );
+                    ui.label(
+                        egui::RichText::new(label)
+                            .strong()
+                            .size(11.0)
+                            .color(Color32::WHITE),
+                    );
+                    ui.add_space(4.0);
+
+                    // Mute & Solo buttons
+                    ui.horizontal(|ui| {
+                        let m_fill = if muted { Color32::from_rgb(220, 38, 38) } else { Color32::from_black_alpha(120) };
+                        let m_btn = egui::Button::new(egui::RichText::new("M").strong().size(11.0).color(Color32::WHITE))
+                            .fill(m_fill)
+                            .stroke(Stroke::new(1.0f32, Color32::from_gray(120)))
+                            .rounding(Rounding::ZERO)
+                            .min_size(vec2(26.0, 22.0));
+                        if ui.add(m_btn).clicked() {
+                            store.set_bool(mute_id, !muted);
+                        }
+
+                        let s_fill = if soloed { Color32::from_rgb(234, 179, 8) } else { Color32::from_black_alpha(120) };
+                        let s_txt = if soloed { Color32::BLACK } else { Color32::WHITE };
+                        let s_btn = egui::Button::new(egui::RichText::new("S").strong().size(11.0).color(s_txt))
+                            .fill(s_fill)
+                            .stroke(Stroke::new(1.0f32, Color32::from_gray(120)))
+                            .rounding(Rounding::ZERO)
+                            .min_size(vec2(26.0, 22.0));
+                        if ui.add(s_btn).clicked() {
+                            store.set_bool(solo_id, !soloed);
+                        }
+                    });
+                    ui.add_space(4.0);
+
+                    // Compact Pan bar (-64..63)
+                    let (pan_rect, pan_resp) = ui.allocate_exact_size(vec2(58.0, 12.0), Sense::click_and_drag());
+                    if (pan_resp.clicked() || pan_resp.dragged()) && pan_rect.width() > 0.0 {
+                        if let Some(pos) = pan_resp.interact_pointer_pos() {
+                            let pct = ((pos.x - pan_rect.min.x) / pan_rect.width()).clamp(0.0, 1.0);
+                            pan = (-64 + (pct * 127.0).round() as i64).clamp(-64, 63);
+                            store.set_i64(pan_id, pan);
+                        }
+                    }
+                    let p_painter = ui.painter();
+                    p_painter.rect_filled(pan_rect, Rounding::ZERO, Color32::from_black_alpha(140));
+                    let pan_cx = pan_rect.min.x + ((pan + 64) as f32 / 127.0) * pan_rect.width();
+                    p_painter.rect_filled(
+                        Rect::from_center_size(pos2(pan_cx, pan_rect.center().y), vec2(5.0, 12.0)),
+                        Rounding::ZERO,
+                        Color32::from_rgb(56, 189, 248),
+                    );
+                    let pan_lbl = if pan == 0 {
+                        "C".to_string()
+                    } else if pan < 0 {
+                        format!("L{}", -pan)
+                    } else {
+                        format!("R{}", pan)
+                    };
+                    ui.label(egui::RichText::new(pan_lbl).monospace().size(9.0).color(Color32::from_gray(200)));
+                    ui.add_space(4.0);
+
+                    // Vertical Fader + Segmented LED Meter side-by-side
+                    let fader_h = 180.0;
+                    let (fader_area, resp) = ui.allocate_exact_size(vec2(58.0, fader_h), Sense::click_and_drag());
+                    if (resp.clicked() || resp.dragged()) && fader_area.height() > 0.0 {
+                        if let Some(pos) = resp.interact_pointer_pos() {
+                            let pct = (1.0 - ((pos.y - fader_area.min.y) / fader_area.height())).clamp(0.0, 1.0);
+                            let new_db = (min_db + (pct as f64 * (max_db - min_db) as f64).round() as i64).clamp(min_db, max_db);
+                            if new_db != db_val {
+                                db_val = new_db;
+                                store.set_i64(id, db_val);
+                            }
+                        }
+                    }
+
+                    let painter = ui.painter();
+                    // Fader groove on left half
+                    let track_x = fader_area.min.x + 18.0;
+                    let track_rect = Rect::from_min_size(pos2(track_x - 3.0, fader_area.min.y), vec2(6.0, fader_h));
+                    painter.rect_filled(track_rect, Rounding::ZERO, Color32::from_black_alpha(180));
+
+                    // Unity 0 dB tick line
+                    let unity_pct = if max_db > min_db {
+                        ((0 - min_db) as f32 / (max_db - min_db) as f32).clamp(0.0, 1.0)
+                    } else {
+                        0.85
+                    };
+                    let unity_y = fader_area.max.y - (unity_pct * fader_h);
+                    painter.line_segment(
+                        [pos2(track_x - 10.0, unity_y), pos2(track_x + 10.0, unity_y)],
+                        Stroke::new(1.5f32, Color32::from_rgb(250, 204, 21)),
+                    );
+
+                    // Fader rectangular cap
+                    let val_pct = if max_db > min_db {
+                        ((db_val - min_db) as f32 / (max_db - min_db) as f32).clamp(0.0, 1.0)
+                    } else {
+                        0.5
+                    };
+                    let cap_y = (fader_area.max.y - (val_pct * fader_h)).clamp(fader_area.min.y + 8.0, fader_area.max.y - 8.0);
+                    let cap_rect = Rect::from_center_size(pos2(track_x, cap_y), vec2(24.0, 14.0));
+                    painter.rect_filled(cap_rect, Rounding::ZERO, Color32::WHITE);
+                    painter.rect_stroke(cap_rect, Rounding::ZERO, Stroke::new(1.5f32, Color32::BLACK));
+                    painter.line_segment(
+                        [pos2(cap_rect.min.x + 3.0, cap_y), pos2(cap_rect.max.x - 3.0, cap_y)],
+                        Stroke::new(1.5f32, Color32::BLACK),
+                    );
+
+                    // Segmented LED meter bar on right half
+                    let meter_x = fader_area.min.x + 42.0;
+                    let segments = 14usize;
+                    let seg_h = (fader_h - (segments as f32 * 2.0)) / segments as f32;
+                    let effective_pct = if muted {
+                        0.0
+                    } else {
+                        ((meter_level as f32 / 100.0) * val_pct).clamp(0.0, 1.0)
+                    };
+                    let lit = (effective_pct * segments as f32).round() as usize;
+                    for s in 0..segments {
+                        let y = fader_area.max.y - ((s + 1) as f32 * (seg_h + 2.0));
+                        let seg_rect = Rect::from_min_size(pos2(meter_x, y), vec2(10.0, seg_h));
+                        let seg_color = if s < lit {
+                            if s >= 12 {
+                                Color32::from_rgb(239, 68, 68) // Red clip
+                            } else if s >= 9 {
+                                Color32::from_rgb(234, 179, 8) // Amber hot
+                            } else {
+                                Color32::from_rgb(34, 197, 94) // Emerald nominal
+                            }
+                        } else {
+                            Color32::from_black_alpha(120)
+                        };
+                        painter.rect_filled(seg_rect, Rounding::ZERO, seg_color);
+                    }
+
+                    ui.add_space(4.0);
+                    let db_txt = if db_val <= min_db {
+                        "-∞ dB".to_string()
+                    } else if db_val > 0 {
+                        format!("+{} dB", db_val)
+                    } else {
+                        format!("{} dB", db_val)
+                    };
+                    ui.label(egui::RichText::new(db_txt).monospace().strong().size(11.0).color(Color32::WHITE));
+                });
+            });
+    }
+
+    /// Native Metro Guitar Pedal Stomp Footswitch with LED status bar
+    pub fn metro_footswitch(
+        ui: &mut Ui,
+        label: &str,
+        caption: &str,
+        led_hex: &str,
+        active: &mut bool,
+    ) -> Response {
+        let desired_size = vec2(ui.available_width(), 58.0);
+        let (rect, mut response) = ui.allocate_exact_size(desired_size, Sense::click());
+
+        if response.clicked() {
+            *active = !*active;
+            response.mark_changed();
+        }
+
+        let painter = ui.painter();
+        let led_color = hex_to_color32(led_hex);
+        let bg = if *active {
+            Color32::from_black_alpha(150)
+        } else {
+            Color32::from_black_alpha(70)
+        };
+        let border_col = if *active { led_color } else { Color32::from_white_alpha(90) };
+
+        painter.rect_filled(rect, Rounding::ZERO, bg);
+        painter.rect_stroke(rect, Rounding::ZERO, Stroke::new(2.0f32, border_col));
+
+        // Top LED light bar
+        let led_bar = Rect::from_min_size(rect.min, vec2(rect.width(), 6.0));
+        painter.rect_filled(
+            led_bar,
+            Rounding::ZERO,
+            if *active { led_color } else { Color32::from_black_alpha(140) },
+        );
+
+        // Stomp cap circle on right
+        let stomp_center = pos2(rect.max.x - 26.0, rect.center().y + 3.0);
+        painter.circle_filled(stomp_center, 14.0, Color32::from_gray(200));
+        painter.circle_stroke(stomp_center, 14.0, Stroke::new(2.0f32, Color32::BLACK));
+        painter.circle_filled(stomp_center, 6.0, if *active { led_color } else { Color32::from_gray(90) });
+
+        // Text labels on left
+        painter.text(
+            pos2(rect.min.x + 12.0, rect.min.y + 20.0),
+            egui::Align2::LEFT_CENTER,
+            label,
+            egui::FontId::proportional(14.0),
+            Color32::WHITE,
+        );
+        let state_str = if *active { format!("{} · ENGAGED", caption) } else { format!("{} · BYPASSED", caption) };
+        painter.text(
+            pos2(rect.min.x + 12.0, rect.min.y + 40.0),
+            egui::Align2::LEFT_CENTER,
+            state_str,
+            egui::FontId::monospace(10.0),
+            if *active { led_color } else { Color32::from_gray(180) },
+        );
+
+        ui.add_space(6.0);
+        response
+    }
+
+    /// Native Interactive 4-Band Parametric EQ Response Curve Canvas
+    pub fn metro_parametric_eq(
+        ui: &mut Ui,
+        low_db: i64,
+        low_mid_db: i64,
+        high_mid_db: i64,
+        high_db: i64,
+        accent: Color32,
+    ) {
+        let desired_size = vec2(ui.available_width(), 110.0);
+        let (rect, _) = ui.allocate_exact_size(desired_size, Sense::hover());
+        let painter = ui.painter();
+
+        painter.rect_filled(rect, Rounding::ZERO, Color32::from_black_alpha(120));
+        painter.rect_stroke(rect, Rounding::ZERO, Stroke::new(1.5f32, accent));
+
+        let pad = 10.0;
+        let w = (rect.width() - pad * 2.0).max(1.0);
+        let h = (rect.height() - pad * 2.0).max(1.0);
+        let mid_y = rect.min.y + pad + (h * 0.5);
+
+        // 0 dB horizontal reference line & vertical frequency grid
+        painter.line_segment(
+            [pos2(rect.min.x + pad, mid_y), pos2(rect.max.x - pad, mid_y)],
+            Stroke::new(1.0f32, Color32::from_white_alpha(70)),
+        );
+        for frac in [0.15f32, 0.38, 0.65, 0.88] {
+            let gx = rect.min.x + pad + (w * frac);
+            painter.line_segment(
+                [pos2(gx, rect.min.y + pad), pos2(gx, rect.max.y - pad)],
+                Stroke::new(1.0f32, Color32::from_white_alpha(30)),
+            );
+        }
+
+        // Compute smooth 4-band summed Gaussian EQ response (-15..+15 dB)
+        let bands = [
+            (0.15f32, low_db.clamp(-15, 15) as f32, 0.14f32),
+            (0.38f32, low_mid_db.clamp(-15, 15) as f32, 0.14f32),
+            (0.65f32, high_mid_db.clamp(-15, 15) as f32, 0.14f32),
+            (0.88f32, high_db.clamp(-15, 15) as f32, 0.14f32),
+        ];
+
+        let samples = 40usize;
+        let mut pts = Vec::with_capacity(samples + 1);
+        for i in 0..=samples {
+            let x_norm = i as f32 / samples as f32;
+            let mut db_sum = 0.0f32;
+            for &(center, gain, width) in &bands {
+                let d = (x_norm - center) / width;
+                db_sum += gain * (-0.5 * d * d).exp();
+            }
+            let clamped = db_sum.clamp(-15.0, 15.0);
+            let x = rect.min.x + pad + (x_norm * w);
+            let y = mid_y - ((clamped / 15.0) * (h * 0.45));
+            pts.push(pos2(x, y));
+        }
+
+        for pair in pts.windows(2) {
+            painter.line_segment([pair[0], pair[1]], Stroke::new(2.5f32, Color32::WHITE));
+        }
+
+        // Draw control dots for the 4 bands
+        for &(center, gain, _) in &bands {
+            let bx = rect.min.x + pad + (center * w);
+            let by = mid_y - ((gain / 15.0) * (h * 0.45));
+            painter.circle_filled(pos2(bx, by), 4.0, accent);
+            painter.circle_stroke(pos2(bx, by), 4.0, Stroke::new(1.5f32, Color32::WHITE));
+        }
+
+        // Frequency axis labels
+        for (frac, lbl) in [(0.15f32, "80Hz"), (0.38, "350Hz"), (0.65, "2.5kHz"), (0.88, "10kHz")] {
+            painter.text(
+                pos2(rect.min.x + pad + w * frac, rect.max.y - 6.0),
+                egui::Align2::CENTER_BOTTOM,
+                lbl,
+                egui::FontId::monospace(9.0),
+                Color32::from_gray(200),
+            );
+        }
+
+        ui.add_space(6.0);
+    }
+
+    /// Native Metro Signal Routing Diagram & Topology Selector (for Rack FX & Multi-FX)
+    pub fn metro_routing_matrix(
+        ui: &mut Ui,
+        label: &str,
+        topologies: &[String],
+        selected_idx: &mut usize,
+        accent: Color32,
+    ) -> bool {
+        let mut changed = false;
+        ui.vertical(|ui| {
+            ui.label(egui::RichText::new(label).strong().size(11.0).color(Color32::from_gray(220)));
+            ui.add_space(4.0);
+
+            // Live Signal Flow Diagram Canvas
+            let (rect, _) = ui.allocate_exact_size(vec2(ui.available_width(), 82.0), Sense::hover());
+            let painter = ui.painter();
+            painter.rect_filled(rect, Rounding::ZERO, Color32::from_black_alpha(120));
+            painter.rect_stroke(rect, Rounding::ZERO, Stroke::new(1.5f32, Color32::from_white_alpha(80)));
+
+            let cy = rect.center().y;
+            let in_pt = pos2(rect.min.x + 22.0, cy);
+            let out_pt = pos2(rect.max.x - 24.0, cy);
+            let is_parallel = *selected_idx % 2 == 1;
+
+            // IN and OUT badges
+            painter.text(in_pt, egui::Align2::CENTER_CENTER, "IN", egui::FontId::monospace(10.0), Color32::WHITE);
+            painter.text(out_pt, egui::Align2::CENTER_CENTER, "OUT", egui::FontId::monospace(10.0), Color32::WHITE);
+
+            if is_parallel {
+                // Parallel A || B
+                let box_a = Rect::from_center_size(pos2(rect.center().x, cy - 18.0), vec2(84.0, 24.0));
+                let box_b = Rect::from_center_size(pos2(rect.center().x, cy + 18.0), vec2(84.0, 24.0));
+                let split_x = rect.min.x + 44.0;
+                let merge_x = rect.max.x - 46.0;
+                let wire = Stroke::new(2.0f32, Color32::WHITE);
+                painter.line_segment([pos2(in_pt.x + 12.0, cy), pos2(split_x, cy)], wire);
+                painter.line_segment([pos2(split_x, cy - 18.0), pos2(split_x, cy + 18.0)], wire);
+                painter.line_segment([pos2(split_x, cy - 18.0), pos2(box_a.min.x, cy - 18.0)], wire);
+                painter.line_segment([pos2(split_x, cy + 18.0), pos2(box_b.min.x, cy + 18.0)], wire);
+                painter.line_segment([pos2(box_a.max.x, cy - 18.0), pos2(merge_x, cy - 18.0)], wire);
+                painter.line_segment([pos2(box_b.max.x, cy + 18.0), pos2(merge_x, cy + 18.0)], wire);
+                painter.line_segment([pos2(merge_x, cy - 18.0), pos2(merge_x, cy + 18.0)], wire);
+                painter.line_segment([pos2(merge_x, cy), pos2(out_pt.x - 14.0, cy)], wire);
+
+                painter.rect_filled(box_a, Rounding::ZERO, accent);
+                painter.rect_stroke(box_a, Rounding::ZERO, Stroke::new(1.5f32, Color32::WHITE));
+                painter.text(box_a.center(), egui::Align2::CENTER_CENTER, "DSP ENGINE A", egui::FontId::monospace(10.0), Color32::WHITE);
+
+                painter.rect_filled(box_b, Rounding::ZERO, Color32::from_rgb(51, 65, 85));
+                painter.rect_stroke(box_b, Rounding::ZERO, Stroke::new(1.5f32, Color32::WHITE));
+                painter.text(box_b.center(), egui::Align2::CENTER_CENTER, "DSP ENGINE B", egui::FontId::monospace(10.0), Color32::WHITE);
+            } else {
+                // Series A -> B
+                let box_a = Rect::from_center_size(pos2(rect.center().x - 46.0, cy), vec2(74.0, 28.0));
+                let box_b = Rect::from_center_size(pos2(rect.center().x + 46.0, cy), vec2(74.0, 28.0));
+                let wire = Stroke::new(2.0f32, Color32::WHITE);
+                painter.line_segment([pos2(in_pt.x + 12.0, cy), pos2(box_a.min.x, cy)], wire);
+                painter.line_segment([pos2(box_a.max.x, cy), pos2(box_b.min.x, cy)], wire);
+                painter.line_segment([pos2(box_b.max.x, cy), pos2(out_pt.x - 14.0, cy)], wire);
+
+                painter.rect_filled(box_a, Rounding::ZERO, accent);
+                painter.rect_stroke(box_a, Rounding::ZERO, Stroke::new(1.5f32, Color32::WHITE));
+                painter.text(box_a.center(), egui::Align2::CENTER_CENTER, "ENGINE A", egui::FontId::monospace(10.0), Color32::WHITE);
+
+                painter.rect_filled(box_b, Rounding::ZERO, Color32::from_rgb(51, 65, 85));
+                painter.rect_stroke(box_b, Rounding::ZERO, Stroke::new(1.5f32, Color32::WHITE));
+                painter.text(box_b.center(), egui::Align2::CENTER_CENTER, "ENGINE B", egui::FontId::monospace(10.0), Color32::WHITE);
+            }
+
+            ui.add_space(6.0);
+            if metro_segmented_buttons(ui, "Topology Mode", topologies, selected_idx, accent) {
+                changed = true;
+            }
+        });
+        changed
+    }
+
     /// Renders a single Metro panoramic column natively
     pub fn render_native_column(
         ui: &mut Ui,
@@ -399,8 +806,49 @@ pub mod native_ui {
             ui.separator();
             ui.add_space(8.0);
 
-            // Render parameters inside column
-            for param in &col.parameters {
+            // Render parameters inside column (group consecutive FaderStrips horizontally like a real console bay)
+            let mut idx = 0;
+            while idx < col.parameters.len() {
+                if matches!(col.parameters[idx].widget, WidgetType::FaderStrip { .. }) {
+                    ui.horizontal(|ui| {
+                        while idx < col.parameters.len() {
+                            if let WidgetType::FaderStrip {
+                                channel_num,
+                                min_db,
+                                max_db,
+                                pan_id,
+                                mute_id,
+                                solo_id,
+                                meter_level,
+                            } = &col.parameters[idx].widget
+                            {
+                                let param = &col.parameters[idx];
+                                let default_db = param.default_value.as_i64().unwrap_or(0);
+                                metro_fader_strip(
+                                    ui,
+                                    &param.id,
+                                    &param.name,
+                                    *channel_num,
+                                    *min_db,
+                                    *max_db,
+                                    pan_id,
+                                    mute_id,
+                                    solo_id,
+                                    *meter_level,
+                                    default_db,
+                                    store,
+                                );
+                                ui.add_space(6.0);
+                                idx += 1;
+                            } else {
+                                break;
+                            }
+                        }
+                    });
+                    continue;
+                }
+
+                let param = &col.parameters[idx];
                 match &param.widget {
                     WidgetType::Slider { min, max, unit, .. } => {
                         let mut val = store.get_i64(&param.id).unwrap_or(
@@ -459,7 +907,44 @@ pub mod native_ui {
                         }
                         ui.add_space(8.0);
                     }
+                    WidgetType::Footswitch { led_color, caption, .. } => {
+                        let mut active = store.get_bool(&param.id).unwrap_or(
+                            param.default_value.as_bool().unwrap_or(true),
+                        );
+                        if metro_footswitch(ui, &param.name, caption, led_color, &mut active).changed() {
+                            store.set_bool(&param.id, active);
+                        }
+                    }
+                    WidgetType::ParametricEq {
+                        low_gain_id,
+                        low_mid_gain_id,
+                        high_mid_gain_id,
+                        high_gain_id,
+                    } => {
+                        let l = store.get_i64(low_gain_id).unwrap_or(2);
+                        let lm = store.get_i64(low_mid_gain_id).unwrap_or(-2);
+                        let hm = store.get_i64(high_mid_gain_id).unwrap_or(3);
+                        let h = store.get_i64(high_gain_id).unwrap_or(4);
+                        metro_parametric_eq(ui, l, lm, hm, h, col_bg);
+                    }
+                    WidgetType::RoutingMatrix { topologies } => {
+                        let default_idx = param
+                            .default_value
+                            .as_str()
+                            .and_then(|s| topologies.iter().position(|o| o == s))
+                            .or_else(|| param.default_value.as_u64().map(|n| n as usize))
+                            .unwrap_or(0);
+                        let mut sel = store
+                            .get_i64(&param.id)
+                            .map(|v| (v as usize).min(topologies.len().saturating_sub(1)))
+                            .unwrap_or(default_idx);
+                        if metro_routing_matrix(ui, &param.name, topologies, &mut sel, col_bg) {
+                            store.set_i64(&param.id, sel as i64);
+                        }
+                    }
+                    WidgetType::FaderStrip { .. } => {}
                 }
+                idx += 1;
             }
 
             // Footer

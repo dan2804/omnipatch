@@ -3,11 +3,15 @@
 //! A high-performance, cross-platform Windows 8 Metro / Modern UI framework.
 //! Features strict 0px border-radius geometry, Segoe UI typographic hierarchies,
 //! full-bleed saturated color blocks, interactive live tiles, and capability-driven
-//! modular navigation inspired by universal editors.
+//! modular navigation backed by a declarative hardware registry and standalone
+//! `.svg` + `.json` assets.
 
 pub mod icon;
 pub mod layout;
+pub mod profile_hub;
+pub mod registry;
 pub mod renderer;
+pub mod showcase;
 pub mod store;
 pub mod studio;
 pub mod theme;
@@ -16,121 +20,19 @@ pub mod widget;
 pub mod egui_compat;
 
 pub use icon::{SynthGlyph, SynthHardwareGraphic};
-pub use layout::{AppBarAction, MetroColumn, MetroHub, MetroPivotItem, MetroTile, SynthCapabilities, TileSize};
+pub use layout::{
+    AppBarAction, DeviceCapabilities, DeviceClass, MetroColumn, MetroHub, MetroPivotItem,
+    MetroTile, SynthCapabilities, TileSize,
+};
+pub use registry::{HardwareRegistry, HardwareRule, ResolvedHardware};
 pub use renderer::MetroHtmlRenderer;
+pub use showcase::*;
 pub use store::{ParamValue, ParameterStore};
 pub use studio::{CatalogEntry, DeviceConnectionStatus, StudioDevice, StudioWorkspace};
 pub use theme::{HardwarePaletteResolver, MetroPalette, MetroTheme, VibrancyMode};
 pub use widget::{ParameterDef, WidgetType};
 #[cfg(feature = "native")]
 pub use egui_compat::native_ui;
-
-/// Roland Juno-106: Polyphonic analog with BBD chorus.
-/// Demonstrates strict feature-flagging: NO arpeggiator and NO multi-mode clutter!
-pub fn create_juno_106_hub() -> (MetroHub, MetroTheme) {
-    let theme = MetroTheme::juno_106();
-    let mut hub = MetroHub::new("juno 106", "polyphonic synthesizer", "ROLAND")
-        .with_capabilities(SynthCapabilities::analog_with_effects());
-    hub.active_patch_name = "A-11 STRING ENS 1".to_string();
-
-    // Column 1: DCO (Voice Edit)
-    let col1 = MetroColumn::new("dco", "dco oscillators", &theme.palette.col1, &theme.palette.col1_text)
-        .with_pivot(MetroPivotItem::Voice)
-        .with_subtitle("dco 01")
-        .add_param(ParameterDef::new_segment("dco_oct", "Octave Range", &["16'", "8'", "4'"], 1))
-        .add_param(ParameterDef::new_toggle("dco_pulse", "Pulse Wave [ ⎍ ]", true))
-        .add_param(ParameterDef::new_toggle("dco_saw", "Sawtooth Wave [ ⩘ ]", true))
-        .add_param(ParameterDef::new_slider("dco_pwm", "Pulse Width Modulation", 0, 127, 64, None))
-        .add_param(ParameterDef::new_slider("dco_sub", "Sub-Oscillator Level", 0, 127, 75, None))
-        .with_footer("DCO SYNTH CORE", "6 VOICES");
-    hub.add_column(col1);
-
-    // Column 2: VCF (Voice Edit)
-    let col2 = MetroColumn::new("vcf", "filter & vcf", &theme.palette.col2, &theme.palette.col2_text)
-        .with_pivot(MetroPivotItem::Voice)
-        .with_subtitle("ir3109")
-        .add_param(ParameterDef::new_segment("hpf_pos", "High-Pass Filter", &["0", "1", "2", "3"], 0))
-        .add_param(ParameterDef::new_slider("vcf_cut", "Cutoff Frequency (24dB)", 0, 127, 84, None))
-        .add_param(ParameterDef::new_slider("vcf_res", "Resonance (Self-Osc)", 0, 127, 42, None))
-        .add_param(ParameterDef::new_slider("vcf_env", "Envelope Modulation", 0, 127, 70, None))
-        .with_footer("ANALOG LOWPASS", "24 DB/OCT");
-    hub.add_column(col2);
-
-    // Column 3: Envelope (Voice Edit)
-    let col3 = MetroColumn::new("adsr", "envelope adsr", &theme.palette.col3, &theme.palette.col3_text)
-        .with_pivot(MetroPivotItem::Voice)
-        .with_width(340)
-        .with_subtitle("transient")
-        .add_param(ParameterDef::new_envelope("adsr_curve", "ADSR Envelope", "adsr_att", "adsr_dec", "adsr_sus", "adsr_rel"))
-        .add_param(ParameterDef::new_slider("adsr_att", "Attack Time", 0, 127, 15, Some("ms")))
-        .add_param(ParameterDef::new_slider("adsr_dec", "Decay Time", 0, 127, 65, Some("ms")))
-        .add_param(ParameterDef::new_slider("adsr_sus", "Sustain Level", 0, 127, 95, None))
-        .add_param(ParameterDef::new_slider("adsr_rel", "Release Time", 0, 127, 45, Some("ms")))
-        .with_footer("ANALOG GENERATOR", "SHAPE 01");
-    hub.add_column(col3);
-
-    // Column 4: BBD Chorus (Effects Routing Pivot)
-    let col4 = MetroColumn::new("chorus", "bbd stereo chorus", &theme.palette.col4, &theme.palette.col4_text)
-        .with_pivot(MetroPivotItem::Effects)
-        .with_width(320)
-        .with_subtitle("mn3009")
-        .add_param(ParameterDef::new_segment("chorus_mode", "Chorus Mode", &["OFF", "I", "II", "I+II"], 1))
-        .add_param(ParameterDef::new_slider("vca_level", "VCA Master Level", 0, 127, 100, None))
-        .with_footer("STEREO BBD", "DUAL LINE");
-    hub.add_column(col4);
-
-    // Add Live Tiles for the Start Screen view with authentic real-life hardware graphics
-    hub.add_tile(
-        MetroTile::new("tile_juno", "Juno-106", &theme.palette.col1, "#ffffff")
-            .wide()
-            .with_badge("ROLAND")
-            .with_hardware_graphic(SynthHardwareGraphic::RolandJuno106)
-            .with_subtitle("128 Patches · DCO Poly · IR3109")
-    );
-    hub.add_tile(
-        MetroTile::new("tile_dx7", "DX7-II FD", "#00a499", "#000000")
-            .wide()
-            .with_badge("YAMAHA")
-            .with_hardware_graphic(SynthHardwareGraphic::YamahaDx7)
-            .with_subtitle("32 Algs · 6-Op FM")
-    );
-    hub.add_tile(
-        MetroTile::new("tile_nord", "Nord Lead 2X", "#d90429", "#ffffff")
-            .with_badge("CLAVIA")
-            .with_hardware_graphic(SynthHardwareGraphic::ClaviaNordLead)
-            .with_subtitle("Virtual Analog Poly")
-    );
-
-    (hub, theme)
-}
-
-/// Korg Triton: Full workstation with Voice, 16-Part Multi, Arpeggiator, and Effects!
-pub fn create_triton_hub() -> (MetroHub, MetroTheme) {
-    let theme = MetroTheme::korg_triton();
-    let mut hub = MetroHub::new("triton classic", "music workstation sampler", "KORG")
-        .with_capabilities(SynthCapabilities::full_workstation());
-    hub.active_patch_name = "A000 INITIALIZE PROG".to_string();
-
-    let col1 = MetroColumn::new("hi_synth", "hi-synthesis", &theme.palette.col1, &theme.palette.col1_text)
-        .with_pivot(MetroPivotItem::Voice)
-        .add_param(ParameterDef::new_slider("cutoff", "Filter 1 Cutoff", 0, 127, 92, None));
-    hub.add_column(col1);
-
-    let col_multi = MetroColumn::new("multi_16", "16-track multi mixer", &theme.palette.col2, &theme.palette.col2_text)
-        .with_pivot(MetroPivotItem::MultiPerformance)
-        .with_width(360)
-        .add_param(ParameterDef::new_slider("ch1_vol", "Ch 1 Piano Vol", 0, 127, 100, None))
-        .add_param(ParameterDef::new_slider("ch2_vol", "Ch 2 Bass Vol", 0, 127, 110, None));
-    hub.add_column(col_multi);
-
-    let col_arp = MetroColumn::new("dual_arp", "dual arpeggiator", &theme.palette.col3, &theme.palette.col3_text)
-        .with_pivot(MetroPivotItem::Arpeggiator)
-        .add_param(ParameterDef::new_toggle("arp_a_on", "Arpeggiator A", true))
-        .add_param(ParameterDef::new_arpeggiator("arp_a_seq", "16-Step Motif A", 16));
-    hub.add_column(col_arp);
-
-    (hub, theme)
-}
 
 #[cfg(test)]
 mod tests {
@@ -139,13 +41,11 @@ mod tests {
     #[test]
     fn test_juno_106_capabilities_no_arpeggiator_clutter() {
         let (hub, theme) = create_juno_106_hub();
-        // Verify that Juno-106 does NOT have arpeggiator or multi-performance
         assert!(!hub.capabilities.has_arpeggiator);
         assert!(!hub.capabilities.has_multi_performance);
         assert!(hub.capabilities.has_effects);
 
         let active_pivots = hub.capabilities.active_pivots();
-        // Should only have Voice, Effects, and Global
         assert_eq!(active_pivots.len(), 3);
         assert!(active_pivots.contains(&MetroPivotItem::Voice));
         assert!(active_pivots.contains(&MetroPivotItem::Effects));
@@ -156,7 +56,6 @@ mod tests {
         let html = MetroHtmlRenderer::render_to_html(&hub, &theme);
         assert!(html.contains("voice edit"));
         assert!(html.contains("effects routing"));
-        // Ensure "arpeggiator" is completely absent from the pivot navigation!
         assert!(!html.contains("data-pivot-btn=\"arp\""));
         assert!(!html.contains("data-pivot-btn=\"multi\""));
     }
@@ -166,9 +65,7 @@ mod tests {
         let (hub, theme) = create_triton_hub();
         assert!(hub.capabilities.has_arpeggiator);
         assert!(hub.capabilities.has_multi_performance);
-
-        let active_pivots = hub.capabilities.active_pivots();
-        assert_eq!(active_pivots.len(), 6);
+        assert_eq!(hub.capabilities.active_pivots().len(), 6);
 
         let html = MetroHtmlRenderer::render_to_html(&hub, &theme);
         assert!(html.contains("data-pivot-btn=\"arp\""));
@@ -212,8 +109,7 @@ mod tests {
 
         let tb303 = SynthHardwareGraphic::for_model("Roland", "TB-303");
         assert_eq!(tb303, SynthHardwareGraphic::RolandTb303);
-        let svg303 = tb303.to_svg(180, 72);
-        assert!(svg303.contains("Bass Line"));
+        assert!(tb303.to_svg(180, 72).contains("Bass Line"));
 
         let tr808 = SynthHardwareGraphic::for_model("Roland", "TR-808");
         assert_eq!(tr808, SynthHardwareGraphic::RolandTr808);
@@ -223,18 +119,15 @@ mod tests {
 
         let dx7 = SynthHardwareGraphic::for_model("Yamaha", "DX7-II");
         assert_eq!(dx7, SynthHardwareGraphic::YamahaDx7);
-        let svg_dx = dx7.to_svg(180, 72);
-        assert!(svg_dx.contains("32 ALGORITHMS"));
+        assert!(dx7.to_svg(180, 72).contains("32 ALGORITHMS"));
 
         let ms20 = SynthHardwareGraphic::for_model("Korg", "MS-20");
         assert_eq!(ms20, SynthHardwareGraphic::KorgMs20);
-        let svg_ms = ms20.to_svg(180, 72);
-        assert!(svg_ms.contains("PATCH PANEL"));
+        assert!(ms20.to_svg(180, 72).contains("PATCH PANEL"));
 
         let p5 = SynthHardwareGraphic::for_model("Sequential", "Prophet-5");
         assert_eq!(p5, SynthHardwareGraphic::SequentialProphet5);
-        let svg_p5 = p5.to_svg(180, 72);
-        assert!(svg_p5.contains("Prophet-5"));
+        assert!(p5.to_svg(180, 72).contains("Prophet-5"));
     }
 
     #[test]
@@ -243,27 +136,257 @@ mod tests {
         assert_eq!(studio.device_count(), 6);
         assert_eq!(studio.online_count(), 6);
 
-        // Add a new instrument from the catalog
         let blofeld = StudioDevice::new("blofeld1", "Waldorf", "Blofeld", "USB MIDI 3", "USB MIDI 3", 6, 1)
             .with_alias("Blofeld Desktop")
             .with_status(DeviceConnectionStatus::Online);
         studio.add_device(blofeld);
         assert_eq!(studio.device_count(), 7);
 
-        // Convert to Metro Live Tiles
         let tiles = studio.to_metro_tiles();
         assert_eq!(tiles.len(), 7);
         assert!(tiles.iter().any(|t| t.title.contains("Blofeld")));
 
-        // JSON serialization & round-trip
         let json = studio.to_json().expect("Failed to serialize studio");
         assert!(json.contains("Blofeld Desktop"));
         let restored = StudioWorkspace::from_json(&json).expect("Failed to deserialize studio");
         assert_eq!(restored.device_count(), 7);
 
-        // Remove device
-        let removed = studio.remove_device("blofeld1");
-        assert!(removed.is_some());
+        assert!(studio.remove_device("blofeld1").is_some());
         assert_eq!(studio.device_count(), 6);
+    }
+
+    #[test]
+    fn test_guitar_pedal_rack_fx_and_mixer_support() {
+        let (bigsky, bs_theme) = create_strymon_bigsky_hub();
+        assert_eq!(bigsky.device_class, DeviceClass::GuitarPedal);
+        assert_eq!(bigsky.active_pivot, MetroPivotItem::PedalEngine);
+        assert!(!bigsky.capabilities.has_voice_edit);
+        assert!(!bigsky.capabilities.has_arpeggiator);
+        assert!(bigsky.capabilities.has_pedal_engine);
+        assert!(bigsky.capabilities.has_footswitch_exp);
+        assert_eq!(bs_theme.palette.col1, "#0057b8");
+        assert_eq!(
+            SynthHardwareGraphic::for_model("Strymon", "BigSky"),
+            SynthHardwareGraphic::StrymonBigSky
+        );
+
+        let (h3000, h3k_theme) = create_eventide_h3000_hub();
+        assert_eq!(h3000.device_class, DeviceClass::RackEffects);
+        assert_eq!(h3000.active_pivot, MetroPivotItem::SignalRouting);
+        assert!(h3000.capabilities.has_signal_routing);
+        assert!(h3000.capabilities.has_eq_dynamics);
+        assert_eq!(h3k_theme.id, "eventide_h3000");
+        assert!(SynthHardwareGraphic::EventideH3000.to_svg(180, 72).contains("H3000"));
+
+        let (mixer, mix_theme) = create_yamaha_02r_hub();
+        assert_eq!(mixer.device_class, DeviceClass::DigitalMixer);
+        assert_eq!(mixer.active_pivot, MetroPivotItem::MixerChannels);
+        assert!(mixer.capabilities.has_mixer_channels);
+        assert!(mixer.capabilities.has_eq_dynamics);
+        assert!(mixer.capabilities.has_aux_master);
+        assert_eq!(mix_theme.id, "yamaha_02r");
+        assert!(SynthHardwareGraphic::Yamaha02R.to_svg(180, 72).contains("YAMAHA 02R"));
+
+        let rig = StudioWorkspace::full_rig_studio();
+        assert_eq!(rig.devices_by_class(DeviceClass::Synthesizer).len(), 1);
+        assert_eq!(rig.devices_by_class(DeviceClass::GuitarPedal).len(), 2);
+        assert_eq!(rig.devices_by_class(DeviceClass::RackEffects).len(), 2);
+        assert_eq!(rig.devices_by_class(DeviceClass::DigitalMixer).len(), 1);
+
+        let bs_html = MetroHtmlRenderer::render_to_html(&bigsky, &bs_theme);
+        assert!(bs_html.contains("tone / engine"));
+        assert!(bs_html.contains("switches & exp"));
+        assert!(!bs_html.contains("voice edit"));
+
+        let mix_html = MetroHtmlRenderer::render_to_html(&mixer, &mix_theme);
+        assert!(mix_html.contains("channel strips"));
+        assert!(mix_html.contains("eq & dynamics"));
+    }
+
+    #[test]
+    fn test_yamaha_digital_mixer_family_lineage() {
+        let cases = [
+            ("03D", "yamaha_03d", SynthHardwareGraphic::Yamaha03D, "YAMAHA 03D"),
+            ("01V", "yamaha_01v96", SynthHardwareGraphic::Yamaha01V96, "YAMAHA 01V96"),
+            ("01V96", "yamaha_01v96", SynthHardwareGraphic::Yamaha01V96, "YAMAHA 01V96"),
+            ("01V96VCM", "yamaha_01v96", SynthHardwareGraphic::Yamaha01V96, "YAMAHA 01V96"),
+            ("01V96i", "yamaha_01v96", SynthHardwareGraphic::Yamaha01V96, "YAMAHA 01V96"),
+            ("02R", "yamaha_02r", SynthHardwareGraphic::Yamaha02R, "YAMAHA 02R"),
+            ("02R V2", "yamaha_02r", SynthHardwareGraphic::Yamaha02R, "YAMAHA 02R"),
+            ("02R96", "yamaha_02r96", SynthHardwareGraphic::Yamaha02R96, "02R96VCM"),
+            ("02R96VCM", "yamaha_02r96", SynthHardwareGraphic::Yamaha02R96, "02R96VCM"),
+            ("DM1000", "yamaha_dm1000", SynthHardwareGraphic::YamahaDm1000, "DM1000VCM"),
+            ("DM1000VCM", "yamaha_dm1000", SynthHardwareGraphic::YamahaDm1000, "DM1000VCM"),
+            ("DM2000", "yamaha_dm2000", SynthHardwareGraphic::YamahaDm2000, "DM2000VCM"),
+            ("DM2000VCM", "yamaha_dm2000", SynthHardwareGraphic::YamahaDm2000, "DM2000VCM"),
+        ];
+
+        for (model, expected_theme, expected_graphic, expected_svg_label) in cases {
+            assert_eq!(DeviceClass::for_model(model), DeviceClass::DigitalMixer, "model={model}");
+            assert_eq!(SynthGlyph::for_model("Yamaha", model), SynthGlyph::DigitalMixer, "model={model}");
+            assert_eq!(HardwarePaletteResolver::resolve("Yamaha", model).id, expected_theme, "model={model}");
+            let graphic = SynthHardwareGraphic::for_model("Yamaha", model);
+            assert_eq!(graphic, expected_graphic, "model={model}");
+            assert!(graphic.to_svg(180, 72).contains(expected_svg_label), "model={model}");
+        }
+
+        let (dm2k, dm2k_theme) = create_yamaha_dm2000_hub();
+        assert_eq!(dm2k.device_class, DeviceClass::DigitalMixer);
+        assert_eq!(dm2k_theme.id, "yamaha_dm2000");
+        assert_eq!(dm2k.columns.len(), 3);
+        let html = MetroHtmlRenderer::render_to_html(&dm2k, &dm2k_theme);
+        assert!(html.contains("dm2000vcm"));
+        assert!(html.contains("fader layer 1-24"));
+    }
+
+    #[test]
+    fn test_tascam_digital_mixer_family_lineage() {
+        let cases = [
+            ("TM-D1000", "tascam_tmd1000", SynthHardwareGraphic::TascamTmD1000, "TM-D1000"),
+            ("TM-D4000", "tascam_tmd4000", SynthHardwareGraphic::TascamTmD4000, "TM-D4000"),
+            ("DM-24", "tascam_dm24", SynthHardwareGraphic::TascamDm24, "TASCAM DM-24"),
+            ("DM-24 V2", "tascam_dm24", SynthHardwareGraphic::TascamDm24, "TASCAM DM-24"),
+            ("DM-3200", "tascam_dm3200", SynthHardwareGraphic::TascamDm3200, "TASCAM DM-3200"),
+            ("DM-4800", "tascam_dm4800", SynthHardwareGraphic::TascamDm4800, "TASCAM DM-4800"),
+            ("TM-D8000", "tascam_tmd8000", SynthHardwareGraphic::TascamTmD8000, "TM-D8000"),
+        ];
+
+        for (model, expected_theme, expected_graphic, expected_svg_label) in cases {
+            assert_eq!(DeviceClass::for_model(model), DeviceClass::DigitalMixer, "model={model}");
+            assert_eq!(SynthGlyph::for_model("Tascam", model), SynthGlyph::DigitalMixer, "model={model}");
+            assert_eq!(HardwarePaletteResolver::resolve("Tascam", model).id, expected_theme, "model={model}");
+            let graphic = SynthHardwareGraphic::for_model("Tascam", model);
+            assert_eq!(graphic, expected_graphic, "model={model}");
+            assert!(graphic.to_svg(180, 72).contains(expected_svg_label), "model={model}");
+        }
+
+        let (dm48, dm48_theme) = create_tascam_dm4800_hub();
+        assert_eq!(dm48.device_class, DeviceClass::DigitalMixer);
+        assert_eq!(dm48_theme.id, "tascam_dm4800");
+        assert_eq!(dm48.columns.len(), 3);
+        let html = MetroHtmlRenderer::render_to_html(&dm48, &dm48_theme);
+        assert!(html.contains("tascam dm-4800"));
+        assert!(html.contains("fat channel"));
+    }
+
+    #[test]
+    fn test_roland_digital_mixer_family_lineage() {
+        let cases = [
+            ("VM-3100", "roland_vm3100", SynthHardwareGraphic::RolandVm3100, "VM-3100PRO"),
+            ("VM-3100Pro", "roland_vm3100", SynthHardwareGraphic::RolandVm3100, "VM-3100PRO"),
+            ("VM-C7100", "roland_vmc7100", SynthHardwareGraphic::RolandVmC7100, "VM-C7100"),
+            ("VM-C7200", "roland_vmc7200", SynthHardwareGraphic::RolandVmC7200, "VM-C7200"),
+            ("VS-1680", "roland_vs1680", SynthHardwareGraphic::RolandVs1680, "ROLAND VS-1680"),
+            ("VS-2480", "roland_vs2480", SynthHardwareGraphic::RolandVs2480, "VS-2480"),
+            ("M-300", "roland_m480", SynthHardwareGraphic::RolandM480, "M-480 V-MIXER"),
+            ("M-400", "roland_m480", SynthHardwareGraphic::RolandM480, "M-480 V-MIXER"),
+            ("M-480", "roland_m480", SynthHardwareGraphic::RolandM480, "M-480 V-MIXER"),
+        ];
+
+        for (model, expected_theme, expected_graphic, expected_svg_label) in cases {
+            assert_eq!(DeviceClass::for_model(model), DeviceClass::DigitalMixer, "model={model}");
+            assert_eq!(SynthGlyph::for_model("Roland", model), SynthGlyph::DigitalMixer, "model={model}");
+            assert_eq!(HardwarePaletteResolver::resolve("Roland", model).id, expected_theme, "model={model}");
+            let graphic = SynthHardwareGraphic::for_model("Roland", model);
+            assert_eq!(graphic, expected_graphic, "model={model}");
+            assert!(graphic.to_svg(180, 72).contains(expected_svg_label), "model={model}");
+        }
+
+        let (vm72, vm72_theme) = create_roland_vmc7200_hub();
+        assert_eq!(vm72.device_class, DeviceClass::DigitalMixer);
+        assert_eq!(vm72_theme.id, "roland_vmc7200");
+        assert_eq!(vm72.columns.len(), 3);
+        let html = MetroHtmlRenderer::render_to_html(&vm72, &vm72_theme);
+        assert!(html.contains("roland vm-c7200"));
+        assert!(html.contains("cosm mic"));
+    }
+
+    #[test]
+    fn test_mackie_and_panasonic_digital_mixers() {
+        let cases = [
+            ("Mackie", "d8b", "mackie_d8b", SynthHardwareGraphic::MackieD8b, "MACKIE d8b"),
+            ("Mackie", "d8b V5", "mackie_d8b", SynthHardwareGraphic::MackieD8b, "MACKIE d8b"),
+            ("Mackie", "DXB", "mackie_dxb", SynthHardwareGraphic::MackieDxb, "MACKIE DXB"),
+            ("Mackie", "TT24", "mackie_tt24", SynthHardwareGraphic::MackieTt24, "MACKIE TT24"),
+            ("Panasonic", "WR-DA7", "panasonic_wrda7", SynthHardwareGraphic::PanasonicWrDa7, "RAMSA WR-DA7"),
+            ("Panasonic", "WR-DA7 MkII", "panasonic_wrda7", SynthHardwareGraphic::PanasonicWrDa7, "RAMSA WR-DA7"),
+        ];
+
+        for (mfg, model, expected_theme, expected_graphic, expected_svg_label) in cases {
+            assert_eq!(DeviceClass::for_model(model), DeviceClass::DigitalMixer, "model={model}");
+            assert_eq!(SynthGlyph::for_model(mfg, model), SynthGlyph::DigitalMixer, "model={model}");
+            assert_eq!(HardwarePaletteResolver::resolve(mfg, model).id, expected_theme, "model={model}");
+            let graphic = SynthHardwareGraphic::for_model(mfg, model);
+            assert_eq!(graphic, expected_graphic, "model={model}");
+            assert!(graphic.to_svg(180, 72).contains(expected_svg_label), "model={model}");
+        }
+
+        let (d8b, d8b_theme) = create_mackie_d8b_hub();
+        assert_eq!(d8b.device_class, DeviceClass::DigitalMixer);
+        assert_eq!(d8b_theme.id, "mackie_d8b");
+        assert!(MetroHtmlRenderer::render_to_html(&d8b, &d8b_theme).contains("mackie d8b v5"));
+
+        let (da7, da7_theme) = create_panasonic_wrda7_hub();
+        assert_eq!(da7.device_class, DeviceClass::DigitalMixer);
+        assert_eq!(da7_theme.id, "panasonic_wrda7");
+        assert!(MetroHtmlRenderer::render_to_html(&da7, &da7_theme).contains("panasonic wr-da7 mkii"));
+    }
+
+    #[test]
+    fn test_declarative_assets_and_registry_integrity() {
+        // Every rule in hardware_registry.json must resolve to a valid built-in theme and valid SVG
+        let themes = MetroTheme::all_builtin();
+        assert_eq!(themes.len(), 61, "Expected 61 built-in hardware themes");
+
+        for rule in HardwareRegistry::rules() {
+            assert!(
+                themes.contains_key(&rule.theme_id),
+                "Registry rule '{}' references unknown theme '{}'",
+                rule.id,
+                rule.theme_id
+            );
+            let svg = rule.graphic.to_svg(180, 72);
+            assert!(
+                svg.starts_with("<svg") && svg.contains("viewBox=\"0 0 180 72\""),
+                "Invalid SVG for graphic {:?} in rule '{}'",
+                rule.graphic,
+                rule.id
+            );
+        }
+    }
+
+    #[test]
+    fn test_metro_hub_from_real_yaml_profiles() {
+        use std::path::Path;
+
+        let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../devices");
+        let samples = [
+            ("yamaha/dm2000vcm/profile.yaml", DeviceClass::DigitalMixer, "yamaha_dm2000", "F0 43 10 3E 0E"),
+            ("tascam/dm-4800/profile.yaml", DeviceClass::DigitalMixer, "tascam_dm4800", "F0 4E 00 48"),
+            ("roland/vm-c7200/profile.yaml", DeviceClass::DigitalMixer, "roland_vmc7200", "F0 41 10 00 1E 12"),
+            ("mackie/d8b/profile.yaml", DeviceClass::DigitalMixer, "mackie_d8b", "F0 00 00 66 05"),
+            ("panasonic/wr-da7/profile.yaml", DeviceClass::DigitalMixer, "panasonic_wrda7", "F0 54 12 45"),
+            ("strymon/mobius/profile.yaml", DeviceClass::GuitarPedal, "strymon_bigsky", "MIDI"),
+        ];
+
+        let mut loader = omnipatch_profile::loader::ProfileRegistry::new();
+        for (rel_path, expected_class, expected_theme_id, expected_footer_substr) in samples {
+            let full = root.join(rel_path);
+            let name = loader
+                .load_file(&full)
+                .unwrap_or_else(|e| panic!("Failed to load {}: {e}", full.display()));
+            let profile = loader.profiles.get(&name).expect("Loaded profile missing");
+            let (hub, theme) = MetroHub::from_profile(profile);
+
+            assert_eq!(hub.device_class, expected_class, "profile={rel_path}");
+            assert_eq!(theme.id, expected_theme_id, "profile={rel_path}");
+            assert!(!hub.columns.is_empty(), "profile={rel_path} produced 0 columns");
+
+            let html = MetroHtmlRenderer::render_to_html(&hub, &theme);
+            assert!(
+                html.contains(expected_footer_substr),
+                "Expected '{expected_footer_substr}' in HTML for {rel_path}"
+            );
+        }
     }
 }

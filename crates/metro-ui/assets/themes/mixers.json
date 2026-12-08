@@ -1,0 +1,692 @@
+[
+  {
+    "id": "yamaha_03d",
+    "name": "Yamaha 03D Compact Console",
+    "manufacturer_badge": "YAMAHA",
+    "mode": "solid_color",
+    "palette": {
+      "page_bg": "#12161b",
+      "card_bg": "rgba(0, 0, 0, 0.24)",
+      "text_primary": "#ffffff",
+      "text_secondary": "#99f6e4",
+      "accent_primary": "#0d9488",
+      "col1": "#0f766e",
+      "col1_text": "#ffffff",
+      "col2": "#27272a",
+      "col2_text": "#ffffff",
+      "col3": "#d97706",
+      "col3_text": "#000000",
+      "col4": "#4f46e5",
+      "col4_text": "#ffffff",
+      "col5": "#b91c1c",
+      "col5_text": "#ffffff",
+      "stripes": [
+        "#0f766e",
+        "#d97706",
+        "#4f46e5",
+        "#b91c1c",
+        "#52525b"
+      ]
+    }
+  },
+  {
+    "id": "yamaha_01v96",
+    "name": "Yamaha 01V96 Rack Console",
+    "manufacturer_badge": "YAMAHA",
+    "mode": "solid_color",
+    "palette": {
+      "page_bg": "#141923",
+      "card_bg": "rgba(0, 0, 0, 0.24)",
+      "text_primary": "#ffffff",
+      "text_secondary": "#e2e8f0",
+      "accent_primary": "#0284c7",
+      "col1": "#475569",
+      "col1_text": "#ffffff",
+      "col2": "#0284c7",
+      "col2_text": "#ffffff",
+      "col3": "#d97706",
+      "col3_text": "#000000",
+      "col4": "#059669",
+      "col4_text": "#ffffff",
+      "col5": "#dc2626",
+      "col5_text": "#ffffff",
+      "stripes": [
+        "#94a3b8",
+        "#0284c7",
+        "#d97706",
+        "#059669",
+        "#dc2626"
+      ]
+    }
+  },
+  {
+    "id": "yamaha_02r",
+    "name": "Yamaha 02R Console",
+    "manufacturer_badge": "YAMAHA",
+    "mode": "solid_color",
+    "palette": {
+      "page_bg": "#111317",
+      "card_bg": "rgba(0, 0, 0, 0.24)",
+      "text_primary": "#ffffff",
+      "text_secondary": "#cbd5e1",
+      "accent_primary": "#0284c7",
+      "col1": "#0369a1",
+      "col1_text": "#ffffff",
+      "col2": "#27272a",
+      "col2_text": "#ffffff",
+      "col3": "#d97706",
+      "col3_text": "#000000",
+      "col4": "#059669",
+      "col4_text": "#ffffff",
+      "col5": "#b91c1c",
+      "col5_text": "#ffffff",
+      "stripes": [
+        "#0284c7",
+        "#d97706",
+        "#059669",
+        "#b91c1c",
+        "#52525b"
+      ]
+    }
+  },
+  {
+    "id": "yamaha_02r96",
+    "name": "Yamaha 02R96VCM 96kHz",
+    "manufacturer_badge": "YAMAHA",
+    "mode": "solid_color",
+    "palette": {
+      "page_bg": "#0e1522",
+      "card_bg": "rgba(0, 0, 0, 0.24)",
+      "text_primary": "#ffffff",
+      "text_secondary": "#bfdbfe",
+      "accent_primary": "#2563eb",
+      "col1": "#1d4ed8",
+      "col1_text": "#ffffff",
+      "col2": "#1e293b",
+      "col2_text": "#ffffff",
+      "col3": "#ea580c",
+      "col3_text": "#ffffff",
+      "col4": "#0f766e",
+      "col4_text": "#ffffff",
+      "col5": "#b91c1c",
+      "col5_text": "#ffffff",
+      "stripes": [
+        "#1d4ed8",
+        "#38bdf8",
+        "#ea580c",
+        "#0f766e",
+        "#b91c1c"
+      ]
+    }
+  },
+  {
+    "id": "yamaha_dm1000",
+    "name": "Yamaha DM1000 Production",
+    "manufacturer_badge": "YAMAHA",
+    "mode": "solid_color",
+    "palette": {
+      "page_bg": "#0f131a",
+      "card_bg": "rgba(0, 0, 0, 0.24)",
+      "text_primary": "#ffffff",
+      "text_secondary": "#a5f3fc",
+      "accent_primary": "#06b6d4",
+      "col1": "#0e7490",
+      "col1_text": "#ffffff",
+      "col2": "#1f2937",
+      "col2_text": "#ffffff",
+      "col3": "#f59e0b",
+      "col3_text": "#000000",
+      "col4": "#10b981",
+      "col4_text": "#000000",
+      "col5": "#b91c1c",
+      "col5_text": "#ffffff",
+      "stripes": [
+        "#06b6d4",
+        "#f59e0b",
+        "#10b981",
+        "#475569",
+        "#b91c1c"
+      ]
+    }
+  },
+  {
+    "id": "yamaha_dm2000",
+    "name": "Yamaha DM2000VCM Flagship",
+    "manufacturer_badge": "YAMAHA",
+    "mode": "solid_color",
+    "palette": {
+      "page_bg": "#121014",
+      "card_bg": "rgba(0, 0, 0, 0.26)",
+      "text_primary": "#ffffff",
+      "text_secondary": "#fde68a",
+      "accent_primary": "#2563eb",
+      "col1": "#1e3a8a",
+      "col1_text": "#ffffff",
+      "col2": "#78350f",
+      "col2_text": "#ffffff",
+      "col3": "#d97706",
+      "col3_text": "#000000",
+      "col4": "#15803d",
+      "col4_text": "#ffffff",
+      "col5": "#b91c1c",
+      "col5_text": "#ffffff",
+      "stripes": [
+        "#2563eb",
+        "#16a34a",
+        "#d97706",
+        "#78350f",
+        "#dc2626"
+      ]
+    }
+  },
+  {
+    "id": "tascam_tmd1000",
+    "name": "Tascam TM-D1000 Compact",
+    "manufacturer_badge": "TASCAM",
+    "mode": "solid_color",
+    "palette": {
+      "page_bg": "#13171e",
+      "card_bg": "rgba(0, 0, 0, 0.24)",
+      "text_primary": "#ffffff",
+      "text_secondary": "#a7f3d0",
+      "accent_primary": "#10b981",
+      "col1": "#059669",
+      "col1_text": "#ffffff",
+      "col2": "#334155",
+      "col2_text": "#ffffff",
+      "col3": "#d97706",
+      "col3_text": "#000000",
+      "col4": "#2563eb",
+      "col4_text": "#ffffff",
+      "col5": "#b91c1c",
+      "col5_text": "#ffffff",
+      "stripes": [
+        "#10b981",
+        "#64748b",
+        "#d97706",
+        "#2563eb",
+        "#b91c1c"
+      ]
+    }
+  },
+  {
+    "id": "tascam_tmd4000",
+    "name": "Tascam TM-D4000 Console",
+    "manufacturer_badge": "TASCAM",
+    "mode": "solid_color",
+    "palette": {
+      "page_bg": "#12151a",
+      "card_bg": "rgba(0, 0, 0, 0.24)",
+      "text_primary": "#ffffff",
+      "text_secondary": "#99f6e4",
+      "accent_primary": "#0d9488",
+      "col1": "#0d9488",
+      "col1_text": "#ffffff",
+      "col2": "#27272a",
+      "col2_text": "#ffffff",
+      "col3": "#f59e0b",
+      "col3_text": "#000000",
+      "col4": "#4f46e5",
+      "col4_text": "#ffffff",
+      "col5": "#dc2626",
+      "col5_text": "#ffffff",
+      "stripes": [
+        "#0d9488",
+        "#f59e0b",
+        "#4f46e5",
+        "#dc2626",
+        "#52525b"
+      ]
+    }
+  },
+  {
+    "id": "tascam_dm24",
+    "name": "Tascam DM-24 96kHz",
+    "manufacturer_badge": "TASCAM",
+    "mode": "solid_color",
+    "palette": {
+      "page_bg": "#101622",
+      "card_bg": "rgba(0, 0, 0, 0.24)",
+      "text_primary": "#ffffff",
+      "text_secondary": "#bae6fd",
+      "accent_primary": "#0284c7",
+      "col1": "#0284c7",
+      "col1_text": "#ffffff",
+      "col2": "#334155",
+      "col2_text": "#ffffff",
+      "col3": "#059669",
+      "col3_text": "#ffffff",
+      "col4": "#7c3aed",
+      "col4_text": "#ffffff",
+      "col5": "#ea580c",
+      "col5_text": "#ffffff",
+      "stripes": [
+        "#0284c7",
+        "#059669",
+        "#7c3aed",
+        "#ea580c",
+        "#dc2626"
+      ]
+    }
+  },
+  {
+    "id": "tascam_dm3200",
+    "name": "Tascam DM-3200 Production",
+    "manufacturer_badge": "TASCAM",
+    "mode": "solid_color",
+    "palette": {
+      "page_bg": "#111620",
+      "card_bg": "rgba(0, 0, 0, 0.24)",
+      "text_primary": "#ffffff",
+      "text_secondary": "#bfdbfe",
+      "accent_primary": "#2563eb",
+      "col1": "#2563eb",
+      "col1_text": "#ffffff",
+      "col2": "#475569",
+      "col2_text": "#ffffff",
+      "col3": "#f59e0b",
+      "col3_text": "#000000",
+      "col4": "#06b6d4",
+      "col4_text": "#000000",
+      "col5": "#dc2626",
+      "col5_text": "#ffffff",
+      "stripes": [
+        "#2563eb",
+        "#f59e0b",
+        "#06b6d4",
+        "#94a3b8",
+        "#dc2626"
+      ]
+    }
+  },
+  {
+    "id": "tascam_dm4800",
+    "name": "Tascam DM-4800 Flagship",
+    "manufacturer_badge": "TASCAM",
+    "mode": "solid_color",
+    "palette": {
+      "page_bg": "#121318",
+      "card_bg": "rgba(0, 0, 0, 0.25)",
+      "text_primary": "#ffffff",
+      "text_secondary": "#fde68a",
+      "accent_primary": "#1d4ed8",
+      "col1": "#1d4ed8",
+      "col1_text": "#ffffff",
+      "col2": "#16a34a",
+      "col2_text": "#ffffff",
+      "col3": "#d97706",
+      "col3_text": "#000000",
+      "col4": "#78350f",
+      "col4_text": "#ffffff",
+      "col5": "#b91c1c",
+      "col5_text": "#ffffff",
+      "stripes": [
+        "#1d4ed8",
+        "#16a34a",
+        "#d97706",
+        "#78350f",
+        "#b91c1c"
+      ]
+    }
+  },
+  {
+    "id": "tascam_tmd8000",
+    "name": "Tascam TM-D8000 Inline",
+    "manufacturer_badge": "TASCAM",
+    "mode": "solid_color",
+    "palette": {
+      "page_bg": "#111519",
+      "card_bg": "rgba(0, 0, 0, 0.26)",
+      "text_primary": "#ffffff",
+      "text_secondary": "#a7f3d0",
+      "accent_primary": "#10b981",
+      "col1": "#047857",
+      "col1_text": "#ffffff",
+      "col2": "#272b33",
+      "col2_text": "#ffffff",
+      "col3": "#d97706",
+      "col3_text": "#000000",
+      "col4": "#0284c7",
+      "col4_text": "#ffffff",
+      "col5": "#b91c1c",
+      "col5_text": "#ffffff",
+      "stripes": [
+        "#10b981",
+        "#d97706",
+        "#0284c7",
+        "#52525b",
+        "#b91c1c"
+      ]
+    }
+  },
+  {
+    "id": "roland_vm3100",
+    "name": "Roland VM-3100Pro V-Mixing",
+    "manufacturer_badge": "ROLAND",
+    "mode": "solid_color",
+    "palette": {
+      "page_bg": "#151417",
+      "card_bg": "rgba(0, 0, 0, 0.25)",
+      "text_primary": "#ffffff",
+      "text_secondary": "#fde68a",
+      "accent_primary": "#f59e0b",
+      "col1": "#d97706",
+      "col1_text": "#000000",
+      "col2": "#27272a",
+      "col2_text": "#ffffff",
+      "col3": "#0d9488",
+      "col3_text": "#ffffff",
+      "col4": "#0284c7",
+      "col4_text": "#ffffff",
+      "col5": "#dc2626",
+      "col5_text": "#ffffff",
+      "stripes": [
+        "#f59e0b",
+        "#0d9488",
+        "#0284c7",
+        "#dc2626",
+        "#52525b"
+      ]
+    }
+  },
+  {
+    "id": "roland_vmc7100",
+    "name": "Roland VM-C7100 Rack Console",
+    "manufacturer_badge": "ROLAND",
+    "mode": "solid_color",
+    "palette": {
+      "page_bg": "#11161f",
+      "card_bg": "rgba(0, 0, 0, 0.24)",
+      "text_primary": "#ffffff",
+      "text_secondary": "#bae6fd",
+      "accent_primary": "#0284c7",
+      "col1": "#0284c7",
+      "col1_text": "#ffffff",
+      "col2": "#334155",
+      "col2_text": "#ffffff",
+      "col3": "#f59e0b",
+      "col3_text": "#000000",
+      "col4": "#7c3aed",
+      "col4_text": "#ffffff",
+      "col5": "#b91c1c",
+      "col5_text": "#ffffff",
+      "stripes": [
+        "#0284c7",
+        "#f59e0b",
+        "#7c3aed",
+        "#475569",
+        "#b91c1c"
+      ]
+    }
+  },
+  {
+    "id": "roland_vmc7200",
+    "name": "Roland VM-C7200 Flagship",
+    "manufacturer_badge": "ROLAND",
+    "mode": "solid_color",
+    "palette": {
+      "page_bg": "#0e131c",
+      "card_bg": "rgba(0, 0, 0, 0.26)",
+      "text_primary": "#ffffff",
+      "text_secondary": "#bae6fd",
+      "accent_primary": "#0369a1",
+      "col1": "#0369a1",
+      "col1_text": "#ffffff",
+      "col2": "#16a34a",
+      "col2_text": "#ffffff",
+      "col3": "#d97706",
+      "col3_text": "#000000",
+      "col4": "#7c3aed",
+      "col4_text": "#ffffff",
+      "col5": "#dc2626",
+      "col5_text": "#ffffff",
+      "stripes": [
+        "#0369a1",
+        "#16a34a",
+        "#d97706",
+        "#7c3aed",
+        "#dc2626"
+      ]
+    }
+  },
+  {
+    "id": "roland_vs1680",
+    "name": "Roland VS-1680 V-Studio",
+    "manufacturer_badge": "ROLAND",
+    "mode": "solid_color",
+    "palette": {
+      "page_bg": "#181412",
+      "card_bg": "rgba(0, 0, 0, 0.25)",
+      "text_primary": "#ffffff",
+      "text_secondary": "#fed7aa",
+      "accent_primary": "#ea580c",
+      "col1": "#ea580c",
+      "col1_text": "#ffffff",
+      "col2": "#44403c",
+      "col2_text": "#ffffff",
+      "col3": "#16a34a",
+      "col3_text": "#ffffff",
+      "col4": "#d97706",
+      "col4_text": "#000000",
+      "col5": "#dc2626",
+      "col5_text": "#ffffff",
+      "stripes": [
+        "#ea580c",
+        "#16a34a",
+        "#d97706",
+        "#dc2626",
+        "#57534e"
+      ]
+    }
+  },
+  {
+    "id": "roland_vs2480",
+    "name": "Roland VS-2480 Motorized",
+    "manufacturer_badge": "ROLAND",
+    "mode": "solid_color",
+    "palette": {
+      "page_bg": "#12161e",
+      "card_bg": "rgba(0, 0, 0, 0.25)",
+      "text_primary": "#ffffff",
+      "text_secondary": "#bfdbfe",
+      "accent_primary": "#2563eb",
+      "col1": "#2563eb",
+      "col1_text": "#ffffff",
+      "col2": "#475569",
+      "col2_text": "#ffffff",
+      "col3": "#06b6d4",
+      "col3_text": "#000000",
+      "col4": "#f59e0b",
+      "col4_text": "#000000",
+      "col5": "#dc2626",
+      "col5_text": "#ffffff",
+      "stripes": [
+        "#2563eb",
+        "#06b6d4",
+        "#f59e0b",
+        "#94a3b8",
+        "#dc2626"
+      ]
+    }
+  },
+  {
+    "id": "roland_m480",
+    "name": "Roland M-480 V-Mixer",
+    "manufacturer_badge": "ROLAND",
+    "mode": "solid_color",
+    "palette": {
+      "page_bg": "#101216",
+      "card_bg": "rgba(0, 0, 0, 0.26)",
+      "text_primary": "#ffffff",
+      "text_secondary": "#fed7aa",
+      "accent_primary": "#ff5500",
+      "col1": "#ff5500",
+      "col1_text": "#ffffff",
+      "col2": "#0891b2",
+      "col2_text": "#ffffff",
+      "col3": "#2563eb",
+      "col3_text": "#ffffff",
+      "col4": "#10b981",
+      "col4_text": "#000000",
+      "col5": "#dc2626",
+      "col5_text": "#ffffff",
+      "stripes": [
+        "#ff5500",
+        "#0891b2",
+        "#2563eb",
+        "#10b981",
+        "#dc2626"
+      ]
+    }
+  },
+  {
+    "id": "mackie_d8b",
+    "name": "Mackie d8b Digital 8-Bus",
+    "manufacturer_badge": "MACKIE",
+    "mode": "solid_color",
+    "palette": {
+      "page_bg": "#121518",
+      "card_bg": "rgba(0, 0, 0, 0.25)",
+      "text_primary": "#ffffff",
+      "text_secondary": "#bbf7d0",
+      "accent_primary": "#16a34a",
+      "col1": "#16a34a",
+      "col1_text": "#ffffff",
+      "col2": "#272b32",
+      "col2_text": "#ffffff",
+      "col3": "#f59e0b",
+      "col3_text": "#000000",
+      "col4": "#06b6d4",
+      "col4_text": "#000000",
+      "col5": "#dc2626",
+      "col5_text": "#ffffff",
+      "stripes": [
+        "#16a34a",
+        "#f59e0b",
+        "#06b6d4",
+        "#7c3aed",
+        "#dc2626"
+      ]
+    }
+  },
+  {
+    "id": "mackie_dxb",
+    "name": "Mackie DXB Dual-Screen",
+    "manufacturer_badge": "MACKIE",
+    "mode": "solid_color",
+    "palette": {
+      "page_bg": "#0e1218",
+      "card_bg": "rgba(0, 0, 0, 0.26)",
+      "text_primary": "#ffffff",
+      "text_secondary": "#a5f3fc",
+      "accent_primary": "#0891b2",
+      "col1": "#0891b2",
+      "col1_text": "#ffffff",
+      "col2": "#1e293b",
+      "col2_text": "#ffffff",
+      "col3": "#10b981",
+      "col3_text": "#000000",
+      "col4": "#f59e0b",
+      "col4_text": "#000000",
+      "col5": "#dc2626",
+      "col5_text": "#ffffff",
+      "stripes": [
+        "#0891b2",
+        "#10b981",
+        "#f59e0b",
+        "#2563eb",
+        "#dc2626"
+      ]
+    }
+  },
+  {
+    "id": "mackie_tt24",
+    "name": "Mackie TT24 Digital",
+    "manufacturer_badge": "MACKIE",
+    "mode": "solid_color",
+    "palette": {
+      "page_bg": "#111519",
+      "card_bg": "rgba(0, 0, 0, 0.25)",
+      "text_primary": "#ffffff",
+      "text_secondary": "#a7f3d0",
+      "accent_primary": "#059669",
+      "col1": "#059669",
+      "col1_text": "#ffffff",
+      "col2": "#0284c7",
+      "col2_text": "#ffffff",
+      "col3": "#ea580c",
+      "col3_text": "#ffffff",
+      "col4": "#7c3aed",
+      "col4_text": "#ffffff",
+      "col5": "#dc2626",
+      "col5_text": "#ffffff",
+      "stripes": [
+        "#059669",
+        "#0284c7",
+        "#ea580c",
+        "#7c3aed",
+        "#dc2626"
+      ]
+    }
+  },
+  {
+    "id": "panasonic_wrda7",
+    "name": "Panasonic Ramsa WR-DA7",
+    "manufacturer_badge": "PANASONIC",
+    "mode": "solid_color",
+    "palette": {
+      "page_bg": "#101620",
+      "card_bg": "rgba(0, 0, 0, 0.25)",
+      "text_primary": "#ffffff",
+      "text_secondary": "#bae6fd",
+      "accent_primary": "#0284c7",
+      "col1": "#0284c7",
+      "col1_text": "#ffffff",
+      "col2": "#334155",
+      "col2_text": "#ffffff",
+      "col3": "#16a34a",
+      "col3_text": "#ffffff",
+      "col4": "#d97706",
+      "col4_text": "#000000",
+      "col5": "#b91c1c",
+      "col5_text": "#ffffff",
+      "stripes": [
+        "#0284c7",
+        "#16a34a",
+        "#d97706",
+        "#64748b",
+        "#b91c1c"
+      ]
+    }
+  },
+  {
+    "id": "behringer_x32",
+    "name": "Behringer X32 Console",
+    "manufacturer_badge": "BEHRINGER",
+    "mode": "solid_color",
+    "palette": {
+      "page_bg": "#0f141c",
+      "card_bg": "rgba(0, 0, 0, 0.24)",
+      "text_primary": "#ffffff",
+      "text_secondary": "#bae6fd",
+      "accent_primary": "#06b6d4",
+      "col1": "#0e7490",
+      "col1_text": "#ffffff",
+      "col2": "#ea580c",
+      "col2_text": "#ffffff",
+      "col3": "#7c3aed",
+      "col3_text": "#ffffff",
+      "col4": "#1f2937",
+      "col4_text": "#ffffff",
+      "col5": "#dc2626",
+      "col5_text": "#ffffff",
+      "stripes": [
+        "#06b6d4",
+        "#ea580c",
+        "#7c3aed",
+        "#22c55e",
+        "#dc2626"
+      ]
+    }
+  }
+]

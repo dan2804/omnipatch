@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 72">
+<!-- Yamaha DM1000 / DM1000VCM 19" Production Console Real Life Metro Illustration -->
+  <!-- Sleek Deep Gunmetal 19" Rack-Width Chassis with Wood Side Trims -->
+  <rect x="4" y="4" width="172" height="64" fill="#1e242d" stroke="#090d14" stroke-width="1.8" />
+  <rect x="4" y="4" width="6" height="64" fill="#5c3118" stroke="#090d14" stroke-width="0.8" />
+  <rect x="170" y="4" width="6" height="64" fill="#5c3118" stroke="#090d14" stroke-width="0.8" />
+  <!-- Top-Left 12-Channel LED Meter Array -->
+  <rect x="12" y="6" width="54" height="16" fill="#0f141c" stroke="#334155" stroke-width="0.8" />
+  <rect x="14.5" y="13" width="2.2" height="7" fill="#22c55e" /><rect x="14.5" y="10" width="2.2" height="2.2" fill="#eab308" />
+  <rect x="19" y="14" width="2.2" height="6" fill="#22c55e" />
+  <rect x="23.5" y="11" width="2.2" height="9" fill="#22c55e" /><rect x="23.5" y="8" width="2.2" height="2.2" fill="#ef4444" />
+  <rect x="28" y="13" width="2.2" height="7" fill="#22c55e" />
+  <rect x="32.5" y="12" width="2.2" height="8" fill="#22c55e" /><rect x="32.5" y="9" width="2.2" height="2.2" fill="#eab308" />
+  <rect x="37" y="15" width="2.2" height="5" fill="#22c55e" />
+  <rect x="41.5" y="12" width="2.2" height="8" fill="#22c55e" />
+  <rect x="46" y="10" width="2.2" height="10" fill="#22c55e" /><rect x="46" y="7.5" width="2.2" height="2" fill="#eab308" />
+  <rect x="50.5" y="14" width="2.2" height="6" fill="#22c55e" />
+  <rect x="55" y="12" width="2.2" height="8" fill="#22c55e" />
+  <rect x="59.5" y="11" width="2.2" height="9" fill="#22c55e" />
+  <!-- Center-Top Backlit Blue DM1000 Graphic LCD -->
+  <rect x="69" y="6" width="46" height="18" fill="#0e4f73" stroke="#22d3ee" stroke-width="1" />
+  <text x="72" y="13" fill="#ecfeff" font-size="4.1" font-family="monospace" font-weight="bold">DM1000VCM</text>
+  <text x="72" y="19.5" fill="#67e8f9" font-size="3.1" font-family="monospace">48CH · 5.1 · 96k</text>
+  <!-- Signature Right-Hand Dedicated Selected Channel LED-Ring Encoder Matrix (3x4) -->
+  <rect x="118" y="6" width="50" height="33" fill="#111827" stroke="#475569" stroke-width="0.9" />
+  <circle cx="125" cy="12.5" r="3" fill="#1e293b" stroke="#06b6d4" stroke-width="1.3" />
+  <circle cx="136" cy="12.5" r="3" fill="#1e293b" stroke="#06b6d4" stroke-width="1.3" />
+  <circle cx="147" cy="12.5" r="3" fill="#1e293b" stroke="#06b6d4" stroke-width="1.3" />
+  <circle cx="158" cy="12.5" r="3" fill="#1e293b" stroke="#06b6d4" stroke-width="1.3" />
+  <circle cx="125" cy="22.5" r="3" fill="#1e293b" stroke="#f59e0b" stroke-width="1.3" />
+  <circle cx="136" cy="22.5" r="3" fill="#1e293b" stroke="#f59e0b" stroke-width="1.3" />
+  <circle cx="147" cy="22.5" r="3" fill="#1e293b" stroke="#f59e0b" stroke-width="1.3" />
+  <circle cx="158" cy="22.5" r="3" fill="#1e293b" stroke="#f59e0b" stroke-width="1.3" />
+  <circle cx="125" cy="32.5" r="3" fill="#1e293b" stroke="#10b981" stroke-width="1.3" />
+  <circle cx="136" cy="32.5" r="3" fill="#1e293b" stroke="#10b981" stroke-width="1.3" />
+  <circle cx="147" cy="32.5" r="3" fill="#1e293b" stroke="#a855f7" stroke-width="1.3" />
+  <circle cx="158" cy="32.5" r="3" fill="#1e293b" stroke="#a855f7" stroke-width="1.3" />
+  <!-- Left 12-Fader Motorized Bank + ON/SEL Strip -->
+  <rect x="14" y="26.5" width="4.8" height="2.6" fill="#f59e0b" /><rect x="22" y="26.5" width="4.8" height="2.6" fill="#f59e0b" />
+  <rect x="30" y="26.5" width="4.8" height="2.6" fill="#06b6d4" /><rect x="38" y="26.5" width="4.8" height="2.6" fill="#f59e0b" />
+  <rect x="46" y="26.5" width="4.8" height="2.6" fill="#f59e0b" /><rect x="54" y="26.5" width="4.8" height="2.6" fill="#f59e0b" />
+  <rect x="62" y="26.5" width="4.8" height="2.6" fill="#f59e0b" /><rect x="70" y="26.5" width="4.8" height="2.6" fill="#f59e0b" />
+  <rect x="78" y="26.5" width="4.8" height="2.6" fill="#f59e0b" /><rect x="86" y="26.5" width="4.8" height="2.6" fill="#f59e0b" />
+  <rect x="94" y="26.5" width="4.8" height="2.6" fill="#f59e0b" /><rect x="102" y="26.5" width="4.8" height="2.6" fill="#f59e0b" />
+  <line x1="16.4" y1="31" x2="16.4" y2="64" stroke="#090d14" stroke-width="1.8" /><rect x="13.8" y="40" width="5.2" height="5" fill="#e2e8f0" />
+  <line x1="24.4" y1="31" x2="24.4" y2="64" stroke="#090d14" stroke-width="1.8" /><rect x="21.8" y="46" width="5.2" height="5" fill="#e2e8f0" />
+  <line x1="32.4" y1="31" x2="32.4" y2="64" stroke="#090d14" stroke-width="1.8" /><rect x="29.8" y="38" width="5.2" height="5" fill="#e2e8f0" />
+  <line x1="40.4" y1="31" x2="40.4" y2="64" stroke="#090d14" stroke-width="1.8" /><rect x="37.8" y="43" width="5.2" height="5" fill="#e2e8f0" />
+  <line x1="48.4" y1="31" x2="48.4" y2="64" stroke="#090d14" stroke-width="1.8" /><rect x="45.8" y="41" width="5.2" height="5" fill="#e2e8f0" />
+  <line x1="56.4" y1="31" x2="56.4" y2="64" stroke="#090d14" stroke-width="1.8" /><rect x="53.8" y="49" width="5.2" height="5" fill="#e2e8f0" />
+  <line x1="64.4" y1="31" x2="64.4" y2="64" stroke="#090d14" stroke-width="1.8" /><rect x="61.8" y="44" width="5.2" height="5" fill="#e2e8f0" />
+  <line x1="72.4" y1="31" x2="72.4" y2="64" stroke="#090d14" stroke-width="1.8" /><rect x="69.8" y="46" width="5.2" height="5" fill="#e2e8f0" />
+  <line x1="80.4" y1="31" x2="80.4" y2="64" stroke="#090d14" stroke-width="1.8" /><rect x="77.8" y="39" width="5.2" height="5" fill="#e2e8f0" />
+  <line x1="88.4" y1="31" x2="88.4" y2="64" stroke="#090d14" stroke-width="1.8" /><rect x="85.8" y="48" width="5.2" height="5" fill="#e2e8f0" />
+  <line x1="96.4" y1="31" x2="96.4" y2="64" stroke="#090d14" stroke-width="1.8" /><rect x="93.8" y="43" width="5.2" height="5" fill="#e2e8f0" />
+  <line x1="104.4" y1="31" x2="104.4" y2="64" stroke="#090d14" stroke-width="1.8" /><rect x="101.8" y="45" width="5.2" height="5" fill="#e2e8f0" />
+  <!-- Lower-Right Master Red Fader, Transport & Data Wheel -->
+  <line x1="120" y1="42" x2="120" y2="64" stroke="#090d14" stroke-width="2.2" /><rect x="117" y="46" width="6" height="5.5" fill="#dc2626" />
+  <rect x="129" y="43" width="6" height="4.5" fill="#22c55e" /><rect x="137" y="43" width="6" height="4.5" fill="#ef4444" /><rect x="145" y="43" width="6" height="4.5" fill="#3b82f6" />
+  <circle cx="156" cy="56" r="7" fill="#334155" stroke="#22d3ee" stroke-width="1" /><circle cx="158" cy="54" r="1.8" fill="#e2e8f0" />
+</svg>

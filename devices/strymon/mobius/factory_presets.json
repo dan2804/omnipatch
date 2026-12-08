@@ -1,0 +1,8 @@
+[
+  {"bank": "Bank 00", "program": 0, "name": "dBucket Analog Chorus", "category": "CHORUS", "tags": ["chorus", "bbd", "analog"]},
+  {"bank": "Bank 00", "program": 1, "name": "Multi-Tap Tri-Chorus", "category": "CHORUS", "tags": ["chorus", "stereo", "80s"]},
+  {"bank": "Bank 01", "program": 2, "name": "Zero-Through Flanger", "category": "FLANGER", "tags": ["flanger", "tape"]},
+  {"bank": "Bank 01", "program": 3, "name": "122 Rotary Horn", "category": "ROTARY", "tags": ["rotary", "leslie", "organ"]},
+  {"bank": "Bank 02", "program": 4, "name": "6-Stage Vintage Phaser", "category": "PHASER", "tags": ["phaser", "analog"]},
+  {"bank": "Bank 02", "program": 5, "name": "Destroyer Vinyl Lo-Fi", "category": "LO-FI", "tags": ["bitcrush", "filter", "vinyl"]}
+]

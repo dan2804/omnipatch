@@ -1,0 +1,152 @@
+[
+  {
+    "id": "strymon_bigsky",
+    "name": "Strymon BigSky Cobalt",
+    "manufacturer_badge": "STRYMON",
+    "mode": "solid_color",
+    "palette": {
+      "page_bg": "#091224",
+      "card_bg": "rgba(0, 0, 0, 0.22)",
+      "text_primary": "#ffffff",
+      "text_secondary": "#bae6fd",
+      "accent_primary": "#0057b8",
+      "col1": "#0057b8",
+      "col1_text": "#ffffff",
+      "col2": "#0284c7",
+      "col2_text": "#ffffff",
+      "col3": "#4f46e5",
+      "col3_text": "#ffffff",
+      "col4": "#f59e0b",
+      "col4_text": "#000000",
+      "col5": "#1e293b",
+      "col5_text": "#ffffff",
+      "stripes": [
+        "#0057b8",
+        "#0284c7",
+        "#38bdf8",
+        "#4f46e5",
+        "#f59e0b"
+      ]
+    }
+  },
+  {
+    "id": "chase_bliss_cxm1978",
+    "name": "Chase Bliss CXM 1978",
+    "manufacturer_badge": "CHASE BLISS",
+    "mode": "solid_color",
+    "palette": {
+      "page_bg": "#151922",
+      "card_bg": "rgba(0, 0, 0, 0.22)",
+      "text_primary": "#ffffff",
+      "text_secondary": "#cbd5e1",
+      "accent_primary": "#dc2626",
+      "col1": "#334155",
+      "col1_text": "#ffffff",
+      "col2": "#dc2626",
+      "col2_text": "#ffffff",
+      "col3": "#ea580c",
+      "col3_text": "#ffffff",
+      "col4": "#2563eb",
+      "col4_text": "#ffffff",
+      "col5": "#f1f5f9",
+      "col5_text": "#000000",
+      "stripes": [
+        "#dc2626",
+        "#ea580c",
+        "#eab308",
+        "#2563eb",
+        "#cbd5e1"
+      ]
+    }
+  },
+  {
+    "id": "eventide_h3000",
+    "name": "Eventide H3000 Phosphor",
+    "manufacturer_badge": "EVENTIDE",
+    "mode": "solid_color",
+    "palette": {
+      "page_bg": "#0e1518",
+      "card_bg": "rgba(0, 0, 0, 0.24)",
+      "text_primary": "#ffffff",
+      "text_secondary": "#a7f3d0",
+      "accent_primary": "#10b981",
+      "col1": "#047857",
+      "col1_text": "#ffffff",
+      "col2": "#334155",
+      "col2_text": "#ffffff",
+      "col3": "#0f766e",
+      "col3_text": "#ffffff",
+      "col4": "#d97706",
+      "col4_text": "#000000",
+      "col5": "#475569",
+      "col5_text": "#ffffff",
+      "stripes": [
+        "#10b981",
+        "#047857",
+        "#334155",
+        "#d97706",
+        "#e2e8f0"
+      ]
+    }
+  },
+  {
+    "id": "lexicon_pcm90",
+    "name": "Lexicon PCM90 Navy",
+    "manufacturer_badge": "LEXICON",
+    "mode": "solid_color",
+    "palette": {
+      "page_bg": "#091026",
+      "card_bg": "rgba(0, 0, 0, 0.22)",
+      "text_primary": "#ffffff",
+      "text_secondary": "#bfdbfe",
+      "accent_primary": "#1e3a8a",
+      "col1": "#1e3a8a",
+      "col1_text": "#ffffff",
+      "col2": "#059669",
+      "col2_text": "#ffffff",
+      "col3": "#3730a3",
+      "col3_text": "#ffffff",
+      "col4": "#dc2626",
+      "col4_text": "#ffffff",
+      "col5": "#475569",
+      "col5_text": "#ffffff",
+      "stripes": [
+        "#1e3a8a",
+        "#3730a3",
+        "#059669",
+        "#dc2626",
+        "#94a3b8"
+      ]
+    }
+  },
+  {
+    "id": "tc_2290",
+    "name": "TC Electronic 2290",
+    "manufacturer_badge": "TC ELECTRONIC",
+    "mode": "solid_color",
+    "palette": {
+      "page_bg": "#0c0c0f",
+      "card_bg": "rgba(0, 0, 0, 0.25)",
+      "text_primary": "#ffffff",
+      "text_secondary": "#e4e4e7",
+      "accent_primary": "#ef4444",
+      "col1": "#b91c1c",
+      "col1_text": "#ffffff",
+      "col2": "#ca8a04",
+      "col2_text": "#000000",
+      "col3": "#15803d",
+      "col3_text": "#ffffff",
+      "col4": "#1d4ed8",
+      "col4_text": "#ffffff",
+      "col5": "#27272a",
+      "col5_text": "#ffffff",
+      "stripes": [
+        "#ef4444",
+        "#eab308",
+        "#22c55e",
+        "#2563eb",
+        "#27272a"
+      ]
+    }
+  }
+]

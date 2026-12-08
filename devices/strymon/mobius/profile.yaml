@@ -1,0 +1,43 @@
+manufacturer: Strymon
+model: Strymon Mobius
+type: Multidimensional Modulation MIDI Pedal
+year: 2012
+control_protocol: midi_cc
+midi:
+  channels: 16
+  cc_map:
+    type: 19
+    speed: 17
+    depth: 18
+    level: 16
+    param1: 9
+    param2: 14
+    tap_tempo: 93
+    expression: 100
+    bypass: 102
+parameters:
+  - id: mob_type
+    name: Modulation Machine
+    cc: 19
+    range: [0, 11]
+    default: 0
+  - id: mob_speed
+    name: Speed / Rate
+    cc: 17
+    range: [0, 127]
+    default: 54
+  - id: mob_depth
+    name: Modulation Depth
+    cc: 18
+    range: [0, 127]
+    default: 72
+  - id: mob_level
+    name: Output Level
+    cc: 16
+    range: [0, 127]
+    default: 64
+  - id: mob_bypass
+    name: Active / Bypass
+    cc: 102
+    range: [0, 127]
+    default: 127

@@ -1,0 +1,1279 @@
+[
+  {
+    "number": 1,
+    "name": "Initial Flat Console",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vs-1680",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 0F 12 00 00 00 00 00 00 F7"
+  },
+  {
+    "number": 2,
+    "name": "EZ Routing: 16-Track Band Mix",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vs-1680",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 0F 12 00 00 00 00 01 00 F7"
+  },
+  {
+    "number": 3,
+    "name": "Hardware Synth Rig & Drum Bus",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vs-1680",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 0F 12 00 00 00 00 02 00 F7"
+  },
+  {
+    "number": 4,
+    "name": "Vocal Tracking + COSM Tube Mic",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vs-1680",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 0F 12 00 00 00 00 03 00 F7"
+  },
+  {
+    "number": 5,
+    "name": "Acoustic & Piano Live Session",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vs-1680",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 0F 12 00 00 00 00 04 00 F7"
+  },
+  {
+    "number": 6,
+    "name": "Broadcast Dialogue & Stems",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vs-1680",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 0F 12 00 00 00 00 05 00 F7"
+  },
+  {
+    "number": 7,
+    "name": "Drum Stem Parallel Punch",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vs-1680",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 0F 12 00 00 00 00 06 00 F7"
+  },
+  {
+    "number": 8,
+    "name": "Mastering Tool Kit Stereo Bus",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vs-1680",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 0F 12 00 00 00 00 07 00 F7"
+  },
+  {
+    "number": 9,
+    "name": "Monitor Wedges & IEM Mix",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vs-1680",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 0F 12 00 00 00 00 08 00 F7"
+  },
+  {
+    "number": 10,
+    "name": "MIDI Scene Automation Showcase",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vs-1680",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 0F 12 00 00 00 00 09 00 F7"
+  },
+  {
+    "number": 11,
+    "name": "VS-1680 Scene 11",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vs-1680",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 0F 12 00 00 00 00 0A 00 F7"
+  },
+  {
+    "number": 12,
+    "name": "VS-1680 Scene 12",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vs-1680",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 0F 12 00 00 00 00 0B 00 F7"
+  },
+  {
+    "number": 13,
+    "name": "VS-1680 Scene 13",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vs-1680",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 0F 12 00 00 00 00 0C 00 F7"
+  },
+  {
+    "number": 14,
+    "name": "VS-1680 Scene 14",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vs-1680",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 0F 12 00 00 00 00 0D 00 F7"
+  },
+  {
+    "number": 15,
+    "name": "VS-1680 Scene 15",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vs-1680",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 0F 12 00 00 00 00 0E 00 F7"
+  },
+  {
+    "number": 16,
+    "name": "VS-1680 Scene 16",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vs-1680",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 0F 12 00 00 00 00 0F 00 F7"
+  },
+  {
+    "number": 17,
+    "name": "VS-1680 Scene 17",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vs-1680",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 0F 12 00 00 00 00 10 00 F7"
+  },
+  {
+    "number": 18,
+    "name": "VS-1680 Scene 18",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vs-1680",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 0F 12 00 00 00 00 11 00 F7"
+  },
+  {
+    "number": 19,
+    "name": "VS-1680 Scene 19",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vs-1680",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 0F 12 00 00 00 00 12 00 F7"
+  },
+  {
+    "number": 20,
+    "name": "VS-1680 Scene 20",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vs-1680",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 0F 12 00 00 00 00 13 00 F7"
+  },
+  {
+    "number": 21,
+    "name": "VS-1680 Scene 21",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vs-1680",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 0F 12 00 00 00 00 14 00 F7"
+  },
+  {
+    "number": 22,
+    "name": "VS-1680 Scene 22",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vs-1680",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 0F 12 00 00 00 00 15 00 F7"
+  },
+  {
+    "number": 23,
+    "name": "VS-1680 Scene 23",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vs-1680",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 0F 12 00 00 00 00 16 00 F7"
+  },
+  {
+    "number": 24,
+    "name": "VS-1680 Scene 24",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vs-1680",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 0F 12 00 00 00 00 17 00 F7"
+  },
+  {
+    "number": 25,
+    "name": "VS-1680 Scene 25",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vs-1680",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 0F 12 00 00 00 00 18 00 F7"
+  },
+  {
+    "number": 26,
+    "name": "VS-1680 Scene 26",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vs-1680",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 0F 12 00 00 00 00 19 00 F7"
+  },
+  {
+    "number": 27,
+    "name": "VS-1680 Scene 27",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vs-1680",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 0F 12 00 00 00 00 1A 00 F7"
+  },
+  {
+    "number": 28,
+    "name": "VS-1680 Scene 28",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vs-1680",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 0F 12 00 00 00 00 1B 00 F7"
+  },
+  {
+    "number": 29,
+    "name": "VS-1680 Scene 29",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vs-1680",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 0F 12 00 00 00 00 1C 00 F7"
+  },
+  {
+    "number": 30,
+    "name": "VS-1680 Scene 30",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vs-1680",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 0F 12 00 00 00 00 1D 00 F7"
+  },
+  {
+    "number": 31,
+    "name": "VS-1680 Scene 31",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vs-1680",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 0F 12 00 00 00 00 1E 00 F7"
+  },
+  {
+    "number": 32,
+    "name": "VS-1680 Scene 32",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vs-1680",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 0F 12 00 00 00 00 1F 00 F7"
+  },
+  {
+    "number": 33,
+    "name": "VS-1680 Scene 33",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vs-1680",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 0F 12 00 00 00 00 20 00 F7"
+  },
+  {
+    "number": 34,
+    "name": "VS-1680 Scene 34",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vs-1680",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 0F 12 00 00 00 00 21 00 F7"
+  },
+  {
+    "number": 35,
+    "name": "VS-1680 Scene 35",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vs-1680",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 0F 12 00 00 00 00 22 00 F7"
+  },
+  {
+    "number": 36,
+    "name": "VS-1680 Scene 36",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vs-1680",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 0F 12 00 00 00 00 23 00 F7"
+  },
+  {
+    "number": 37,
+    "name": "VS-1680 Scene 37",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vs-1680",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 0F 12 00 00 00 00 24 00 F7"
+  },
+  {
+    "number": 38,
+    "name": "VS-1680 Scene 38",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vs-1680",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 0F 12 00 00 00 00 25 00 F7"
+  },
+  {
+    "number": 39,
+    "name": "VS-1680 Scene 39",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vs-1680",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 0F 12 00 00 00 00 26 00 F7"
+  },
+  {
+    "number": 40,
+    "name": "VS-1680 Scene 40",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vs-1680",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 0F 12 00 00 00 00 27 00 F7"
+  },
+  {
+    "number": 41,
+    "name": "VS-1680 Scene 41",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vs-1680",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 0F 12 00 00 00 00 28 00 F7"
+  },
+  {
+    "number": 42,
+    "name": "VS-1680 Scene 42",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vs-1680",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 0F 12 00 00 00 00 29 00 F7"
+  },
+  {
+    "number": 43,
+    "name": "VS-1680 Scene 43",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vs-1680",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 0F 12 00 00 00 00 2A 00 F7"
+  },
+  {
+    "number": 44,
+    "name": "VS-1680 Scene 44",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vs-1680",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 0F 12 00 00 00 00 2B 00 F7"
+  },
+  {
+    "number": 45,
+    "name": "VS-1680 Scene 45",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vs-1680",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 0F 12 00 00 00 00 2C 00 F7"
+  },
+  {
+    "number": 46,
+    "name": "VS-1680 Scene 46",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vs-1680",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 0F 12 00 00 00 00 2D 00 F7"
+  },
+  {
+    "number": 47,
+    "name": "VS-1680 Scene 47",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vs-1680",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 0F 12 00 00 00 00 2E 00 F7"
+  },
+  {
+    "number": 48,
+    "name": "VS-1680 Scene 48",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vs-1680",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 0F 12 00 00 00 00 2F 00 F7"
+  },
+  {
+    "number": 49,
+    "name": "VS-1680 Scene 49",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vs-1680",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 0F 12 00 00 00 00 30 00 F7"
+  },
+  {
+    "number": 50,
+    "name": "VS-1680 Scene 50",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vs-1680",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 0F 12 00 00 00 00 31 00 F7"
+  },
+  {
+    "number": 51,
+    "name": "VS-1680 Scene 51",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vs-1680",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 0F 12 00 00 00 00 32 00 F7"
+  },
+  {
+    "number": 52,
+    "name": "VS-1680 Scene 52",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vs-1680",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 0F 12 00 00 00 00 33 00 F7"
+  },
+  {
+    "number": 53,
+    "name": "VS-1680 Scene 53",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vs-1680",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 0F 12 00 00 00 00 34 00 F7"
+  },
+  {
+    "number": 54,
+    "name": "VS-1680 Scene 54",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vs-1680",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 0F 12 00 00 00 00 35 00 F7"
+  },
+  {
+    "number": 55,
+    "name": "VS-1680 Scene 55",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vs-1680",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 0F 12 00 00 00 00 36 00 F7"
+  },
+  {
+    "number": 56,
+    "name": "VS-1680 Scene 56",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vs-1680",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 0F 12 00 00 00 00 37 00 F7"
+  },
+  {
+    "number": 57,
+    "name": "VS-1680 Scene 57",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vs-1680",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 0F 12 00 00 00 00 38 00 F7"
+  },
+  {
+    "number": 58,
+    "name": "VS-1680 Scene 58",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vs-1680",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 0F 12 00 00 00 00 39 00 F7"
+  },
+  {
+    "number": 59,
+    "name": "VS-1680 Scene 59",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vs-1680",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 0F 12 00 00 00 00 3A 00 F7"
+  },
+  {
+    "number": 60,
+    "name": "VS-1680 Scene 60",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vs-1680",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 0F 12 00 00 00 00 3B 00 F7"
+  },
+  {
+    "number": 61,
+    "name": "VS-1680 Scene 61",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vs-1680",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 0F 12 00 00 00 00 3C 00 F7"
+  },
+  {
+    "number": 62,
+    "name": "VS-1680 Scene 62",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vs-1680",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 0F 12 00 00 00 00 3D 00 F7"
+  },
+  {
+    "number": 63,
+    "name": "VS-1680 Scene 63",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vs-1680",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 0F 12 00 00 00 00 3E 00 F7"
+  },
+  {
+    "number": 64,
+    "name": "VS-1680 Scene 64",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vs-1680",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 0F 12 00 00 00 00 3F 00 F7"
+  },
+  {
+    "number": 1,
+    "name": "Kick Drum Punch",
+    "bank": "EQ Library",
+    "category": "4-Band Parametric EQ Preset",
+    "tags": [
+      "roland",
+      "vs-1680",
+      "eq",
+      "drums",
+      "kick"
+    ],
+    "sysex_dump": "F0 41 10 00 0F 12 01 00 00 00 00 F7"
+  },
+  {
+    "number": 2,
+    "name": "Snare Tight Crack",
+    "bank": "EQ Library",
+    "category": "4-Band Parametric EQ Preset",
+    "tags": [
+      "roland",
+      "vs-1680",
+      "eq",
+      "drums",
+      "snare"
+    ],
+    "sysex_dump": "F0 41 10 00 0F 12 01 00 00 01 00 F7"
+  },
+  {
+    "number": 3,
+    "name": "Cymbal Overhead Air",
+    "bank": "EQ Library",
+    "category": "4-Band Parametric EQ Preset",
+    "tags": [
+      "roland",
+      "vs-1680",
+      "eq",
+      "drums",
+      "overheads"
+    ],
+    "sysex_dump": "F0 41 10 00 0F 12 01 00 00 02 00 F7"
+  },
+  {
+    "number": 4,
+    "name": "Fingered Bass Warm",
+    "bank": "EQ Library",
+    "category": "4-Band Parametric EQ Preset",
+    "tags": [
+      "roland",
+      "vs-1680",
+      "eq",
+      "bass",
+      "warm"
+    ],
+    "sysex_dump": "F0 41 10 00 0F 12 01 00 00 03 00 F7"
+  },
+  {
+    "number": 5,
+    "name": "Acoustic Guitar Bright",
+    "bank": "EQ Library",
+    "category": "4-Band Parametric EQ Preset",
+    "tags": [
+      "roland",
+      "vs-1680",
+      "eq",
+      "guitar",
+      "acoustic"
+    ],
+    "sysex_dump": "F0 41 10 00 0F 12 01 00 00 04 00 F7"
+  },
+  {
+    "number": 6,
+    "name": "Electric Guitar Crunch",
+    "bank": "EQ Library",
+    "category": "4-Band Parametric EQ Preset",
+    "tags": [
+      "roland",
+      "vs-1680",
+      "eq",
+      "guitar",
+      "electric"
+    ],
+    "sysex_dump": "F0 41 10 00 0F 12 01 00 00 05 00 F7"
+  },
+  {
+    "number": 7,
+    "name": "Roland Synth Pad Wide",
+    "bank": "EQ Library",
+    "category": "4-Band Parametric EQ Preset",
+    "tags": [
+      "roland",
+      "vs-1680",
+      "eq",
+      "synth",
+      "pad"
+    ],
+    "sysex_dump": "F0 41 10 00 0F 12 01 00 00 06 00 F7"
+  },
+  {
+    "number": 8,
+    "name": "Grand Piano Concert",
+    "bank": "EQ Library",
+    "category": "4-Band Parametric EQ Preset",
+    "tags": [
+      "roland",
+      "vs-1680",
+      "eq",
+      "keys",
+      "piano"
+    ],
+    "sysex_dump": "F0 41 10 00 0F 12 01 00 00 07 00 F7"
+  },
+  {
+    "number": 9,
+    "name": "Lead Vocal Presence",
+    "bank": "EQ Library",
+    "category": "4-Band Parametric EQ Preset",
+    "tags": [
+      "roland",
+      "vs-1680",
+      "eq",
+      "vocal",
+      "lead"
+    ],
+    "sysex_dump": "F0 41 10 00 0F 12 01 00 00 08 00 F7"
+  },
+  {
+    "number": 10,
+    "name": "Speech Clarity HPF",
+    "bank": "EQ Library",
+    "category": "4-Band Parametric EQ Preset",
+    "tags": [
+      "roland",
+      "vs-1680",
+      "eq",
+      "voice",
+      "live"
+    ],
+    "sysex_dump": "F0 41 10 00 0F 12 01 00 00 09 00 F7"
+  },
+  {
+    "number": 11,
+    "name": "Brass Section Bite",
+    "bank": "EQ Library",
+    "category": "4-Band Parametric EQ Preset",
+    "tags": [
+      "roland",
+      "vs-1680",
+      "eq",
+      "brass"
+    ],
+    "sysex_dump": "F0 41 10 00 0F 12 01 00 00 0A 00 F7"
+  },
+  {
+    "number": 12,
+    "name": "Master Stereo Polish",
+    "bank": "EQ Library",
+    "category": "4-Band Parametric EQ Preset",
+    "tags": [
+      "roland",
+      "vs-1680",
+      "eq",
+      "master",
+      "stereo"
+    ],
+    "sysex_dump": "F0 41 10 00 0F 12 01 00 00 0B 00 F7"
+  },
+  {
+    "number": 1,
+    "name": "Kick Gate Fast",
+    "bank": "Dynamics Library",
+    "category": "Gate / Compressor / Limiter Preset",
+    "tags": [
+      "roland",
+      "vs-1680",
+      "dynamics",
+      "gate",
+      "kick"
+    ],
+    "sysex_dump": "F0 41 10 00 0F 12 02 00 00 00 00 F7"
+  },
+  {
+    "number": 2,
+    "name": "Snare Gate & Comp",
+    "bank": "Dynamics Library",
+    "category": "Gate / Compressor / Limiter Preset",
+    "tags": [
+      "roland",
+      "vs-1680",
+      "dynamics",
+      "gate",
+      "snare"
+    ],
+    "sysex_dump": "F0 41 10 00 0F 12 02 00 00 01 00 F7"
+  },
+  {
+    "number": 3,
+    "name": "Vocal Smooth Leveler",
+    "bank": "Dynamics Library",
+    "category": "Gate / Compressor / Limiter Preset",
+    "tags": [
+      "roland",
+      "vs-1680",
+      "dynamics",
+      "compressor",
+      "vocal"
+    ],
+    "sysex_dump": "F0 41 10 00 0F 12 02 00 00 02 00 F7"
+  },
+  {
+    "number": 4,
+    "name": "Bass Slap Limiter",
+    "bank": "Dynamics Library",
+    "category": "Gate / Compressor / Limiter Preset",
+    "tags": [
+      "roland",
+      "vs-1680",
+      "dynamics",
+      "limiter",
+      "bass"
+    ],
+    "sysex_dump": "F0 41 10 00 0F 12 02 00 00 03 00 F7"
+  },
+  {
+    "number": 5,
+    "name": "Drum Bus Punch 4:1",
+    "bank": "Dynamics Library",
+    "category": "Gate / Compressor / Limiter Preset",
+    "tags": [
+      "roland",
+      "vs-1680",
+      "dynamics",
+      "compressor",
+      "bus"
+    ],
+    "sysex_dump": "F0 41 10 00 0F 12 02 00 00 04 00 F7"
+  },
+  {
+    "number": 6,
+    "name": "Acoustic Guitar Opto",
+    "bank": "Dynamics Library",
+    "category": "Gate / Compressor / Limiter Preset",
+    "tags": [
+      "roland",
+      "vs-1680",
+      "dynamics",
+      "compressor",
+      "guitar"
+    ],
+    "sysex_dump": "F0 41 10 00 0F 12 02 00 00 05 00 F7"
+  },
+  {
+    "number": 7,
+    "name": "Mastering Multiband Comp",
+    "bank": "Dynamics Library",
+    "category": "Gate / Compressor / Limiter Preset",
+    "tags": [
+      "roland",
+      "vs-1680",
+      "dynamics",
+      "mastering",
+      "multiband"
+    ],
+    "sysex_dump": "F0 41 10 00 0F 12 02 00 00 06 00 F7"
+  },
+  {
+    "number": 8,
+    "name": "Broadcast Brickwall",
+    "bank": "Dynamics Library",
+    "category": "Gate / Compressor / Limiter Preset",
+    "tags": [
+      "roland",
+      "vs-1680",
+      "dynamics",
+      "limiter",
+      "broadcast"
+    ],
+    "sysex_dump": "F0 41 10 00 0F 12 02 00 00 07 00 F7"
+  },
+  {
+    "number": 1,
+    "name": "COSM Mic: Large Condenser",
+    "bank": "COSM & VS8F-2 FX",
+    "category": "COSM Modeling & VS8F-2 DSP",
+    "tags": [
+      "roland",
+      "vs-1680",
+      "cosm",
+      "mic-modeling",
+      "condenser"
+    ],
+    "sysex_dump": "F0 41 10 00 0F 12 03 00 00 00 00 F7"
+  },
+  {
+    "number": 2,
+    "name": "COSM Mic: Vintage Tube",
+    "bank": "COSM & VS8F-2 FX",
+    "category": "COSM Modeling & VS8F-2 DSP",
+    "tags": [
+      "roland",
+      "vs-1680",
+      "cosm",
+      "mic-modeling",
+      "tube"
+    ],
+    "sysex_dump": "F0 41 10 00 0F 12 03 00 00 01 00 F7"
+  },
+  {
+    "number": 3,
+    "name": "COSM Mic: Dynamic Studio",
+    "bank": "COSM & VS8F-2 FX",
+    "category": "COSM Modeling & VS8F-2 DSP",
+    "tags": [
+      "roland",
+      "vs-1680",
+      "cosm",
+      "mic-modeling",
+      "dynamic"
+    ],
+    "sysex_dump": "F0 41 10 00 0F 12 03 00 00 02 00 F7"
+  },
+  {
+    "number": 4,
+    "name": "COSM Speaker: Nearfield Ref",
+    "bank": "COSM & VS8F-2 FX",
+    "category": "COSM Modeling & VS8F-2 DSP",
+    "tags": [
+      "roland",
+      "vs-1680",
+      "cosm",
+      "speaker-modeling",
+      "studio"
+    ],
+    "sysex_dump": "F0 41 10 00 0F 12 03 00 00 03 00 F7"
+  },
+  {
+    "number": 5,
+    "name": "COSM Speaker: Boombox Check",
+    "bank": "COSM & VS8F-2 FX",
+    "category": "COSM Modeling & VS8F-2 DSP",
+    "tags": [
+      "roland",
+      "vs-1680",
+      "cosm",
+      "speaker-modeling",
+      "check"
+    ],
+    "sysex_dump": "F0 41 10 00 0F 12 03 00 00 04 00 F7"
+  },
+  {
+    "number": 6,
+    "name": "COSM Guitar: JC-120 Clean",
+    "bank": "COSM & VS8F-2 FX",
+    "category": "COSM Modeling & VS8F-2 DSP",
+    "tags": [
+      "roland",
+      "vs-1680",
+      "cosm",
+      "amp",
+      "jc-120"
+    ],
+    "sysex_dump": "F0 41 10 00 0F 12 03 00 00 05 00 F7"
+  },
+  {
+    "number": 7,
+    "name": "COSM Guitar: British Stack",
+    "bank": "COSM & VS8F-2 FX",
+    "category": "COSM Modeling & VS8F-2 DSP",
+    "tags": [
+      "roland",
+      "vs-1680",
+      "cosm",
+      "amp",
+      "rock"
+    ],
+    "sysex_dump": "F0 41 10 00 0F 12 03 00 00 06 00 F7"
+  },
+  {
+    "number": 8,
+    "name": "RSS 3D Sound Space Pan",
+    "bank": "COSM & VS8F-2 FX",
+    "category": "COSM Modeling & VS8F-2 DSP",
+    "tags": [
+      "roland",
+      "vs-1680",
+      "rss",
+      "3d",
+      "spatial"
+    ],
+    "sysex_dump": "F0 41 10 00 0F 12 03 00 00 07 00 F7"
+  },
+  {
+    "number": 9,
+    "name": "Mastering Tool Kit Warm",
+    "bank": "COSM & VS8F-2 FX",
+    "category": "COSM Modeling & VS8F-2 DSP",
+    "tags": [
+      "roland",
+      "vs-1680",
+      "mastering",
+      "mtk",
+      "warm"
+    ],
+    "sysex_dump": "F0 41 10 00 0F 12 03 00 00 08 00 F7"
+  },
+  {
+    "number": 10,
+    "name": "Roland Studio Hall Reverb",
+    "bank": "COSM & VS8F-2 FX",
+    "category": "COSM Modeling & VS8F-2 DSP",
+    "tags": [
+      "roland",
+      "vs-1680",
+      "reverb",
+      "hall"
+    ],
+    "sysex_dump": "F0 41 10 00 0F 12 03 00 00 09 00 F7"
+  },
+  {
+    "number": 11,
+    "name": "Roland Vintage Plate Reverb",
+    "bank": "COSM & VS8F-2 FX",
+    "category": "COSM Modeling & VS8F-2 DSP",
+    "tags": [
+      "roland",
+      "vs-1680",
+      "reverb",
+      "plate"
+    ],
+    "sysex_dump": "F0 41 10 00 0F 12 03 00 00 0A 00 F7"
+  },
+  {
+    "number": 12,
+    "name": "Roland Dimension D Chorus",
+    "bank": "COSM & VS8F-2 FX",
+    "category": "COSM Modeling & VS8F-2 DSP",
+    "tags": [
+      "roland",
+      "vs-1680",
+      "modulation",
+      "chorus",
+      "dimension"
+    ],
+    "sysex_dump": "F0 41 10 00 0F 12 03 00 00 0B 00 F7"
+  }
+]

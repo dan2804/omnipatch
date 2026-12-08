@@ -1,0 +1,57 @@
+manufacturer: Chase Bliss
+model: Chase Bliss CXM 1978
+type: Motorized Fader MIDI Reverb Pedal
+year: 2020
+control_protocol: midi_cc
+midi:
+  channels: 16
+  cc_map:
+    bass: 14
+    mids: 15
+    cross: 16
+    treble: 17
+    mix: 18
+    predelay: 19
+    jump: 22
+    type: 23
+    diffusion: 24
+    tank_mod: 25
+    clock: 26
+    expression: 100
+    bypass: 102
+parameters:
+  - id: cxm_bass
+    name: Bass Decay
+    cc: 14
+    range: [0, 127]
+    default: 72
+  - id: cxm_mids
+    name: Mids Decay
+    cc: 15
+    range: [0, 127]
+    default: 68
+  - id: cxm_cross
+    name: Crossover Frequency
+    cc: 16
+    range: [0, 127]
+    default: 64
+  - id: cxm_treble
+    name: Treble Damping
+    cc: 17
+    range: [0, 127]
+    default: 80
+  - id: cxm_mix
+    name: Wet / Dry Mix
+    cc: 18
+    range: [0, 127]
+    default: 64
+  - id: cxm_predelay
+    name: Pre-Delay
+    cc: 19
+    range: [0, 127]
+    default: 24
+  - id: cxm_bypass
+    name: Bypass Footswitch
+    cc: 102
+    range: [0, 127]
+    default: 127

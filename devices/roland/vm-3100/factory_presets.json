@@ -1,0 +1,863 @@
+[
+  {
+    "number": 1,
+    "name": "Initial Flat Console",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-3100",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 15 12 00 00 00 00 00 00 F7"
+  },
+  {
+    "number": 2,
+    "name": "EZ Routing: 16-Track Band Mix",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-3100",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 15 12 00 00 00 00 01 00 F7"
+  },
+  {
+    "number": 3,
+    "name": "Hardware Synth Rig & Drum Bus",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-3100",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 15 12 00 00 00 00 02 00 F7"
+  },
+  {
+    "number": 4,
+    "name": "Vocal Tracking + COSM Tube Mic",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-3100",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 15 12 00 00 00 00 03 00 F7"
+  },
+  {
+    "number": 5,
+    "name": "Acoustic & Piano Live Session",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-3100",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 15 12 00 00 00 00 04 00 F7"
+  },
+  {
+    "number": 6,
+    "name": "Broadcast Dialogue & Stems",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-3100",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 15 12 00 00 00 00 05 00 F7"
+  },
+  {
+    "number": 7,
+    "name": "Drum Stem Parallel Punch",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-3100",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 15 12 00 00 00 00 06 00 F7"
+  },
+  {
+    "number": 8,
+    "name": "Mastering Tool Kit Stereo Bus",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-3100",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 15 12 00 00 00 00 07 00 F7"
+  },
+  {
+    "number": 9,
+    "name": "Monitor Wedges & IEM Mix",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-3100",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 15 12 00 00 00 00 08 00 F7"
+  },
+  {
+    "number": 10,
+    "name": "MIDI Scene Automation Showcase",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-3100",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 15 12 00 00 00 00 09 00 F7"
+  },
+  {
+    "number": 11,
+    "name": "VM-3100 Scene 11",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-3100",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 15 12 00 00 00 00 0A 00 F7"
+  },
+  {
+    "number": 12,
+    "name": "VM-3100 Scene 12",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-3100",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 15 12 00 00 00 00 0B 00 F7"
+  },
+  {
+    "number": 13,
+    "name": "VM-3100 Scene 13",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-3100",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 15 12 00 00 00 00 0C 00 F7"
+  },
+  {
+    "number": 14,
+    "name": "VM-3100 Scene 14",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-3100",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 15 12 00 00 00 00 0D 00 F7"
+  },
+  {
+    "number": 15,
+    "name": "VM-3100 Scene 15",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-3100",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 15 12 00 00 00 00 0E 00 F7"
+  },
+  {
+    "number": 16,
+    "name": "VM-3100 Scene 16",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-3100",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 15 12 00 00 00 00 0F 00 F7"
+  },
+  {
+    "number": 17,
+    "name": "VM-3100 Scene 17",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-3100",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 15 12 00 00 00 00 10 00 F7"
+  },
+  {
+    "number": 18,
+    "name": "VM-3100 Scene 18",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-3100",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 15 12 00 00 00 00 11 00 F7"
+  },
+  {
+    "number": 19,
+    "name": "VM-3100 Scene 19",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-3100",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 15 12 00 00 00 00 12 00 F7"
+  },
+  {
+    "number": 20,
+    "name": "VM-3100 Scene 20",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-3100",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 15 12 00 00 00 00 13 00 F7"
+  },
+  {
+    "number": 21,
+    "name": "VM-3100 Scene 21",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-3100",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 15 12 00 00 00 00 14 00 F7"
+  },
+  {
+    "number": 22,
+    "name": "VM-3100 Scene 22",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-3100",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 15 12 00 00 00 00 15 00 F7"
+  },
+  {
+    "number": 23,
+    "name": "VM-3100 Scene 23",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-3100",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 15 12 00 00 00 00 16 00 F7"
+  },
+  {
+    "number": 24,
+    "name": "VM-3100 Scene 24",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-3100",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 15 12 00 00 00 00 17 00 F7"
+  },
+  {
+    "number": 25,
+    "name": "VM-3100 Scene 25",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-3100",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 15 12 00 00 00 00 18 00 F7"
+  },
+  {
+    "number": 26,
+    "name": "VM-3100 Scene 26",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-3100",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 15 12 00 00 00 00 19 00 F7"
+  },
+  {
+    "number": 27,
+    "name": "VM-3100 Scene 27",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-3100",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 15 12 00 00 00 00 1A 00 F7"
+  },
+  {
+    "number": 28,
+    "name": "VM-3100 Scene 28",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-3100",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 15 12 00 00 00 00 1B 00 F7"
+  },
+  {
+    "number": 29,
+    "name": "VM-3100 Scene 29",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-3100",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 15 12 00 00 00 00 1C 00 F7"
+  },
+  {
+    "number": 30,
+    "name": "VM-3100 Scene 30",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-3100",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 15 12 00 00 00 00 1D 00 F7"
+  },
+  {
+    "number": 31,
+    "name": "VM-3100 Scene 31",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-3100",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 15 12 00 00 00 00 1E 00 F7"
+  },
+  {
+    "number": 32,
+    "name": "VM-3100 Scene 32",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "vm-3100",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 15 12 00 00 00 00 1F 00 F7"
+  },
+  {
+    "number": 1,
+    "name": "Kick Drum Punch",
+    "bank": "EQ Library",
+    "category": "4-Band Parametric EQ Preset",
+    "tags": [
+      "roland",
+      "vm-3100",
+      "eq",
+      "drums",
+      "kick"
+    ],
+    "sysex_dump": "F0 41 10 00 15 12 01 00 00 00 00 F7"
+  },
+  {
+    "number": 2,
+    "name": "Snare Tight Crack",
+    "bank": "EQ Library",
+    "category": "4-Band Parametric EQ Preset",
+    "tags": [
+      "roland",
+      "vm-3100",
+      "eq",
+      "drums",
+      "snare"
+    ],
+    "sysex_dump": "F0 41 10 00 15 12 01 00 00 01 00 F7"
+  },
+  {
+    "number": 3,
+    "name": "Cymbal Overhead Air",
+    "bank": "EQ Library",
+    "category": "4-Band Parametric EQ Preset",
+    "tags": [
+      "roland",
+      "vm-3100",
+      "eq",
+      "drums",
+      "overheads"
+    ],
+    "sysex_dump": "F0 41 10 00 15 12 01 00 00 02 00 F7"
+  },
+  {
+    "number": 4,
+    "name": "Fingered Bass Warm",
+    "bank": "EQ Library",
+    "category": "4-Band Parametric EQ Preset",
+    "tags": [
+      "roland",
+      "vm-3100",
+      "eq",
+      "bass",
+      "warm"
+    ],
+    "sysex_dump": "F0 41 10 00 15 12 01 00 00 03 00 F7"
+  },
+  {
+    "number": 5,
+    "name": "Acoustic Guitar Bright",
+    "bank": "EQ Library",
+    "category": "4-Band Parametric EQ Preset",
+    "tags": [
+      "roland",
+      "vm-3100",
+      "eq",
+      "guitar",
+      "acoustic"
+    ],
+    "sysex_dump": "F0 41 10 00 15 12 01 00 00 04 00 F7"
+  },
+  {
+    "number": 6,
+    "name": "Electric Guitar Crunch",
+    "bank": "EQ Library",
+    "category": "4-Band Parametric EQ Preset",
+    "tags": [
+      "roland",
+      "vm-3100",
+      "eq",
+      "guitar",
+      "electric"
+    ],
+    "sysex_dump": "F0 41 10 00 15 12 01 00 00 05 00 F7"
+  },
+  {
+    "number": 7,
+    "name": "Roland Synth Pad Wide",
+    "bank": "EQ Library",
+    "category": "4-Band Parametric EQ Preset",
+    "tags": [
+      "roland",
+      "vm-3100",
+      "eq",
+      "synth",
+      "pad"
+    ],
+    "sysex_dump": "F0 41 10 00 15 12 01 00 00 06 00 F7"
+  },
+  {
+    "number": 8,
+    "name": "Grand Piano Concert",
+    "bank": "EQ Library",
+    "category": "4-Band Parametric EQ Preset",
+    "tags": [
+      "roland",
+      "vm-3100",
+      "eq",
+      "keys",
+      "piano"
+    ],
+    "sysex_dump": "F0 41 10 00 15 12 01 00 00 07 00 F7"
+  },
+  {
+    "number": 9,
+    "name": "Lead Vocal Presence",
+    "bank": "EQ Library",
+    "category": "4-Band Parametric EQ Preset",
+    "tags": [
+      "roland",
+      "vm-3100",
+      "eq",
+      "vocal",
+      "lead"
+    ],
+    "sysex_dump": "F0 41 10 00 15 12 01 00 00 08 00 F7"
+  },
+  {
+    "number": 10,
+    "name": "Speech Clarity HPF",
+    "bank": "EQ Library",
+    "category": "4-Band Parametric EQ Preset",
+    "tags": [
+      "roland",
+      "vm-3100",
+      "eq",
+      "voice",
+      "live"
+    ],
+    "sysex_dump": "F0 41 10 00 15 12 01 00 00 09 00 F7"
+  },
+  {
+    "number": 11,
+    "name": "Brass Section Bite",
+    "bank": "EQ Library",
+    "category": "4-Band Parametric EQ Preset",
+    "tags": [
+      "roland",
+      "vm-3100",
+      "eq",
+      "brass"
+    ],
+    "sysex_dump": "F0 41 10 00 15 12 01 00 00 0A 00 F7"
+  },
+  {
+    "number": 12,
+    "name": "Master Stereo Polish",
+    "bank": "EQ Library",
+    "category": "4-Band Parametric EQ Preset",
+    "tags": [
+      "roland",
+      "vm-3100",
+      "eq",
+      "master",
+      "stereo"
+    ],
+    "sysex_dump": "F0 41 10 00 15 12 01 00 00 0B 00 F7"
+  },
+  {
+    "number": 1,
+    "name": "Kick Gate Fast",
+    "bank": "Dynamics Library",
+    "category": "Gate / Compressor / Limiter Preset",
+    "tags": [
+      "roland",
+      "vm-3100",
+      "dynamics",
+      "gate",
+      "kick"
+    ],
+    "sysex_dump": "F0 41 10 00 15 12 02 00 00 00 00 F7"
+  },
+  {
+    "number": 2,
+    "name": "Snare Gate & Comp",
+    "bank": "Dynamics Library",
+    "category": "Gate / Compressor / Limiter Preset",
+    "tags": [
+      "roland",
+      "vm-3100",
+      "dynamics",
+      "gate",
+      "snare"
+    ],
+    "sysex_dump": "F0 41 10 00 15 12 02 00 00 01 00 F7"
+  },
+  {
+    "number": 3,
+    "name": "Vocal Smooth Leveler",
+    "bank": "Dynamics Library",
+    "category": "Gate / Compressor / Limiter Preset",
+    "tags": [
+      "roland",
+      "vm-3100",
+      "dynamics",
+      "compressor",
+      "vocal"
+    ],
+    "sysex_dump": "F0 41 10 00 15 12 02 00 00 02 00 F7"
+  },
+  {
+    "number": 4,
+    "name": "Bass Slap Limiter",
+    "bank": "Dynamics Library",
+    "category": "Gate / Compressor / Limiter Preset",
+    "tags": [
+      "roland",
+      "vm-3100",
+      "dynamics",
+      "limiter",
+      "bass"
+    ],
+    "sysex_dump": "F0 41 10 00 15 12 02 00 00 03 00 F7"
+  },
+  {
+    "number": 5,
+    "name": "Drum Bus Punch 4:1",
+    "bank": "Dynamics Library",
+    "category": "Gate / Compressor / Limiter Preset",
+    "tags": [
+      "roland",
+      "vm-3100",
+      "dynamics",
+      "compressor",
+      "bus"
+    ],
+    "sysex_dump": "F0 41 10 00 15 12 02 00 00 04 00 F7"
+  },
+  {
+    "number": 6,
+    "name": "Acoustic Guitar Opto",
+    "bank": "Dynamics Library",
+    "category": "Gate / Compressor / Limiter Preset",
+    "tags": [
+      "roland",
+      "vm-3100",
+      "dynamics",
+      "compressor",
+      "guitar"
+    ],
+    "sysex_dump": "F0 41 10 00 15 12 02 00 00 05 00 F7"
+  },
+  {
+    "number": 7,
+    "name": "Mastering Multiband Comp",
+    "bank": "Dynamics Library",
+    "category": "Gate / Compressor / Limiter Preset",
+    "tags": [
+      "roland",
+      "vm-3100",
+      "dynamics",
+      "mastering",
+      "multiband"
+    ],
+    "sysex_dump": "F0 41 10 00 15 12 02 00 00 06 00 F7"
+  },
+  {
+    "number": 8,
+    "name": "Broadcast Brickwall",
+    "bank": "Dynamics Library",
+    "category": "Gate / Compressor / Limiter Preset",
+    "tags": [
+      "roland",
+      "vm-3100",
+      "dynamics",
+      "limiter",
+      "broadcast"
+    ],
+    "sysex_dump": "F0 41 10 00 15 12 02 00 00 07 00 F7"
+  },
+  {
+    "number": 1,
+    "name": "COSM Mic: Large Condenser",
+    "bank": "COSM & VS8F-2 FX",
+    "category": "COSM Modeling & VS8F-2 DSP",
+    "tags": [
+      "roland",
+      "vm-3100",
+      "cosm",
+      "mic-modeling",
+      "condenser"
+    ],
+    "sysex_dump": "F0 41 10 00 15 12 03 00 00 00 00 F7"
+  },
+  {
+    "number": 2,
+    "name": "COSM Mic: Vintage Tube",
+    "bank": "COSM & VS8F-2 FX",
+    "category": "COSM Modeling & VS8F-2 DSP",
+    "tags": [
+      "roland",
+      "vm-3100",
+      "cosm",
+      "mic-modeling",
+      "tube"
+    ],
+    "sysex_dump": "F0 41 10 00 15 12 03 00 00 01 00 F7"
+  },
+  {
+    "number": 3,
+    "name": "COSM Mic: Dynamic Studio",
+    "bank": "COSM & VS8F-2 FX",
+    "category": "COSM Modeling & VS8F-2 DSP",
+    "tags": [
+      "roland",
+      "vm-3100",
+      "cosm",
+      "mic-modeling",
+      "dynamic"
+    ],
+    "sysex_dump": "F0 41 10 00 15 12 03 00 00 02 00 F7"
+  },
+  {
+    "number": 4,
+    "name": "COSM Speaker: Nearfield Ref",
+    "bank": "COSM & VS8F-2 FX",
+    "category": "COSM Modeling & VS8F-2 DSP",
+    "tags": [
+      "roland",
+      "vm-3100",
+      "cosm",
+      "speaker-modeling",
+      "studio"
+    ],
+    "sysex_dump": "F0 41 10 00 15 12 03 00 00 03 00 F7"
+  },
+  {
+    "number": 5,
+    "name": "COSM Speaker: Boombox Check",
+    "bank": "COSM & VS8F-2 FX",
+    "category": "COSM Modeling & VS8F-2 DSP",
+    "tags": [
+      "roland",
+      "vm-3100",
+      "cosm",
+      "speaker-modeling",
+      "check"
+    ],
+    "sysex_dump": "F0 41 10 00 15 12 03 00 00 04 00 F7"
+  },
+  {
+    "number": 6,
+    "name": "COSM Guitar: JC-120 Clean",
+    "bank": "COSM & VS8F-2 FX",
+    "category": "COSM Modeling & VS8F-2 DSP",
+    "tags": [
+      "roland",
+      "vm-3100",
+      "cosm",
+      "amp",
+      "jc-120"
+    ],
+    "sysex_dump": "F0 41 10 00 15 12 03 00 00 05 00 F7"
+  },
+  {
+    "number": 7,
+    "name": "COSM Guitar: British Stack",
+    "bank": "COSM & VS8F-2 FX",
+    "category": "COSM Modeling & VS8F-2 DSP",
+    "tags": [
+      "roland",
+      "vm-3100",
+      "cosm",
+      "amp",
+      "rock"
+    ],
+    "sysex_dump": "F0 41 10 00 15 12 03 00 00 06 00 F7"
+  },
+  {
+    "number": 8,
+    "name": "RSS 3D Sound Space Pan",
+    "bank": "COSM & VS8F-2 FX",
+    "category": "COSM Modeling & VS8F-2 DSP",
+    "tags": [
+      "roland",
+      "vm-3100",
+      "rss",
+      "3d",
+      "spatial"
+    ],
+    "sysex_dump": "F0 41 10 00 15 12 03 00 00 07 00 F7"
+  },
+  {
+    "number": 9,
+    "name": "Mastering Tool Kit Warm",
+    "bank": "COSM & VS8F-2 FX",
+    "category": "COSM Modeling & VS8F-2 DSP",
+    "tags": [
+      "roland",
+      "vm-3100",
+      "mastering",
+      "mtk",
+      "warm"
+    ],
+    "sysex_dump": "F0 41 10 00 15 12 03 00 00 08 00 F7"
+  },
+  {
+    "number": 10,
+    "name": "Roland Studio Hall Reverb",
+    "bank": "COSM & VS8F-2 FX",
+    "category": "COSM Modeling & VS8F-2 DSP",
+    "tags": [
+      "roland",
+      "vm-3100",
+      "reverb",
+      "hall"
+    ],
+    "sysex_dump": "F0 41 10 00 15 12 03 00 00 09 00 F7"
+  },
+  {
+    "number": 11,
+    "name": "Roland Vintage Plate Reverb",
+    "bank": "COSM & VS8F-2 FX",
+    "category": "COSM Modeling & VS8F-2 DSP",
+    "tags": [
+      "roland",
+      "vm-3100",
+      "reverb",
+      "plate"
+    ],
+    "sysex_dump": "F0 41 10 00 15 12 03 00 00 0A 00 F7"
+  },
+  {
+    "number": 12,
+    "name": "Roland Dimension D Chorus",
+    "bank": "COSM & VS8F-2 FX",
+    "category": "COSM Modeling & VS8F-2 DSP",
+    "tags": [
+      "roland",
+      "vm-3100",
+      "modulation",
+      "chorus",
+      "dimension"
+    ],
+    "sysex_dump": "F0 41 10 00 15 12 03 00 00 0B 00 F7"
+  }
+]

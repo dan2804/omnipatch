@@ -1,0 +1,318 @@
+manufacturer: Yamaha
+model: DM1000VCM
+type: 48-Input 96kHz Compact Digital Production Console (VCM Edition)
+year: 2008
+control_protocol: sysex_and_cc
+hardware:
+  inputs: 48
+  faders: 16+1 Motorized 100mm
+  sample_rate: 44.1 / 48 / 88.2 / 96 kHz
+  buses: 8
+  aux_sends: 8
+  internal_fx_engines: 4
+  scene_memories: 99
+  surround_5_1: true
+  vcm_plugins: true
+  usb_16x16_audio: false
+  rackmountable_19in: true
+  meter_bridge_option: false
+  notes: VCM production edition of the DM1000 featuring Channel Strip, Master Strip
+    Open Deck, REV-X, and iSSP Surround Post-Production.
+midi:
+  manufacturer_id: '0x43'
+  model_id: '0x0C'
+  device_id: 0
+  channels: 16
+  program_change: Scene Memory Recall (PC 00-99)
+  cc_map:
+    ch01_fader: 1
+    ch02_fader: 2
+    ch03_fader: 3
+    ch04_fader: 4
+    ch05_fader: 5
+    ch06_fader: 6
+    ch07_fader: 7
+    ch08_fader: 8
+    ch09_fader: 9
+    ch10_fader: 10
+    ch11_fader: 11
+    ch12_fader: 12
+    ch13_fader: 13
+    ch14_fader: 14
+    ch15_fader: 15
+    ch16_fader: 16
+    ch01_pan: 33
+    eq_low_gain: 48
+    eq_low_mid_gain: 49
+    eq_high_mid_gain: 50
+    eq_high_gain: 51
+    comp_threshold: 52
+    gate_threshold: 53
+    aux1_send: 80
+    aux2_send: 81
+    aux3_send: 82
+    aux4_send: 83
+    fx1_return: 91
+    fx2_return: 93
+    stereo_master: 7
+sysex:
+  header: F0 43 10 3E 0C
+  group_id: '0x3E'
+  model_id: '0x0C'
+  device_id_byte: 2
+  checksum: none
+  parameter_edit_format: F0 43 10 3E 7F 01 <elem> <index> <ch> <val_hi> <val_lo> F7
+  commands:
+    scene_recall: F0 43 10 3E 0C 00 00 <scene> F7
+    parameter_request: F0 43 30 3E 0C 01 00 00 F7
+    bulk_dump_request: F0 43 20 3E 0C 00 F7
+  universal_header: F0 43 10 3E 7F 01
+banks:
+- name: Scene Memory
+  type: RAM
+  size: 99
+- name: EQ Library
+  type: ROM
+  size: 20
+- name: Dynamics Library
+  type: ROM
+  size: 10
+- name: Internal FX Library
+  type: ROM
+  size: 12
+- name: VCM & REV-X Library
+  type: ROM
+  size: 12
+parameters:
+- id: ch01_fader
+  name: Channel 01 Fader
+  page: Channel Strips
+  cc: 1
+  type: linear
+  range:
+  - 0
+  - 127
+  default: 100
+  unit: dB
+- id: ch02_fader
+  name: Channel 02 Fader
+  page: Channel Strips
+  cc: 2
+  type: linear
+  range:
+  - 0
+  - 127
+  default: 96
+  unit: dB
+- id: ch03_fader
+  name: Channel 03 Fader
+  page: Channel Strips
+  cc: 3
+  type: linear
+  range:
+  - 0
+  - 127
+  default: 94
+  unit: dB
+- id: ch04_fader
+  name: Channel 04 Fader
+  page: Channel Strips
+  cc: 4
+  type: linear
+  range:
+  - 0
+  - 127
+  default: 90
+  unit: dB
+- id: ch05_fader
+  name: Channel 05 Fader
+  page: Channel Strips
+  cc: 5
+  type: linear
+  range:
+  - 0
+  - 127
+  default: 88
+  unit: dB
+- id: ch06_fader
+  name: Channel 06 Fader
+  page: Channel Strips
+  cc: 6
+  type: linear
+  range:
+  - 0
+  - 127
+  default: 84
+  unit: dB
+- id: ch07_fader
+  name: Channel 07 Fader
+  page: Channel Strips
+  cc: 8
+  type: linear
+  range:
+  - 0
+  - 127
+  default: 82
+  unit: dB
+- id: ch08_fader
+  name: Channel 08 Fader
+  page: Channel Strips
+  cc: 9
+  type: linear
+  range:
+  - 0
+  - 127
+  default: 80
+  unit: dB
+- id: ch01_pan
+  name: Selected Channel Pan
+  page: Channel Strips
+  cc: 33
+  type: bipolar
+  range:
+  - -63
+  - 63
+  default: 0
+- id: eq_low_gain
+  name: 4-Band PEQ Low Gain
+  page: EQ & Dynamics
+  cc: 48
+  type: bipolar
+  range:
+  - -18
+  - 18
+  default: 0
+  unit: dB
+- id: eq_low_mid_gain
+  name: 4-Band PEQ Low-Mid Gain
+  page: EQ & Dynamics
+  cc: 49
+  type: bipolar
+  range:
+  - -18
+  - 18
+  default: 0
+  unit: dB
+- id: eq_high_mid_gain
+  name: 4-Band PEQ High-Mid Gain
+  page: EQ & Dynamics
+  cc: 50
+  type: bipolar
+  range:
+  - -18
+  - 18
+  default: 0
+  unit: dB
+- id: eq_high_gain
+  name: 4-Band PEQ High Gain
+  page: EQ & Dynamics
+  cc: 51
+  type: bipolar
+  range:
+  - -18
+  - 18
+  default: 0
+  unit: dB
+- id: comp_threshold
+  name: Channel Compressor Threshold
+  page: EQ & Dynamics
+  cc: 52
+  type: linear
+  range:
+  - -54
+  - 0
+  default: -18
+  unit: dB
+- id: gate_threshold
+  name: Channel Gate Threshold
+  page: EQ & Dynamics
+  cc: 53
+  type: linear
+  range:
+  - -54
+  - 0
+  default: -42
+  unit: dB
+- id: aux1_send
+  name: Aux 1 Send Level
+  page: Aux & Master
+  cc: 80
+  type: linear
+  range:
+  - 0
+  - 127
+  default: 64
+- id: aux2_send
+  name: Aux 2 Send Level
+  page: Aux & Master
+  cc: 81
+  type: linear
+  range:
+  - 0
+  - 127
+  default: 54
+- id: aux3_send
+  name: Aux 3 Send Level
+  page: Aux & Master
+  cc: 82
+  type: linear
+  range:
+  - 0
+  - 127
+  default: 48
+- id: aux4_send
+  name: Aux 4 Send Level
+  page: Aux & Master
+  cc: 83
+  type: linear
+  range:
+  - 0
+  - 127
+  default: 40
+- id: fx1_return
+  name: Internal FX 1 Return
+  page: Aux & Master
+  cc: 91
+  type: linear
+  range:
+  - 0
+  - 127
+  default: 72
+- id: fx2_return
+  name: Internal FX 2 Return
+  page: Aux & Master
+  cc: 93
+  type: linear
+  range:
+  - 0
+  - 127
+  default: 64
+- id: stereo_master
+  name: Stereo Master Fader
+  page: Aux & Master
+  cc: 7
+  type: linear
+  range:
+  - 0
+  - 127
+  default: 100
+  unit: dB
+- id: surround_div
+  name: 5.1 Surround Divergence
+  page: Aux & Master
+  cc: 86
+  type: linear
+  range:
+  - 0
+  - 100
+  default: 20
+  unit: '%'
+- id: vcm_tape_bias
+  name: VCM Open Deck Tape Saturation
+  page: EQ & Dynamics
+  cc: 88
+  type: linear
+  range:
+  - 0
+  - 127
+  default: 48

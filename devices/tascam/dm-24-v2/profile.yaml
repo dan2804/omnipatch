@@ -1,0 +1,310 @@
+manufacturer: Tascam
+model: DM-24 V2
+type: 32-Channel 96kHz Digital Mixing Console (V2 Edition)
+year: 2003
+control_protocol: sysex_and_cc
+hardware:
+  inputs: 32
+  faders: 16+1 Touch-Sensitive Motorized 100mm
+  sample_rate: 44.1 / 48 / 88.2 / 96 kHz
+  buses: 8
+  aux_sends: 6
+  internal_fx_engines: 2
+  snapshot_memories: 99
+  tc_works_reverb: true
+  antares_modeling: true
+  daw_control: HUI, Mackie Control & MMC
+  meter_bridge_option: true
+  color_touchscreens: 0
+  dante_64x64: false
+  notes: Version 2 firmware/IF-FW/DM FireWire edition adding 5.1 surround panning,
+    expanded HUI/Mackie Control DAW integration, and enhanced automation.
+midi:
+  manufacturer_id: '0x4E'
+  model_id: '0x24'
+  device_id: 0
+  channels: 16
+  program_change: Snapshot Recall (PC 00-99)
+  cc_map:
+    ch01_fader: 1
+    ch02_fader: 2
+    ch03_fader: 3
+    ch04_fader: 4
+    ch05_fader: 5
+    ch06_fader: 6
+    ch07_fader: 8
+    ch08_fader: 9
+    ch01_pan: 10
+    eq_low_gain: 48
+    eq_low_mid_gain: 49
+    eq_high_mid_gain: 50
+    eq_high_gain: 51
+    comp_threshold: 52
+    gate_threshold: 53
+    aux1_send: 80
+    aux2_send: 81
+    aux3_send: 82
+    aux4_send: 83
+    fx1_return: 91
+    fx2_return: 93
+    stereo_master: 7
+sysex:
+  header: F0 4E 00 24
+  manufacturer_id: '0x4E'
+  device_id_byte: 2
+  checksum: none
+  parameter_edit_format: F0 4E 00 24 <cmd> <ch> <val> F7
+  commands:
+    snapshot_recall: F0 4E 00 24 01 <snap> F7
+    bulk_dump_request: F0 4E 00 24 10 00 F7
+    mmc_play: F0 7F 7F 06 02 F7
+    mmc_stop: F0 7F 7F 06 01 F7
+    mmc_record: F0 7F 7F 06 06 F7
+banks:
+- name: Snapshot Memory
+  type: RAM
+  size: 99
+- name: EQ Library
+  type: ROM
+  size: 12
+- name: Dynamics Library
+  type: ROM
+  size: 8
+- name: TC Works FX Library
+  type: ROM
+  size: 8
+- name: Antares Modeling Library
+  type: ROM
+  size: 6
+parameters:
+- id: ch01_fader
+  name: Channel 01 Fader
+  page: Channel Strips
+  cc: 1
+  type: linear
+  range:
+  - 0
+  - 127
+  default: 100
+  unit: dB
+- id: ch02_fader
+  name: Channel 02 Fader
+  page: Channel Strips
+  cc: 2
+  type: linear
+  range:
+  - 0
+  - 127
+  default: 96
+  unit: dB
+- id: ch03_fader
+  name: Channel 03 Fader
+  page: Channel Strips
+  cc: 3
+  type: linear
+  range:
+  - 0
+  - 127
+  default: 94
+  unit: dB
+- id: ch04_fader
+  name: Channel 04 Fader
+  page: Channel Strips
+  cc: 4
+  type: linear
+  range:
+  - 0
+  - 127
+  default: 90
+  unit: dB
+- id: ch05_fader
+  name: Channel 05 Fader
+  page: Channel Strips
+  cc: 5
+  type: linear
+  range:
+  - 0
+  - 127
+  default: 88
+  unit: dB
+- id: ch06_fader
+  name: Channel 06 Fader
+  page: Channel Strips
+  cc: 6
+  type: linear
+  range:
+  - 0
+  - 127
+  default: 84
+  unit: dB
+- id: ch07_fader
+  name: Channel 07 Fader
+  page: Channel Strips
+  cc: 8
+  type: linear
+  range:
+  - 0
+  - 127
+  default: 82
+  unit: dB
+- id: ch08_fader
+  name: Channel 08 Fader
+  page: Channel Strips
+  cc: 9
+  type: linear
+  range:
+  - 0
+  - 127
+  default: 80
+  unit: dB
+- id: ch01_pan
+  name: Selected Channel Pan
+  page: Channel Strips
+  cc: 10
+  type: bipolar
+  range:
+  - -63
+  - 63
+  default: 0
+- id: eq_low_gain
+  name: Parametric EQ Low Gain
+  page: EQ & Dynamics
+  cc: 48
+  type: bipolar
+  range:
+  - -15
+  - 15
+  default: 0
+  unit: dB
+- id: eq_low_mid_gain
+  name: Parametric EQ Low-Mid Gain
+  page: EQ & Dynamics
+  cc: 49
+  type: bipolar
+  range:
+  - -15
+  - 15
+  default: 0
+  unit: dB
+- id: eq_high_mid_gain
+  name: Parametric EQ High-Mid Gain
+  page: EQ & Dynamics
+  cc: 50
+  type: bipolar
+  range:
+  - -15
+  - 15
+  default: 0
+  unit: dB
+- id: eq_high_gain
+  name: Parametric EQ High Gain
+  page: EQ & Dynamics
+  cc: 51
+  type: bipolar
+  range:
+  - -15
+  - 15
+  default: 0
+  unit: dB
+- id: comp_threshold
+  name: Channel Compressor Threshold
+  page: EQ & Dynamics
+  cc: 52
+  type: linear
+  range:
+  - -60
+  - 0
+  default: -18
+  unit: dB
+- id: gate_threshold
+  name: Channel Gate/Expander Threshold
+  page: EQ & Dynamics
+  cc: 53
+  type: linear
+  range:
+  - -60
+  - 0
+  default: -42
+  unit: dB
+- id: aux1_send
+  name: Aux 1 Send Level
+  page: Aux & Master
+  cc: 80
+  type: linear
+  range:
+  - 0
+  - 127
+  default: 64
+- id: aux2_send
+  name: Aux 2 Send Level
+  page: Aux & Master
+  cc: 81
+  type: linear
+  range:
+  - 0
+  - 127
+  default: 54
+- id: aux3_send
+  name: Aux 3 Send Level
+  page: Aux & Master
+  cc: 82
+  type: linear
+  range:
+  - 0
+  - 127
+  default: 48
+- id: aux4_send
+  name: Aux 4 Send Level
+  page: Aux & Master
+  cc: 83
+  type: linear
+  range:
+  - 0
+  - 127
+  default: 40
+- id: fx1_return
+  name: Internal FX 1 Return
+  page: Aux & Master
+  cc: 91
+  type: linear
+  range:
+  - 0
+  - 127
+  default: 72
+- id: fx2_return
+  name: Internal FX 2 Return
+  page: Aux & Master
+  cc: 93
+  type: linear
+  range:
+  - 0
+  - 127
+  default: 64
+- id: stereo_master
+  name: Stereo Master Fader
+  page: Aux & Master
+  cc: 7
+  type: linear
+  range:
+  - 0
+  - 127
+  default: 100
+  unit: dB
+- id: tc_reverb_decay
+  name: TC Works Reverb Decay
+  page: Aux & Master
+  cc: 85
+  type: linear
+  range:
+  - 0
+  - 127
+  default: 68
+- id: antares_tube_drive
+  name: Antares Mic Tube Saturation
+  page: EQ & Dynamics
+  cc: 87
+  type: linear
+  range:
+  - 0
+  - 127
+  default: 36

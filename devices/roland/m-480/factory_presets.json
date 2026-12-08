@@ -1,0 +1,1680 @@
+[
+  {
+    "number": 1,
+    "name": "Initial Flat Console",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "m-480",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 00 00 00 00 00 00 F7"
+  },
+  {
+    "number": 2,
+    "name": "EZ Routing: 16-Track Band Mix",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "m-480",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 00 00 00 00 01 00 F7"
+  },
+  {
+    "number": 3,
+    "name": "Hardware Synth Rig & Drum Bus",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "m-480",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 00 00 00 00 02 00 F7"
+  },
+  {
+    "number": 4,
+    "name": "FOH Live Concert Template",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "m-480",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 00 00 00 00 03 00 F7"
+  },
+  {
+    "number": 5,
+    "name": "Acoustic & Piano Live Session",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "m-480",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 00 00 00 00 04 00 F7"
+  },
+  {
+    "number": 6,
+    "name": "Broadcast Dialogue & Stems",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "m-480",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 00 00 00 00 05 00 F7"
+  },
+  {
+    "number": 7,
+    "name": "Drum Stem Parallel Punch",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "m-480",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 00 00 00 00 06 00 F7"
+  },
+  {
+    "number": 8,
+    "name": "Dual REAC Stagebox Split",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "m-480",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 00 00 00 00 07 00 F7"
+  },
+  {
+    "number": 9,
+    "name": "Monitor Wedges & IEM Mix",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "m-480",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 00 00 00 00 08 00 F7"
+  },
+  {
+    "number": 10,
+    "name": "MIDI Scene Automation Showcase",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "m-480",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 00 00 00 00 09 00 F7"
+  },
+  {
+    "number": 11,
+    "name": "M-480 Scene 11",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "m-480",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 00 00 00 00 0A 00 F7"
+  },
+  {
+    "number": 12,
+    "name": "M-480 Scene 12",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "m-480",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 00 00 00 00 0B 00 F7"
+  },
+  {
+    "number": 13,
+    "name": "M-480 Scene 13",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "m-480",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 00 00 00 00 0C 00 F7"
+  },
+  {
+    "number": 14,
+    "name": "M-480 Scene 14",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "m-480",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 00 00 00 00 0D 00 F7"
+  },
+  {
+    "number": 15,
+    "name": "M-480 Scene 15",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "m-480",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 00 00 00 00 0E 00 F7"
+  },
+  {
+    "number": 16,
+    "name": "M-480 Scene 16",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "m-480",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 00 00 00 00 0F 00 F7"
+  },
+  {
+    "number": 17,
+    "name": "M-480 Scene 17",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "m-480",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 00 00 00 00 10 00 F7"
+  },
+  {
+    "number": 18,
+    "name": "M-480 Scene 18",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "m-480",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 00 00 00 00 11 00 F7"
+  },
+  {
+    "number": 19,
+    "name": "M-480 Scene 19",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "m-480",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 00 00 00 00 12 00 F7"
+  },
+  {
+    "number": 20,
+    "name": "M-480 Scene 20",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "m-480",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 00 00 00 00 13 00 F7"
+  },
+  {
+    "number": 21,
+    "name": "M-480 Scene 21",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "m-480",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 00 00 00 00 14 00 F7"
+  },
+  {
+    "number": 22,
+    "name": "M-480 Scene 22",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "m-480",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 00 00 00 00 15 00 F7"
+  },
+  {
+    "number": 23,
+    "name": "M-480 Scene 23",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "m-480",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 00 00 00 00 16 00 F7"
+  },
+  {
+    "number": 24,
+    "name": "M-480 Scene 24",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "m-480",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 00 00 00 00 17 00 F7"
+  },
+  {
+    "number": 25,
+    "name": "M-480 Scene 25",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "m-480",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 00 00 00 00 18 00 F7"
+  },
+  {
+    "number": 26,
+    "name": "M-480 Scene 26",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "m-480",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 00 00 00 00 19 00 F7"
+  },
+  {
+    "number": 27,
+    "name": "M-480 Scene 27",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "m-480",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 00 00 00 00 1A 00 F7"
+  },
+  {
+    "number": 28,
+    "name": "M-480 Scene 28",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "m-480",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 00 00 00 00 1B 00 F7"
+  },
+  {
+    "number": 29,
+    "name": "M-480 Scene 29",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "m-480",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 00 00 00 00 1C 00 F7"
+  },
+  {
+    "number": 30,
+    "name": "M-480 Scene 30",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "m-480",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 00 00 00 00 1D 00 F7"
+  },
+  {
+    "number": 31,
+    "name": "M-480 Scene 31",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "m-480",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 00 00 00 00 1E 00 F7"
+  },
+  {
+    "number": 32,
+    "name": "M-480 Scene 32",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "m-480",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 00 00 00 00 1F 00 F7"
+  },
+  {
+    "number": 33,
+    "name": "M-480 Scene 33",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "m-480",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 00 00 00 00 20 00 F7"
+  },
+  {
+    "number": 34,
+    "name": "M-480 Scene 34",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "m-480",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 00 00 00 00 21 00 F7"
+  },
+  {
+    "number": 35,
+    "name": "M-480 Scene 35",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "m-480",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 00 00 00 00 22 00 F7"
+  },
+  {
+    "number": 36,
+    "name": "M-480 Scene 36",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "m-480",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 00 00 00 00 23 00 F7"
+  },
+  {
+    "number": 37,
+    "name": "M-480 Scene 37",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "m-480",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 00 00 00 00 24 00 F7"
+  },
+  {
+    "number": 38,
+    "name": "M-480 Scene 38",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "m-480",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 00 00 00 00 25 00 F7"
+  },
+  {
+    "number": 39,
+    "name": "M-480 Scene 39",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "m-480",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 00 00 00 00 26 00 F7"
+  },
+  {
+    "number": 40,
+    "name": "M-480 Scene 40",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "m-480",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 00 00 00 00 27 00 F7"
+  },
+  {
+    "number": 41,
+    "name": "M-480 Scene 41",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "m-480",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 00 00 00 00 28 00 F7"
+  },
+  {
+    "number": 42,
+    "name": "M-480 Scene 42",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "m-480",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 00 00 00 00 29 00 F7"
+  },
+  {
+    "number": 43,
+    "name": "M-480 Scene 43",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "m-480",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 00 00 00 00 2A 00 F7"
+  },
+  {
+    "number": 44,
+    "name": "M-480 Scene 44",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "m-480",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 00 00 00 00 2B 00 F7"
+  },
+  {
+    "number": 45,
+    "name": "M-480 Scene 45",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "m-480",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 00 00 00 00 2C 00 F7"
+  },
+  {
+    "number": 46,
+    "name": "M-480 Scene 46",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "m-480",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 00 00 00 00 2D 00 F7"
+  },
+  {
+    "number": 47,
+    "name": "M-480 Scene 47",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "m-480",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 00 00 00 00 2E 00 F7"
+  },
+  {
+    "number": 48,
+    "name": "M-480 Scene 48",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "m-480",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 00 00 00 00 2F 00 F7"
+  },
+  {
+    "number": 49,
+    "name": "M-480 Scene 49",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "m-480",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 00 00 00 00 30 00 F7"
+  },
+  {
+    "number": 50,
+    "name": "M-480 Scene 50",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "m-480",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 00 00 00 00 31 00 F7"
+  },
+  {
+    "number": 51,
+    "name": "M-480 Scene 51",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "m-480",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 00 00 00 00 32 00 F7"
+  },
+  {
+    "number": 52,
+    "name": "M-480 Scene 52",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "m-480",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 00 00 00 00 33 00 F7"
+  },
+  {
+    "number": 53,
+    "name": "M-480 Scene 53",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "m-480",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 00 00 00 00 34 00 F7"
+  },
+  {
+    "number": 54,
+    "name": "M-480 Scene 54",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "m-480",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 00 00 00 00 35 00 F7"
+  },
+  {
+    "number": 55,
+    "name": "M-480 Scene 55",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "m-480",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 00 00 00 00 36 00 F7"
+  },
+  {
+    "number": 56,
+    "name": "M-480 Scene 56",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "m-480",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 00 00 00 00 37 00 F7"
+  },
+  {
+    "number": 57,
+    "name": "M-480 Scene 57",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "m-480",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 00 00 00 00 38 00 F7"
+  },
+  {
+    "number": 58,
+    "name": "M-480 Scene 58",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "m-480",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 00 00 00 00 39 00 F7"
+  },
+  {
+    "number": 59,
+    "name": "M-480 Scene 59",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "m-480",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 00 00 00 00 3A 00 F7"
+  },
+  {
+    "number": 60,
+    "name": "M-480 Scene 60",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "m-480",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 00 00 00 00 3B 00 F7"
+  },
+  {
+    "number": 61,
+    "name": "M-480 Scene 61",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "m-480",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 00 00 00 00 3C 00 F7"
+  },
+  {
+    "number": 62,
+    "name": "M-480 Scene 62",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "m-480",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 00 00 00 00 3D 00 F7"
+  },
+  {
+    "number": 63,
+    "name": "M-480 Scene 63",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "m-480",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 00 00 00 00 3E 00 F7"
+  },
+  {
+    "number": 64,
+    "name": "M-480 Scene 64",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "m-480",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 00 00 00 00 3F 00 F7"
+  },
+  {
+    "number": 65,
+    "name": "M-480 Scene 65",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "m-480",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 00 00 00 00 40 00 F7"
+  },
+  {
+    "number": 66,
+    "name": "M-480 Scene 66",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "m-480",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 00 00 00 00 41 00 F7"
+  },
+  {
+    "number": 67,
+    "name": "M-480 Scene 67",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "m-480",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 00 00 00 00 42 00 F7"
+  },
+  {
+    "number": 68,
+    "name": "M-480 Scene 68",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "m-480",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 00 00 00 00 43 00 F7"
+  },
+  {
+    "number": 69,
+    "name": "M-480 Scene 69",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "m-480",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 00 00 00 00 44 00 F7"
+  },
+  {
+    "number": 70,
+    "name": "M-480 Scene 70",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "m-480",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 00 00 00 00 45 00 F7"
+  },
+  {
+    "number": 71,
+    "name": "M-480 Scene 71",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "m-480",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 00 00 00 00 46 00 F7"
+  },
+  {
+    "number": 72,
+    "name": "M-480 Scene 72",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "m-480",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 00 00 00 00 47 00 F7"
+  },
+  {
+    "number": 73,
+    "name": "M-480 Scene 73",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "m-480",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 00 00 00 00 48 00 F7"
+  },
+  {
+    "number": 74,
+    "name": "M-480 Scene 74",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "m-480",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 00 00 00 00 49 00 F7"
+  },
+  {
+    "number": 75,
+    "name": "M-480 Scene 75",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "m-480",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 00 00 00 00 4A 00 F7"
+  },
+  {
+    "number": 76,
+    "name": "M-480 Scene 76",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "m-480",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 00 00 00 00 4B 00 F7"
+  },
+  {
+    "number": 77,
+    "name": "M-480 Scene 77",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "m-480",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 00 00 00 00 4C 00 F7"
+  },
+  {
+    "number": 78,
+    "name": "M-480 Scene 78",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "m-480",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 00 00 00 00 4D 00 F7"
+  },
+  {
+    "number": 79,
+    "name": "M-480 Scene 79",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "m-480",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 00 00 00 00 4E 00 F7"
+  },
+  {
+    "number": 80,
+    "name": "M-480 Scene 80",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "m-480",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 00 00 00 00 4F 00 F7"
+  },
+  {
+    "number": 81,
+    "name": "M-480 Scene 81",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "m-480",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 00 00 00 00 50 00 F7"
+  },
+  {
+    "number": 82,
+    "name": "M-480 Scene 82",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "m-480",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 00 00 00 00 51 00 F7"
+  },
+  {
+    "number": 83,
+    "name": "M-480 Scene 83",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "m-480",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 00 00 00 00 52 00 F7"
+  },
+  {
+    "number": 84,
+    "name": "M-480 Scene 84",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "m-480",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 00 00 00 00 53 00 F7"
+  },
+  {
+    "number": 85,
+    "name": "M-480 Scene 85",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "m-480",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 00 00 00 00 54 00 F7"
+  },
+  {
+    "number": 86,
+    "name": "M-480 Scene 86",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "m-480",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 00 00 00 00 55 00 F7"
+  },
+  {
+    "number": 87,
+    "name": "M-480 Scene 87",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "m-480",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 00 00 00 00 56 00 F7"
+  },
+  {
+    "number": 88,
+    "name": "M-480 Scene 88",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "m-480",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 00 00 00 00 57 00 F7"
+  },
+  {
+    "number": 89,
+    "name": "M-480 Scene 89",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "m-480",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 00 00 00 00 58 00 F7"
+  },
+  {
+    "number": 90,
+    "name": "M-480 Scene 90",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "m-480",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 00 00 00 00 59 00 F7"
+  },
+  {
+    "number": 91,
+    "name": "M-480 Scene 91",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "m-480",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 00 00 00 00 5A 00 F7"
+  },
+  {
+    "number": 92,
+    "name": "M-480 Scene 92",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "m-480",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 00 00 00 00 5B 00 F7"
+  },
+  {
+    "number": 93,
+    "name": "M-480 Scene 93",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "m-480",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 00 00 00 00 5C 00 F7"
+  },
+  {
+    "number": 94,
+    "name": "M-480 Scene 94",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "m-480",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 00 00 00 00 5D 00 F7"
+  },
+  {
+    "number": 95,
+    "name": "M-480 Scene 95",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "m-480",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 00 00 00 00 5E 00 F7"
+  },
+  {
+    "number": 96,
+    "name": "M-480 Scene 96",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "m-480",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 00 00 00 00 5F 00 F7"
+  },
+  {
+    "number": 97,
+    "name": "M-480 Scene 97",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "m-480",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 00 00 00 00 60 00 F7"
+  },
+  {
+    "number": 98,
+    "name": "M-480 Scene 98",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "m-480",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 00 00 00 00 61 00 F7"
+  },
+  {
+    "number": 99,
+    "name": "M-480 Scene 99",
+    "bank": "Scene Memory",
+    "category": "Console Scene Snapshot",
+    "tags": [
+      "roland",
+      "digital-mixer",
+      "m-480",
+      "scene"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 00 00 00 00 62 00 F7"
+  },
+  {
+    "number": 1,
+    "name": "Kick Drum Punch",
+    "bank": "EQ Library",
+    "category": "4-Band Parametric EQ Preset",
+    "tags": [
+      "roland",
+      "m-480",
+      "eq",
+      "drums",
+      "kick"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 01 00 00 00 00 F7"
+  },
+  {
+    "number": 2,
+    "name": "Snare Tight Crack",
+    "bank": "EQ Library",
+    "category": "4-Band Parametric EQ Preset",
+    "tags": [
+      "roland",
+      "m-480",
+      "eq",
+      "drums",
+      "snare"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 01 00 00 01 00 F7"
+  },
+  {
+    "number": 3,
+    "name": "Cymbal Overhead Air",
+    "bank": "EQ Library",
+    "category": "4-Band Parametric EQ Preset",
+    "tags": [
+      "roland",
+      "m-480",
+      "eq",
+      "drums",
+      "overheads"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 01 00 00 02 00 F7"
+  },
+  {
+    "number": 4,
+    "name": "Fingered Bass Warm",
+    "bank": "EQ Library",
+    "category": "4-Band Parametric EQ Preset",
+    "tags": [
+      "roland",
+      "m-480",
+      "eq",
+      "bass",
+      "warm"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 01 00 00 03 00 F7"
+  },
+  {
+    "number": 5,
+    "name": "Acoustic Guitar Bright",
+    "bank": "EQ Library",
+    "category": "4-Band Parametric EQ Preset",
+    "tags": [
+      "roland",
+      "m-480",
+      "eq",
+      "guitar",
+      "acoustic"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 01 00 00 04 00 F7"
+  },
+  {
+    "number": 6,
+    "name": "Electric Guitar Crunch",
+    "bank": "EQ Library",
+    "category": "4-Band Parametric EQ Preset",
+    "tags": [
+      "roland",
+      "m-480",
+      "eq",
+      "guitar",
+      "electric"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 01 00 00 05 00 F7"
+  },
+  {
+    "number": 7,
+    "name": "Roland Synth Pad Wide",
+    "bank": "EQ Library",
+    "category": "4-Band Parametric EQ Preset",
+    "tags": [
+      "roland",
+      "m-480",
+      "eq",
+      "synth",
+      "pad"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 01 00 00 06 00 F7"
+  },
+  {
+    "number": 8,
+    "name": "Grand Piano Concert",
+    "bank": "EQ Library",
+    "category": "4-Band Parametric EQ Preset",
+    "tags": [
+      "roland",
+      "m-480",
+      "eq",
+      "keys",
+      "piano"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 01 00 00 07 00 F7"
+  },
+  {
+    "number": 9,
+    "name": "Lead Vocal Presence",
+    "bank": "EQ Library",
+    "category": "4-Band Parametric EQ Preset",
+    "tags": [
+      "roland",
+      "m-480",
+      "eq",
+      "vocal",
+      "lead"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 01 00 00 08 00 F7"
+  },
+  {
+    "number": 10,
+    "name": "Speech Clarity HPF",
+    "bank": "EQ Library",
+    "category": "4-Band Parametric EQ Preset",
+    "tags": [
+      "roland",
+      "m-480",
+      "eq",
+      "voice",
+      "live"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 01 00 00 09 00 F7"
+  },
+  {
+    "number": 11,
+    "name": "Brass Section Bite",
+    "bank": "EQ Library",
+    "category": "4-Band Parametric EQ Preset",
+    "tags": [
+      "roland",
+      "m-480",
+      "eq",
+      "brass"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 01 00 00 0A 00 F7"
+  },
+  {
+    "number": 12,
+    "name": "Master Stereo Polish",
+    "bank": "EQ Library",
+    "category": "4-Band Parametric EQ Preset",
+    "tags": [
+      "roland",
+      "m-480",
+      "eq",
+      "master",
+      "stereo"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 01 00 00 0B 00 F7"
+  },
+  {
+    "number": 1,
+    "name": "Kick Gate Fast",
+    "bank": "Dynamics Library",
+    "category": "Gate / Compressor / Limiter Preset",
+    "tags": [
+      "roland",
+      "m-480",
+      "dynamics",
+      "gate",
+      "kick"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 02 00 00 00 00 F7"
+  },
+  {
+    "number": 2,
+    "name": "Snare Gate & Comp",
+    "bank": "Dynamics Library",
+    "category": "Gate / Compressor / Limiter Preset",
+    "tags": [
+      "roland",
+      "m-480",
+      "dynamics",
+      "gate",
+      "snare"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 02 00 00 01 00 F7"
+  },
+  {
+    "number": 3,
+    "name": "Vocal Smooth Leveler",
+    "bank": "Dynamics Library",
+    "category": "Gate / Compressor / Limiter Preset",
+    "tags": [
+      "roland",
+      "m-480",
+      "dynamics",
+      "compressor",
+      "vocal"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 02 00 00 02 00 F7"
+  },
+  {
+    "number": 4,
+    "name": "Bass Slap Limiter",
+    "bank": "Dynamics Library",
+    "category": "Gate / Compressor / Limiter Preset",
+    "tags": [
+      "roland",
+      "m-480",
+      "dynamics",
+      "limiter",
+      "bass"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 02 00 00 03 00 F7"
+  },
+  {
+    "number": 5,
+    "name": "Drum Bus Punch 4:1",
+    "bank": "Dynamics Library",
+    "category": "Gate / Compressor / Limiter Preset",
+    "tags": [
+      "roland",
+      "m-480",
+      "dynamics",
+      "compressor",
+      "bus"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 02 00 00 04 00 F7"
+  },
+  {
+    "number": 6,
+    "name": "Acoustic Guitar Opto",
+    "bank": "Dynamics Library",
+    "category": "Gate / Compressor / Limiter Preset",
+    "tags": [
+      "roland",
+      "m-480",
+      "dynamics",
+      "compressor",
+      "guitar"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 02 00 00 05 00 F7"
+  },
+  {
+    "number": 7,
+    "name": "Mastering Multiband Comp",
+    "bank": "Dynamics Library",
+    "category": "Gate / Compressor / Limiter Preset",
+    "tags": [
+      "roland",
+      "m-480",
+      "dynamics",
+      "mastering",
+      "multiband"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 02 00 00 06 00 F7"
+  },
+  {
+    "number": 8,
+    "name": "Broadcast Brickwall",
+    "bank": "Dynamics Library",
+    "category": "Gate / Compressor / Limiter Preset",
+    "tags": [
+      "roland",
+      "m-480",
+      "dynamics",
+      "limiter",
+      "broadcast"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 02 00 00 07 00 F7"
+  },
+  {
+    "number": 1,
+    "name": "V-Mixer Concert Hall",
+    "bank": "V-Mixer FX Library",
+    "category": "V-Mixer Stereo FX & GEQ",
+    "tags": [
+      "roland",
+      "m-480",
+      "reverb",
+      "hall",
+      "live"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 03 00 00 00 00 F7"
+  },
+  {
+    "number": 2,
+    "name": "V-Mixer Vocal Plate",
+    "bank": "V-Mixer FX Library",
+    "category": "V-Mixer Stereo FX & GEQ",
+    "tags": [
+      "roland",
+      "m-480",
+      "reverb",
+      "plate",
+      "vocal"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 03 00 00 01 00 F7"
+  },
+  {
+    "number": 3,
+    "name": "V-Mixer Tight Drum Room",
+    "bank": "V-Mixer FX Library",
+    "category": "V-Mixer Stereo FX & GEQ",
+    "tags": [
+      "roland",
+      "m-480",
+      "reverb",
+      "room",
+      "drums"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 03 00 00 02 00 F7"
+  },
+  {
+    "number": 4,
+    "name": "V-Mixer Tempo Tap Delay",
+    "bank": "V-Mixer FX Library",
+    "category": "V-Mixer Stereo FX & GEQ",
+    "tags": [
+      "roland",
+      "m-480",
+      "delay",
+      "tap",
+      "stereo"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 03 00 00 03 00 F7"
+  },
+  {
+    "number": 5,
+    "name": "Roland SDD-320 Dimension D",
+    "bank": "V-Mixer FX Library",
+    "category": "V-Mixer Stereo FX & GEQ",
+    "tags": [
+      "roland",
+      "m-480",
+      "modulation",
+      "chorus",
+      "vintage"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 03 00 00 04 00 F7"
+  },
+  {
+    "number": 6,
+    "name": "Roland RE-201 Space Echo",
+    "bank": "V-Mixer FX Library",
+    "category": "V-Mixer Stereo FX & GEQ",
+    "tags": [
+      "roland",
+      "m-480",
+      "delay",
+      "tape",
+      "space-echo"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 03 00 00 05 00 F7"
+  },
+  {
+    "number": 7,
+    "name": "BOSS CE-1 Stereo Chorus",
+    "bank": "V-Mixer FX Library",
+    "category": "V-Mixer Stereo FX & GEQ",
+    "tags": [
+      "roland",
+      "m-480",
+      "modulation",
+      "boss",
+      "chorus"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 03 00 00 06 00 F7"
+  },
+  {
+    "number": 8,
+    "name": "31-Band Graphic EQ Flat",
+    "bank": "V-Mixer FX Library",
+    "category": "V-Mixer Stereo FX & GEQ",
+    "tags": [
+      "roland",
+      "m-480",
+      "geq",
+      "master",
+      "live"
+    ],
+    "sysex_dump": "F0 41 10 00 00 24 12 03 00 00 07 00 F7"
+  }
+]

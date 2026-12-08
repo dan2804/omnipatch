@@ -1,6 +1,6 @@
 use serde::{Deserialize, Serialize};
 use crate::icon::{SynthGlyph, SynthHardwareGraphic};
-use crate::layout::{MetroTile, SynthCapabilities};
+use crate::layout::{DeviceClass, MetroTile, SynthCapabilities};
 use crate::theme::HardwarePaletteResolver;
 
 /// Live MIDI connection status of a studio device
@@ -50,6 +50,8 @@ pub struct StudioDevice {
     pub sysex_device_id: u8,
     pub connection_status: DeviceConnectionStatus,
     pub active_patch_name: String,
+    #[serde(default)]
+    pub device_class: DeviceClass,
     pub graphic: SynthHardwareGraphic,
     pub glyph: SynthGlyph,
     pub capabilities: SynthCapabilities,
@@ -65,6 +67,7 @@ impl StudioDevice {
         midi_channel: u8,
         sysex_device_id: u8,
     ) -> Self {
+        let device_class = DeviceClass::for_model(model);
         let graphic = SynthHardwareGraphic::for_model(manufacturer, model);
         let glyph = SynthGlyph::for_model(manufacturer, model);
         let capabilities = SynthCapabilities::for_model(model);
@@ -79,6 +82,7 @@ impl StudioDevice {
             sysex_device_id,
             connection_status: DeviceConnectionStatus::Online,
             active_patch_name: "Preset 01".to_string(),
+            device_class,
             graphic,
             glyph,
             capabilities,
@@ -125,13 +129,15 @@ impl StudioDevice {
     }
 }
 
-/// Catalog entry for browsing synthesizers
+/// Catalog entry for browsing synthesizers, pedals, rack FX, and mixers
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct CatalogEntry {
     pub id: String,
     pub manufacturer: String,
     pub model: String,
     pub category: String,
+    #[serde(default)]
+    pub device_class: DeviceClass,
     pub preset_count: u32,
     pub default_midi_channel: u8,
     pub graphic: SynthHardwareGraphic,
@@ -145,6 +151,7 @@ impl CatalogEntry {
             manufacturer: manufacturer.to_string(),
             model: model.to_string(),
             category: category.to_string(),
+            device_class: DeviceClass::for_device(category, model),
             preset_count,
             default_midi_channel: 1,
             graphic: SynthHardwareGraphic::for_model(manufacturer, model),
@@ -246,6 +253,47 @@ impl StudioWorkspace {
 
     pub fn online_count(&self) -> usize {
         self.devices.iter().filter(|d| d.connection_status == DeviceConnectionStatus::Online).count()
+    }
+
+    /// Filter studio hardware by device class (Synths, Pedals, Rack FX, Mixers, etc.)
+    pub fn devices_by_class(&self, class: DeviceClass) -> Vec<&StudioDevice> {
+        self.devices.iter().filter(|d| d.device_class == class).collect()
+    }
+
+    /// Full multi-discipline studio rig combining Synths, Pedals, Rack FX, and a Digital Mixer
+    pub fn full_rig_studio() -> Self {
+        let mut ws = Self::new("Complete Studio Rig");
+        ws.add_device(
+            StudioDevice::new("juno106", "Roland", "Juno-106", "USB MIDI 1", "USB MIDI 1", 1, 16)
+                .with_alias("Juno-106")
+                .with_patch("A-11 STRING ENS 1"),
+        );
+        ws.add_device(
+            StudioDevice::new("bigsky", "Strymon", "Strymon BigSky", "MIDI Thru 1", "MIDI Thru 1", 11, 1)
+                .with_alias("BigSky Reverb")
+                .with_patch("00A CLOUD AMBIENT"),
+        );
+        ws.add_device(
+            StudioDevice::new("cxm1978", "Chase Bliss", "CXM 1978", "MIDI Thru 1", "MIDI Thru 1", 12, 1)
+                .with_alias("CXM 1978 Automatone")
+                .with_patch("BANK 1 · 1978 HALL"),
+        );
+        ws.add_device(
+            StudioDevice::new("h3000", "Eventide", "Eventide H3000", "Rack MIDI 1", "Rack MIDI 1", 13, 1)
+                .with_alias("Eventide H3000")
+                .with_patch("512 MICRO PITCH"),
+        );
+        ws.add_device(
+            StudioDevice::new("pcm90", "Lexicon", "Lexicon PCM90", "Rack MIDI 1", "Rack MIDI 1", 14, 1)
+                .with_alias("Lexicon PCM90")
+                .with_patch("P0 1.2 CONCERT HALL"),
+        );
+        ws.add_device(
+            StudioDevice::new("yamaha_02r", "Yamaha", "02R", "Console MIDI", "Console MIDI", 16, 1)
+                .with_alias("Yamaha 02R Console")
+                .with_patch("SCENE 01 STUDIO MIX"),
+        );
+        ws
     }
 
     /// Converts the entire studio into a collection of Metro Live Tiles

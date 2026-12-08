@@ -1,0 +1,36 @@
+manufacturer: Allen & Heath
+model: Allen & Heath SQ-5
+type: 48-Channel 96kHz Digital Mixer
+year: 2017
+control_protocol: midi_cc
+midi:
+  channels: 16
+  cc_map:
+    ch1_fader: 1
+    ch2_fader: 2
+    ch3_fader: 3
+    ch4_fader: 4
+    aux1_send: 16
+    aux2_send: 17
+    main_lr: 7
+parameters:
+  - id: sq5_ch1
+    name: Input 1 Level
+    cc: 1
+    range: [0, 127]
+    default: 96
+  - id: sq5_ch2
+    name: Input 2 Level
+    cc: 2
+    range: [0, 127]
+    default: 92
+  - id: sq5_aux1
+    name: FX Send 1 Level
+    cc: 16
+    range: [0, 127]
+    default: 64
+  - id: sq5_main
+    name: Main LR Level
+    cc: 7
+    range: [0, 127]
+    default: 100

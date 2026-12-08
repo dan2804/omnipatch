@@ -1,0 +1,46 @@
+manufacturer: Eventide
+model: Eventide H90 Harmonizer
+type: Dual-Algorithm MIDI Multi-Effects Pedal
+year: 2022
+control_protocol: midi_cc
+midi:
+  channels: 16
+  cc_map:
+    program_mix: 12
+    preset_a_mix: 13
+    preset_b_mix: 14
+    hotknob_p: 15
+    hotknob_a: 16
+    hotknob_b: 17
+    tap_tempo: 64
+    perform_1: 70
+    perform_2: 71
+    perform_3: 72
+    expression: 100
+    bypass: 102
+parameters:
+  - id: h90_mix
+    name: Program Mix
+    cc: 12
+    range: [0, 127]
+    default: 64
+  - id: h90_hk_p
+    name: Program HotKnob
+    cc: 15
+    range: [0, 127]
+    default: 64
+  - id: h90_a_mix
+    name: Preset A Mix
+    cc: 13
+    range: [0, 127]
+    default: 72
+  - id: h90_b_mix
+    name: Preset B Mix
+    cc: 14
+    range: [0, 127]
+    default: 60
+  - id: h90_bypass
+    name: Program Active / Bypass
+    cc: 102
+    range: [0, 127]
+    default: 127

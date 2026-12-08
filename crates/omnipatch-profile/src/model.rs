@@ -99,6 +99,8 @@ pub struct MidiConfig {
     pub bank_select: Option<serde_yaml::Value>,
     #[serde(default)]
     pub program_change: Option<serde_yaml::Value>,
+    #[serde(default)]
+    pub cc_map: Option<HashMap<String, u8>>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
