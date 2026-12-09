@@ -1,0 +1,27 @@
+manufacturer: Keith McMillen
+model: 12 Step
+type: Backlit Pressure & Tilt MPE MIDI Bass Foot Controller
+year: 2011
+device_class: synthesizer
+midi:
+  channels: 16
+  cc_map:
+    mod_wheel: 1
+    expression: 11
+    sustain: 64
+    tilt_y: 74
+    pressure: 16
+sysex:
+  header: F0 00 01 5F 7A 19
+  device_id_byte: 5
+  checksum: none
+  commands:
+    request_preset: F0 00 01 5F 7A 19 01 [slot] F7
+parameters:
+  - { id: foot_pressure, name: "SmartFabric Foot Pressure (CC#16)", cc: 16, min: 0, max: 127, default: 90 }
+  - { id: foot_tilt, name: "Ankle Tilt Filter Sweep (CC#74)", cc: 74, min: 0, max: 127, default: 64 }
+  - { id: chord_voicing, name: "5-Note Per-Key Chord Mode", cc: 17, min: 0, max: 5, default: 1 }
+  - { id: bend_sens, name: "Tilt Pitch Bend Sensitivity", cc: 18, min: 0, max: 127, default: 50 }
+  - { id: hold_latch, name: "Foot Note Latch (CC#64)", cc: 64, min: 0, max: 127, default: 0 }
+banks:
+  - { name: SmartFabric Foot Presets, type: RAM, size: 64 }

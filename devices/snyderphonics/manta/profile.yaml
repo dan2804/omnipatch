@@ -1,0 +1,28 @@
+manufacturer: Snyderphonics
+model: Manta
+type: 48-Hexagon Capacitive Touch Matrix MIDI Controller
+year: 2010
+device_class: synthesizer
+midi:
+  channels: 16
+  cc_map:
+    slider_1: 16
+    slider_2: 17
+    mod_wheel: 1
+    expression: 11
+    cutoff: 74
+sysex:
+  header: F0 00 21 4D
+  device_id_byte: 3
+  checksum: none
+  commands:
+    request_map: F0 00 21 4D 10 [slot] F7
+parameters:
+  - { id: hex_layout, name: "Harmonic Table / Wicki-Hayden Map", cc: 18, min: 0, max: 7, default: 0 }
+  - { id: slider_1, name: "Upper Touch Slider 1 (CC#16)", cc: 16, min: 0, max: 127, default: 64 }
+  - { id: slider_2, name: "Upper Touch Slider 2 (CC#17)", cc: 17, min: 0, max: 127, default: 64 }
+  - { id: cap_sens, name: "Capacitive Finger Area Sensitivity", cc: 19, min: 0, max: 127, default: 92 }
+  - { id: led_feedback, name: "Amber/Red LED Ring Mode", cc: 20, min: 0, max: 3, default: 2 }
+  - { id: poly_pressure, name: "Polyphonic Pressure Output", cc: 74, min: 0, max: 127, default: 88 }
+banks:
+  - { name: Hexagon Touch Layouts, type: RAM, size: 16 }

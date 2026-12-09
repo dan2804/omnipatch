@@ -1,0 +1,43 @@
+{
+  "manufacturer": "Yamaha",
+  "model": "Tenori-On",
+  "banks": [
+    {
+      "name": "AWM2 Voices",
+      "patches": [
+        {
+          "program": 0,
+          "name": "Iwai Crystal Bell"
+        },
+        {
+          "program": 1,
+          "name": "Score Matrix Pluck"
+        },
+        {
+          "program": 2,
+          "name": "Bounce Marimba"
+        },
+        {
+          "program": 3,
+          "name": "Draw Mode Sine Pad"
+        },
+        {
+          "program": 4,
+          "name": "Push Drone Cluster"
+        },
+        {
+          "program": 5,
+          "name": "Solo Acid Lead"
+        },
+        {
+          "program": 6,
+          "name": "Magnesium Harp"
+        },
+        {
+          "program": 7,
+          "name": "Random Pulse Percussion"
+        }
+      ]
+    }
+  ]
+}

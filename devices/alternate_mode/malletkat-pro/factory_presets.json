@@ -1,0 +1,35 @@
+{
+  "manufacturer": "Alternate Mode",
+  "model": "MalletKAT Pro",
+  "banks": [
+    {
+      "name": "User Setups",
+      "patches": [
+        {
+          "program": 0,
+          "name": "Concert Rose-Wood Marimba"
+        },
+        {
+          "program": 1,
+          "name": "Jazz Vibraphone Dampen"
+        },
+        {
+          "program": 2,
+          "name": "Split Bass + Vibes"
+        },
+        {
+          "program": 3,
+          "name": "Orchestral Xylophone"
+        },
+        {
+          "program": 4,
+          "name": "Synth Pad Mallet Roll"
+        },
+        {
+          "program": 5,
+          "name": "Steel Drum Chromatic"
+        }
+      ]
+    }
+  ]
+}

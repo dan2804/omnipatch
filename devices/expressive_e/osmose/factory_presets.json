@@ -1,0 +1,43 @@
+{
+  "manufacturer": "Expressive E",
+  "model": "Osmose",
+  "banks": [
+    {
+      "name": "EaganMatrix Factory Library",
+      "patches": [
+        {
+          "program": 0,
+          "name": "Osmose Velvet Strings"
+        },
+        {
+          "program": 1,
+          "name": "Key-Wiggle Solo Erhu"
+        },
+        {
+          "program": 2,
+          "name": "Glass Resonator Piano"
+        },
+        {
+          "program": 3,
+          "name": "Bowed Cymbal Pad"
+        },
+        {
+          "program": 4,
+          "name": "Liquid Brass Swell"
+        },
+        {
+          "program": 5,
+          "name": "3D Plucked Koto"
+        },
+        {
+          "program": 6,
+          "name": "Organic FM Marimba"
+        },
+        {
+          "program": 7,
+          "name": "Deep Press Sub-Drone"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+manufacturer: Moog
+model: Theremini
+type: Pitch-Quantized Digital Theremin with USB-MIDI
+year: 2014
+device_class: synthesizer
+midi:
+  channels: 16
+  cc_map:
+    pitch_ant: 20
+    vol_ant: 2
+    pitch_corr: 19
+    delay_amt: 21
+    delay_time: 22
+    delay_fb: 23
+    filter_cut: 74
+sysex:
+  header: F0 04 11
+  device_id_byte: 2
+  checksum: none
+  commands:
+    request_preset: F0 04 11 10 [prog] F7
+parameters:
+  - { id: pitch_corr, name: "Pitch Quantization Amount (CC#19)", cc: 19, min: 0, max: 127, default: 64 }
+  - { id: pitch_ant, name: "Pitch Antenna MIDI Output (CC#20)", cc: 20, min: 0, max: 127, default: 64 }
+  - { id: vol_ant, name: "Volume Loop Antenna Output (CC#2)", cc: 2, min: 0, max: 127, default: 90 }
+  - { id: filter_cut, name: "Animoog Engine Filter Cutoff", cc: 74, min: 0, max: 127, default: 86 }
+  - { id: delay_amt, name: "Stereo Ping-Pong Delay Mix (CC#21)", cc: 21, min: 0, max: 127, default: 45 }
+  - { id: delay_time, name: "Delay Time (CC#22)", cc: 22, min: 0, max: 127, default: 52 }
+  - { id: delay_fb, name: "Delay Feedback (CC#23)", cc: 23, min: 0, max: 127, default: 48 }
+banks:
+  - { name: Animoog Wavetable Presets, type: ROM, size: 32 }

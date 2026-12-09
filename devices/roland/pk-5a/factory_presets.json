@@ -1,0 +1,27 @@
+{
+  "manufacturer": "Roland",
+  "model": "PK-5A",
+  "banks": [
+    {
+      "name": "Foot Performance Modes",
+      "patches": [
+        {
+          "program": 0,
+          "name": "Taurus Sub-Bass Pedals"
+        },
+        {
+          "program": 1,
+          "name": "Polyphonic Pad Chords"
+        },
+        {
+          "program": 2,
+          "name": "Hammond Organ Bass"
+        },
+        {
+          "program": 3,
+          "name": "Live Drum Kick Trigger"
+        }
+      ]
+    }
+  ]
+}

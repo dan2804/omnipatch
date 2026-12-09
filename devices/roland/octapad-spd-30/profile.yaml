@@ -1,0 +1,29 @@
+manufacturer: Roland
+model: Octapad SPD-30
+type: 8-Pad Electronic Percussion & Phrase Loop Workstation
+year: 2010
+device_class: drum_machine
+midi:
+  channels: 16
+  cc_map:
+    volume: 7
+    fx_ctrl: 16
+    tuning: 17
+    muffling: 18
+    ambience: 91
+sysex:
+  header: F0 41 10 00 00 41 12
+  device_id_byte: 2
+  checksum: roland
+  commands:
+    request_kit: F0 41 10 00 00 41 11 00 00 00 00 00 00 01 00 [sum] F7
+parameters:
+  - { id: fx_ctrl, name: "Multi-FX Knob (CC#16)", cc: 16, min: 0, max: 127, default: 60 }
+  - { id: kit_tuning, name: "Kit Tuning Offset (CC#17)", cc: 17, min: 0, max: 127, default: 64 }
+  - { id: muffling, name: "Drum Head Muffling (CC#18)", cc: 18, min: 0, max: 127, default: 50 }
+  - { id: ambience, name: "Room Ambience Reverb (CC#91)", cc: 91, min: 0, max: 127, default: 42 }
+  - { id: phrase_tempo, name: "Phrase Loop Sync Tempo", cc: 19, min: 40, max: 200, default: 120 }
+  - { id: pad_threshold, name: "Cross-Talk Cancel Threshold", cc: 20, min: 0, max: 127, default: 32 }
+banks:
+  - { name: Factory Kits, type: ROM, size: 99 }
+  - { name: Phrase Loops, type: RAM, size: 50 }

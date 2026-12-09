@@ -1,0 +1,43 @@
+{
+  "manufacturer": "Moog",
+  "model": "Theremini",
+  "banks": [
+    {
+      "name": "Animoog Wavetable Presets",
+      "patches": [
+        {
+          "program": 0,
+          "name": "Classic Clara Rockmore"
+        },
+        {
+          "program": 1,
+          "name": "Sci-Fi Forbidden Planet"
+        },
+        {
+          "program": 2,
+          "name": "Quantized Cello"
+        },
+        {
+          "program": 3,
+          "name": "Animoog Glass Choir"
+        },
+        {
+          "program": 4,
+          "name": "Sub-Antenna Bass"
+        },
+        {
+          "program": 5,
+          "name": "Chromatic Sine Lead"
+        },
+        {
+          "program": 6,
+          "name": "Dub Delay Theremin"
+        },
+        {
+          "program": 7,
+          "name": "Harmonic Whistle"
+        }
+      ]
+    }
+  ]
+}

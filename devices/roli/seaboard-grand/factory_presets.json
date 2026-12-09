@@ -1,0 +1,35 @@
+{
+  "manufacturer": "ROLI",
+  "model": "Seaboard GRAND",
+  "banks": [
+    {
+      "name": "Equator Onboard Sounds",
+      "patches": [
+        {
+          "program": 0,
+          "name": "Grand Equator Strings"
+        },
+        {
+          "program": 1,
+          "name": "Silicone Rhodes"
+        },
+        {
+          "program": 2,
+          "name": "5D Solo Trumpet"
+        },
+        {
+          "program": 3,
+          "name": "Sub-Wave Pad"
+        },
+        {
+          "program": 4,
+          "name": "Acoustic Guitar Bend"
+        },
+        {
+          "program": 5,
+          "name": "Swarm Synth Lead"
+        }
+      ]
+    }
+  ]
+}

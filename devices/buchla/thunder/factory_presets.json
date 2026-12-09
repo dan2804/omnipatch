@@ -1,0 +1,35 @@
+{
+  "manufacturer": "Buchla",
+  "model": "Thunder",
+  "banks": [
+    {
+      "name": "Overlay Configurations",
+      "patches": [
+        {
+          "program": 0,
+          "name": "Storm Overlay Default"
+        },
+        {
+          "program": 1,
+          "name": "West Coast Microtonal"
+        },
+        {
+          "program": 2,
+          "name": "Dual-Hand Chord Matrix"
+        },
+        {
+          "program": 3,
+          "name": "Poly-Pressure Harp"
+        },
+        {
+          "program": 4,
+          "name": "Percussive Hex Triggers"
+        },
+        {
+          "program": 5,
+          "name": "Continuous Filter Sliders"
+        }
+      ]
+    }
+  ]
+}

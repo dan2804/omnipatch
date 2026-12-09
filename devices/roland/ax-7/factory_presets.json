@@ -1,0 +1,27 @@
+{
+  "manufacturer": "Roland",
+  "model": "AX-7",
+  "banks": [
+    {
+      "name": "User Controller Patches",
+      "patches": [
+        {
+          "program": 0,
+          "name": "Pearl D-Beam Solo"
+        },
+        {
+          "program": 1,
+          "name": "Fantom Stage Control"
+        },
+        {
+          "program": 2,
+          "name": "Dual-Zone Keytar Split"
+        },
+        {
+          "program": 3,
+          "name": "Ribbon Pitch-Dive Lead"
+        }
+      ]
+    }
+  ]
+}

@@ -1,18 +1,25 @@
 manufacturer: Roland
 model: PAD-80
-type: Octapad II MIDI Percussion Controller
+type: Octapad II 8-Pad MIDI Percussion Controller
 year: 1989
+device_class: drum_machine
 midi:
   channels: 16
   cc_map:
     pad_sensitivity: 16
     pad_curve: 17
+    gate_time: 18
+    layer_mix: 19
 sysex:
   header: F0 41 10 26 12
   device_id_byte: 2
+  checksum: roland
   commands:
     request_preset: F0 41 10 26 11 00 00 00 00 01 00 7F F7
+parameters:
+  - { id: pad_sensitivity, name: "Pad Piezo Sensitivity", cc: 16, min: 0, max: 127, default: 92 }
+  - { id: pad_curve, name: "Dynamic Velocity Curve", cc: 17, min: 0, max: 15, default: 5 }
+  - { id: gate_time, name: "MIDI Gate Time", cc: 18, min: 0, max: 127, default: 50 }
+  - { id: layer_mix, name: "3-Note Chord Layer Velocity Split", cc: 19, min: 0, max: 127, default: 64 }
 banks:
-- name: Patch Memory
-  type: RAM
-  size: 64
+  - { name: Patch Memory, type: RAM, size: 64 }

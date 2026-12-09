@@ -4,6 +4,7 @@ use metro_ui::{
     create_mackie_d8b_hub, create_panasonic_wrda7_hub, create_roland_vg99_hub,
     create_roland_vmc7200_hub, create_strymon_bigsky_hub, create_tascam_dm4800_hub,
     create_triton_hub, create_yamaha_02r_hub, create_yamaha_dm2000_hub,
+    create_yamaha_tenori_on_hub,
     native_ui::{
         apply_metro_style, device_class_color, hex_to_color32, metro_device_dropdown,
         metro_theme_dropdown, render_native_hub, render_native_patchbay, render_native_studio,
@@ -28,6 +29,32 @@ const SHOWCASE_MODELS: &[(&str, &str)] = &[
     ("Casio", "DH-100"),
     ("Berglund Instruments", "NuEVI"),
     ("Berglund Instruments", "NuRAD"),
+    ("Yamaha", "Tenori-On"),
+    ("Buchla", "Thunder"),
+    ("Buchla", "Lightning II"),
+    ("Haken Audio", "Continuum Fingerboard"),
+    ("Roger Linn Design", "LinnStrument"),
+    ("ROLI", "Seaboard RISE"),
+    ("Snyderphonics", "Manta"),
+    ("Expressive E", "Osmose"),
+    ("Roland", "HandSonic HPD-15"),
+    ("Roland", "Octapad SPD-30"),
+    ("Alternate Mode", "MalletKAT Pro"),
+    ("Zendrum", "ZX"),
+    ("Yamaha", "DTX-MULTI 12"),
+    ("Roland", "V-Accordion FR-8x"),
+    ("Suzuki", "Omnichord OM-200M"),
+    ("Eigenlabs", "Eigenharp Alpha"),
+    ("Yamaha", "Miburi"),
+    ("Artiphon", "Instrument 1"),
+    ("Moog", "Theremini"),
+    ("Korg", "Kaoss Pad KP3+"),
+    ("Roland", "PK-5A"),
+    ("Keith McMillen", "12 Step"),
+    ("Yamaha", "KX5"),
+    ("Yamaha", "SHS-10"),
+    ("Roland", "AX-Edge"),
+    ("Korg", "RK-100S"),
     ("Strymon", "Strymon BigSky"),
     ("Strymon", "TimeLine"),
     ("Strymon", "NightSky"),
@@ -196,6 +223,21 @@ impl MetroDesktopApp {
                     || lower.contains("nurad")
                 {
                     create_akai_ewi4000s_hub()
+                } else if lower.contains("tenori")
+                    || lower.contains("thunder")
+                    || lower.contains("lightning")
+                    || lower.contains("continuum")
+                    || lower.contains("linnstrument")
+                    || lower.contains("seaboard")
+                    || lower.contains("manta")
+                    || lower.contains("osmose")
+                    || lower.contains("omnichord")
+                    || lower.contains("qchord")
+                    || lower.contains("eigenharp")
+                    || lower.contains("miburi")
+                    || lower.contains("theremini")
+                {
+                    create_yamaha_tenori_on_hub()
                 } else {
                     create_juno_106_hub()
                 };

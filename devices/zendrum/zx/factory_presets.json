@@ -1,0 +1,35 @@
+{
+  "manufacturer": "Zendrum",
+  "model": "ZX",
+  "banks": [
+    {
+      "name": "Trigger Map Presets",
+      "patches": [
+        {
+          "program": 0,
+          "name": "Future Man Drumitar Map"
+        },
+        {
+          "program": 1,
+          "name": "Acoustic Fusion Kit"
+        },
+        {
+          "program": 2,
+          "name": "Tabla & World Fingers"
+        },
+        {
+          "program": 3,
+          "name": "Melodic Bass + Snare"
+        },
+        {
+          "program": 4,
+          "name": "808 Electro Finger-Kit"
+        },
+        {
+          "program": 5,
+          "name": "Chromatic Percussive Lead"
+        }
+      ]
+    }
+  ]
+}

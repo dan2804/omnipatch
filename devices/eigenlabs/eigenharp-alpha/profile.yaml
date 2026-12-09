@@ -1,0 +1,29 @@
+manufacturer: Eigenlabs
+model: Eigenharp Alpha
+type: 120-Key 3D Pressure + Breath Pipe Sci-Fi MIDI Instrument
+year: 2009
+device_class: synthesizer
+midi:
+  channels: 16
+  cc_map:
+    breath_pipe: 2
+    ribbon_1: 16
+    ribbon_2: 17
+    yaw_x: 1
+    roll_y: 74
+    volume: 7
+sysex:
+  header: F0 00 21 0C
+  device_id_byte: 3
+  checksum: none
+  commands:
+    request_setup: F0 00 21 0C 10 [slot] F7
+parameters:
+  - { id: breath_pipe, name: "Brass Breath Pipe (CC#2)", cc: 2, min: 0, max: 127, default: 94 }
+  - { id: yaw_x, name: "3D Key Yaw Vibrato (CC#1)", cc: 1, min: 0, max: 127, default: 72 }
+  - { id: roll_y, name: "3D Key Roll Timbre (CC#74)", cc: 74, min: 0, max: 127, default: 86 }
+  - { id: ribbon_1, name: "Long Touch Strip 1 (CC#16)", cc: 16, min: 0, max: 127, default: 64 }
+  - { id: ribbon_2, name: "Long Touch Strip 2 (CC#17)", cc: 17, min: 0, max: 127, default: 64 }
+  - { id: perc_keys, name: "12 Tail Percussion Key Gain", cc: 18, min: 0, max: 127, default: 90 }
+banks:
+  - { name: EigenD Performance Setups, type: RAM, size: 32 }

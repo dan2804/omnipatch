@@ -1,0 +1,28 @@
+manufacturer: Alternate Mode
+model: MalletKAT Grand
+type: 4-Octave FSR MIDI Mallet Percussion Controller
+year: 2002
+device_class: drum_machine
+midi:
+  channels: 16
+  cc_map:
+    volume: 7
+    expression: 11
+    sustain: 64
+    dampening: 66
+    gate_time: 16
+    poly_mode: 17
+sysex:
+  header: F0 00 00 15 04
+  device_id_byte: 4
+  checksum: none
+  commands:
+    request_setup: F0 00 00 15 04 10 [slot] F7
+parameters:
+  - { id: fsr_threshold, name: "4-Octave FSR Sensitivity", cc: 16, min: 0, max: 127, default: 42 }
+  - { id: dampening, name: "Aftertouch Mallet Dampening", cc: 66, min: 0, max: 127, default: 88 }
+  - { id: sustain_ped, name: "Vibes Pedal Sustain (CC#64)", cc: 64, min: 0, max: 127, default: 0 }
+  - { id: poly_voices, name: "Alternate/Poly Voice Mode", cc: 17, min: 0, max: 7, default: 2 }
+  - { id: split_bar, name: "4-Octave Zone Split Point", cc: 18, min: 36, max: 96, default: 60 }
+banks:
+  - { name: Grand Performance Setups, type: RAM, size: 128 }

@@ -1,0 +1,43 @@
+{
+  "manufacturer": "Korg",
+  "model": "Kaoss Pad KP3+",
+  "banks": [
+    {
+      "name": "Dynamic Touch FX Programs",
+      "patches": [
+        {
+          "program": 0,
+          "name": "FLT.01 LPF + Delay"
+        },
+        {
+          "program": 1,
+          "name": "MOD.14 Vinyl Break"
+        },
+        {
+          "program": 2,
+          "name": "LFO.08 Isolator Chop"
+        },
+        {
+          "program": 3,
+          "name": "DLY.02 Tape Echo Feedback"
+        },
+        {
+          "program": 4,
+          "name": "GRN.05 Grain Shifter"
+        },
+        {
+          "program": 5,
+          "name": "LOO.03 Forward/Rev Looper"
+        },
+        {
+          "program": 6,
+          "name": "SYN.01 Unison Saw"
+        },
+        {
+          "program": 7,
+          "name": "VOC.04 Robot Vocoder"
+        }
+      ]
+    }
+  ]
+}

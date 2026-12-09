@@ -1,0 +1,29 @@
+manufacturer: ROLI
+model: Seaboard GRAND
+type: 5D Silicone Keywave Standalone Equator MPE Synthesizer
+year: 2013
+device_class: synthesizer
+midi:
+  channels: 16
+  cc_map:
+    mod_wheel: 1
+    volume: 7
+    expression: 11
+    slide_y: 74
+    sound_dial: 16
+    reverb: 91
+sysex:
+  header: F0 00 21 10
+  device_id_byte: 3
+  checksum: none
+  commands:
+    request_preset: F0 00 21 10 77 02 [prog] F7
+parameters:
+  - { id: sound_dial, name: "Equator SoundDial Morph", cc: 16, min: 0, max: 127, default: 64 }
+  - { id: slide_y, name: "Keywave Slide Timbre (CC#74)", cc: 74, min: 0, max: 127, default: 86 }
+  - { id: press_depth, name: "Silicone Press Expression", cc: 11, min: 0, max: 127, default: 98 }
+  - { id: glide_smooth, name: "Ribbon Glide Smoothing", cc: 5, min: 0, max: 127, default: 40 }
+  - { id: reverb_mix, name: "Equator Hall Reverb", cc: 91, min: 0, max: 127, default: 50 }
+  - { id: master_vol, name: "Output Level", cc: 7, min: 0, max: 127, default: 110 }
+banks:
+  - { name: Equator Onboard Sounds, type: RAM, size: 64 }

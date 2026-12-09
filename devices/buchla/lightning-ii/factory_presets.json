@@ -1,0 +1,35 @@
+{
+  "manufacturer": "Buchla",
+  "model": "Lightning II",
+  "banks": [
+    {
+      "name": "Spatial Performance Presets",
+      "patches": [
+        {
+          "program": 0,
+          "name": "Air Marimba 8-Zone"
+        },
+        {
+          "program": 1,
+          "name": "Conducting Strings"
+        },
+        {
+          "program": 2,
+          "name": "Dual Wand Timpani"
+        },
+        {
+          "program": 3,
+          "name": "Spatial FM Bell Field"
+        },
+        {
+          "program": 4,
+          "name": "Theremin-Style Sweep"
+        },
+        {
+          "program": 5,
+          "name": "Buchla Kinetic Percussion"
+        }
+      ]
+    }
+  ]
+}

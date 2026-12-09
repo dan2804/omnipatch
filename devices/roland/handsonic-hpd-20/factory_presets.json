@@ -1,0 +1,43 @@
+{
+  "manufacturer": "Roland",
+  "model": "HandSonic HPD-20",
+  "banks": [
+    {
+      "name": "Factory Kits",
+      "patches": [
+        {
+          "program": 0,
+          "name": "SuperNATURAL Tabla"
+        },
+        {
+          "program": 1,
+          "name": "Latin Timbale & Conga"
+        },
+        {
+          "program": 2,
+          "name": "Hang Drum / Handpan"
+        },
+        {
+          "program": 3,
+          "name": "West African Djembe"
+        },
+        {
+          "program": 4,
+          "name": "Electro Glitch Pads"
+        },
+        {
+          "program": 5,
+          "name": "Orchestral Timpani"
+        },
+        {
+          "program": 6,
+          "name": "Udu & Frame Drum"
+        },
+        {
+          "program": 7,
+          "name": "User Sample Loop Kit"
+        }
+      ]
+    }
+  ]
+}

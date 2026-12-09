@@ -278,6 +278,59 @@ pub enum SynthHardwareGraphic {
     BerglundNuevi,
     #[serde(rename = "berglund_nurad")]
     BerglundNurad,
+    // Weird & Expressive MIDI Instruments (MPE Grids, Hand-Drums, Accordions, Theremins, Keytars)
+    #[serde(rename = "yamaha_tenori_on")]
+    YamahaTenoriOn,
+    #[serde(rename = "buchla_thunder")]
+    BuchlaThunder,
+    #[serde(rename = "buchla_lightning2")]
+    BuchlaLightning2,
+    #[serde(rename = "haken_continuum")]
+    HakenContinuum,
+    #[serde(rename = "roger_linn_linnstrument")]
+    RogerLinnLinnstrument,
+    #[serde(rename = "roli_seaboard")]
+    RoliSeaboard,
+    #[serde(rename = "snyderphonics_manta")]
+    SnyderphonicsManta,
+    #[serde(rename = "expressive_e_osmose")]
+    ExpressiveEOsmose,
+    #[serde(rename = "roland_handsonic")]
+    RolandHandsonic,
+    #[serde(rename = "roland_octapad")]
+    RolandOctapad,
+    #[serde(rename = "alternate_mode_malletkat")]
+    AlternateModeMalletkat,
+    #[serde(rename = "zendrum_zx")]
+    ZendrumZx,
+    #[serde(rename = "yamaha_dtx_multi12")]
+    YamahaDtxMulti12,
+    #[serde(rename = "roland_v_accordion")]
+    RolandVAccordion,
+    #[serde(rename = "suzuki_omnichord")]
+    SuzukiOmnichord,
+    #[serde(rename = "eigenlabs_eigenharp")]
+    EigenlabsEigenharp,
+    #[serde(rename = "yamaha_miburi")]
+    YamahaMiburi,
+    #[serde(rename = "artiphon_instrument1")]
+    ArtiphonInstrument1,
+    #[serde(rename = "moog_theremini")]
+    MoogTheremini,
+    #[serde(rename = "korg_kaoss_pad")]
+    KorgKaossPad,
+    #[serde(rename = "roland_pk5a")]
+    RolandPk5a,
+    #[serde(rename = "keith_mcmillen_12step")]
+    KeithMcMillen12Step,
+    #[serde(rename = "yamaha_kx5")]
+    YamahaKx5,
+    #[serde(rename = "yamaha_shs10")]
+    YamahaShs10,
+    #[serde(rename = "roland_ax_edge")]
+    RolandAxEdge,
+    #[serde(rename = "korg_rk100s")]
+    KorgRk100s,
     // MIDI Studio Rack Effects
     EventideH3000,
     LexiconPcm90,
@@ -370,6 +423,32 @@ impl SynthHardwareGraphic {
             SynthHardwareGraphic::CasioDh100 => "Casio DH-100 Digital Horn",
             SynthHardwareGraphic::BerglundNuevi => "Berglund NuEVI Valve Wind Controller",
             SynthHardwareGraphic::BerglundNurad => "Berglund NuRAD EWI Wind Controller",
+            SynthHardwareGraphic::YamahaTenoriOn => "Yamaha Tenori-On 16x16 LED Matrix",
+            SynthHardwareGraphic::BuchlaThunder => "Buchla Thunder Multi-Touch Controller",
+            SynthHardwareGraphic::BuchlaLightning2 => "Buchla Lightning II Infrared Wands",
+            SynthHardwareGraphic::HakenContinuum => "Haken Continuum Fingerboard MPE+",
+            SynthHardwareGraphic::RogerLinnLinnstrument => "Roger Linn LinnStrument 3D MPE Grid",
+            SynthHardwareGraphic::RoliSeaboard => "ROLI Seaboard RISE / GRAND 5D Keywave",
+            SynthHardwareGraphic::SnyderphonicsManta => "Snyderphonics Manta 48-Hex Capacitive",
+            SynthHardwareGraphic::ExpressiveEOsmose => "Expressive E Osmose 3D Keybed Synth",
+            SynthHardwareGraphic::RolandHandsonic => "Roland HandSonic HPD-15 / HPD-20",
+            SynthHardwareGraphic::RolandOctapad => "Roland Octapad PAD-8 / PAD-80 / SPD-30",
+            SynthHardwareGraphic::AlternateModeMalletkat => "Alternate Mode MalletKAT Pro / Grand",
+            SynthHardwareGraphic::ZendrumZx => "Zendrum ZX Wearable Finger-Drum Board",
+            SynthHardwareGraphic::YamahaDtxMulti12 => "Yamaha DTX-MULTI 12 Percussion Pad",
+            SynthHardwareGraphic::RolandVAccordion => "Roland V-Accordion FR-8x / FR-4x",
+            SynthHardwareGraphic::SuzukiOmnichord => "Suzuki Omnichord OM-200M / QChord QC-1",
+            SynthHardwareGraphic::EigenlabsEigenharp => "Eigenlabs Eigenharp Alpha 3D Instrument",
+            SynthHardwareGraphic::YamahaMiburi => "Yamaha Miburi 1994 Wearable MIDI Suit",
+            SynthHardwareGraphic::ArtiphonInstrument1 => "Artiphon Instrument 1 Multi-Mode MPE",
+            SynthHardwareGraphic::MoogTheremini => "Moog Theremini Pitch-Quantized Theremin",
+            SynthHardwareGraphic::KorgKaossPad => "Korg Kaoss Pad KP3+ / Kaossilator Pro",
+            SynthHardwareGraphic::RolandPk5a => "Roland PK-5A 13-Pedal MIDI Bassboard",
+            SynthHardwareGraphic::KeithMcMillen12Step => "Keith McMillen 12 Step Backlit Foot MIDI",
+            SynthHardwareGraphic::YamahaKx5 => "Yamaha KX5 1984 Brushed-Silver Keytar",
+            SynthHardwareGraphic::YamahaShs10 => "Yamaha SHS-10 80s Red FM Mini-Keytar",
+            SynthHardwareGraphic::RolandAxEdge => "Roland AX-Edge / AX-7 / AX-Synth Keytar",
+            SynthHardwareGraphic::KorgRk100s => "Korg RK-100S Crimson Wood Keytar",
             SynthHardwareGraphic::EventideH3000 => "Eventide H3000 Ultra-Harmonizer",
             SynthHardwareGraphic::LexiconPcm90 => "Lexicon PCM90 Digital Reverb",
             SynthHardwareGraphic::TcElectronic2290 => "TC Electronic 2290 Dynamic Delay",
@@ -451,6 +530,32 @@ impl SynthHardwareGraphic {
             SynthHardwareGraphic::CasioDh100 => include_str!("../assets/hardware/wind/casio_dh100.svg"),
             SynthHardwareGraphic::BerglundNuevi => include_str!("../assets/hardware/wind/berglund_nuevi.svg"),
             SynthHardwareGraphic::BerglundNurad => include_str!("../assets/hardware/wind/berglund_nurad.svg"),
+            SynthHardwareGraphic::YamahaTenoriOn => include_str!("../assets/hardware/expressive/yamaha_tenori_on.svg"),
+            SynthHardwareGraphic::BuchlaThunder => include_str!("../assets/hardware/expressive/buchla_thunder.svg"),
+            SynthHardwareGraphic::BuchlaLightning2 => include_str!("../assets/hardware/expressive/buchla_lightning2.svg"),
+            SynthHardwareGraphic::HakenContinuum => include_str!("../assets/hardware/expressive/haken_continuum.svg"),
+            SynthHardwareGraphic::RogerLinnLinnstrument => include_str!("../assets/hardware/expressive/roger_linn_linnstrument.svg"),
+            SynthHardwareGraphic::RoliSeaboard => include_str!("../assets/hardware/expressive/roli_seaboard.svg"),
+            SynthHardwareGraphic::SnyderphonicsManta => include_str!("../assets/hardware/expressive/snyderphonics_manta.svg"),
+            SynthHardwareGraphic::ExpressiveEOsmose => include_str!("../assets/hardware/expressive/expressive_e_osmose.svg"),
+            SynthHardwareGraphic::RolandHandsonic => include_str!("../assets/hardware/expressive/roland_handsonic.svg"),
+            SynthHardwareGraphic::RolandOctapad => include_str!("../assets/hardware/expressive/roland_octapad.svg"),
+            SynthHardwareGraphic::AlternateModeMalletkat => include_str!("../assets/hardware/expressive/alternate_mode_malletkat.svg"),
+            SynthHardwareGraphic::ZendrumZx => include_str!("../assets/hardware/expressive/zendrum_zx.svg"),
+            SynthHardwareGraphic::YamahaDtxMulti12 => include_str!("../assets/hardware/expressive/yamaha_dtx_multi12.svg"),
+            SynthHardwareGraphic::RolandVAccordion => include_str!("../assets/hardware/expressive/roland_v_accordion.svg"),
+            SynthHardwareGraphic::SuzukiOmnichord => include_str!("../assets/hardware/expressive/suzuki_omnichord.svg"),
+            SynthHardwareGraphic::EigenlabsEigenharp => include_str!("../assets/hardware/expressive/eigenlabs_eigenharp.svg"),
+            SynthHardwareGraphic::YamahaMiburi => include_str!("../assets/hardware/expressive/yamaha_miburi.svg"),
+            SynthHardwareGraphic::ArtiphonInstrument1 => include_str!("../assets/hardware/expressive/artiphon_instrument1.svg"),
+            SynthHardwareGraphic::MoogTheremini => include_str!("../assets/hardware/expressive/moog_theremini.svg"),
+            SynthHardwareGraphic::KorgKaossPad => include_str!("../assets/hardware/expressive/korg_kaoss_pad.svg"),
+            SynthHardwareGraphic::RolandPk5a => include_str!("../assets/hardware/expressive/roland_pk5a.svg"),
+            SynthHardwareGraphic::KeithMcMillen12Step => include_str!("../assets/hardware/expressive/keith_mcmillen_12step.svg"),
+            SynthHardwareGraphic::YamahaKx5 => include_str!("../assets/hardware/expressive/yamaha_kx5.svg"),
+            SynthHardwareGraphic::YamahaShs10 => include_str!("../assets/hardware/expressive/yamaha_shs10.svg"),
+            SynthHardwareGraphic::RolandAxEdge => include_str!("../assets/hardware/expressive/roland_ax_edge.svg"),
+            SynthHardwareGraphic::KorgRk100s => include_str!("../assets/hardware/expressive/korg_rk100s.svg"),
             SynthHardwareGraphic::EventideH3000 => include_str!("../assets/hardware/rack_fx/eventide_h3000.svg"),
             SynthHardwareGraphic::LexiconPcm90 => include_str!("../assets/hardware/rack_fx/lexicon_pcm90.svg"),
             SynthHardwareGraphic::TcElectronic2290 => include_str!("../assets/hardware/rack_fx/tc_electronic_2290.svg"),

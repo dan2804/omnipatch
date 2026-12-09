@@ -1,0 +1,28 @@
+manufacturer: Suzuki
+model: Omnichord OM-200M
+type: Chord-Button & SonicStrings MIDI Strumplate Synth
+year: 1990
+device_class: synthesizer
+midi:
+  channels: 16
+  cc_map:
+    volume: 7
+    strum_sustain: 64
+    chord_vol: 16
+    rhythm_vol: 17
+    tempo: 18
+sysex:
+  header: F0 55 00 20
+  device_id_byte: 2
+  checksum: none
+  commands:
+    request_state: F0 55 00 20 10 F7
+parameters:
+  - { id: strum_sustain, name: "SonicStrings Harp Sustain (CC#64)", cc: 64, min: 0, max: 127, default: 82 }
+  - { id: chord_vol, name: "Auto-Chord Pad Level", cc: 16, min: 0, max: 127, default: 90 }
+  - { id: rhythm_vol, name: "Analog Rhythm Section Level", cc: 17, min: 0, max: 127, default: 74 }
+  - { id: strum_voice, name: "SonicStrings Voice (Harp/Vibe/Synth)", cc: 19, min: 0, max: 9, default: 0 }
+  - { id: master_vol, name: "Master Output Volume", cc: 7, min: 0, max: 127, default: 108 }
+banks:
+  - { name: SonicStrings Voices, type: ROM, size: 10 }
+  - { name: Rhythm Styles, type: ROM, size: 10 }

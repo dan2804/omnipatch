@@ -1,0 +1,35 @@
+{
+  "manufacturer": "Yamaha",
+  "model": "DTX-MULTI 12",
+  "banks": [
+    {
+      "name": "Preset Kits",
+      "patches": [
+        {
+          "program": 0,
+          "name": "Oak Custom Acoustic"
+        },
+        {
+          "program": 1,
+          "name": "Latin Percussion 12"
+        },
+        {
+          "program": 2,
+          "name": "Motif Synth Perc"
+        },
+        {
+          "program": 3,
+          "name": "Hand Drum Finger Mode"
+        },
+        {
+          "program": 4,
+          "name": "Orchestral Percussion"
+        },
+        {
+          "program": 5,
+          "name": "Electro House 12-Pad"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "manufacturer": "Yamaha",
+  "model": "KX5",
+  "banks": [
+    {
+      "name": "Program Change Presets (A/B)",
+      "patches": [
+        {
+          "program": 0,
+          "name": "DX7 Jan Hammer Lead"
+        },
+        {
+          "program": 1,
+          "name": "TX816 FM Brass Stack"
+        },
+        {
+          "program": 2,
+          "name": "BC1 Breath Synth Sax"
+        },
+        {
+          "program": 3,
+          "name": "80s Keytar Slap Bass"
+        },
+        {
+          "program": 4,
+          "name": "Ribbon Pitch-Dive Guitar"
+        },
+        {
+          "program": 5,
+          "name": "Dual-Channel Layer"
+        }
+      ]
+    }
+  ]
+}

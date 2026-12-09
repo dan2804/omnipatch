@@ -1,0 +1,30 @@
+manufacturer: Roland
+model: AX-Synth
+type: 49-Key Standalone SuperNATURAL Synthesizer Keytar
+year: 2009
+device_class: synthesizer
+midi:
+  channels: 16
+  cc_map:
+    mod_bar: 1
+    expression: 11
+    d_beam: 16
+    cutoff: 74
+    resonance: 71
+    reverb: 91
+sysex:
+  header: F0 41 10 00 00 3A 12
+  device_id_byte: 2
+  checksum: roland
+  commands:
+    request_patch: F0 41 10 00 00 3A 11 00 00 00 00 00 00 01 00 [sum] F7
+parameters:
+  - { id: d_beam, name: "D-Beam Synth Mod (CC#16)", cc: 16, min: 0, max: 127, default: 72 }
+  - { id: mod_bar, name: "Neck Mod Bar (CC#1)", cc: 1, min: 0, max: 127, default: 45 }
+  - { id: filter_cut, name: "TVF Filter Cutoff (CC#74)", cc: 74, min: 0, max: 127, default: 94 }
+  - { id: filter_res, name: "TVF Filter Resonance (CC#71)", cc: 71, min: 0, max: 127, default: 44 }
+  - { id: reverb_send, name: "Stage Hall Reverb (CC#91)", cc: 91, min: 0, max: 127, default: 42 }
+  - { id: supernatural, name: "SuperNATURAL Articulation Depth", cc: 11, min: 0, max: 127, default: 88 }
+banks:
+  - { name: Preset Synth Tones, type: ROM, size: 256 }
+  - { name: Special SuperNATURAL Tones, type: ROM, size: 8 }

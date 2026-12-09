@@ -1,0 +1,35 @@
+{
+  "manufacturer": "Eigenlabs",
+  "model": "Eigenharp Alpha",
+  "banks": [
+    {
+      "name": "EigenD Performance Setups",
+      "patches": [
+        {
+          "program": 0,
+          "name": "Alpha Solo Cello + Breath"
+        },
+        {
+          "program": 1,
+          "name": "Sci-Fi Clarinet Matrix"
+        },
+        {
+          "program": 2,
+          "name": "Dual-Ribbon Synth Lead"
+        },
+        {
+          "program": 3,
+          "name": "Percussion + Bass Split"
+        },
+        {
+          "program": 4,
+          "name": "Polyphonic Clarinet Choir"
+        },
+        {
+          "program": 5,
+          "name": "Ambient Drone Pipe"
+        }
+      ]
+    }
+  ]
+}

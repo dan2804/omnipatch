@@ -1,0 +1,35 @@
+{
+  "manufacturer": "Alternate Mode",
+  "model": "MalletKAT Grand",
+  "banks": [
+    {
+      "name": "Grand Performance Setups",
+      "patches": [
+        {
+          "program": 0,
+          "name": "4-Octave Concert Marimba"
+        },
+        {
+          "program": 1,
+          "name": "Grand Vibraphone Solo"
+        },
+        {
+          "program": 2,
+          "name": "Orchestral Chimes & Bells"
+        },
+        {
+          "program": 3,
+          "name": "Dual Synth Split"
+        },
+        {
+          "program": 4,
+          "name": "Latin Balafon"
+        },
+        {
+          "program": 5,
+          "name": "Glockenspiel Sparkle"
+        }
+      ]
+    }
+  ]
+}

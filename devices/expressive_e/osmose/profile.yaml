@@ -1,0 +1,34 @@
+manufacturer: Expressive E
+model: Osmose
+type: 3D Polyphonic Keybed MPE Synthesizer (EaganMatrix)
+year: 2022
+device_class: synthesizer
+midi:
+  channels: 16
+  cc_map:
+    mod_wheel: 1
+    volume: 7
+    macro_1: 12
+    macro_2: 13
+    macro_3: 14
+    macro_4: 15
+    y_timbre: 74
+    reverb: 91
+sysex:
+  header: F0 00 21 53
+  device_id_byte: 3
+  checksum: none
+  commands:
+    request_preset: F0 00 21 53 10 [prog] F7
+parameters:
+  - { id: macro_1, name: "Sound Macro 1 (Timbre)", cc: 12, min: 0, max: 127, default: 64 }
+  - { id: macro_2, name: "Sound Macro 2 (Motion)", cc: 13, min: 0, max: 127, default: 56 }
+  - { id: macro_3, name: "Sound Macro 3 (Texture)", cc: 14, min: 0, max: 127, default: 48 }
+  - { id: macro_4, name: "Sound Macro 4 (Space)", cc: 15, min: 0, max: 127, default: 52 }
+  - { id: bend_sens, name: "Lateral Key-Wiggle Vibrato", cc: 16, min: 0, max: 127, default: 84 }
+  - { id: aftertouch_z, name: "Deep Press Aftertouch Curve", cc: 17, min: 0, max: 127, default: 92 }
+  - { id: y_timbre, name: "MPE Slide Expression (CC#74)", cc: 74, min: 0, max: 127, default: 78 }
+  - { id: reverb_mix, name: "EaganMatrix Reverb Send", cc: 91, min: 0, max: 127, default: 46 }
+banks:
+  - { name: EaganMatrix Factory Library, type: ROM, size: 500 }
+  - { name: User Presets, type: RAM, size: 128 }

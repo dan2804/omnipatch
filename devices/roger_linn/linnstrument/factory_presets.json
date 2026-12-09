@@ -1,0 +1,35 @@
+{
+  "manufacturer": "Roger Linn Design",
+  "model": "LinnStrument",
+  "banks": [
+    {
+      "name": "Global & Split Presets",
+      "patches": [
+        {
+          "program": 0,
+          "name": "All-Fourths MPE Lead"
+        },
+        {
+          "program": 1,
+          "name": "Guitar Tuning Split"
+        },
+        {
+          "program": 2,
+          "name": "Chapman Stick Dual"
+        },
+        {
+          "program": 3,
+          "name": "Microtonal Persian Grid"
+        },
+        {
+          "program": 4,
+          "name": "Step Sequencer 16-Track"
+        },
+        {
+          "program": 5,
+          "name": "CC Fader Bank Mode"
+        }
+      ]
+    }
+  ]
+}

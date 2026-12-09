@@ -1,0 +1,30 @@
+manufacturer: Roland
+model: HandSonic HPD-20
+type: 13-Pad SuperNATURAL Hand Percussion MIDI Instrument
+year: 2013
+device_class: drum_machine
+midi:
+  channels: 16
+  cc_map:
+    mod_wheel: 1
+    volume: 7
+    d_beam: 17
+    realtime_mod: 16
+    cutoff: 74
+    reverb: 91
+sysex:
+  header: F0 41 10 00 00 72 12
+  device_id_byte: 2
+  checksum: roland
+  commands:
+    request_kit: F0 41 10 00 00 72 11 00 00 00 00 00 00 01 00 [sum] F7
+parameters:
+  - { id: realtime_mod, name: "Realtime Modify Knob (CC#16)", cc: 16, min: 0, max: 127, default: 64 }
+  - { id: d_beam_ir, name: "D-Beam Pitch/Filter (CC#17)", cc: 17, min: 0, max: 127, default: 76 }
+  - { id: kit_tuning, name: "SuperNATURAL Head Tuning", cc: 18, min: 0, max: 127, default: 64 }
+  - { id: mfx_depth, name: "3-Engine Multi-FX Depth", cc: 93, min: 0, max: 127, default: 40 }
+  - { id: ambience, name: "Studio Ambience Reverb", cc: 91, min: 0, max: 127, default: 48 }
+  - { id: pad_dynamics, name: "13-Pad Velocity Curve", cc: 19, min: 0, max: 127, default: 96 }
+banks:
+  - { name: Factory Kits, type: ROM, size: 100 }
+  - { name: User Kits, type: RAM, size: 100 }

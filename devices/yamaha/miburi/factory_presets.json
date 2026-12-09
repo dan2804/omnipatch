@@ -1,0 +1,35 @@
+{
+  "manufacturer": "Yamaha",
+  "model": "Miburi",
+  "banks": [
+    {
+      "name": "Motion Performance Maps",
+      "patches": [
+        {
+          "program": 0,
+          "name": "Cybernetic Dance Synth"
+        },
+        {
+          "program": 1,
+          "name": "Air-Guitar Flex Map"
+        },
+        {
+          "program": 2,
+          "name": "Kung-Fu Taiko Suit"
+        },
+        {
+          "program": 3,
+          "name": "1994 Tokyo Electro"
+        },
+        {
+          "program": 4,
+          "name": "Heel-Kick + Arm-Filter"
+        },
+        {
+          "program": 5,
+          "name": "Full-Body String Ensemble"
+        }
+      ]
+    }
+  ]
+}

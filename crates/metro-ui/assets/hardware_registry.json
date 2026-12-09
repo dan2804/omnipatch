@@ -774,6 +774,320 @@
     "theme_id": "berglund_nurad"
   },
   {
+    "id": "yamaha_tenori_on",
+    "any_model": [
+      "tenori-on",
+      "tenori",
+      "tnr-w",
+      "tnr-o"
+    ],
+    "device_class": "synthesizer",
+    "glyph": "vector_joystick",
+    "graphic": "yamaha_tenori_on",
+    "theme_id": "yamaha_tenori_on"
+  },
+  {
+    "id": "buchla_thunder",
+    "any_model": [
+      "thunder"
+    ],
+    "any_category": [
+      "capacitive pressure"
+    ],
+    "device_class": "synthesizer",
+    "glyph": "modular_patchbay",
+    "graphic": "buchla_thunder",
+    "theme_id": "buchla_thunder"
+  },
+  {
+    "id": "buchla_lightning2",
+    "any_model": [
+      "lightning ii",
+      "lightning 2"
+    ],
+    "device_class": "synthesizer",
+    "glyph": "vector_joystick",
+    "graphic": "buchla_lightning2",
+    "theme_id": "buchla_lightning2"
+  },
+  {
+    "id": "expressive_e_osmose",
+    "any_model": [
+      "osmose"
+    ],
+    "device_class": "synthesizer",
+    "glyph": "keyboard",
+    "graphic": "expressive_e_osmose",
+    "theme_id": "expressive_e_osmose"
+  },
+  {
+    "id": "haken_continuum",
+    "any_model": [
+      "continuum"
+    ],
+    "device_class": "synthesizer",
+    "glyph": "compact_lead",
+    "graphic": "haken_continuum",
+    "theme_id": "haken_continuum"
+  },
+  {
+    "id": "roger_linn_linnstrument",
+    "any_model": [
+      "linnstrument"
+    ],
+    "device_class": "synthesizer",
+    "glyph": "vector_joystick",
+    "graphic": "roger_linn_linnstrument",
+    "theme_id": "roger_linn_linnstrument"
+  },
+  {
+    "id": "roli_seaboard",
+    "any_model": [
+      "seaboard"
+    ],
+    "device_class": "synthesizer",
+    "glyph": "keyboard",
+    "graphic": "roli_seaboard",
+    "theme_id": "roli_seaboard"
+  },
+  {
+    "id": "snyderphonics_manta",
+    "any_model": [
+      "manta"
+    ],
+    "device_class": "synthesizer",
+    "glyph": "vector_joystick",
+    "graphic": "snyderphonics_manta",
+    "theme_id": "snyderphonics_manta"
+  },
+  {
+    "id": "roland_handsonic",
+    "any_model": [
+      "handsonic",
+      "hpd-15",
+      "hpd-20",
+      "hpd-10"
+    ],
+    "device_class": "drum_machine",
+    "glyph": "drum_machine",
+    "graphic": "roland_handsonic",
+    "theme_id": "roland_handsonic"
+  },
+  {
+    "id": "roland_octapad",
+    "any_model": [
+      "octapad",
+      "pad-80",
+      "pad-8",
+      "spd-30"
+    ],
+    "device_class": "drum_machine",
+    "glyph": "drum_machine",
+    "graphic": "roland_octapad",
+    "theme_id": "roland_octapad"
+  },
+  {
+    "id": "alternate_mode_malletkat",
+    "any_model": [
+      "malletkat"
+    ],
+    "device_class": "drum_machine",
+    "glyph": "drum_machine",
+    "graphic": "alternate_mode_malletkat",
+    "theme_id": "alternate_mode_malletkat"
+  },
+  {
+    "id": "zendrum_zx",
+    "any_mfg": [
+      "zendrum"
+    ],
+    "any_model": [
+      "zendrum"
+    ],
+    "device_class": "drum_machine",
+    "glyph": "drum_machine",
+    "graphic": "zendrum_zx",
+    "theme_id": "zendrum_zx"
+  },
+  {
+    "id": "yamaha_dtx_multi12",
+    "any_model": [
+      "dtx-multi",
+      "dtxm12"
+    ],
+    "device_class": "drum_machine",
+    "glyph": "drum_machine",
+    "graphic": "yamaha_dtx_multi12",
+    "theme_id": "yamaha_dtx_multi12"
+  },
+  {
+    "id": "roland_v_accordion",
+    "any_model": [
+      "v-accordion",
+      "fr-8x",
+      "fr-4x",
+      "fr-1x",
+      "fr-7x"
+    ],
+    "device_class": "synthesizer",
+    "glyph": "keyboard",
+    "graphic": "roland_v_accordion",
+    "theme_id": "roland_v_accordion"
+  },
+  {
+    "id": "suzuki_omnichord",
+    "any_model": [
+      "omnichord",
+      "qchord",
+      "om-200",
+      "om-300",
+      "qc-1"
+    ],
+    "device_class": "synthesizer",
+    "glyph": "compact_lead",
+    "graphic": "suzuki_omnichord",
+    "theme_id": "suzuki_omnichord"
+  },
+  {
+    "id": "eigenlabs_eigenharp",
+    "any_model": [
+      "eigenharp"
+    ],
+    "device_class": "synthesizer",
+    "glyph": "compact_lead",
+    "graphic": "eigenlabs_eigenharp",
+    "theme_id": "eigenlabs_eigenharp"
+  },
+  {
+    "id": "yamaha_miburi",
+    "any_model": [
+      "miburi"
+    ],
+    "device_class": "synthesizer",
+    "glyph": "vector_joystick",
+    "graphic": "yamaha_miburi",
+    "theme_id": "yamaha_miburi"
+  },
+  {
+    "id": "artiphon_instrument1",
+    "any_model": [
+      "instrument 1",
+      "artiphon"
+    ],
+    "device_class": "synthesizer",
+    "glyph": "compact_lead",
+    "graphic": "artiphon_instrument1",
+    "theme_id": "artiphon_instrument1"
+  },
+  {
+    "id": "moog_theremini",
+    "any_model": [
+      "theremini",
+      "theremin"
+    ],
+    "device_class": "synthesizer",
+    "glyph": "vector_joystick",
+    "graphic": "moog_theremini",
+    "theme_id": "moog_theremini"
+  },
+  {
+    "id": "korg_kaossilator",
+    "any_model": [
+      "kaossilator"
+    ],
+    "device_class": "synthesizer",
+    "glyph": "vector_joystick",
+    "graphic": "korg_kaoss_pad",
+    "theme_id": "korg_kaoss_pad"
+  },
+  {
+    "id": "korg_kaoss_pad",
+    "any_model": [
+      "kaoss pad",
+      "kp3",
+      "kp2"
+    ],
+    "device_class": "rack_effects",
+    "glyph": "vector_joystick",
+    "graphic": "korg_kaoss_pad",
+    "theme_id": "korg_kaoss_pad"
+  },
+  {
+    "id": "roland_pk5a",
+    "any_model": [
+      "pk-5a",
+      "pk-5"
+    ],
+    "device_class": "synthesizer",
+    "glyph": "bass_computer",
+    "graphic": "roland_pk5a",
+    "theme_id": "roland_pk5a"
+  },
+  {
+    "id": "keith_mcmillen_12step",
+    "any_model": [
+      "12 step",
+      "12-step"
+    ],
+    "device_class": "synthesizer",
+    "glyph": "bass_computer",
+    "graphic": "keith_mcmillen_12step",
+    "theme_id": "keith_mcmillen_12step"
+  },
+  {
+    "id": "yamaha_kx5",
+    "any_model": [
+      "kx5",
+      "kx-5"
+    ],
+    "device_class": "synthesizer",
+    "glyph": "compact_lead",
+    "graphic": "yamaha_kx5",
+    "theme_id": "yamaha_kx5"
+  },
+  {
+    "id": "yamaha_shs10",
+    "any_model": [
+      "shs-10",
+      "shs10",
+      "shs-200"
+    ],
+    "device_class": "synthesizer",
+    "glyph": "compact_lead",
+    "graphic": "yamaha_shs10",
+    "theme_id": "yamaha_shs10"
+  },
+  {
+    "id": "roland_ax_edge",
+    "any_model": [
+      "ax-edge",
+      "ax-synth",
+      "ax-7",
+      "ax-1",
+      "lucina"
+    ],
+    "exclude_model": [
+      "ax-100",
+      "ax100",
+      "ax-50"
+    ],
+    "device_class": "synthesizer",
+    "glyph": "compact_lead",
+    "graphic": "roland_ax_edge",
+    "theme_id": "roland_ax_edge"
+  },
+  {
+    "id": "korg_rk100s",
+    "any_model": [
+      "rk-100",
+      "rk100"
+    ],
+    "device_class": "synthesizer",
+    "glyph": "compact_lead",
+    "graphic": "korg_rk100s",
+    "theme_id": "korg_rk100s"
+  },
+  {
     "id": "strymon_bigsky",
     "any_mfg": [
       "strymon",

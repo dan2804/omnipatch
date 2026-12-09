@@ -1,0 +1,27 @@
+manufacturer: Roland
+model: AX-1
+type: Classic 45-Key Shoulder-Slung MIDI Keytar Controller
+year: 1992
+device_class: synthesizer
+midi:
+  channels: 16
+  cc_map:
+    mod_bar: 1
+    expression: 11
+    volume: 7
+    sustain: 64
+    data_entry: 6
+sysex:
+  header: F0 41 10 4E 12
+  device_id_byte: 2
+  checksum: roland
+  commands:
+    request_patch: F0 41 10 4E 11 00 00 00 01 [sum] F7
+parameters:
+  - { id: mod_bar, name: "Neck Modulation Bar (CC#1)", cc: 1, min: 0, max: 127, default: 48 }
+  - { id: expr_bar, name: "Expression Bar Depth (CC#11)", cc: 11, min: 0, max: 127, default: 96 }
+  - { id: zone_split, name: "Upper/Lower MIDI Zone Split", cc: 16, min: 0, max: 127, default: 60 }
+  - { id: sustain_sw, name: "Neck Hold/Sustain Switch (CC#64)", cc: 64, min: 0, max: 127, default: 0 }
+  - { id: data_slider, name: "Data Entry Slider (CC#6)", cc: 6, min: 0, max: 127, default: 64 }
+banks:
+  - { name: Controller Patches, type: RAM, size: 32 }

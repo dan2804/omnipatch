@@ -1,0 +1,35 @@
+manufacturer: Yamaha
+model: Tenori-On
+type: 16x16 LED Matrix Performance Synthesizer
+year: 2007
+device_class: synthesizer
+midi:
+  channels: 16
+  cc_map:
+    mod_wheel: 1
+    volume: 7
+    pan: 10
+    expression: 11
+    cutoff: 74
+    resonance: 71
+    reverb: 91
+    chorus: 93
+sysex:
+  header: F0 43 73 01
+  device_id_byte: 2
+  checksum: none
+  commands:
+    request_layer: F0 43 73 01 11 [layer] F7
+    parameter_edit: F0 43 73 01 20 [param] [val] F7
+parameters:
+  - { id: play_mode, name: "Performance Mode (Score/Random/Draw/Bounce/Push/Solo)", cc: 16, min: 0, max: 5, default: 0 }
+  - { id: loop_speed, name: "Loop Clock Division", cc: 17, min: 0, max: 127, default: 64 }
+  - { id: loop_point, name: "Loop Length (1-16 Steps)", cc: 18, min: 1, max: 16, default: 16 }
+  - { id: note_length, name: "Gate / Note Duration", cc: 72, min: 0, max: 127, default: 68 }
+  - { id: filter_cut, name: "AWM2 Filter Cutoff", cc: 74, min: 0, max: 127, default: 92 }
+  - { id: filter_res, name: "AWM2 Filter Resonance", cc: 71, min: 0, max: 127, default: 38 }
+  - { id: reverb_send, name: "Master Hall Reverb", cc: 91, min: 0, max: 127, default: 54 }
+  - { id: chorus_send, name: "Master Stereo Chorus", cc: 93, min: 0, max: 127, default: 32 }
+banks:
+  - { name: AWM2 Voices, type: ROM, size: 253 }
+  - { name: User Patterns, type: RAM, size: 16 }

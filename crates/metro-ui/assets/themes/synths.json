@@ -1231,5 +1231,785 @@
         "#18181b"
       ]
     }
+  },
+  {
+    "id": "yamaha_tenori_on",
+    "name": "Tenori-On Magnesium LED Matrix",
+    "manufacturer_badge": "YAMAHA",
+    "mode": "solid_color",
+    "palette": {
+      "page_bg": "#0b1120",
+      "card_bg": "rgba(0, 0, 0, 0.24)",
+      "text_primary": "#ffffff",
+      "text_secondary": "#bae6fd",
+      "accent_primary": "#38bdf8",
+      "col1": "#cbd5e1",
+      "col1_text": "#000000",
+      "col2": "#0284c7",
+      "col2_text": "#ffffff",
+      "col3": "#38bdf8",
+      "col3_text": "#000000",
+      "col4": "#334155",
+      "col4_text": "#ffffff",
+      "col5": "#1e293b",
+      "col5_text": "#ffffff",
+      "stripes": [
+        "#e2e8f0",
+        "#38bdf8",
+        "#0284c7",
+        "#475569",
+        "#0f172a"
+      ]
+    }
+  },
+  {
+    "id": "buchla_thunder",
+    "name": "Buchla Thunder Amber Touch",
+    "manufacturer_badge": "BUCHLA",
+    "mode": "solid_color",
+    "palette": {
+      "page_bg": "#141210",
+      "card_bg": "rgba(0, 0, 0, 0.28)",
+      "text_primary": "#ffffff",
+      "text_secondary": "#fde68a",
+      "accent_primary": "#f59e0b",
+      "col1": "#d97706",
+      "col1_text": "#ffffff",
+      "col2": "#f59e0b",
+      "col2_text": "#000000",
+      "col3": "#3f3f46",
+      "col3_text": "#ffffff",
+      "col4": "#0284c7",
+      "col4_text": "#ffffff",
+      "col5": "#18181b",
+      "col5_text": "#ffffff",
+      "stripes": [
+        "#f59e0b",
+        "#d97706",
+        "#3f3f46",
+        "#38bdf8",
+        "#18181b"
+      ]
+    }
+  },
+  {
+    "id": "buchla_lightning2",
+    "name": "Buchla Lightning II Infrared",
+    "manufacturer_badge": "BUCHLA",
+    "mode": "solid_color",
+    "palette": {
+      "page_bg": "#110a1c",
+      "card_bg": "rgba(0, 0, 0, 0.26)",
+      "text_primary": "#ffffff",
+      "text_secondary": "#e9d5ff",
+      "accent_primary": "#a855f7",
+      "col1": "#7c3aed",
+      "col1_text": "#ffffff",
+      "col2": "#ec4899",
+      "col2_text": "#ffffff",
+      "col3": "#0ea5e9",
+      "col3_text": "#000000",
+      "col4": "#581c87",
+      "col4_text": "#ffffff",
+      "col5": "#1e1b2e",
+      "col5_text": "#ffffff",
+      "stripes": [
+        "#7c3aed",
+        "#ec4899",
+        "#38bdf8",
+        "#a855f7",
+        "#1e1b2e"
+      ]
+    }
+  },
+  {
+    "id": "haken_continuum",
+    "name": "Haken Continuum Neoprene Red",
+    "manufacturer_badge": "HAKEN",
+    "mode": "solid_color",
+    "palette": {
+      "page_bg": "#180a0b",
+      "card_bg": "rgba(0, 0, 0, 0.26)",
+      "text_primary": "#ffffff",
+      "text_secondary": "#fecaca",
+      "accent_primary": "#dc2626",
+      "col1": "#b91c1c",
+      "col1_text": "#ffffff",
+      "col2": "#ef4444",
+      "col2_text": "#ffffff",
+      "col3": "#27272a",
+      "col3_text": "#ffffff",
+      "col4": "#f59e0b",
+      "col4_text": "#000000",
+      "col5": "#18181b",
+      "col5_text": "#ffffff",
+      "stripes": [
+        "#b91c1c",
+        "#ef4444",
+        "#27272a",
+        "#f59e0b",
+        "#09090b"
+      ]
+    }
+  },
+  {
+    "id": "roger_linn_linnstrument",
+    "name": "LinnStrument Cherry & MPE Grid",
+    "manufacturer_badge": "ROGER LINN",
+    "mode": "solid_color",
+    "palette": {
+      "page_bg": "#0f1216",
+      "card_bg": "rgba(0, 0, 0, 0.26)",
+      "text_primary": "#ffffff",
+      "text_secondary": "#bbf7d0",
+      "accent_primary": "#22c55e",
+      "col1": "#16a34a",
+      "col1_text": "#ffffff",
+      "col2": "#0284c7",
+      "col2_text": "#ffffff",
+      "col3": "#7c2d12",
+      "col3_text": "#ffffff",
+      "col4": "#f59e0b",
+      "col4_text": "#000000",
+      "col5": "#1e293b",
+      "col5_text": "#ffffff",
+      "stripes": [
+        "#22c55e",
+        "#0ea5e9",
+        "#7c2d12",
+        "#f59e0b",
+        "#1e293b"
+      ]
+    }
+  },
+  {
+    "id": "roli_seaboard",
+    "name": "ROLI Seaboard 5D Obsidian",
+    "manufacturer_badge": "ROLI",
+    "mode": "solid_color",
+    "palette": {
+      "page_bg": "#090a0e",
+      "card_bg": "rgba(0, 0, 0, 0.26)",
+      "text_primary": "#ffffff",
+      "text_secondary": "#a5f3fc",
+      "accent_primary": "#06b6d4",
+      "col1": "#0891b2",
+      "col1_text": "#ffffff",
+      "col2": "#9333ea",
+      "col2_text": "#ffffff",
+      "col3": "#db2777",
+      "col3_text": "#ffffff",
+      "col4": "#27272a",
+      "col4_text": "#ffffff",
+      "col5": "#18181b",
+      "col5_text": "#ffffff",
+      "stripes": [
+        "#06b6d4",
+        "#a855f7",
+        "#ec4899",
+        "#27272a",
+        "#09090b"
+      ]
+    }
+  },
+  {
+    "id": "snyderphonics_manta",
+    "name": "Snyderphonics Manta Hex Amber",
+    "manufacturer_badge": "SNYDERPHONICS",
+    "mode": "solid_color",
+    "palette": {
+      "page_bg": "#170e09",
+      "card_bg": "rgba(0, 0, 0, 0.28)",
+      "text_primary": "#ffffff",
+      "text_secondary": "#fde68a",
+      "accent_primary": "#f59e0b",
+      "col1": "#b45309",
+      "col1_text": "#ffffff",
+      "col2": "#dc2626",
+      "col2_text": "#ffffff",
+      "col3": "#451a03",
+      "col3_text": "#ffffff",
+      "col4": "#f59e0b",
+      "col4_text": "#000000",
+      "col5": "#1c1917",
+      "col5_text": "#ffffff",
+      "stripes": [
+        "#f59e0b",
+        "#ef4444",
+        "#78350f",
+        "#29150c",
+        "#1c1917"
+      ]
+    }
+  },
+  {
+    "id": "expressive_e_osmose",
+    "name": "Expressive E Osmose 3D Prism",
+    "manufacturer_badge": "EXPRESSIVE E",
+    "mode": "solid_color",
+    "palette": {
+      "page_bg": "#0c1016",
+      "card_bg": "rgba(0, 0, 0, 0.24)",
+      "text_primary": "#ffffff",
+      "text_secondary": "#99f6e4",
+      "accent_primary": "#14b8a6",
+      "col1": "#0d9488",
+      "col1_text": "#ffffff",
+      "col2": "#ec4899",
+      "col2_text": "#ffffff",
+      "col3": "#334155",
+      "col3_text": "#ffffff",
+      "col4": "#0ea5e9",
+      "col4_text": "#000000",
+      "col5": "#1e293b",
+      "col5_text": "#ffffff",
+      "stripes": [
+        "#14b8a6",
+        "#ec4899",
+        "#0ea5e9",
+        "#334155",
+        "#0f172a"
+      ]
+    }
+  },
+  {
+    "id": "roland_handsonic",
+    "name": "Roland HandSonic D-Beam Orange",
+    "manufacturer_badge": "ROLAND",
+    "mode": "solid_color",
+    "palette": {
+      "page_bg": "#14161c",
+      "card_bg": "rgba(0, 0, 0, 0.26)",
+      "text_primary": "#ffffff",
+      "text_secondary": "#fed7aa",
+      "accent_primary": "#f97316",
+      "col1": "#ea580c",
+      "col1_text": "#ffffff",
+      "col2": "#0284c7",
+      "col2_text": "#ffffff",
+      "col3": "#dc2626",
+      "col3_text": "#ffffff",
+      "col4": "#334155",
+      "col4_text": "#ffffff",
+      "col5": "#1e293b",
+      "col5_text": "#ffffff",
+      "stripes": [
+        "#f97316",
+        "#38bdf8",
+        "#ef4444",
+        "#475569",
+        "#1e293b"
+      ]
+    }
+  },
+  {
+    "id": "roland_octapad",
+    "name": "Roland Octapad Classic Red",
+    "manufacturer_badge": "ROLAND",
+    "mode": "solid_color",
+    "palette": {
+      "page_bg": "#121318",
+      "card_bg": "rgba(0, 0, 0, 0.28)",
+      "text_primary": "#ffffff",
+      "text_secondary": "#fecaca",
+      "accent_primary": "#ef4444",
+      "col1": "#dc2626",
+      "col1_text": "#ffffff",
+      "col2": "#0284c7",
+      "col2_text": "#ffffff",
+      "col3": "#334155",
+      "col3_text": "#ffffff",
+      "col4": "#f59e0b",
+      "col4_text": "#000000",
+      "col5": "#18181b",
+      "col5_text": "#ffffff",
+      "stripes": [
+        "#ef4444",
+        "#38bdf8",
+        "#334155",
+        "#f59e0b",
+        "#18181b"
+      ]
+    }
+  },
+  {
+    "id": "alternate_mode_malletkat",
+    "name": "MalletKAT FSR Yellow & Charcoal",
+    "manufacturer_badge": "ALTERNATE MODE",
+    "mode": "solid_color",
+    "palette": {
+      "page_bg": "#121210",
+      "card_bg": "rgba(0, 0, 0, 0.28)",
+      "text_primary": "#ffffff",
+      "text_secondary": "#fef08a",
+      "accent_primary": "#eab308",
+      "col1": "#ca8a04",
+      "col1_text": "#000000",
+      "col2": "#ef4444",
+      "col2_text": "#ffffff",
+      "col3": "#27272a",
+      "col3_text": "#ffffff",
+      "col4": "#facc15",
+      "col4_text": "#000000",
+      "col5": "#18181b",
+      "col5_text": "#ffffff",
+      "stripes": [
+        "#eab308",
+        "#facc15",
+        "#ef4444",
+        "#27272a",
+        "#09090b"
+      ]
+    }
+  },
+  {
+    "id": "zendrum_zx",
+    "name": "Zendrum ZX Flame Maple",
+    "manufacturer_badge": "ZENDRUM",
+    "mode": "solid_color",
+    "palette": {
+      "page_bg": "#19110c",
+      "card_bg": "rgba(0, 0, 0, 0.26)",
+      "text_primary": "#ffffff",
+      "text_secondary": "#fde68a",
+      "accent_primary": "#d97706",
+      "col1": "#92400e",
+      "col1_text": "#ffffff",
+      "col2": "#d97706",
+      "col2_text": "#000000",
+      "col3": "#78350f",
+      "col3_text": "#ffffff",
+      "col4": "#22c55e",
+      "col4_text": "#000000",
+      "col5": "#291b12",
+      "col5_text": "#ffffff",
+      "stripes": [
+        "#92400e",
+        "#f59e0b",
+        "#78350f",
+        "#22c55e",
+        "#1c120b"
+      ]
+    }
+  },
+  {
+    "id": "yamaha_dtx_multi12",
+    "name": "Yamaha DTX-MULTI 12 Slate Blue",
+    "manufacturer_badge": "YAMAHA",
+    "mode": "solid_color",
+    "palette": {
+      "page_bg": "#0e1218",
+      "card_bg": "rgba(0, 0, 0, 0.26)",
+      "text_primary": "#ffffff",
+      "text_secondary": "#bae6fd",
+      "accent_primary": "#0ea5e9",
+      "col1": "#0284c7",
+      "col1_text": "#ffffff",
+      "col2": "#f59e0b",
+      "col2_text": "#000000",
+      "col3": "#334155",
+      "col3_text": "#ffffff",
+      "col4": "#1e293b",
+      "col4_text": "#ffffff",
+      "col5": "#0f172a",
+      "col5_text": "#ffffff",
+      "stripes": [
+        "#0ea5e9",
+        "#f59e0b",
+        "#475569",
+        "#1e293b",
+        "#090d16"
+      ]
+    }
+  },
+  {
+    "id": "roland_v_accordion",
+    "name": "Roland V-Accordion Crimson Bellows",
+    "manufacturer_badge": "ROLAND",
+    "mode": "solid_color",
+    "palette": {
+      "page_bg": "#1a090d",
+      "card_bg": "rgba(0, 0, 0, 0.26)",
+      "text_primary": "#ffffff",
+      "text_secondary": "#fecdd3",
+      "accent_primary": "#e11d48",
+      "col1": "#be123c",
+      "col1_text": "#ffffff",
+      "col2": "#e2e8f0",
+      "col2_text": "#000000",
+      "col3": "#f59e0b",
+      "col3_text": "#000000",
+      "col4": "#881337",
+      "col4_text": "#ffffff",
+      "col5": "#18181b",
+      "col5_text": "#ffffff",
+      "stripes": [
+        "#be123c",
+        "#e2e8f0",
+        "#e11d48",
+        "#fbbf24",
+        "#18181b"
+      ]
+    }
+  },
+  {
+    "id": "suzuki_omnichord",
+    "name": "Suzuki Omnichord Ivory & Teal",
+    "manufacturer_badge": "SUZUKI",
+    "mode": "solid_color",
+    "palette": {
+      "page_bg": "#162024",
+      "card_bg": "rgba(0, 0, 0, 0.22)",
+      "text_primary": "#ffffff",
+      "text_secondary": "#ccfbf1",
+      "accent_primary": "#14b8a6",
+      "col1": "#0d9488",
+      "col1_text": "#ffffff",
+      "col2": "#ef4444",
+      "col2_text": "#ffffff",
+      "col3": "#f59e0b",
+      "col3_text": "#000000",
+      "col4": "#e7e0cc",
+      "col4_text": "#000000",
+      "col5": "#0284c7",
+      "col5_text": "#ffffff",
+      "stripes": [
+        "#0d9488",
+        "#f5f0e1",
+        "#ef4444",
+        "#f59e0b",
+        "#0ea5e9"
+      ]
+    }
+  },
+  {
+    "id": "eigenlabs_eigenharp",
+    "name": "Eigenharp Alpha Emerald Matrix",
+    "manufacturer_badge": "EIGENLABS",
+    "mode": "solid_color",
+    "palette": {
+      "page_bg": "#0a1114",
+      "card_bg": "rgba(0, 0, 0, 0.26)",
+      "text_primary": "#ffffff",
+      "text_secondary": "#bbf7d0",
+      "accent_primary": "#22c55e",
+      "col1": "#16a34a",
+      "col1_text": "#ffffff",
+      "col2": "#f59e0b",
+      "col2_text": "#000000",
+      "col3": "#0ea5e9",
+      "col3_text": "#000000",
+      "col4": "#ef4444",
+      "col4_text": "#ffffff",
+      "col5": "#1e293b",
+      "col5_text": "#ffffff",
+      "stripes": [
+        "#22c55e",
+        "#f59e0b",
+        "#0ea5e9",
+        "#ef4444",
+        "#18181b"
+      ]
+    }
+  },
+  {
+    "id": "yamaha_miburi",
+    "name": "Yamaha Miburi 1994 Cyber Suit",
+    "manufacturer_badge": "YAMAHA",
+    "mode": "solid_color",
+    "palette": {
+      "page_bg": "#0a1022",
+      "card_bg": "rgba(0, 0, 0, 0.26)",
+      "text_primary": "#ffffff",
+      "text_secondary": "#bae6fd",
+      "accent_primary": "#38bdf8",
+      "col1": "#0284c7",
+      "col1_text": "#ffffff",
+      "col2": "#e11d48",
+      "col2_text": "#ffffff",
+      "col3": "#eab308",
+      "col3_text": "#000000",
+      "col4": "#22c55e",
+      "col4_text": "#000000",
+      "col5": "#1e293b",
+      "col5_text": "#ffffff",
+      "stripes": [
+        "#38bdf8",
+        "#f43f5e",
+        "#facc15",
+        "#22c55e",
+        "#0f172a"
+      ]
+    }
+  },
+  {
+    "id": "artiphon_instrument1",
+    "name": "Artiphon Instrument 1 Minimalist",
+    "manufacturer_badge": "ARTIPHON",
+    "mode": "solid_color",
+    "palette": {
+      "page_bg": "#12151a",
+      "card_bg": "rgba(0, 0, 0, 0.24)",
+      "text_primary": "#ffffff",
+      "text_secondary": "#e2e8f0",
+      "accent_primary": "#0ea5e9",
+      "col1": "#0284c7",
+      "col1_text": "#ffffff",
+      "col2": "#e2e8f0",
+      "col2_text": "#000000",
+      "col3": "#334155",
+      "col3_text": "#ffffff",
+      "col4": "#38bdf8",
+      "col4_text": "#000000",
+      "col5": "#18181b",
+      "col5_text": "#ffffff",
+      "stripes": [
+        "#f8fafc",
+        "#0ea5e9",
+        "#334155",
+        "#38bdf8",
+        "#0f172a"
+      ]
+    }
+  },
+  {
+    "id": "moog_theremini",
+    "name": "Moog Theremini Ash & OLED Green",
+    "manufacturer_badge": "MOOG",
+    "mode": "solid_color",
+    "palette": {
+      "page_bg": "#111513",
+      "card_bg": "rgba(0, 0, 0, 0.24)",
+      "text_primary": "#ffffff",
+      "text_secondary": "#bbf7d0",
+      "accent_primary": "#22c55e",
+      "col1": "#16a34a",
+      "col1_text": "#ffffff",
+      "col2": "#e2e8f0",
+      "col2_text": "#000000",
+      "col3": "#78350f",
+      "col3_text": "#ffffff",
+      "col4": "#334155",
+      "col4_text": "#ffffff",
+      "col5": "#18181b",
+      "col5_text": "#ffffff",
+      "stripes": [
+        "#22c55e",
+        "#f1f5f9",
+        "#78350f",
+        "#475569",
+        "#18181b"
+      ]
+    }
+  },
+  {
+    "id": "korg_kaoss_pad",
+    "name": "Korg Kaoss KP3+ Glowing Red Pad",
+    "manufacturer_badge": "KORG",
+    "mode": "solid_color",
+    "palette": {
+      "page_bg": "#16090b",
+      "card_bg": "rgba(0, 0, 0, 0.28)",
+      "text_primary": "#ffffff",
+      "text_secondary": "#fecaca",
+      "accent_primary": "#ef4444",
+      "col1": "#dc2626",
+      "col1_text": "#ffffff",
+      "col2": "#f59e0b",
+      "col2_text": "#000000",
+      "col3": "#22c55e",
+      "col3_text": "#000000",
+      "col4": "#27272a",
+      "col4_text": "#ffffff",
+      "col5": "#18181b",
+      "col5_text": "#ffffff",
+      "stripes": [
+        "#ef4444",
+        "#f59e0b",
+        "#22c55e",
+        "#27272a",
+        "#09090b"
+      ]
+    }
+  },
+  {
+    "id": "roland_pk5a",
+    "name": "Roland PK-5A Steel Bass Pedals",
+    "manufacturer_badge": "ROLAND",
+    "mode": "solid_color",
+    "palette": {
+      "page_bg": "#11161f",
+      "card_bg": "rgba(0, 0, 0, 0.26)",
+      "text_primary": "#ffffff",
+      "text_secondary": "#e2e8f0",
+      "accent_primary": "#ef4444",
+      "col1": "#475569",
+      "col1_text": "#ffffff",
+      "col2": "#dc2626",
+      "col2_text": "#ffffff",
+      "col3": "#cbd5e1",
+      "col3_text": "#000000",
+      "col4": "#1e293b",
+      "col4_text": "#ffffff",
+      "col5": "#0f172a",
+      "col5_text": "#ffffff",
+      "stripes": [
+        "#ef4444",
+        "#cbd5e1",
+        "#475569",
+        "#1e293b",
+        "#0f172a"
+      ]
+    }
+  },
+  {
+    "id": "keith_mcmillen_12step",
+    "name": "12 Step Carbon Electric Blue",
+    "manufacturer_badge": "KEITH MCMILLEN",
+    "mode": "solid_color",
+    "palette": {
+      "page_bg": "#080d18",
+      "card_bg": "rgba(0, 0, 0, 0.26)",
+      "text_primary": "#ffffff",
+      "text_secondary": "#bae6fd",
+      "accent_primary": "#0ea5e9",
+      "col1": "#0284c7",
+      "col1_text": "#ffffff",
+      "col2": "#38bdf8",
+      "col2_text": "#000000",
+      "col3": "#1e3a8a",
+      "col3_text": "#ffffff",
+      "col4": "#334155",
+      "col4_text": "#ffffff",
+      "col5": "#0f172a",
+      "col5_text": "#ffffff",
+      "stripes": [
+        "#0ea5e9",
+        "#38bdf8",
+        "#1d4ed8",
+        "#334155",
+        "#090d16"
+      ]
+    }
+  },
+  {
+    "id": "yamaha_kx5",
+    "name": "Yamaha KX5 1984 Brushed Silver",
+    "manufacturer_badge": "YAMAHA",
+    "mode": "solid_color",
+    "palette": {
+      "page_bg": "#15171d",
+      "card_bg": "rgba(0, 0, 0, 0.24)",
+      "text_primary": "#ffffff",
+      "text_secondary": "#fed7aa",
+      "accent_primary": "#f97316",
+      "col1": "#94a3b8",
+      "col1_text": "#000000",
+      "col2": "#ea580c",
+      "col2_text": "#ffffff",
+      "col3": "#cbd5e1",
+      "col3_text": "#000000",
+      "col4": "#334155",
+      "col4_text": "#ffffff",
+      "col5": "#18181b",
+      "col5_text": "#ffffff",
+      "stripes": [
+        "#cbd5e1",
+        "#f97316",
+        "#64748b",
+        "#334155",
+        "#0f172a"
+      ]
+    }
+  },
+  {
+    "id": "yamaha_shs10",
+    "name": "Yamaha SHS-10 80s Ferrari Red",
+    "manufacturer_badge": "YAMAHA",
+    "mode": "solid_color",
+    "palette": {
+      "page_bg": "#1b090c",
+      "card_bg": "rgba(0, 0, 0, 0.26)",
+      "text_primary": "#ffffff",
+      "text_secondary": "#fef08a",
+      "accent_primary": "#dc2626",
+      "col1": "#dc2626",
+      "col1_text": "#ffffff",
+      "col2": "#14b8a6",
+      "col2_text": "#000000",
+      "col3": "#facc15",
+      "col3_text": "#000000",
+      "col4": "#0ea5e9",
+      "col4_text": "#000000",
+      "col5": "#18181b",
+      "col5_text": "#ffffff",
+      "stripes": [
+        "#dc2626",
+        "#14b8a6",
+        "#facc15",
+        "#38bdf8",
+        "#18181b"
+      ]
+    }
+  },
+  {
+    "id": "roland_ax_edge",
+    "name": "Roland AX-Edge Stealth Blade",
+    "manufacturer_badge": "ROLAND",
+    "mode": "solid_color",
+    "palette": {
+      "page_bg": "#0e0e12",
+      "card_bg": "rgba(0, 0, 0, 0.28)",
+      "text_primary": "#ffffff",
+      "text_secondary": "#fecaca",
+      "accent_primary": "#dc2626",
+      "col1": "#dc2626",
+      "col1_text": "#ffffff",
+      "col2": "#27272a",
+      "col2_text": "#ffffff",
+      "col3": "#0284c7",
+      "col3_text": "#ffffff",
+      "col4": "#ef4444",
+      "col4_text": "#ffffff",
+      "col5": "#18181b",
+      "col5_text": "#ffffff",
+      "stripes": [
+        "#dc2626",
+        "#18181b",
+        "#38bdf8",
+        "#52525b",
+        "#09090b"
+      ]
+    }
+  },
+  {
+    "id": "korg_rk100s",
+    "name": "Korg RK-100S Crimson Wood Keytar",
+    "manufacturer_badge": "KORG",
+    "mode": "solid_color",
+    "palette": {
+      "page_bg": "#180a0e",
+      "card_bg": "rgba(0, 0, 0, 0.26)",
+      "text_primary": "#ffffff",
+      "text_secondary": "#fecdd3",
+      "accent_primary": "#e11d48",
+      "col1": "#9f1239",
+      "col1_text": "#ffffff",
+      "col2": "#facc15",
+      "col2_text": "#000000",
+      "col3": "#e11d48",
+      "col3_text": "#ffffff",
+      "col4": "#334155",
+      "col4_text": "#ffffff",
+      "col5": "#18181b",
+      "col5_text": "#ffffff",
+      "stripes": [
+        "#9f1239",
+        "#e11d48",
+        "#facc15",
+        "#475569",
+        "#18181b"
+      ]
+    }
   }
 ]

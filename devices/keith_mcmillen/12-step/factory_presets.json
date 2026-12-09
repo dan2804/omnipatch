@@ -1,0 +1,35 @@
+{
+  "manufacturer": "Keith McMillen",
+  "model": "12 Step",
+  "banks": [
+    {
+      "name": "SmartFabric Foot Presets",
+      "patches": [
+        {
+          "program": 0,
+          "name": "Mono Sub-Bass + Tilt Filter"
+        },
+        {
+          "program": 1,
+          "name": "5-Note Lush Pad Chords"
+        },
+        {
+          "program": 2,
+          "name": "Ableton Clip Launcher"
+        },
+        {
+          "program": 3,
+          "name": "Organ Pedalboard C2"
+        },
+        {
+          "program": 4,
+          "name": "Pitch-Bend Drone Foot"
+        },
+        {
+          "program": 5,
+          "name": "Guitarist Synth Companion"
+        }
+      ]
+    }
+  ]
+}

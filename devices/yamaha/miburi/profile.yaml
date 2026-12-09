@@ -1,0 +1,30 @@
+manufacturer: Yamaha
+model: Miburi
+type: Wearable Motion-Sensor MIDI Suit & Belt-Pack Synth
+year: 1994
+device_class: synthesizer
+midi:
+  channels: 16
+  cc_map:
+    arm_flex_l: 16
+    arm_flex_r: 17
+    grip_vel: 18
+    volume: 7
+    expression: 11
+    reverb: 91
+sysex:
+  header: F0 43 10 4C
+  device_id_byte: 2
+  checksum: none
+  commands:
+    request_setup: F0 43 30 4C 00 [slot] F7
+parameters:
+  - { id: arm_flex_l, name: "Left Arm/Elbow Flex Sensor (CC#16)", cc: 16, min: 0, max: 127, default: 64 }
+  - { id: arm_flex_r, name: "Right Arm/Elbow Flex Sensor (CC#17)", cc: 17, min: 0, max: 127, default: 64 }
+  - { id: grip_vel, name: "8-Key Hand Grip Sensitivity", cc: 18, min: 0, max: 127, default: 96 }
+  - { id: heel_trig, name: "Left/Right Heel Switch Mode", cc: 19, min: 0, max: 7, default: 1 }
+  - { id: belt_synth_vol, name: "Belt-Pack XG Tone Generator Vol", cc: 7, min: 0, max: 127, default: 108 }
+  - { id: reverb_mix, name: "XG Hall Reverb Depth", cc: 91, min: 0, max: 127, default: 48 }
+banks:
+  - { name: Motion Performance Maps, type: ROM, size: 32 }
+  - { name: XG Belt Synth Voices, type: ROM, size: 128 }

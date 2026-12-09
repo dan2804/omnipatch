@@ -1,0 +1,35 @@
+{
+  "manufacturer": "Yamaha",
+  "model": "SHS-10",
+  "banks": [
+    {
+      "name": "2-Op FM Voices",
+      "patches": [
+        {
+          "program": 0,
+          "name": "SHS-10 Synth Brass"
+        },
+        {
+          "program": 1,
+          "name": "80s Pop Square Lead"
+        },
+        {
+          "program": 2,
+          "name": "Mini FM Electric Piano"
+        },
+        {
+          "program": 3,
+          "name": "Distortion Keytar Guitar"
+        },
+        {
+          "program": 4,
+          "name": "Chiptune Synth Bass"
+        },
+        {
+          "program": 5,
+          "name": "Steel Drum Mini"
+        }
+      ]
+    }
+  ]
+}

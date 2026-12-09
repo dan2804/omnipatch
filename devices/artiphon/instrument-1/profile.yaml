@@ -1,0 +1,27 @@
+manufacturer: Artiphon
+model: Instrument 1
+type: Multi-Mode MPE Fret/Bow/Strum/Tap MIDI Instrument
+year: 2016
+device_class: synthesizer
+midi:
+  channels: 16
+  cc_map:
+    mod_wheel: 1
+    tilt_ctrl: 16
+    volume: 7
+    slide_y: 74
+    expression: 11
+sysex:
+  header: F0 00 21 3B
+  device_id_byte: 3
+  checksum: none
+  commands:
+    request_preset: F0 00 21 3B 10 [slot] F7
+parameters:
+  - { id: play_mode, name: "Instrument Mode (Guitar/Violin/Piano/Drum)", cc: 17, min: 0, max: 3, default: 0 }
+  - { id: tilt_ctrl, name: "Accelerometer Tilt CC (CC#16)", cc: 16, min: 0, max: 127, default: 64 }
+  - { id: fret_press, name: "Capacitive Fret Pressure (CC#74)", cc: 74, min: 0, max: 127, default: 88 }
+  - { id: strum_sens, name: "Bridge Strum Sensitivity", cc: 18, min: 0, max: 127, default: 92 }
+  - { id: mpe_channels, name: "Per-String MPE Mode", cc: 19, min: 0, max: 1, default: 1 }
+banks:
+  - { name: Instrument 1 Modes, type: RAM, size: 8 }

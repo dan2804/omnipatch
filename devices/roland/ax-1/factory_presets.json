@@ -1,0 +1,27 @@
+{
+  "manufacturer": "Roland",
+  "model": "AX-1",
+  "banks": [
+    {
+      "name": "Controller Patches",
+      "patches": [
+        {
+          "program": 0,
+          "name": "Classic 90s Lead Rig"
+        },
+        {
+          "program": 1,
+          "name": "Dual-Synth Brass Split"
+        },
+        {
+          "program": 2,
+          "name": "JV-1080 Stage Master"
+        },
+        {
+          "program": 3,
+          "name": "Expression Filter Solo"
+        }
+      ]
+    }
+  ]
+}

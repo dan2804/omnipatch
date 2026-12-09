@@ -1,0 +1,35 @@
+manufacturer: Roland
+model: HandSonic HPD-15
+type: 15-Pad Circular Hand Percussion MIDI Synthesizer
+year: 2000
+device_class: drum_machine
+midi:
+  channels: 16
+  cc_map:
+    mod_wheel: 1
+    volume: 7
+    pan: 10
+    ribbon_ctrl: 16
+    d_beam: 17
+    cutoff: 74
+    reverb: 91
+    mfx: 93
+sysex:
+  header: F0 41 10 00 32 12
+  device_id_byte: 2
+  checksum: roland
+  commands:
+    request_patch: F0 41 10 00 32 11 00 00 00 00 00 00 01 00 [sum] F7
+    parameter_edit: F0 41 10 00 32 12 [addr] [val] [sum] F7
+parameters:
+  - { id: d_beam_sens, name: "D-Beam Infrared Depth (CC#17)", cc: 17, min: 0, max: 127, default: 80 }
+  - { id: ribbon_depth, name: "Touch Ribbon Pitch/Roll (CC#16)", cc: 16, min: 0, max: 127, default: 64 }
+  - { id: pad_tuning, name: "Global Hand-Drum Pitch Offset", cc: 18, min: 0, max: 127, default: 64 }
+  - { id: muffling, name: "Skin Muffling / Decay Control", cc: 72, min: 0, max: 127, default: 72 }
+  - { id: filter_cut, name: "Percussion Filter Cutoff", cc: 74, min: 0, max: 127, default: 100 }
+  - { id: reverb_send, name: "Ambience Reverb Depth", cc: 91, min: 0, max: 127, default: 44 }
+  - { id: mfx_send, name: "Multi-FX Send Level", cc: 93, min: 0, max: 127, default: 36 }
+  - { id: pad_sens, name: "15-Zone Piezo Sensitivity", cc: 19, min: 0, max: 127, default: 94 }
+banks:
+  - { name: Preset Patch Kits, type: ROM, size: 80 }
+  - { name: User Patch Kits, type: RAM, size: 80 }

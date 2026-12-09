@@ -1,0 +1,43 @@
+{
+  "manufacturer": "Roland",
+  "model": "HandSonic HPD-15",
+  "banks": [
+    {
+      "name": "Preset Patch Kits",
+      "patches": [
+        {
+          "program": 0,
+          "name": "Tabla & Bayan"
+        },
+        {
+          "program": 1,
+          "name": "Conga & Bongo Master"
+        },
+        {
+          "program": 2,
+          "name": "Djembe Circle"
+        },
+        {
+          "program": 3,
+          "name": "Cajon & Shaker"
+        },
+        {
+          "program": 4,
+          "name": "Middle East Darbuka"
+        },
+        {
+          "program": 5,
+          "name": "TR-808 Hand Electro"
+        },
+        {
+          "program": 6,
+          "name": "Taiko Ensemble"
+        },
+        {
+          "program": 7,
+          "name": "D-Beam Gamelan"
+        }
+      ]
+    }
+  ]
+}

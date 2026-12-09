@@ -1,0 +1,37 @@
+manufacturer: Haken Audio
+model: Continuum Fingerboard
+type: 3D Neoprene MPE+ Fingerboard & EaganMatrix DSP Synth
+year: 2001
+device_class: synthesizer
+midi:
+  channels: 16
+  cc_map:
+    mod_wheel: 1
+    volume: 7
+    macro_i: 12
+    macro_ii: 13
+    macro_iii: 14
+    macro_iv: 15
+    macro_v: 16
+    macro_vi: 17
+    y_timbre: 74
+    reverb: 91
+sysex:
+  header: F0 00 21 15
+  device_id_byte: 3
+  checksum: none
+  commands:
+    request_preset: F0 00 21 15 10 [prog] F7
+    parameter_edit: F0 00 21 15 20 [param] [val] F7
+parameters:
+  - { id: macro_i, name: "EaganMatrix Barrel I", cc: 12, min: 0, max: 127, default: 64 }
+  - { id: macro_ii, name: "EaganMatrix Barrel II", cc: 13, min: 0, max: 127, default: 52 }
+  - { id: macro_iii, name: "EaganMatrix Barrel III", cc: 14, min: 0, max: 127, default: 48 }
+  - { id: macro_iv, name: "EaganMatrix Barrel IV", cc: 15, min: 0, max: 127, default: 60 }
+  - { id: round_rate, name: "Pitch Rounding Rate (Quantize)", cc: 25, min: 0, max: 127, default: 36 }
+  - { id: y_timbre, name: "Front-to-Back Y Timbre (CC#74)", cc: 74, min: 0, max: 127, default: 88 }
+  - { id: recirculator, name: "EaganMatrix Recirculator Reverb", cc: 91, min: 0, max: 127, default: 45 }
+  - { id: mpe_bend_range, name: "MPE+ Pitch Bend Range (Semitones)", cc: 26, min: 1, max: 96, default: 96 }
+banks:
+  - { name: EaganMatrix System Presets, type: ROM, size: 300 }
+  - { name: User Slots, type: RAM, size: 128 }

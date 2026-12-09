@@ -1,0 +1,35 @@
+{
+  "manufacturer": "Suzuki",
+  "model": "Omnichord OM-200M",
+  "banks": [
+    {
+      "name": "SonicStrings Voices",
+      "patches": [
+        {
+          "program": 0,
+          "name": "Classic Omnichord Harp"
+        },
+        {
+          "program": 1,
+          "name": "Dreamy Celeste Strum"
+        },
+        {
+          "program": 2,
+          "name": "80s Synth Choir Chord"
+        },
+        {
+          "program": 3,
+          "name": "Bossa Nova Strumplate"
+        },
+        {
+          "program": 4,
+          "name": "Rock Ballad Auto-Bass"
+        },
+        {
+          "program": 5,
+          "name": "Cosmo Vibraphone"
+        }
+      ]
+    }
+  ]
+}

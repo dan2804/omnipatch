@@ -339,7 +339,7 @@ mod tests {
     fn test_declarative_assets_and_registry_integrity() {
         // Every rule in hardware_registry.json must resolve to a valid built-in theme and valid SVG
         let themes = MetroTheme::all_builtin();
-        assert_eq!(themes.len(), 95, "Expected 95 built-in hardware themes");
+        assert_eq!(themes.len(), 121, "Expected 121 built-in hardware themes");
 
         for rule in HardwareRegistry::rules() {
             assert!(
@@ -441,7 +441,7 @@ mod tests {
             }
         }
         assert_eq!(seen.len(), MetroTheme::all_builtin().len());
-        assert_eq!(seen.len(), 95);
+        assert_eq!(seen.len(), 121);
 
         let (hub, theme) = create_juno_106_hub();
         let html = MetroHtmlRenderer::render_to_html(&hub, &theme);
@@ -573,6 +573,67 @@ mod tests {
     }
 
     #[test]
+    fn test_weird_and_expressive_midi_instruments() {
+        let cases = [
+            ("Yamaha", "Tenori-On", "yamaha_tenori_on", SynthHardwareGraphic::YamahaTenoriOn, "TENORI-ON"),
+            ("Buchla", "Thunder", "buchla_thunder", SynthHardwareGraphic::BuchlaThunder, "THUNDER"),
+            ("Buchla", "Lightning II", "buchla_lightning2", SynthHardwareGraphic::BuchlaLightning2, "LIGHTNING II"),
+            ("Haken Audio", "Continuum Fingerboard", "haken_continuum", SynthHardwareGraphic::HakenContinuum, "CONTINUUM"),
+            ("Roger Linn Design", "LinnStrument", "roger_linn_linnstrument", SynthHardwareGraphic::RogerLinnLinnstrument, "LINNSTRUMENT"),
+            ("ROLI", "Seaboard RISE", "roli_seaboard", SynthHardwareGraphic::RoliSeaboard, "SEABOARD"),
+            ("ROLI", "Seaboard GRAND", "roli_seaboard", SynthHardwareGraphic::RoliSeaboard, "SEABOARD"),
+            ("Snyderphonics", "Manta", "snyderphonics_manta", SynthHardwareGraphic::SnyderphonicsManta, "MANTA"),
+            ("Expressive E", "Osmose", "expressive_e_osmose", SynthHardwareGraphic::ExpressiveEOsmose, "OSMOSE"),
+            ("Roland", "HandSonic HPD-15", "roland_handsonic", SynthHardwareGraphic::RolandHandsonic, "HANDSONIC"),
+            ("Roland", "HandSonic HPD-20", "roland_handsonic", SynthHardwareGraphic::RolandHandsonic, "HANDSONIC"),
+            ("Roland", "Octapad PAD-8", "roland_octapad", SynthHardwareGraphic::RolandOctapad, "OCTAPAD"),
+            ("Roland", "PAD-80", "roland_octapad", SynthHardwareGraphic::RolandOctapad, "OCTAPAD"),
+            ("Roland", "Octapad SPD-30", "roland_octapad", SynthHardwareGraphic::RolandOctapad, "OCTAPAD"),
+            ("Alternate Mode", "MalletKAT Pro", "alternate_mode_malletkat", SynthHardwareGraphic::AlternateModeMalletkat, "MALLETKAT"),
+            ("Alternate Mode", "MalletKAT Grand", "alternate_mode_malletkat", SynthHardwareGraphic::AlternateModeMalletkat, "MALLETKAT"),
+            ("Zendrum", "ZX", "zendrum_zx", SynthHardwareGraphic::ZendrumZx, "ZENDRUM ZX"),
+            ("Yamaha", "DTX-MULTI 12", "yamaha_dtx_multi12", SynthHardwareGraphic::YamahaDtxMulti12, "DTX-MULTI 12"),
+            ("Roland", "V-Accordion FR-8x", "roland_v_accordion", SynthHardwareGraphic::RolandVAccordion, "V-ACCORDION"),
+            ("Roland", "V-Accordion FR-4x", "roland_v_accordion", SynthHardwareGraphic::RolandVAccordion, "V-ACCORDION"),
+            ("Suzuki", "Omnichord OM-200M", "suzuki_omnichord", SynthHardwareGraphic::SuzukiOmnichord, "OMNICHORD"),
+            ("Suzuki", "QChord QC-1", "suzuki_omnichord", SynthHardwareGraphic::SuzukiOmnichord, "QCHORD"),
+            ("Eigenlabs", "Eigenharp Alpha", "eigenlabs_eigenharp", SynthHardwareGraphic::EigenlabsEigenharp, "EIGENHARP"),
+            ("Yamaha", "Miburi", "yamaha_miburi", SynthHardwareGraphic::YamahaMiburi, "MIBURI"),
+            ("Artiphon", "Instrument 1", "artiphon_instrument1", SynthHardwareGraphic::ArtiphonInstrument1, "INSTRUMENT 1"),
+            ("Moog", "Theremini", "moog_theremini", SynthHardwareGraphic::MoogTheremini, "THEREMINI"),
+            ("Korg", "Kaoss Pad KP3+", "korg_kaoss_pad", SynthHardwareGraphic::KorgKaossPad, "KAOSS KP3+"),
+            ("Korg", "Kaossilator Pro", "korg_kaoss_pad", SynthHardwareGraphic::KorgKaossPad, "KAOSS KP3+"),
+            ("Roland", "PK-5A", "roland_pk5a", SynthHardwareGraphic::RolandPk5a, "PK-5A"),
+            ("Keith McMillen", "12 Step", "keith_mcmillen_12step", SynthHardwareGraphic::KeithMcMillen12Step, "12 STEP"),
+            ("Yamaha", "KX5", "yamaha_kx5", SynthHardwareGraphic::YamahaKx5, "KX5"),
+            ("Yamaha", "SHS-10", "yamaha_shs10", SynthHardwareGraphic::YamahaShs10, "SHS-10"),
+            ("Roland", "AX-1", "roland_ax_edge", SynthHardwareGraphic::RolandAxEdge, "AX-EDGE"),
+            ("Roland", "AX-7", "roland_ax_edge", SynthHardwareGraphic::RolandAxEdge, "AX-EDGE"),
+            ("Roland", "AX-Synth", "roland_ax_edge", SynthHardwareGraphic::RolandAxEdge, "AX-EDGE"),
+            ("Roland", "AX-Edge", "roland_ax_edge", SynthHardwareGraphic::RolandAxEdge, "AX-EDGE"),
+            ("Korg", "RK-100S", "korg_rk100s", SynthHardwareGraphic::KorgRk100s, "RK-100S"),
+        ];
+
+        for (mfg, model, expected_theme, expected_graphic, expected_svg_label) in cases {
+            assert_eq!(HardwarePaletteResolver::resolve(mfg, model).id, expected_theme, "model={model}");
+            let graphic = SynthHardwareGraphic::for_model(mfg, model);
+            assert_eq!(graphic, expected_graphic, "model={model}");
+            assert!(graphic.to_svg(180, 72).contains(expected_svg_label), "model={model}");
+        }
+
+        // Guard against regressions on existing hardware models
+        assert_eq!(HardwarePaletteResolver::resolve("E-MU", "PK-6").id, "emu_orbit_3");
+        assert_eq!(HardwarePaletteResolver::resolve("Axon", "AX-100 MkII").id, "axon_ax100");
+        assert_eq!(HardwarePaletteResolver::resolve("Moog", "Minimoog Voyager").id, "moog_minimoog");
+
+        let (tnr, tnr_theme) = create_yamaha_tenori_on_hub();
+        assert_eq!(tnr_theme.id, "yamaha_tenori_on");
+        let html = MetroHtmlRenderer::render_to_html(&tnr, &tnr_theme);
+        assert!(html.contains("yamaha tenori-on"));
+        assert!(html.contains("16x16 led matrix"));
+    }
+
+    #[test]
     fn test_metro_hub_from_real_yaml_profiles() {
         use std::path::Path;
 
@@ -590,6 +651,14 @@ mod tests {
             ("yamaha/g10c/profile.yaml", DeviceClass::GuitarPedal, "yamaha_g10c", "F0 43 10 7E"),
             ("casio/pg-380/profile.yaml", DeviceClass::GuitarPedal, "casio_pg380", "F0 44 03 00 70"),
             ("axon/ax-100-mkii/profile.yaml", DeviceClass::GuitarPedal, "axon_ax100", "F0 00 20 1F"),
+            ("yamaha/tenori-on/profile.yaml", DeviceClass::Synthesizer, "yamaha_tenori_on", "F0 43 73 01"),
+            ("haken/continuum-fingerboard/profile.yaml", DeviceClass::Synthesizer, "haken_continuum", "F0 00 21 15"),
+            ("roland/handsonic-hpd-15/profile.yaml", DeviceClass::DrumMachine, "roland_handsonic", "F0 41 10 00 32 12"),
+            ("roland/v-accordion-fr-8x/profile.yaml", DeviceClass::Synthesizer, "roland_v_accordion", "F0 41 10 00 00 74 12"),
+            ("suzuki/omnichord-om-200m/profile.yaml", DeviceClass::Synthesizer, "suzuki_omnichord", "F0 55 00 20"),
+            ("moog/theremini/profile.yaml", DeviceClass::Synthesizer, "moog_theremini", "F0 04 11"),
+            ("korg/kaoss-pad-kp3-plus/profile.yaml", DeviceClass::RackEffects, "korg_kaoss_pad", "F0 42 30 00 01 1A"),
+            ("roland/ax-edge/profile.yaml", DeviceClass::Synthesizer, "roland_ax_edge", "F0 41 10 00 00 00 5B 12"),
         ];
 
         let mut loader = omnipatch_profile::loader::ProfileRegistry::new();

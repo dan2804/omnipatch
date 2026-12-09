@@ -1,0 +1,29 @@
+manufacturer: Alternate Mode
+model: MalletKAT Pro
+type: 3-Octave FSR MIDI Marimba & Vibraphone Controller
+year: 1995
+device_class: drum_machine
+midi:
+  channels: 16
+  cc_map:
+    volume: 7
+    expression: 11
+    sustain: 64
+    dampening: 66
+    gate_time: 16
+    roll_mode: 17
+sysex:
+  header: F0 00 00 15 03
+  device_id_byte: 4
+  checksum: none
+  commands:
+    request_setup: F0 00 00 15 03 10 [slot] F7
+parameters:
+  - { id: fsr_threshold, name: "FSR Bar Sensitivity Threshold", cc: 16, min: 0, max: 127, default: 40 }
+  - { id: dampening, name: "Mallet Press Dampening (CC#66)", cc: 66, min: 0, max: 127, default: 84 }
+  - { id: sustain_ped, name: "Vibraphone Sustain Pedal (CC#64)", cc: 64, min: 0, max: 127, default: 0 }
+  - { id: roll_gate, name: "Dead-Stroke / Roll Gate Time", cc: 17, min: 0, max: 127, default: 58 }
+  - { id: split_point, name: "Dual-Zone MIDI Split Bar", cc: 18, min: 36, max: 84, default: 60 }
+  - { id: vel_curve, name: "Mallet Velocity Response", cc: 19, min: 0, max: 15, default: 6 }
+banks:
+  - { name: User Setups, type: RAM, size: 128 }

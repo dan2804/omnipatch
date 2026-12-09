@@ -1,0 +1,35 @@
+{
+  "manufacturer": "ROLI",
+  "model": "Seaboard RISE",
+  "banks": [
+    {
+      "name": "MPE Expression Presets",
+      "patches": [
+        {
+          "program": 0,
+          "name": "5D MPE Standard (48st)"
+        },
+        {
+          "program": 1,
+          "name": "Piano-Style Quantized"
+        },
+        {
+          "program": 2,
+          "name": "Slide-Filter Synth Bass"
+        },
+        {
+          "program": 3,
+          "name": "Expressive Bowed Lead"
+        },
+        {
+          "program": 4,
+          "name": "XY Granular Control"
+        },
+        {
+          "program": 5,
+          "name": "Single-Channel Legacy"
+        }
+      ]
+    }
+  ]
+}

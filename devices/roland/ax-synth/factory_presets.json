@@ -1,0 +1,35 @@
+{
+  "manufacturer": "Roland",
+  "model": "AX-Synth",
+  "banks": [
+    {
+      "name": "Preset Synth Tones",
+      "patches": [
+        {
+          "program": 0,
+          "name": "AX SuperNATURAL Violin"
+        },
+        {
+          "program": 1,
+          "name": "Screaming Saw Lead"
+        },
+        {
+          "program": 2,
+          "name": "Distortion Overdrive Guitar"
+        },
+        {
+          "program": 3,
+          "name": "Arena Synth Brass"
+        },
+        {
+          "program": 4,
+          "name": "D-Beam Wobble Bass"
+        },
+        {
+          "program": 5,
+          "name": "Juno Pad Layer"
+        }
+      ]
+    }
+  ]
+}

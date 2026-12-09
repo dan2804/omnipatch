@@ -1,0 +1,35 @@
+{
+  "manufacturer": "Korg",
+  "model": "RK-100S",
+  "banks": [
+    {
+      "name": "MMT Factory Programs",
+      "patches": [
+        {
+          "program": 0,
+          "name": "RK-100S Crimson Lead"
+        },
+        {
+          "program": 1,
+          "name": "Dual-Ribbon Theremin"
+        },
+        {
+          "program": 2,
+          "name": "MicroKORG XL Brass"
+        },
+        {
+          "program": 3,
+          "name": "Vocoder Keytar Solo"
+        },
+        {
+          "program": 4,
+          "name": "Analog Sync Shred"
+        },
+        {
+          "program": 5,
+          "name": "Wood-Body Funk Bass"
+        }
+      ]
+    }
+  ]
+}

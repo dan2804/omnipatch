@@ -1,0 +1,35 @@
+{
+  "manufacturer": "Roland",
+  "model": "Octapad SPD-30",
+  "banks": [
+    {
+      "name": "Factory Kits",
+      "patches": [
+        {
+          "program": 0,
+          "name": "SPD-30 Studio Rock"
+        },
+        {
+          "program": 1,
+          "name": "Afro-Cuban Percussion"
+        },
+        {
+          "program": 2,
+          "name": "Dubstep Glitch Looper"
+        },
+        {
+          "program": 3,
+          "name": "Acoustic Jazz Brush"
+        },
+        {
+          "program": 4,
+          "name": "TR-909 House Kit"
+        },
+        {
+          "program": 5,
+          "name": "Steelpan & Marimba"
+        }
+      ]
+    }
+  ]
+}

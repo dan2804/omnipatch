@@ -1,7 +1,8 @@
 manufacturer: Korg
 model: Kaossilator Pro
-type: Dynamic Phrase Synthesizer & Loop Recorder
+type: Dynamic X/Y Touchpad Phrase Synthesizer & Loop Recorder
 year: 2010
+device_class: synthesizer
 midi:
   channels: 16
   cc_map:
@@ -14,15 +15,17 @@ midi:
 sysex:
   header: F0 42 30 00 01 0D
   device_id_byte: 2
+  checksum: none
   commands:
     request_preset: F0 42 30 00 01 0D 10 F7
+parameters:
+  - { id: touch_x, name: "Touchpad Pitch X (CC#12)", cc: 12, min: 0, max: 127, default: 64 }
+  - { id: touch_y, name: "Touchpad Modulation Y (CC#13)", cc: 13, min: 0, max: 127, default: 64 }
+  - { id: touch_gate, name: "Touchpad Gate Trigger (CC#14)", cc: 14, min: 0, max: 127, default: 0 }
+  - { id: loop_vol_a, name: "Loop Bank A Volume (CC#16)", cc: 16, min: 0, max: 127, default: 100 }
+  - { id: loop_vol_b, name: "Loop Bank B Volume (CC#17)", cc: 17, min: 0, max: 127, default: 100 }
+  - { id: fx_depth, name: "Gate Arpeggiator / FX Depth (CC#91)", cc: 91, min: 0, max: 127, default: 64 }
 banks:
-- name: Lead & Acoustic
-  type: ROM
-  size: 100
-- name: Bass & Chord
-  type: ROM
-  size: 100
-- name: Drum & SFX
-  type: ROM
-  size: 50
+  - { name: Lead & Acoustic, type: ROM, size: 100 }
+  - { name: Bass & Chord, type: ROM, size: 100 }
+  - { name: Drum & SFX, type: ROM, size: 50 }

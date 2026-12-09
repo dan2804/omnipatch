@@ -1,0 +1,43 @@
+{
+  "manufacturer": "Roland",
+  "model": "V-Accordion FR-8x",
+  "banks": [
+    {
+      "name": "Accordion Sets",
+      "patches": [
+        {
+          "program": 0,
+          "name": "Italian Classic Cassotto"
+        },
+        {
+          "program": 1,
+          "name": "French Paris Musette"
+        },
+        {
+          "program": 2,
+          "name": "Tango Bandoneon"
+        },
+        {
+          "program": 3,
+          "name": "Bavarian Alpine"
+        },
+        {
+          "program": 4,
+          "name": "Jazz Tonewheel Organ"
+        },
+        {
+          "program": 5,
+          "name": "Symphonic Strings & Reeds"
+        },
+        {
+          "program": 6,
+          "name": "Cajun Diatonic"
+        },
+        {
+          "program": 7,
+          "name": "Balkan Folk Master"
+        }
+      ]
+    }
+  ]
+}

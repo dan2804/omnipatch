@@ -1,0 +1,27 @@
+{
+  "manufacturer": "Roland",
+  "model": "Octapad PAD-8",
+  "banks": [
+    {
+      "name": "Memory Patches",
+      "patches": [
+        {
+          "program": 0,
+          "name": "Patch 1: Acoustic Kit Map"
+        },
+        {
+          "program": 1,
+          "name": "Patch 2: Simmons / TR-808"
+        },
+        {
+          "program": 2,
+          "name": "Patch 3: Melodic Marimba"
+        },
+        {
+          "program": 3,
+          "name": "Patch 4: Dual-Layer Trigger"
+        }
+      ]
+    }
+  ]
+}

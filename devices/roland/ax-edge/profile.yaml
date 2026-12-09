@@ -1,0 +1,32 @@
+manufacturer: Roland
+model: AX-Edge
+type: 49-Key 4-Part Flagship Synthesizer Keytar
+year: 2018
+device_class: synthesizer
+midi:
+  channels: 16
+  cc_map:
+    mod_bar: 1
+    ribbon: 16
+    cutoff: 74
+    resonance: 71
+    reverb: 91
+    chorus: 93
+    vocoder: 17
+sysex:
+  header: F0 41 10 00 00 00 5B 12
+  device_id_byte: 2
+  checksum: roland
+  commands:
+    request_program: F0 41 10 00 00 00 5B 11 00 00 00 00 00 00 01 00 [sum] F7
+parameters:
+  - { id: ribbon_ctrl, name: "Neck Pitch/Mod Ribbon (CC#16)", cc: 16, min: 0, max: 127, default: 64 }
+  - { id: mod_bar, name: "Pressure Mod Bar (CC#1)", cc: 1, min: 0, max: 127, default: 48 }
+  - { id: filter_cut, name: "4-Part Master Cutoff (CC#74)", cc: 74, min: 0, max: 127, default: 96 }
+  - { id: filter_res, name: "4-Part Master Reso (CC#71)", cc: 71, min: 0, max: 127, default: 46 }
+  - { id: vocoder_mix, name: "Onboard Vocoder Blend (CC#17)", cc: 17, min: 0, max: 127, default: 0 }
+  - { id: reverb_mix, name: "Master Hall Reverb (CC#91)", cc: 91, min: 0, max: 127, default: 44 }
+  - { id: chorus_mix, name: "Master Stereo Chorus (CC#93)", cc: 93, min: 0, max: 127, default: 36 }
+banks:
+  - { name: Factory Programs, type: ROM, size: 320 }
+  - { name: Preset Tones, type: ROM, size: 500 }

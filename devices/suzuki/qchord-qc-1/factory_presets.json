@@ -1,0 +1,35 @@
+{
+  "manufacturer": "Suzuki",
+  "model": "QChord QC-1",
+  "banks": [
+    {
+      "name": "GM Strumplate Voices",
+      "patches": [
+        {
+          "program": 0,
+          "name": "Orchestral Harp Strum"
+        },
+        {
+          "program": 1,
+          "name": "Acoustic 12-String"
+        },
+        {
+          "program": 2,
+          "name": "Banjo Roll Plate"
+        },
+        {
+          "program": 3,
+          "name": "Sitar Drone Strum"
+        },
+        {
+          "program": 4,
+          "name": "Warm Synth Pad Chords"
+        },
+        {
+          "program": 5,
+          "name": "Koto Arpeggio"
+        }
+      ]
+    }
+  ]
+}

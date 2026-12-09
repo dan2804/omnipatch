@@ -1,0 +1,32 @@
+manufacturer: Yamaha
+model: DTX-MULTI 12
+type: 12-Pad Electronic Percussion MIDI Workstation
+year: 2009
+device_class: drum_machine
+midi:
+  channels: 16
+  cc_map:
+    volume: 7
+    pan: 10
+    cutoff: 74
+    resonance: 71
+    reverb: 91
+    chorus: 93
+    variation: 94
+sysex:
+  header: F0 43 10 7F 13
+  device_id_byte: 2
+  checksum: none
+  commands:
+    request_kit: F0 43 30 7F 13 00 [kit] 00 F7
+    parameter_edit: F0 43 10 7F 13 [addr] [val] F7
+parameters:
+  - { id: pad_mode, name: "Strike Mode (Stick/Hand/Finger)", cc: 16, min: 0, max: 2, default: 0 }
+  - { id: filter_cut, name: "AWM2 Voice Filter Cutoff", cc: 74, min: 0, max: 127, default: 98 }
+  - { id: filter_res, name: "AWM2 Voice Resonance", cc: 71, min: 0, max: 127, default: 36 }
+  - { id: reverb_send, name: "System Hall Reverb", cc: 91, min: 0, max: 127, default: 44 }
+  - { id: chorus_send, name: "System Chorus/Delay", cc: 93, min: 0, max: 127, default: 28 }
+  - { id: var_fx, name: "Variation Insertion FX", cc: 94, min: 0, max: 127, default: 40 }
+banks:
+  - { name: Preset Kits, type: ROM, size: 50 }
+  - { name: User Kits, type: RAM, size: 200 }

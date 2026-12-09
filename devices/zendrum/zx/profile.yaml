@@ -1,0 +1,27 @@
+manufacturer: Zendrum
+model: ZX
+type: 24-Trigger Wearable Wood Finger-Drumming MIDI Board
+year: 1994
+device_class: drum_machine
+midi:
+  channels: 16
+  cc_map:
+    volume: 7
+    trigger_sens: 16
+    cross_talk: 17
+    note_hold: 18
+    vel_curve: 19
+sysex:
+  header: F0 00 01 38
+  device_id_byte: 3
+  checksum: none
+  commands:
+    request_setup: F0 00 01 38 10 [slot] F7
+parameters:
+  - { id: trigger_sens, name: "24-Piezo Finger Gain", cc: 16, min: 0, max: 127, default: 94 }
+  - { id: cross_talk, name: "Wood-Body Crosstalk Reject", cc: 17, min: 0, max: 127, default: 46 }
+  - { id: vel_curve, name: "Finger-Tap Velocity Curve", cc: 19, min: 0, max: 15, default: 5 }
+  - { id: note_hold, name: "Trigger Gate / Choke Hold", cc: 18, min: 0, max: 127, default: 40 }
+  - { id: midi_channel, name: "Global Kit MIDI Channel", cc: 20, min: 0, max: 15, default: 9 }
+banks:
+  - { name: Trigger Map Presets, type: RAM, size: 16 }

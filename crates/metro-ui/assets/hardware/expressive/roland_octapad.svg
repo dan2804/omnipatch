@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 72">
+  <!-- Roland Octapad PAD-8 / PAD-80 / SPD-30 8-Pad Percussion Deck -->
+  <rect x="4" y="5" width="172" height="62" fill="#141418" stroke="#09090b" stroke-width="1.5"/>
+  <rect x="4" y="5" width="172" height="3" fill="#ef4444"/>
+  <text x="12" y="16" fill="#ffffff" font-size="4.8" font-family="sans-serif" font-weight="bold">ROLAND OCTAPAD</text>
+  <text x="72" y="16" fill="#ef4444" font-size="3.4" font-family="monospace">PAD-80 / SPD-30</text>
+  <rect x="132" y="10" width="36" height="9" fill="#082f49" stroke="#38bdf8" stroke-width="0.9"/>
+  <text x="135" y="16" fill="#bae6fd" font-size="3.5" font-family="monospace">KIT 04:808</text>
+  <!-- 8 Classic Isolated Percussion Pads -->
+  <rect x="12" y="22" width="35" height="17" fill="#1e293b" stroke="#ef4444" stroke-width="1.2"/>
+  <text x="16" y="33" fill="#94a3b8" font-size="3.4" font-family="monospace">PAD 1</text>
+  <rect x="51" y="22" width="35" height="17" fill="#0c4a6e" stroke="#38bdf8" stroke-width="1.2"/>
+  <text x="55" y="33" fill="#94a3b8" font-size="3.4" font-family="monospace">PAD 2</text>
+  <rect x="90" y="22" width="35" height="17" fill="#1e293b" stroke="#ef4444" stroke-width="1.2"/>
+  <text x="94" y="33" fill="#94a3b8" font-size="3.4" font-family="monospace">PAD 3</text>
+  <rect x="129" y="22" width="35" height="17" fill="#1e293b" stroke="#ef4444" stroke-width="1.2"/>
+  <text x="133" y="33" fill="#94a3b8" font-size="3.4" font-family="monospace">PAD 4</text>
+  <rect x="12" y="43" width="35" height="17" fill="#1e293b" stroke="#ef4444" stroke-width="1.2"/>
+  <text x="16" y="54" fill="#94a3b8" font-size="3.4" font-family="monospace">PAD 5</text>
+  <rect x="51" y="43" width="35" height="17" fill="#1e293b" stroke="#ef4444" stroke-width="1.2"/>
+  <text x="55" y="54" fill="#94a3b8" font-size="3.4" font-family="monospace">PAD 6</text>
+  <rect x="90" y="43" width="35" height="17" fill="#0c4a6e" stroke="#38bdf8" stroke-width="1.2"/>
+  <text x="94" y="54" fill="#94a3b8" font-size="3.4" font-family="monospace">PAD 7</text>
+  <rect x="129" y="43" width="35" height="17" fill="#1e293b" stroke="#ef4444" stroke-width="1.2"/>
+  <text x="133" y="54" fill="#94a3b8" font-size="3.4" font-family="monospace">PAD 8</text>
+</svg>

@@ -1,0 +1,29 @@
+manufacturer: Korg
+model: RK-100S
+type: 37-Key Wooden-Body MMT Synthesizer Keytar with Dual Ribbon
+year: 2014
+device_class: synthesizer
+midi:
+  channels: 16
+  cc_map:
+    short_ribbon: 1
+    long_ribbon: 16
+    cutoff: 74
+    resonance: 71
+    portamento: 5
+    fx_depth: 91
+sysex:
+  header: F0 42 30 00 01 23
+  device_id_byte: 2
+  checksum: none
+  commands:
+    request_program: F0 42 30 00 01 23 10 F7
+parameters:
+  - { id: long_ribbon, name: "Long Body Ribbon Controller (CC#16)", cc: 16, min: 0, max: 127, default: 64 }
+  - { id: short_ribbon, name: "Neck Short Ribbon (CC#1)", cc: 1, min: 0, max: 127, default: 48 }
+  - { id: mmt_cutoff, name: "MMT Engine Filter Cutoff (CC#74)", cc: 74, min: 0, max: 127, default: 92 }
+  - { id: mmt_reso, name: "MMT Filter Resonance (CC#71)", cc: 71, min: 0, max: 127, default: 42 }
+  - { id: portamento, name: "Glide / Portamento (CC#5)", cc: 5, min: 0, max: 127, default: 28 }
+  - { id: fx_depth, name: "Master FX Send (CC#91)", cc: 91, min: 0, max: 127, default: 40 }
+banks:
+  - { name: MMT Factory Programs, type: RAM, size: 200 }

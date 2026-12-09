@@ -1,0 +1,27 @@
+manufacturer: Roland
+model: PK-5A
+type: 13-Pedal Dynamic Organ-Style MIDI Bass Pedalboard
+year: 2001
+device_class: synthesizer
+midi:
+  channels: 16
+  cc_map:
+    volume: 7
+    sustain: 64
+    portamento: 65
+    octave: 16
+    mode: 17
+sysex:
+  header: F0 41 10 00 3F 12
+  device_id_byte: 2
+  checksum: roland
+  commands:
+    request_state: F0 41 10 00 3F 11 00 00 00 01 [sum] F7
+parameters:
+  - { id: play_mode, name: "Foot Mode (Monophonic/Poly/Drum/SFX)", cc: 17, min: 0, max: 3, default: 0 }
+  - { id: octave_shift, name: "Octave Transposition (-2 to +2)", cc: 16, min: 0, max: 4, default: 2 }
+  - { id: vel_sens, name: "Dynamic Foot Velocity Curve", cc: 18, min: 0, max: 127, default: 92 }
+  - { id: hold_sustain, name: "Bass Pedal Hold/Latch (CC#64)", cc: 64, min: 0, max: 127, default: 0 }
+  - { id: midi_ch, name: "Transmit MIDI Channel (1-16)", cc: 19, min: 0, max: 15, default: 1 }
+banks:
+  - { name: Foot Performance Modes, type: RAM, size: 4 }

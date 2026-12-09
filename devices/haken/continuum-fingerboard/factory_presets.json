@@ -1,0 +1,43 @@
+{
+  "manufacturer": "Haken Audio",
+  "model": "Continuum Fingerboard",
+  "banks": [
+    {
+      "name": "EaganMatrix System Presets",
+      "patches": [
+        {
+          "program": 0,
+          "name": "Eagan Bowed Cello"
+        },
+        {
+          "program": 1,
+          "name": "Neoprene Solo Violin"
+        },
+        {
+          "program": 2,
+          "name": "Continuous Glass Harmonica"
+        },
+        {
+          "program": 3,
+          "name": "Bikini Flute Physical"
+        },
+        {
+          "program": 4,
+          "name": "EaganMatrix Spectral Pad"
+        },
+        {
+          "program": 5,
+          "name": "Microtonal Duduk"
+        },
+        {
+          "program": 6,
+          "name": "Kinetic Kalimba"
+        },
+        {
+          "program": 7,
+          "name": "Sub-Harmonic Brass"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+manufacturer: Yamaha
+model: KX5
+type: Iconic 1984 Brushed-Silver 37-Key FM MIDI Keytar
+year: 1984
+device_class: synthesizer
+midi:
+  channels: 16
+  cc_map:
+    mod_wheel: 1
+    breath_ctrl: 2
+    portamento: 5
+    volume: 7
+    sustain: 64
+sysex:
+  header: F0 43 10 0B
+  device_id_byte: 2
+  checksum: none
+  commands:
+    request_status: F0 43 20 0B F7
+parameters:
+  - { id: ribbon_range, name: "Neck Pitch-Ribbon Range", cc: 16, min: 1, max: 12, default: 2 }
+  - { id: breath_bc1, name: "BC1 Breath Controller Input (CC#2)", cc: 2, min: 0, max: 127, default: 88 }
+  - { id: mod_wheel, name: "Neck Modulation Wheel (CC#1)", cc: 1, min: 0, max: 127, default: 40 }
+  - { id: aftertouch, name: "Channel Aftertouch Depth", cc: 17, min: 0, max: 127, default: 82 }
+  - { id: portamento, name: "Glide Time (CC#5)", cc: 5, min: 0, max: 127, default: 24 }
+  - { id: sustain_btn, name: "Neck Sustain Hold (CC#64)", cc: 64, min: 0, max: 127, default: 0 }
+banks:
+  - { name: Program Change Presets (A/B), type: RAM, size: 64 }

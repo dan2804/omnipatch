@@ -1,0 +1,35 @@
+{
+  "manufacturer": "Artiphon",
+  "model": "Instrument 1",
+  "banks": [
+    {
+      "name": "Instrument 1 Modes",
+      "patches": [
+        {
+          "program": 0,
+          "name": "Smart Guitar MPE"
+        },
+        {
+          "program": 1,
+          "name": "Fretless Bowed Violin"
+        },
+        {
+          "program": 2,
+          "name": "Grid Piano 2-Hand"
+        },
+        {
+          "program": 3,
+          "name": "12-Pad Drum Bar"
+        },
+        {
+          "program": 4,
+          "name": "Smart Strum Ukulele"
+        },
+        {
+          "program": 5,
+          "name": "Tilt-Filter Bass"
+        }
+      ]
+    }
+  ]
+}

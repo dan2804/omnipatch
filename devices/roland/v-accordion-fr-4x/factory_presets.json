@@ -1,0 +1,35 @@
+{
+  "manufacturer": "Roland",
+  "model": "V-Accordion FR-4x",
+  "banks": [
+    {
+      "name": "Accordion Sets",
+      "patches": [
+        {
+          "program": 0,
+          "name": "Classic Italian 4-Reed"
+        },
+        {
+          "program": 1,
+          "name": "Paris Cafe Musette"
+        },
+        {
+          "program": 2,
+          "name": "Argentine Bandoneon"
+        },
+        {
+          "program": 3,
+          "name": "Tex-Mex Norte\u00f1o"
+        },
+        {
+          "program": 4,
+          "name": "Celtic Folk Box"
+        },
+        {
+          "program": 5,
+          "name": "Hammond B3 Accordion"
+        }
+      ]
+    }
+  ]
+}

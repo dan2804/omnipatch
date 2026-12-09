@@ -1,0 +1,27 @@
+manufacturer: Yamaha
+model: SHS-10
+type: 1987 Red 32-Mini-Key 2-Op FM MIDI Keytar
+year: 1987
+device_class: synthesizer
+midi:
+  channels: 16
+  cc_map:
+    mod_wheel: 1
+    volume: 7
+    sustain: 64
+    vibrato: 76
+    portamento: 5
+sysex:
+  header: F0 43 76 00
+  device_id_byte: 2
+  checksum: none
+  commands:
+    request_voice: F0 43 76 00 10 F7
+parameters:
+  - { id: fm_voice, name: "2-Op FM Voice Select (00-24)", cc: 16, min: 0, max: 24, default: 0 }
+  - { id: vibrato_depth, name: "Neck Vibrato Button (CC#76)", cc: 76, min: 0, max: 127, default: 48 }
+  - { id: sustain_btn, name: "Sustain Mode (CC#64)", cc: 64, min: 0, max: 127, default: 64 }
+  - { id: chord_seq, name: "Auto-Bass Chord Accompaniment", cc: 17, min: 0, max: 24, default: 4 }
+  - { id: master_vol, name: "Output Level (CC#7)", cc: 7, min: 0, max: 127, default: 108 }
+banks:
+  - { name: 2-Op FM Voices, type: ROM, size: 25 }

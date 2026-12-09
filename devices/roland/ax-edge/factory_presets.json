@@ -1,0 +1,43 @@
+{
+  "manufacturer": "Roland",
+  "model": "AX-Edge",
+  "banks": [
+    {
+      "name": "Factory Programs",
+      "patches": [
+        {
+          "program": 0,
+          "name": "Edge Blade Lead"
+        },
+        {
+          "program": 1,
+          "name": "4-Part Arena Stack"
+        },
+        {
+          "program": 2,
+          "name": "Vocoder Cyber Voice"
+        },
+        {
+          "program": 3,
+          "name": "Shredder Synth Guitar"
+        },
+        {
+          "program": 4,
+          "name": "80s FM Brass Keytar"
+        },
+        {
+          "program": 5,
+          "name": "Sub-Oscillator Solo"
+        },
+        {
+          "program": 6,
+          "name": "Aftertouch Trance Saw"
+        },
+        {
+          "program": 7,
+          "name": "Dual-Display Split"
+        }
+      ]
+    }
+  ]
+}

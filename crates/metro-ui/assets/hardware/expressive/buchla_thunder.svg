@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 72">
+  <!-- Buchla Thunder Multi-Touch Hexagonal/Sculpted MIDI Controller -->
+  <rect x="4" y="5" width="172" height="62" fill="#18181b" stroke="#09090b" stroke-width="1.5"/>
+  <text x="10" y="15" fill="#f59e0b" font-size="4.8" font-family="sans-serif" font-weight="bold">BUCHLA THUNDER</text>
+  <text x="74" y="15" fill="#a1a1aa" font-size="3.3" font-family="monospace">TACTILE PRESSURE MATRIX</text>
+  <!-- Sculpted Trapezoidal Touch Surface -->
+  <polygon points="10,20 170,20 162,62 18,62" fill="#0c0c10" stroke="#f59e0b" stroke-width="1.1"/>
+  <!-- Left Hand Ergonomic Angled Touch Strips -->
+  <polygon points="20,24 31,24 27,57 18,57" fill="#27272a" stroke="#f59e0b" stroke-width="0.9"/>
+  <polygon points="34,24 45,24 41,57 30,57" fill="#27272a" stroke="#f59e0b" stroke-width="0.9"/>
+  <polygon points="48,24 59,24 55,57 44,57" fill="#3f3f46" stroke="#fbbf24" stroke-width="1.0"/>
+  <polygon points="62,24 73,24 69,57 58,57" fill="#27272a" stroke="#f59e0b" stroke-width="0.9"/>
+  <!-- Center Hexagonal Control Cluster -->
+  <polygon points="90,23 99,28 99,38 90,43 81,38 81,28" fill="#451a03" stroke="#fbbf24" stroke-width="1.1"/>
+  <text x="85.2" y="34.5" fill="#fde68a" font-size="3.6" font-family="monospace" font-weight="bold">XY</text>
+  <polygon points="90,45 99,49 99,57 90,60 81,57 81,49" fill="#1e293b" stroke="#38bdf8" stroke-width="0.9"/>
+  <text x="84.5" y="54.2" fill="#bae6fd" font-size="3.1" font-family="monospace">OVR</text>
+  <!-- Right Hand Ergonomic Angled Touch Strips -->
+  <polygon points="107,24 118,24 122,57 111,57" fill="#27272a" stroke="#f59e0b" stroke-width="0.9"/>
+  <polygon points="121,24 132,24 136,57 125,57" fill="#3f3f46" stroke="#fbbf24" stroke-width="1.0"/>
+  <polygon points="135,24 146,24 150,57 139,57" fill="#27272a" stroke="#f59e0b" stroke-width="0.9"/>
+  <polygon points="149,24 160,24 162,57 153,57" fill="#27272a" stroke="#f59e0b" stroke-width="0.9"/>
+  <!-- Gold Capacitive Trace Dots -->
+  <circle cx="24" cy="34" r="1.4" fill="#fbbf24"/><circle cx="38" cy="40" r="1.4" fill="#fbbf24"/>
+  <circle cx="52" cy="32" r="1.6" fill="#fef08a"/><circle cx="66" cy="46" r="1.4" fill="#fbbf24"/>
+  <circle cx="114" cy="44" r="1.4" fill="#fbbf24"/><circle cx="128" cy="32" r="1.6" fill="#fef08a"/>
+  <circle cx="142" cy="39" r="1.4" fill="#fbbf24"/><circle cx="155" cy="35" r="1.4" fill="#fbbf24"/>
+</svg>

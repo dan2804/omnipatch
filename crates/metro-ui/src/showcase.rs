@@ -648,3 +648,51 @@ pub fn create_akai_ewi4000s_hub() -> (MetroHub, MetroTheme) {
 
     (hub, theme)
 }
+
+/// Yamaha Tenori-On (TNR-W / TNR-O) 16x16 LED Matrix Performance Synthesizer Hub.
+pub fn create_yamaha_tenori_on_hub() -> (MetroHub, MetroTheme) {
+    let theme = HardwarePaletteResolver::resolve("Yamaha", "Tenori-On");
+    let mut hub = MetroHub::new("yamaha tenori-on", "16x16 led matrix synth · 6 play modes", "YAMAHA")
+        .with_device_class(DeviceClass::Synthesizer)
+        .with_capabilities(SynthCapabilities::analog_with_effects());
+    hub.active_patch_name = "L01: IWAI CRYSTAL BELL MATRIX".to_string();
+
+    let col1 = MetroColumn::new("tnr_matrix", "16x16 led matrix", &theme.palette.col1, &theme.palette.col1_text)
+        .with_pivot(MetroPivotItem::Voice)
+        .with_width(340)
+        .with_subtitle("256 LED BUTTONS · 16 LAYERS")
+        .add_param(ParameterDef::new_segment(
+            "tnr_mode",
+            "Layer Performance Mode",
+            &["SCORE", "RANDOM", "DRAW", "BOUNCE"],
+            0,
+        ))
+        .add_param(ParameterDef::new_slider("tnr_speed", "Loop Speed Division", 0, 127, 64, None).with_midi_cc(17))
+        .add_param(ParameterDef::new_slider("tnr_len", "Loop Point (Steps)", 1, 16, 16, None).with_midi_cc(18))
+        .add_param(ParameterDef::new_slider("tnr_gate", "Note Gate Length", 0, 127, 68, None).with_midi_cc(72))
+        .with_footer("MAGNESIUM CHASSIS", "SYSEX F0 43 73 01");
+    hub.add_column(col1);
+
+    let col2 = MetroColumn::new("tnr_awm2", "awm2 voice & filter", &theme.palette.col2, &theme.palette.col2_text)
+        .with_pivot(MetroPivotItem::Voice)
+        .with_width(320)
+        .with_subtitle("253 VOICES · 16-PART MULTI")
+        .add_param(ParameterDef::new_slider("tnr_cutoff", "AWM2 Filter Cutoff", 0, 127, 92, None).with_midi_cc(74))
+        .add_param(ParameterDef::new_slider("tnr_res", "Filter Resonance", 0, 127, 38, None).with_midi_cc(71))
+        .add_param(ParameterDef::new_slider("tnr_pan", "Layer Stereo Pan", 0, 127, 64, None).with_midi_cc(10))
+        .add_param(ParameterDef::new_slider("tnr_vol", "Layer Level", 0, 127, 108, None).with_midi_cc(7))
+        .with_footer("DUAL LED FACES", "MIDI CLOCK SYNC");
+    hub.add_column(col2);
+
+    let col3 = MetroColumn::new("tnr_fx", "spatial fx", &theme.palette.col3, &theme.palette.col3_text)
+        .with_pivot(MetroPivotItem::Effects)
+        .with_width(300)
+        .with_subtitle("MASTER REVERB & CHORUS")
+        .add_param(ParameterDef::new_slider("tnr_reverb", "Hall Reverb Send", 0, 127, 54, None).with_midi_cc(91))
+        .add_param(ParameterDef::new_slider("tnr_chorus", "Stereo Chorus Send", 0, 127, 32, None).with_midi_cc(93))
+        .add_param(ParameterDef::new_toggle("tnr_sync", "External MIDI Clock Slave", true))
+        .with_footer("SD CARD PATTERNS", "5-PIN DIN MIDI I/O");
+    hub.add_column(col3);
+
+    (hub, theme)
+}

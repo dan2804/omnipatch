@@ -1,0 +1,35 @@
+{
+  "manufacturer": "Snyderphonics",
+  "model": "Manta",
+  "banks": [
+    {
+      "name": "Hexagon Touch Layouts",
+      "patches": [
+        {
+          "program": 0,
+          "name": "Wicki-Hayden Harmonic"
+        },
+        {
+          "program": 1,
+          "name": "Janko Chromatic Hex"
+        },
+        {
+          "program": 2,
+          "name": "48-Pad Drum Matrix"
+        },
+        {
+          "program": 3,
+          "name": "Continuous Drone Hive"
+        },
+        {
+          "program": 4,
+          "name": "Microtonal 19-EDO Grid"
+        },
+        {
+          "program": 5,
+          "name": "Dual Slider Filter Control"
+        }
+      ]
+    }
+  ]
+}

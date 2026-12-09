@@ -1,0 +1,28 @@
+manufacturer: Roger Linn Design
+model: LinnStrument
+type: 200-Pad 3D Isomorphic MPE Grid Controller
+year: 2014
+device_class: synthesizer
+midi:
+  channels: 16
+  cc_map:
+    mod_wheel: 1
+    volume: 7
+    expression: 11
+    y_timbre: 74
+    sustain: 64
+sysex:
+  header: F0 00 21 2A
+  device_id_byte: 3
+  checksum: none
+  commands:
+    request_preset: F0 00 21 2A 10 [prog] F7
+parameters:
+  - { id: pitch_bend_range, name: "MPE Pitch Bend Range (Semitones)", cc: 16, min: 1, max: 48, default: 24 }
+  - { id: y_cc_assign, name: "Y-Axis Timbre Depth (CC#74)", cc: 74, min: 0, max: 127, default: 96 }
+  - { id: z_pressure, name: "Z-Axis Pressure Sensitivity", cc: 17, min: 0, max: 127, default: 88 }
+  - { id: row_offset, name: "Isomorphic Row Offset (4ths/5ths)", cc: 18, min: 0, max: 12, default: 5 }
+  - { id: pitch_quantize, name: "Pitch Quantize Hold", cc: 19, min: 0, max: 127, default: 42 }
+  - { id: split_point, name: "Left/Right Split Column", cc: 20, min: 1, max: 25, default: 12 }
+banks:
+  - { name: Global & Split Presets, type: RAM, size: 6 }
