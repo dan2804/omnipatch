@@ -1,4 +1,6 @@
-use crate::layout::{MetroColumn, MetroHub, TileSize};
+use omnipatch_midi::{MidiRouter, TransportKind};
+use crate::layout::{DeviceClass, MetroColumn, MetroHub, TileSize};
+use crate::studio::StudioWorkspace;
 use crate::theme::{MetroTheme, VibrancyMode};
 use crate::widget::{ParameterDef, WidgetType};
 
@@ -881,5 +883,413 @@ impl MetroHtmlRenderer {
             }
             _ => String::new(),
         }
+    }
+
+    /// Compiles a [`StudioWorkspace`] into a 100%-offline, scalable Windows 8 Metro Studio HTML5 view.
+    ///
+    /// Features calm dark Metro studio cards with 4px signature hardware color rails, compact 1U
+    /// Rack Strips mode for 20-50+ devices, instant search, class tabs, and grouping by Category,
+    /// MIDI Port, or Flat grid.
+    pub fn render_studio_to_html(studio: &StudioWorkspace, theme: &MetroTheme) -> String {
+        let (online, syncing, offline) = studio.status_counts();
+        let ports = studio.port_count();
+
+        let stripes_html: String = theme
+            .palette
+            .stripes
+            .iter()
+            .map(|c| format!(r#"<span style="background-color:{c};flex:1;"></span>"#))
+            .collect();
+
+        let devices_json = {
+            let items: Vec<serde_json::Value> = studio
+                .devices
+                .iter()
+                .map(|d| {
+                    let group_key = match d.device_class {
+                        DeviceClass::DigitalMixer => "MIXERS",
+                        DeviceClass::Synthesizer => "SYNTHS",
+                        DeviceClass::DrumMachine => "DRUMS",
+                        DeviceClass::GuitarPedal => "PEDALS",
+                        DeviceClass::RackEffects => "RACK_FX",
+                        DeviceClass::MidiUtility => "CONTROLLERS",
+                    };
+                    serde_json::json!({
+                        "id": d.id,
+                        "alias": d.user_alias,
+                        "mfg": d.manufacturer.to_uppercase(),
+                        "model": d.model,
+                        "group": group_key,
+                        "classBadge": d.device_class.short_badge(),
+                        "port": d.midi_in_port,
+                        "ch": d.midi_channel,
+                        "sysexId": d.sysex_device_id,
+                        "status": d.connection_status.badge_text(),
+                        "patch": d.active_patch_name,
+                        "color": d.accent_color_hex(),
+                        "svgCard": d.graphic.to_svg(160, 64),
+                        "svgMini": d.graphic.to_svg(82, 33),
+                    })
+                })
+                .collect();
+            serde_json::to_string(&items).unwrap_or_else(|_| "[]".to_string())
+        };
+
+        let n_all = studio.device_count();
+        let n_synths = studio.devices_by_class(DeviceClass::Synthesizer).len();
+        let n_drums = studio.devices_by_class(DeviceClass::DrumMachine).len();
+        let n_pedals = studio.devices_by_class(DeviceClass::GuitarPedal).len();
+        let n_fx = studio.devices_by_class(DeviceClass::RackEffects).len();
+        let n_mixers = studio.devices_by_class(DeviceClass::DigitalMixer).len();
+
+        format!(
+            r##"<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{ws_name} — OmniPatch Metro Studio</title>
+  <style>
+    * {{ box-sizing: border-box; border-radius: 0 !important; -webkit-font-smoothing: antialiased; }}
+    html, body {{ margin: 0; padding: 0; background: {page_bg}; color: #f8fafc; font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif; }}
+    .mono {{ font-family: 'JetBrains Mono', ui-monospace, monospace; }}
+    .rainbow {{ height: 5px; display: flex; width: 100%; }}
+    .page {{ padding: 22px 28px 40px; max-width: 1560px; margin: 0 auto; }}
+    .studio-head {{ display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; padding-bottom: 16px; border-bottom: 1px solid rgba(255,255,255,0.12); margin-bottom: 16px; }}
+    .metro-h1 {{ font-size: 46px; font-weight: 200; letter-spacing: -0.03em; line-height: 1; margin: 0; }}
+    .studio-stats {{ display: flex; align-items: center; gap: 8px; font-size: 11px; letter-spacing: 0.08em; color: rgba(255,255,255,0.75); flex-wrap: wrap; }}
+    .stat-pill {{ display: inline-flex; align-items: center; gap: 5px; padding: 3px 8px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14); }}
+    .dot {{ width: 7px; height: 7px; display: inline-block; }}
+    .dot-online {{ background: #10b981; }}
+    .dot-syncing {{ background: #f59e0b; }}
+    .dot-offline {{ background: #64748b; }}
+    .toolbar {{ background: rgba(16,17,24,0.88); border: 1px solid rgba(255,255,255,0.16); padding: 12px 14px; margin-bottom: 18px; display: flex; flex-direction: column; gap: 10px; }}
+    .toolbar-row {{ display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }}
+    .search-wrap {{ display: flex; align-items: center; gap: 10px; flex: 1; min-width: 280px; }}
+    .search-input {{ flex: 1; background: #0c0d13; border: 1px solid rgba(255,255,255,0.28); color: #fff; padding: 7px 10px; font-size: 12px; outline: none; font-family: inherit; }}
+    .btn-clear {{ background: #fff; color: #000; border: none; padding: 7px 12px; font-size: 11px; font-weight: 800; cursor: pointer; }}
+    .seg-group {{ display: inline-flex; border: 1px solid rgba(255,255,255,0.22); background: rgba(0,0,0,0.4); padding: 2px; }}
+    .seg-btn {{ border: none; padding: 5px 10px; font-size: 10.5px; font-weight: 700; text-transform: uppercase; cursor: pointer; background: transparent; color: rgba(255,255,255,0.75); }}
+    .seg-btn.active {{ background: #fff; color: #000; }}
+    .ftab {{ background: #14151e; border: 1px solid rgba(255,255,255,0.2); color: rgba(255,255,255,0.85); padding: 5px 10px; font-size: 11px; font-weight: 700; cursor: pointer; }}
+    .ftab.active {{ background: #fff; color: #000; border-color: #fff; }}
+    .section-block {{ margin-bottom: 20px; }}
+    .section-header {{ display: flex; align-items: center; justify-content: space-between; padding: 6px 10px; background: rgba(255,255,255,0.04); border-left: 4px solid var(--sec-accent, #fbbf24); border-bottom: 1px solid rgba(255,255,255,0.12); margin-bottom: 11px; }}
+    .cards-grid {{ display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }}
+    .studio-card {{ background: #181922; border: 1px solid rgba(255,255,255,0.16); border-left: 4px solid var(--dev-color); padding: 12px 13px; display: flex; flex-direction: column; justify-content: space-between; }}
+    .studio-card.is-offline {{ opacity: 0.68; }}
+    .svg-bay {{ background: rgba(0,0,0,0.34); border: 1px solid rgba(255,255,255,0.08); padding: 8px 6px; display: flex; align-items: center; justify-content: center; margin: 8px 0 10px; }}
+    .mfg-tag {{ background: #090a0f; color: #fff; font-size: 10px; font-weight: 900; padding: 2px 6px; letter-spacing: 0.08em; }}
+    .act-open {{ background: var(--dev-color); color: #000; border: none; padding: 4px 9px; font-size: 10px; font-weight: 900; cursor: pointer; }}
+    .act-sync {{ background: rgba(255,255,255,0.08); color: #fff; border: 1px solid rgba(255,255,255,0.22); padding: 4px 7px; font-size: 10px; font-weight: 700; cursor: pointer; }}
+    .rack-list {{ display: flex; flex-direction: column; gap: 4px; }}
+    .rack-strip {{ display: grid; grid-template-columns: 94px 190px 92px 175px 124px 1fr 86px 124px; align-items: center; gap: 12px; background: #181922; border: 1px solid rgba(255,255,255,0.13); border-left: 5px solid var(--dev-color); padding: 6px 12px; }}
+    .rack-strip.is-offline {{ opacity: 0.65; }}
+    .rack-ch {{ background: #0c0d14; border: 1px solid rgba(255,255,255,0.2); padding: 3px 8px; font-size: 10.5px; font-weight: 700; color: #fbbf24; text-align: center; white-space: nowrap; }}
+  </style>
+</head>
+<body>
+  <div class="rainbow">{stripes_html}</div>
+  <main class="page" id="metro-studio-workspace">
+    <div class="studio-head">
+      <div style="display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;">
+        <h1 class="metro-h1">my studio</h1>
+        <div class="studio-stats mono">
+          <span class="stat-pill"><span class="dot dot-online"></span> {online} ONLINE</span>
+          <span class="stat-pill"><span class="dot dot-syncing"></span> {syncing} SYNCING</span>
+          <span class="stat-pill"><span class="dot dot-offline"></span> {offline} OFFLINE</span>
+          <span class="stat-pill">{ports} MIDI PORTS</span>
+        </div>
+      </div>
+    </div>
+    <section class="toolbar">
+      <div class="toolbar-row">
+        <div class="search-wrap">
+          <span class="mono" style="font-size:11px;font-weight:800;color:#fbbf24;">FILTER STUDIO:</span>
+          <input id="studio-search" class="search-input" type="text" placeholder="Search configured gear by name, MIDI port, channel, or patch..." oninput="renderStudio()" />
+          <button class="btn-clear mono" onclick="document.getElementById('studio-search').value='';renderStudio();">CLEAR</button>
+        </div>
+        <div style="display:flex;gap:12px;align-items:center;">
+          <div class="seg-group">
+            <button id="grp-category" class="seg-btn active" onclick="setGroupBy('category')">By Category</button>
+            <button id="grp-port" class="seg-btn" onclick="setGroupBy('port')">By MIDI Port</button>
+            <button id="grp-flat" class="seg-btn" onclick="setGroupBy('flat')">Flat</button>
+          </div>
+          <div class="seg-group">
+            <button id="view-cards" class="seg-btn active" onclick="setViewMode('cards')">Cards</button>
+            <button id="view-rack" class="seg-btn" onclick="setViewMode('rack')">Rack Strips</button>
+          </div>
+        </div>
+      </div>
+      <div class="toolbar-row">
+        <div id="class-tabs" style="display:flex;gap:5px;flex-wrap:wrap;">
+          <button class="ftab active mono" data-cls="ALL" onclick="setClassFilter('ALL')">ALL ({n_all})</button>
+          <button class="ftab mono" data-cls="SYNTHS" onclick="setClassFilter('SYNTHS')">SYNTHS ({n_synths})</button>
+          <button class="ftab mono" data-cls="DRUMS" onclick="setClassFilter('DRUMS')">DRUMS ({n_drums})</button>
+          <button class="ftab mono" data-cls="PEDALS" onclick="setClassFilter('PEDALS')">PEDALS ({n_pedals})</button>
+          <button class="ftab mono" data-cls="RACK_FX" onclick="setClassFilter('RACK_FX')">RACK FX ({n_fx})</button>
+          <button class="ftab mono" data-cls="MIXERS" onclick="setClassFilter('MIXERS')">MIXERS ({n_mixers})</button>
+        </div>
+        <span id="showing-label" class="mono" style="font-size:10.5px;opacity:0.6;">SHOWING {n_all} OF {n_all} CONFIGURED MIDI DEVICES</span>
+      </div>
+    </section>
+    <div id="studio-content"></div>
+  </main>
+  <script>
+    const STUDIO_DEVICES = {devices_json};
+    let activeClass = "ALL", groupBy = "category", viewMode = "cards";
+    const GROUP_ORDER = ["MIXERS","SYNTHS","DRUMS","PEDALS","RACK_FX","CONTROLLERS"];
+    const GROUP_META = {{
+      MIXERS: {{ title: "DIGITAL MIXERS", accent: "#d97706" }},
+      SYNTHS: {{ title: "SYNTHESIZERS", accent: "#ff5500" }},
+      DRUMS: {{ title: "DRUM MACHINES", accent: "#dc2626" }},
+      PEDALS: {{ title: "GUITAR PEDALBOARD", accent: "#0057b8" }},
+      RACK_FX: {{ title: "OUTBOARD RACK FX", accent: "#10b981" }},
+      CONTROLLERS: {{ title: "MIDI CONTROLLERS", accent: "#8b5cf6" }},
+    }};
+    function setClassFilter(c) {{ activeClass = c; document.querySelectorAll('#class-tabs .ftab').forEach(b => b.classList.toggle('active', b.getAttribute('data-cls') === c)); renderStudio(); }}
+    function setGroupBy(m) {{ groupBy = m; ['category','port','flat'].forEach(k => document.getElementById('grp-'+k).classList.toggle('active', k === m)); renderStudio(); }}
+    function setViewMode(m) {{ viewMode = m; ['cards','rack'].forEach(k => document.getElementById('view-'+k).classList.toggle('active', k === m)); renderStudio(); }}
+    function renderStudio() {{
+      const q = (document.getElementById('studio-search').value || '').trim().toLowerCase();
+      const filtered = STUDIO_DEVICES.filter(d => (activeClass === 'ALL' || d.group === activeClass) && (!q || `${{d.alias}} ${{d.mfg}} ${{d.model}} ${{d.port}} ch ${{d.ch}} ch${{d.ch}} ${{d.patch}}`.toLowerCase().includes(q)));
+      document.getElementById('showing-label').textContent = `SHOWING ${{filtered.length}} OF ${{STUDIO_DEVICES.length}} CONFIGURED MIDI DEVICES`;
+      let secs = [];
+      if (groupBy === 'flat') secs = [{{ title: 'ALL CONFIGURED HARDWARE', accent: '#ff5500', items: filtered }}];
+      else if (groupBy === 'port') {{
+        const m = new Map(); filtered.forEach(d => {{ if (!m.has(d.port)) m.set(d.port, []); m.get(d.port).push(d); }});
+        for (const [p, items] of m.entries()) {{ items.sort((a,b) => a.ch - b.ch); secs.push({{ title: `MIDI PORT · ${{p.toUpperCase()}}`, accent: '#38bdf8', items }}); }}
+      }} else {{
+        for (const k of GROUP_ORDER) {{ const items = filtered.filter(d => d.group === k); if (items.length) secs.push({{ title: GROUP_META[k].title, accent: GROUP_META[k].accent, items }}); }}
+      }}
+      document.getElementById('studio-content').innerHTML = secs.map(sec => {{
+        const body = viewMode === 'cards'
+          ? `<div class="cards-grid">${{sec.items.map(d => `<article class="studio-card${{d.status==='OFFLINE'?' is-offline':''}}" style="--dev-color:${{d.color}}"><div style="display:flex;justify-content:space-between;"><span class="mfg-tag mono">${{d.mfg}}</span><span class="mono" style="font-size:10px;">${{d.status}}</span></div><div class="svg-bay">${{d.svgCard}}</div><div style="font-size:15px;font-weight:700;">${{d.alias}}</div><div class="mono" style="font-size:11px;opacity:0.75;margin-bottom:8px;">${{d.patch}}</div><div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(255,255,255,0.1);padding-top:8px;"><span class="mono" style="font-size:10px;">CH ${{String(d.ch).padStart(2,'0')}} · ${{d.port.split(' (')[0]}}</span><button class="act-open mono">OPEN HUB</button></div></article>`).join('')}}</div>`
+          : `<div class="rack-list">${{sec.items.map(d => `<div class="rack-strip${{d.status==='OFFLINE'?' is-offline':''}}" style="--dev-color:${{d.color}}"><div>${{d.svgMini}}</div><div><div style="font-size:13px;font-weight:700;">${{d.alias}}</div><div class="mono" style="font-size:10px;opacity:0.6;">${{d.mfg}} · ${{d.model}}</div></div><span class="mfg-tag mono" style="text-align:center;">${{d.classBadge}}</span><div class="mono" style="font-size:11px;">${{d.port}}</div><div class="rack-ch mono">CH ${{String(d.ch).padStart(2,'0')}} · ID ${{String(d.sysexId).padStart(2,'0')}}</div><div class="mono" style="font-size:11px;">${{d.patch}}</div><div class="mono" style="font-size:10px;">${{d.status}}</div><div style="display:flex;gap:4px;justify-content:flex-end;"><button class="act-sync mono">SYNC</button><button class="act-open mono">OPEN</button></div></div>`).join('')}}</div>`;
+        return `<section class="section-block"><div class="section-header" style="--sec-accent:${{sec.accent}}"><span class="mono" style="font-size:11px;font-weight:800;">${{sec.title}}</span><span class="mono" style="font-size:10px;opacity:0.6;">${{sec.items.length}} UNITS</span></div>${{body}}</section>`;
+      }}).join('');
+    }}
+    renderStudio();
+  </script>
+</body>
+</html>"##,
+            ws_name = studio.name,
+            page_bg = theme.palette.page_bg,
+            stripes_html = stripes_html,
+            online = online,
+            syncing = syncing,
+            offline = offline,
+            ports = ports,
+            n_all = n_all,
+            n_synths = n_synths,
+            n_drums = n_drums,
+            n_pedals = n_pedals,
+            n_fx = n_fx,
+            n_mixers = n_mixers,
+            devices_json = devices_json,
+        )
+    }
+
+    /// Compiles a [`MidiRouter`] into a 100%-offline Windows 8 Metro N×M MIDI Patchbay HTML5 view.
+    pub fn render_patchbay_to_html(router: &MidiRouter, theme: &MetroTheme) -> String {
+        let inputs = router.list_inputs();
+        let outputs = router.list_outputs();
+        let active_routes = router.active_route_count();
+
+        let stripes_html: String = theme
+            .palette
+            .stripes
+            .iter()
+            .map(|c| format!(r#"<span style="background-color:{c};flex:1;"></span>"#))
+            .collect();
+
+        let t_color = |k: TransportKind| match k {
+            TransportKind::OsNative => "#0078d7",
+            TransportKind::SerialMidi => "#d97706",
+            TransportKind::RtpMidi => "#10b981",
+            TransportKind::LegacyUsb => "#a855f7",
+            TransportKind::Virtual => "#64748b",
+        };
+
+        let mut col_headers = String::new();
+        for out in &outputs {
+            let tx = router.telemetry.get(&out.id).map(|t| t.tx_messages).unwrap_or(0);
+            let tc = t_color(out.transport);
+            col_headers.push_str(&format!(
+                r#"<th class="port-col"><div class="port-badges"><span class="tbadge mono" style="background:{tc}">{tb}</span><span class="fbadge mono">{fb}</span></div><div class="port-name">{name}</div><div class="mono tx-cnt">TX {tx}</div></th>"#,
+                tc = tc,
+                tb = out.transport.short_badge(),
+                fb = out.interface_family.display_badge(),
+                name = out.name,
+                tx = tx,
+            ));
+        }
+
+        let mut rows_html = String::new();
+        for inp in &inputs {
+            let rx = router.telemetry.get(&inp.id).map(|t| t.rx_messages).unwrap_or(0);
+            let tc = t_color(inp.transport);
+            let mut cells = String::new();
+            for out in &outputs {
+                if let Some(r) = router.find_route(&inp.id, &out.id) {
+                    let mut lbl = r.channel_map.matrix_label();
+                    if r.filter.pass_clock {
+                        lbl.push_str(" · CLK");
+                    }
+                    let cls = if r.enabled { "cell active" } else { "cell bypassed" };
+                    cells.push_str(&format!(r#"<td class="{cls} mono">{lbl}</td>"#));
+                } else {
+                    cells.push_str(r#"<td class="cell empty mono">·</td>"#);
+                }
+            }
+            rows_html.push_str(&format!(
+                r#"<tr><th class="port-row"><div class="port-badges"><span class="tbadge mono" style="background:{tc}">{tb}</span><span class="fbadge mono">{fb}</span><span class="mono rx-cnt">RX {rx}</span></div><div class="port-name">{name}</div></th>{cells}</tr>"#,
+                tc = tc,
+                tb = inp.transport.short_badge(),
+                fb = inp.interface_family.display_badge(),
+                rx = rx,
+                name = inp.name,
+                cells = cells,
+            ));
+        }
+
+        format!(
+            r##"<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>OmniPatch Metro — Native MIDI Patchbay</title>
+  <style>
+    * {{ box-sizing: border-box; border-radius: 0 !important; -webkit-font-smoothing: antialiased; }}
+    html, body {{ margin: 0; padding: 0; background: {page_bg}; color: #f8fafc; font-family: 'Segoe UI', sans-serif; }}
+    .mono {{ font-family: 'JetBrains Mono', ui-monospace, monospace; }}
+    .rainbow {{ height: 5px; display: flex; width: 100%; }}
+    .topbar {{ display: flex; align-items: center; justify-content: space-between; padding: 10px 28px; background: rgba(8,8,12,0.88); border-bottom: 1px solid rgba(255,255,255,0.12); }}
+    .brand-badge {{ background: {accent}; color: #000; font-size: 11px; font-weight: 900; padding: 4px 8px; letter-spacing: 0.12em; }}
+    .seg-group {{ display: inline-flex; border: 1px solid rgba(255,255,255,0.22); background: rgba(0,0,0,0.4); padding: 2px; }}
+    .seg-btn {{ border: none; padding: 5px 11px; font-size: 11px; font-weight: 700; text-transform: uppercase; background: transparent; color: rgba(255,255,255,0.75); }}
+    .seg-btn.active {{ background: #fff; color: #000; }}
+    .page {{ padding: 22px 28px 36px; max-width: 1560px; margin: 0 auto; }}
+    .head {{ display: flex; align-items: flex-end; justify-content: space-between; padding-bottom: 14px; border-bottom: 1px solid rgba(255,255,255,0.12); margin-bottom: 16px; }}
+    .metro-h1 {{ font-size: 44px; font-weight: 200; letter-spacing: -0.03em; line-height: 1; margin: 0; }}
+    .pill {{ display: inline-block; padding: 3px 8px; font-size: 10.5px; font-weight: 700; background: #181a24; border: 1px solid rgba(255,255,255,0.14); margin-left: 6px; }}
+    .btn-panic {{ background: #b91c1c; color: #fff; border: none; padding: 8px 14px; font-size: 11px; font-weight: 800; }}
+    .btn-test {{ background: #fbbf24; color: #000; border: none; padding: 8px 14px; font-size: 11px; font-weight: 900; margin-right: 8px; }}
+    .panel {{ background: #101118; border: 1px solid rgba(255,255,255,0.16); padding: 14px; margin-bottom: 14px; }}
+    table.matrix {{ width: 100%; border-collapse: separate; border-spacing: 4px; }}
+    th.port-col {{ background: #161822; border: 1px solid rgba(255,255,255,0.12); padding: 7px 8px; text-align: left; vertical-align: top; width: 148px; }}
+    th.port-row {{ background: #161822; border: 1px solid rgba(255,255,255,0.12); padding: 7px 10px; text-align: left; width: 290px; }}
+    .port-badges {{ display: flex; align-items: center; gap: 5px; margin-bottom: 4px; }}
+    .tbadge {{ font-size: 8.5px; font-weight: 800; color: #fff; padding: 1px 5px; }}
+    .fbadge {{ font-size: 8.5px; color: rgba(255,255,255,0.62); }}
+    .port-name {{ font-size: 11px; font-weight: 700; color: #fff; line-height: 1.25; }}
+    .tx-cnt {{ font-size: 9px; color: #34d399; margin-top: 3px; }}
+    .rx-cnt {{ font-size: 9px; color: #38bdf8; margin-left: auto; }}
+    td.cell {{ text-align: center; font-size: 10.5px; font-weight: 800; height: 42px; border: 1px solid rgba(255,255,255,0.12); }}
+    td.cell.active {{ background: {accent}; color: #000; border-color: #fff; }}
+    td.cell.empty {{ background: #14151e; color: rgba(255,255,255,0.28); font-size: 16px; }}
+    .split {{ display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }}
+    .chip {{ display: inline-block; padding: 5px 9px; font-size: 10px; font-weight: 800; margin: 3px 4px 3px 0; }}
+  </style>
+</head>
+<body>
+  <div class="rainbow">{stripes_html}</div>
+  <header class="topbar">
+    <div style="display:flex;align-items:center;gap:12px;">
+      <span class="brand-badge mono">ROLAND</span>
+      <span class="mono" style="font-size:13px;font-weight:700;letter-spacing:0.14em;">OMNIPATCH METRO</span>
+    </div>
+    <div class="seg-group">
+      <button class="seg-btn">My Studio (16)</button>
+      <button class="seg-btn active">Patchbay ({active_routes})</button>
+      <button class="seg-btn">Parameter Hub</button>
+    </div>
+  </header>
+  <main class="page" id="metro-midi-patchbay">
+    <div class="head">
+      <div style="display:flex;align-items:baseline;gap:10px;">
+        <h1 class="metro-h1">midi patchbay</h1>
+        <span class="pill mono" style="color:#38bdf8">{n_in} INPUTS</span>
+        <span class="pill mono" style="color:#34d399">{n_out} OUTPUTS</span>
+        <span class="pill mono" style="color:#fbbf24">{active_routes} ACTIVE ROUTES</span>
+      </div>
+      <div>
+        <button class="btn-test mono">▶ SEND TEST NOTE</button>
+        <button class="btn-panic mono">■ PANIC (ALL NOTES OFF)</button>
+      </div>
+    </div>
+
+    <section class="panel">
+      <div class="mono" style="font-size:11px;font-weight:800;color:{accent};letter-spacing:0.1em;margin-bottom:10px;">
+        N×M MULTI-TRANSPORT MIDI ROUTING MATRIX · USB · SERIAL TO-HOST · UNITOR8 · MIOXL · CME · ESI · MOTU · E-MU
+      </div>
+      <table class="matrix">
+        <thead>
+          <tr>
+            <th style="background:transparent;"></th>
+            {col_headers}
+          </tr>
+        </thead>
+        <tbody>
+          {rows_html}
+        </tbody>
+      </table>
+    </section>
+
+    <div class="split">
+      <section class="panel">
+        <div class="mono" style="font-size:11px;font-weight:800;color:{accent};margin-bottom:8px;">SELECTED ROUTE INSPECTOR · MASTER KEYS → JUNO-106 / DX7</div>
+        <div class="mono" style="font-size:10px;opacity:0.65;margin-bottom:4px;">CHANNEL MAPPING</div>
+        <div>
+          <span class="chip mono" style="background:#1c1e2a;color:#fff;">PASS ALL</span>
+          <span class="chip mono" style="background:#fff;color:#000;">→ CH 01</span>
+          <span class="chip mono" style="background:#1c1e2a;color:#fff;">→ CH 02</span>
+          <span class="chip mono" style="background:#1c1e2a;color:#fff;">→ CH 05</span>
+          <span class="chip mono" style="background:#1c1e2a;color:#fff;">→ CH 10</span>
+          <span class="chip mono" style="background:#1c1e2a;color:#fff;">→ CH 11</span>
+          <span class="chip mono" style="background:#1c1e2a;color:#fff;">→ CH 16</span>
+        </div>
+        <div class="mono" style="font-size:10px;opacity:0.65;margin:10px 0 4px;">MESSAGE FILTERS</div>
+        <div>
+          <span class="chip mono" style="background:#fbbf24;color:#000;">NOTES / CC</span>
+          <span class="chip mono" style="background:#fbbf24;color:#000;">PROG CHG</span>
+          <span class="chip mono" style="background:#fbbf24;color:#000;">SYSEX</span>
+          <span class="chip mono" style="background:#1c1e2a;color:rgba(255,255,255,0.6);">CLOCK</span>
+          <span class="chip mono" style="background:#1c1e2a;color:rgba(255,255,255,0.6);">TRANSPORT</span>
+          <span class="chip mono" style="background:#1c1e2a;color:rgba(255,255,255,0.6);">ACT SENSE</span>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="mono" style="font-size:11px;font-weight:800;color:#38bdf8;margin-bottom:8px;">HARDWARE PATCHBAY SYSEX CONTROL</div>
+        <div class="mono" style="font-size:10px;opacity:0.7;margin-bottom:4px;">EMAGIC UNITOR8 / AMT8 (F0 00 20 31 64 ...)</div>
+        <div>
+          <span class="chip mono" style="background:#1e40af;color:#fff;">PATCH 1</span>
+          <span class="chip mono" style="background:#1e40af;color:#fff;">PATCH 2</span>
+          <span class="chip mono" style="background:#1e40af;color:#fff;">PATCH 3</span>
+          <span class="chip mono" style="background:#1e40af;color:#fff;">PATCH 4</span>
+          <span class="chip mono" style="background:#991b1b;color:#fff;">UNITOR PANIC</span>
+        </div>
+        <div class="mono" style="font-size:10px;opacity:0.7;margin:8px 0 4px;">MOTU MIDI EXPRESS XT / MTP AV (F0 00 00 3B ...) · ROLAND UM-880 (F0 41 10 00 4D 12 ...)</div>
+        <div>
+          <span class="chip mono" style="background:#f59e0b;color:#000;">MOTU PRESET 1</span>
+          <span class="chip mono" style="background:#f59e0b;color:#000;">MOTU PRESET 2</span>
+          <span class="chip mono" style="background:#ea580c;color:#fff;">UM-880 MEM 1</span>
+          <span class="chip mono" style="background:#ea580c;color:#fff;">UM-880 MEM 2</span>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>"##,
+            page_bg = theme.palette.page_bg,
+            accent = theme.palette.accent_primary,
+            stripes_html = stripes_html,
+            active_routes = active_routes,
+            n_in = inputs.len(),
+            n_out = outputs.len(),
+            col_headers = col_headers,
+            rows_html = rows_html,
+        )
     }
 }

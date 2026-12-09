@@ -28,7 +28,10 @@ pub use registry::{HardwareRegistry, HardwareRule, ResolvedHardware};
 pub use renderer::MetroHtmlRenderer;
 pub use showcase::*;
 pub use store::{ParamValue, ParameterStore};
-pub use studio::{CatalogEntry, DeviceConnectionStatus, StudioDevice, StudioWorkspace};
+pub use studio::{
+    CatalogEntry, DeviceConnectionStatus, StudioDevice, StudioFilter, StudioGroupBy, StudioSection,
+    StudioViewMode, StudioWorkspace,
+};
 pub use theme::{HardwarePaletteResolver, MetroPalette, MetroTheme, ThemeGroup, VibrancyMode};
 pub use widget::{ParameterDef, WidgetType};
 #[cfg(feature = "native")]
@@ -353,6 +356,71 @@ mod tests {
                 rule.id
             );
         }
+    }
+
+    #[test]
+    fn test_scalable_studio_grouping_filtering_and_html_export() {
+        let studio = StudioWorkspace::pro_rig_studio();
+        assert_eq!(studio.device_count(), 16);
+        assert_eq!(studio.port_count(), 5);
+        assert_eq!(studio.status_counts(), (14, 1, 1));
+
+        // 1. Group by category (Digital Mixers, Synthesizers, Drum Machines, Guitar Pedalboard, Outboard Rack FX)
+        let by_cat = studio.filtered_sections(&StudioFilter::default());
+        assert_eq!(by_cat.len(), 5);
+        assert_eq!(by_cat[0].title, "DIGITAL MIXERS");
+        assert_eq!(by_cat[0].devices.len(), 3);
+        assert_eq!(by_cat[1].title, "SYNTHESIZERS");
+        assert_eq!(by_cat[1].devices.len(), 7);
+
+        // 2. Group by MIDI port with deterministic channel sorting
+        let by_port = studio.filtered_sections(&StudioFilter {
+            group_by: StudioGroupBy::ByMidiPort,
+            view_mode: StudioViewMode::RackStrips,
+            ..Default::default()
+        });
+        assert_eq!(by_port.len(), 5);
+        for sec in &by_port {
+            let channels: Vec<u8> = sec.devices.iter().map(|d| d.midi_channel).collect();
+            let mut sorted = channels.clone();
+            sorted.sort();
+            assert_eq!(channels, sorted, "Port '{}' channels should be sorted", sec.title);
+        }
+
+        // 3. Free-text channel search ("ch 10" -> TR-808) & model search ("DM2000")
+        let ch10 = studio.filtered_sections(&StudioFilter {
+            query: "ch 10".to_string(),
+            group_by: StudioGroupBy::Flat,
+            ..Default::default()
+        });
+        assert_eq!(ch10.len(), 1);
+        assert_eq!(ch10[0].devices.len(), 1);
+        assert_eq!(ch10[0].devices[0].model, "TR-808");
+
+        // 4. Class filter (DigitalMixer -> 3 mixers)
+        let mixers = studio.filtered_sections(&StudioFilter {
+            class_filter: Some(DeviceClass::DigitalMixer),
+            ..Default::default()
+        });
+        assert_eq!(mixers.len(), 1);
+        assert_eq!(mixers[0].devices.len(), 3);
+
+        // 5. Offline HTML export renders scalable workspace
+        let html = MetroHtmlRenderer::render_studio_to_html(&studio, &MetroTheme::juno_106());
+        assert!(html.contains("id=\"metro-studio-workspace\""));
+        assert!(html.contains("Rack Strips"));
+        assert!(html.contains("Yamaha DM2000VCM"));
+        assert!(html.contains("Strymon BigSky"));
+
+        // 6. Offline MIDI Patchbay HTML export renders multi-hub routing matrix
+        let mut router = omnipatch_midi::MidiRouter::demo_studio_patchbay();
+        let _ = router.process_incoming("in_master_kb", &[0x90, 60, 108]);
+        let patchbay_html = MetroHtmlRenderer::render_patchbay_to_html(&router, &MetroTheme::juno_106());
+        assert!(patchbay_html.contains("id=\"metro-midi-patchbay\""));
+        assert!(patchbay_html.contains("Emagic Unitor8"));
+        assert!(patchbay_html.contains("iConnectivity mioXL"));
+        assert!(patchbay_html.contains("CME U6MIDI Pro"));
+        assert!(patchbay_html.contains("Yamaha MU100 To-Host"));
     }
 
     #[test]

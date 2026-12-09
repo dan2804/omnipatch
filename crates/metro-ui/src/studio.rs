@@ -1,7 +1,50 @@
+use std::collections::BTreeMap;
 use serde::{Deserialize, Serialize};
 use crate::icon::{SynthGlyph, SynthHardwareGraphic};
 use crate::layout::{DeviceClass, MetroTile, SynthCapabilities};
 use crate::theme::HardwarePaletteResolver;
+
+/// Grouping mode for the scalable My Studio workspace.
+#[derive(Debug, Default, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum StudioGroupBy {
+    /// Separate studio sections by hardware class (Mixers, Synths, Drums, Pedals, Rack FX)
+    #[default]
+    ByCategory,
+    /// Group devices by physical MIDI interface port, sorted by MIDI channel
+    ByMidiPort,
+    /// Single unified grid/list
+    Flat,
+}
+
+/// Visual density mode for My Studio.
+#[derive(Debug, Default, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum StudioViewMode {
+    /// Uniform calm dark Metro cards with 4px hardware color rails
+    #[default]
+    Cards,
+    /// Compact 1U horizontal rack strips for scanning 20-50+ MIDI devices on one screen
+    RackStrips,
+}
+
+/// Interactive filter and layout state for rendering a [`StudioWorkspace`].
+#[derive(Debug, Default, Clone)]
+pub struct StudioFilter {
+    pub query: String,
+    pub class_filter: Option<DeviceClass>,
+    pub group_by: StudioGroupBy,
+    pub view_mode: StudioViewMode,
+}
+
+/// A grouped slice of studio devices ready for UI rendering.
+#[derive(Debug, Clone)]
+pub struct StudioSection<'a> {
+    pub title: String,
+    pub accent_hex: String,
+    pub devices: Vec<&'a StudioDevice>,
+    pub online_count: usize,
+}
 
 /// Live MIDI connection status of a studio device
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
@@ -102,6 +145,34 @@ impl StudioDevice {
     pub fn with_status(mut self, status: DeviceConnectionStatus) -> Self {
         self.connection_status = status;
         self
+    }
+
+    /// Signature hardware colorway hex (used for the 4px card/rack accent rail & CTA).
+    pub fn accent_color_hex(&self) -> String {
+        HardwarePaletteResolver::resolve(&self.manufacturer, &self.model)
+            .palette
+            .col1
+    }
+
+    /// True if this device matches a free-text studio filter query (name, alias, port, channel, patch).
+    pub fn matches_query(&self, query: &str) -> bool {
+        let q = query.trim().to_lowercase();
+        if q.is_empty() {
+            return true;
+        }
+        let ch_long = format!("ch {}", self.midi_channel);
+        let ch_short = format!("ch{}", self.midi_channel);
+        let ch_padded = format!("ch {:02}", self.midi_channel);
+        self.user_alias.to_lowercase().contains(&q)
+            || self.manufacturer.to_lowercase().contains(&q)
+            || self.model.to_lowercase().contains(&q)
+            || self.midi_in_port.to_lowercase().contains(&q)
+            || self.midi_out_port.to_lowercase().contains(&q)
+            || self.active_patch_name.to_lowercase().contains(&q)
+            || self.device_class.short_badge().to_lowercase().contains(&q)
+            || ch_long.contains(&q)
+            || ch_short.contains(&q)
+            || ch_padded.contains(&q)
     }
 
     /// Converts this configured studio device into a Windows 8 Metro Live Tile
@@ -258,6 +329,226 @@ impl StudioWorkspace {
     /// Filter studio hardware by device class (Synths, Pedals, Rack FX, Mixers, etc.)
     pub fn devices_by_class(&self, class: DeviceClass) -> Vec<&StudioDevice> {
         self.devices.iter().filter(|d| d.device_class == class).collect()
+    }
+
+    /// Returns `(online, syncing, offline_or_virtual)` device counts for the studio status bar.
+    pub fn status_counts(&self) -> (usize, usize, usize) {
+        let mut online = 0;
+        let mut syncing = 0;
+        let mut other = 0;
+        for d in &self.devices {
+            match d.connection_status {
+                DeviceConnectionStatus::Online => online += 1,
+                DeviceConnectionStatus::Syncing => syncing += 1,
+                DeviceConnectionStatus::Offline | DeviceConnectionStatus::Virtual => other += 1,
+            }
+        }
+        (online, syncing, other)
+    }
+
+    /// Number of distinct physical MIDI ports currently assigned across studio devices.
+    pub fn port_count(&self) -> usize {
+        let mut ports = std::collections::HashSet::new();
+        for d in &self.devices {
+            ports.insert(d.midi_in_port.as_str());
+        }
+        ports.len()
+    }
+
+    /// Filters and groups configured studio hardware into clean renderable sections.
+    pub fn filtered_sections(&self, filter: &StudioFilter) -> Vec<StudioSection<'_>> {
+        let matched: Vec<&StudioDevice> = self
+            .devices
+            .iter()
+            .filter(|d| {
+                if let Some(cls) = filter.class_filter {
+                    if d.device_class != cls {
+                        return false;
+                    }
+                }
+                d.matches_query(&filter.query)
+            })
+            .collect();
+
+        if matched.is_empty() {
+            return Vec::new();
+        }
+
+        match filter.group_by {
+            StudioGroupBy::Flat => {
+                let online_count = matched
+                    .iter()
+                    .filter(|d| d.connection_status == DeviceConnectionStatus::Online)
+                    .count();
+                vec![StudioSection {
+                    title: "ALL CONFIGURED HARDWARE".to_string(),
+                    accent_hex: "#ff5500".to_string(),
+                    devices: matched,
+                    online_count,
+                }]
+            }
+            StudioGroupBy::ByMidiPort => {
+                let mut by_port: BTreeMap<&str, Vec<&StudioDevice>> = BTreeMap::new();
+                for dev in matched {
+                    by_port.entry(dev.midi_in_port.as_str()).or_default().push(dev);
+                }
+                by_port
+                    .into_iter()
+                    .map(|(port, mut items)| {
+                        items.sort_by_key(|d| (d.midi_channel, d.user_alias.as_str()));
+                        let online_count = items
+                            .iter()
+                            .filter(|d| d.connection_status == DeviceConnectionStatus::Online)
+                            .count();
+                        StudioSection {
+                            title: format!("MIDI PORT · {}", port.to_uppercase()),
+                            accent_hex: "#38bdf8".to_string(),
+                            devices: items,
+                            online_count,
+                        }
+                    })
+                    .collect()
+            }
+            StudioGroupBy::ByCategory => {
+                let order: [(DeviceClass, &str, &str); 6] = [
+                    (DeviceClass::DigitalMixer, "DIGITAL MIXERS", "#d97706"),
+                    (DeviceClass::Synthesizer, "SYNTHESIZERS", "#ff5500"),
+                    (DeviceClass::DrumMachine, "DRUM MACHINES", "#dc2626"),
+                    (DeviceClass::GuitarPedal, "GUITAR PEDALBOARD", "#0057b8"),
+                    (DeviceClass::RackEffects, "OUTBOARD RACK FX", "#10b981"),
+                    (DeviceClass::MidiUtility, "MIDI UTILITIES & CONTROLLERS", "#8b5cf6"),
+                ];
+                let mut sections = Vec::new();
+                for (cls, heading, accent) in order {
+                    let items: Vec<&StudioDevice> = matched
+                        .iter()
+                        .copied()
+                        .filter(|d| d.device_class == cls)
+                        .collect();
+                    if !items.is_empty() {
+                        let online_count = items
+                            .iter()
+                            .filter(|d| d.connection_status == DeviceConnectionStatus::Online)
+                            .count();
+                        sections.push(StudioSection {
+                            title: heading.to_string(),
+                            accent_hex: accent.to_string(),
+                            devices: items,
+                            online_count,
+                        });
+                    }
+                }
+                sections
+            }
+        }
+    }
+
+    /// Scalable 16-device multi-discipline studio rig (Digital Mixers, Synths, Drums, Pedals, Rack FX).
+    pub fn pro_rig_studio() -> Self {
+        let mut ws = Self::new("Pro MIDI Studio Rig");
+        // Digital Mixers
+        ws.add_device(
+            StudioDevice::new("dm2000", "Yamaha", "DM2000VCM", "Console MIDI (Port A)", "Console MIDI (Port A)", 16, 1)
+                .with_alias("Yamaha DM2000VCM")
+                .with_patch("SCENE 04 · MASTER MIX")
+                .with_status(DeviceConnectionStatus::Online),
+        );
+        ws.add_device(
+            StudioDevice::new("dm4800", "Tascam", "DM-4800", "Console MIDI (Port A)", "Console MIDI (Port A)", 15, 2)
+                .with_alias("Tascam DM-4800")
+                .with_patch("PROJ 12 · TRACKING")
+                .with_status(DeviceConnectionStatus::Online),
+        );
+        ws.add_device(
+            StudioDevice::new("d8b", "Mackie", "d8b V5", "Console MIDI (Port A)", "Console MIDI (Port A)", 14, 1)
+                .with_alias("Mackie d8b V5")
+                .with_patch("SNAP 08 · DRUM BUS")
+                .with_status(DeviceConnectionStatus::Offline),
+        );
+        // Synthesizers
+        ws.add_device(
+            StudioDevice::new("juno106", "Roland", "Juno-106", "USB MIDI 1 (Main Keys)", "USB MIDI 1 (Main Keys)", 1, 16)
+                .with_alias("Juno-106")
+                .with_patch("A-11 STRING ENS 1")
+                .with_status(DeviceConnectionStatus::Online),
+        );
+        ws.add_device(
+            StudioDevice::new("dx7", "Yamaha", "DX7-II FD", "USB MIDI 1 (Main Keys)", "USB MIDI 1 (Main Keys)", 2, 1)
+                .with_alias("DX7-II FD")
+                .with_patch("INT 01 · E.PIANO 1")
+                .with_status(DeviceConnectionStatus::Online),
+        );
+        ws.add_device(
+            StudioDevice::new("sub37", "Moog", "Subsequent 37", "USB MIDI 1 (Main Keys)", "USB MIDI 1 (Main Keys)", 3, 1)
+                .with_alias("Subsequent 37")
+                .with_patch("01 FAT ANALOG LEAD")
+                .with_status(DeviceConnectionStatus::Online),
+        );
+        ws.add_device(
+            StudioDevice::new("prophet5", "Sequential", "Prophet-5", "USB MIDI 1 (Main Keys)", "USB MIDI 1 (Main Keys)", 4, 1)
+                .with_alias("Prophet-5 Rev 4")
+                .with_patch("41 BRASS SWELL")
+                .with_status(DeviceConnectionStatus::Syncing),
+        );
+        ws.add_device(
+            StudioDevice::new("ms20", "Korg", "MS-20", "USB MIDI 2 (Analog Bay)", "USB MIDI 2 (Analog Bay)", 5, 1)
+                .with_alias("Korg MS-20")
+                .with_patch("PATCH 09 · ACID LEAD")
+                .with_status(DeviceConnectionStatus::Online),
+        );
+        ws.add_device(
+            StudioDevice::new("nordlead", "Clavia", "Nord Lead 2X", "USB MIDI 2 (Analog Bay)", "USB MIDI 2 (Analog Bay)", 6, 1)
+                .with_alias("Nord Lead 2X")
+                .with_patch("P04 · SUPER SAW")
+                .with_status(DeviceConnectionStatus::Online),
+        );
+        ws.add_device(
+            StudioDevice::new("tb303", "Roland", "TB-303", "USB MIDI 2 (Analog Bay)", "USB MIDI 2 (Analog Bay)", 7, 1)
+                .with_alias("TB-303 Bass Line")
+                .with_patch("PAT 03 · ACID SQUELCH")
+                .with_status(DeviceConnectionStatus::Online),
+        );
+        // Drum Machines
+        ws.add_device(
+            StudioDevice::new("tr808", "Roland", "TR-808", "USB MIDI 2 (Analog Bay)", "USB MIDI 2 (Analog Bay)", 10, 1)
+                .with_alias("TR-808 Rhythm")
+                .with_patch("BASIC PATTERN 01 A")
+                .with_status(DeviceConnectionStatus::Online),
+        );
+        // Guitar Pedals
+        ws.add_device(
+            StudioDevice::new("bigsky", "Strymon", "Strymon BigSky", "Pedalboard MIDI Loop", "Pedalboard MIDI Loop", 11, 1)
+                .with_alias("Strymon BigSky")
+                .with_patch("00A · CLOUD AMBIENT")
+                .with_status(DeviceConnectionStatus::Online),
+        );
+        ws.add_device(
+            StudioDevice::new("cxm1978", "Chase Bliss", "CXM 1978", "Pedalboard MIDI Loop", "Pedalboard MIDI Loop", 12, 1)
+                .with_alias("CXM 1978 Automatone")
+                .with_patch("BANK 1 · 1978 HALL")
+                .with_status(DeviceConnectionStatus::Online),
+        );
+        // Outboard Rack FX
+        ws.add_device(
+            StudioDevice::new("h3000", "Eventide", "Eventide H3000", "Rack MIDI 1 (Outboard)", "Rack MIDI 1 (Outboard)", 13, 1)
+                .with_alias("Eventide H3000 D/SE")
+                .with_patch("512 · MICRO PITCH")
+                .with_status(DeviceConnectionStatus::Online),
+        );
+        ws.add_device(
+            StudioDevice::new("pcm90", "Lexicon", "Lexicon PCM90", "Rack MIDI 1 (Outboard)", "Rack MIDI 1 (Outboard)", 14, 1)
+                .with_alias("Lexicon PCM90")
+                .with_patch("P0 1.2 · CONCERT HALL")
+                .with_status(DeviceConnectionStatus::Online),
+        );
+        ws.add_device(
+            StudioDevice::new("tc2290", "TC Electronic", "TC 2290", "Rack MIDI 1 (Outboard)", "Rack MIDI 1 (Outboard)", 15, 1)
+                .with_alias("TC Electronic 2290")
+                .with_patch("PRESET 18 · PAN DELAY")
+                .with_status(DeviceConnectionStatus::Online),
+        );
+        ws.selected_device_id = Some("juno106".to_string());
+        ws
     }
 
     /// Full multi-discipline studio rig combining Synths, Pedals, Rack FX, and a Digital Mixer

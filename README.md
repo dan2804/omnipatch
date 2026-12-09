@@ -1,33 +1,35 @@
 # OmniPatch
 
-**Universal Hardware Synthesizer Librarian, SysEx Engine & Native Metro Studio UI in Rust**
+**Universal Hardware MIDI Librarian, SysEx Engine & Native Metro Studio UI in Rust**
 
 [![Rust](https://img.shields.io/badge/rust-1.75%2B-orange.svg)](https://www.rust-lang.org/)
-[![Profiles](https://img.shields.io/badge/Synthesizers-861%20Hardware%20Profiles-success.svg)](devices/)
-[![Presets](https://img.shields.io/badge/Factory%20Presets-198%2C171%20Indexed-purple.svg)](omnipatch_library.db)
+[![Profiles](https://img.shields.io/badge/Hardware-898%20MIDI%20Profiles-success.svg)](devices/)
+[![Presets](https://img.shields.io/badge/Factory%20Presets-202%2C205%20Indexed-purple.svg)](omnipatch_library.db)
 [![Database](https://img.shields.io/badge/SQLite-FTS5%20Search-blue.svg)](https://www.sqlite.org/)
 [![License](https://img.shields.io/badge/license-MIT%20%2F%20Apache--2.0-green.svg)](Cargo.toml)
 
-OmniPatch brings vintage analog, digital FM, wavetable, drum machines, and modern flagship synthesizers into a single pure-Rust ecosystem—combining a sub-millisecond SQLite FTS5 patch librarian, hardware-safe SysEx transport, and a standalone native **Metro UI** desktop engine (`metro-ui`).
+OmniPatch brings vintage analog & digital synthesizers, drum machines, MIDI guitar pedals, outboard rack FX, and digital mixing consoles into a single pure-Rust ecosystem—combining a sub-millisecond SQLite FTS5 patch librarian, hardware-safe SysEx transport, and a standalone native **Metro UI** desktop engine (`metro-ui`).
 
 ---
 
 ## Screenshots
 
-### Studio Workspace & Live Tiles
-*Pin your studio hardware with real-life vector graphics, MIDI port assignments, and live connection status.*
+### Scalable Studio Workspace (Cards & 1U Rack Strips)
+*Organize large MIDI rigs by hardware category or physical MIDI port with calm dark Metro cards, signature hardware color rails, live connection status, and a compact 1U Rack Strips view for 20–50+ devices.*
 
-![My Studio Workspace](docs/screenshots/studio_workspace.png)
+| Grouped Metro Cards (`By Category`) | Compact 1U Rack Strips (`By MIDI Port`) |
+| :---: | :---: |
+| ![My Studio — Grouped Cards](docs/screenshots/studio_workspace.png) | ![My Studio — 1U Rack Strips](docs/screenshots/studio_rack_strips.png) |
 
 ### Hardware Catalog Browser & MIDI Setup Flyout
-*Search and filter across 861 synthesizers by brand or synthesis engine, then assign MIDI ports, channels, and SysEx IDs.*
+*Search and filter across 898 MIDI devices by brand or engine, then assign MIDI ports, channels, and SysEx IDs.*
 
-| Hardware Library Browser (861 Models) | Add Synth Configuration Flyout |
+| Hardware Library Browser | Add Hardware MIDI Flyout |
 | :---: | :---: |
 | ![Hardware Catalog Browser](docs/screenshots/hardware_catalog.png) | ![Add Synth MIDI Flyout](docs/screenshots/add_synth_flyout.png) |
 
 ### Model-Specific Parameter Hubs
-*Each synthesizer adapts its color scheme and capability pivots to match the real physical hardware—hiding unsupported sections (like arpeggiators or multi-part mixers) to keep the UI clutter-free.*
+*Each device adapts its color scheme and capability pivots to match the real physical hardware—hiding unsupported sections (like arpeggiators or multi-part mixers) and keeping all 61 themes tucked inside a searchable Metro dropdown.*
 
 | Roland Juno-106 Colorway | Roland TR-808 Rhythm Colorway |
 | :---: | :---: |
@@ -37,11 +39,11 @@ OmniPatch brings vintage analog, digital FM, wavetable, drum machines, and moder
 
 ## Highlights
 
-- **Pure Rust Native UI (`metro-ui`):** Cross-platform Windows 8 Modern / Metro UI framework built on `egui`/`eframe` (Linux, macOS, Windows, BSD—zero WebKit/Chromium). Includes 35+ model-specific hardware palettes, true-to-life vector synth graphics, strict 0px-radius geometry, and reusable widgets.
-- **Capability-Driven Navigation:** Automatically adapts pivot tabs (`Voice Edit`, `Multi / Performance`, `Arpeggiator`, `Effects`, `Drum Matrix`, `Global`) to what each instrument actually supports.
-- **Unified Local Librarian (`rusqlite` + FTS5):** Indexes **198,171 factory presets** across **861 synthesizers** and **2,733 banks** with sub-millisecond full-text search.
-- **Declarative Hardware Profiles (`devices/`):** All 861 instruments are defined via `profile.yaml` and `factory_presets.json`—no recompilation needed to add or edit gear.
-- **Hardware-Safe SysEx Pacing & Checksums:** Configurable inter-byte/inter-message throttling for vintage 8-bit/16-bit UARTs, declarative SysEx templates, and checksum encoders (Roland, Yamaha, Sum 7-bit, E-MU 14-bit).
+- **Pure Rust Native UI (`metro-ui`):** Cross-platform Windows 8 Modern / Metro UI framework built on `egui`/`eframe` (Linux, macOS, Windows, BSD—zero WebKit/Chromium). Includes **61 declarative hardware palettes**, **41 standalone real-life hardware `.svg` illustrations**, searchable theme & device dropdowns, and scalable Cards / 1U Rack Strips studio views.
+- **Capability-Driven Navigation:** Automatically adapts pivot tabs (`Voice Edit`, `Pedal Engine`, `Signal Routing`, `Channel Strips`, `EQ & Dynamics`, `Arpeggiator`, `Effects`, `Global`) to what each unit actually supports.
+- **Unified Local Librarian (`rusqlite` + FTS5):** Indexes **202,205 factory presets** across **898 MIDI devices** and **2,882 banks** with sub-millisecond full-text search.
+- **Declarative Hardware Profiles (`devices/`):** All 898 instruments, pedals, rack FX, and digital mixers (Yamaha, Tascam, Roland, Mackie, Panasonic/Ramsa) are defined via `profile.yaml` and `factory_presets.json`—no recompilation needed to add or edit gear.
+- **Hardware-Safe SysEx Pacing & Checksums:** Configurable inter-byte/inter-message throttling for vintage 8-bit/16-bit UARTs, declarative SysEx templates, and checksum encoders (Roland, Yamaha, Sum 7-bit, E-MU 14-bit, XOR BCC).
 
 ---
 

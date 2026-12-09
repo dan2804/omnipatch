@@ -11,6 +11,8 @@ default = ["native"]
 native = ["dep:egui"]
 
 [dependencies]
+omnipatch-core = { path = "../omnipatch-core" }
+omnipatch-midi = { path = "../omnipatch-midi" }
 omnipatch-profile = { path = "../omnipatch-profile" }
 serde.workspace = true
 serde_json.workspace = true

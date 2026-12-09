@@ -5,11 +5,13 @@ use metro_ui::{
     create_tascam_dm4800_hub, create_triton_hub, create_yamaha_02r_hub, create_yamaha_dm2000_hub,
     native_ui::{
         apply_metro_style, device_class_color, hex_to_color32, metro_device_dropdown,
-        metro_theme_dropdown, render_native_hub, MetroDeviceDropdownState, MetroDeviceOption,
-        MetroThemeDropdownState,
+        metro_theme_dropdown, render_native_hub, render_native_patchbay, render_native_studio,
+        MetroDeviceDropdownState, MetroDeviceOption, MetroThemeDropdownState, StudioUiAction,
     },
-    DeviceClass, HardwarePaletteResolver, MetroHub, MetroTheme, ParameterStore, VibrancyMode,
+    DeviceClass, DeviceConnectionStatus, HardwarePaletteResolver, MetroHub, MetroTheme,
+    ParameterStore, StudioFilter, StudioWorkspace, VibrancyMode,
 };
+use omnipatch_midi::MidiRouter;
 
 const SHOWCASE_MODELS: &[(&str, &str)] = &[
     ("Roland", "Juno-106"),
@@ -44,11 +46,24 @@ const SHOWCASE_MODELS: &[(&str, &str)] = &[
     ("Behringer", "X32"),
 ];
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum ActiveView {
+    MyStudio,
+    MidiPatchbay,
+    ParameterHub,
+}
+
 struct MetroDesktopApp {
+    view: ActiveView,
+    studio: StudioWorkspace,
+    studio_filter: StudioFilter,
+    router: MidiRouter,
+    selected_route_id: Option<String>,
     hub: MetroHub,
     theme: MetroTheme,
     store: ParameterStore,
     current_model: String,
+    status_line: String,
     device_dropdown: MetroDeviceDropdownState,
     theme_dropdown: MetroThemeDropdownState,
 }
@@ -57,11 +72,20 @@ impl Default for MetroDesktopApp {
     fn default() -> Self {
         let (hub, theme) = create_juno_106_hub();
         let store = ParameterStore::new();
+        let studio = StudioWorkspace::pro_rig_studio();
+        let router = MidiRouter::demo_studio_patchbay();
+        let selected_route_id = router.routes.first().map(|r| r.id.clone());
         Self {
+            view: ActiveView::MyStudio,
+            studio,
+            studio_filter: StudioFilter::default(),
+            router,
+            selected_route_id,
             hub,
             theme,
             store,
             current_model: "Juno-106".to_string(),
+            status_line: "READY · 16 MIDI DEVICES · 7 PATCHBAY ROUTES · NATIVE RUST ENGINE".to_string(),
             device_dropdown: MetroDeviceDropdownState::default(),
             theme_dropdown: MetroThemeDropdownState::default(),
         }
@@ -117,6 +141,7 @@ impl MetroDesktopApp {
         };
         new_hub.apply_theme(&self.theme);
         self.hub = new_hub;
+        self.status_line = format!("LOADED HUB · {} {} ({})", mfg.to_uppercase(), model, self.theme.name);
     }
 }
 
@@ -125,7 +150,7 @@ impl eframe::App for MetroDesktopApp {
         // Enforce Windows 8 Metro geometry globally (0px border radius)
         apply_metro_style(ctx, &self.theme);
 
-        // Single-line Metro Command Bar: Device Dropdown + Theme Dropdown (all 61 themes) + Vibrancy
+        // Single-line Metro Command Bar: Device Dropdown + Theme Dropdown (61 themes) + View & Vibrancy
         egui::TopBottomPanel::top("metro_top_bar")
             .frame(
                 egui::Frame::none()
@@ -153,7 +178,7 @@ impl eframe::App for MetroDesktopApp {
                             .background_color(badge_bg),
                     );
 
-                    ui.add_space(14.0);
+                    ui.add_space(12.0);
 
                     let accent = hex_to_color32(&self.theme.palette.accent_primary);
                     let device_options: Vec<MetroDeviceOption<'_>> = SHOWCASE_MODELS
@@ -176,6 +201,7 @@ impl eframe::App for MetroDesktopApp {
                     ) {
                         let (mfg, model) = SHOWCASE_MODELS[idx];
                         self.select_device(mfg, model);
+                        self.view = ActiveView::ParameterHub;
                     }
 
                     ui.add_space(8.0);
@@ -189,7 +215,7 @@ impl eframe::App for MetroDesktopApp {
                         self.hub.apply_theme(&self.theme);
                     }
 
-                    // Right-aligned Vibrancy Mode switcher + active 5-stripe palette indicator
+                    // Right-aligned View Switcher (My Studio / Parameter Hub) + Vibrancy Mode
                     ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                         let modes = [
                             (VibrancyMode::NeonDark, "NEON"),
@@ -209,9 +235,41 @@ impl eframe::App for MetroDesktopApp {
                             .fill(fill)
                             .stroke(egui::Stroke::new(1.0f32, egui::Color32::from_white_alpha(60)))
                             .rounding(egui::Rounding::ZERO)
-                            .min_size(egui::vec2(52.0, 26.0));
+                            .min_size(egui::vec2(50.0, 26.0));
                             if ui.add(btn).clicked() {
                                 self.theme.mode = mode;
+                            }
+                        }
+
+                        ui.add_space(10.0);
+
+                        let view_tabs = [
+                            (ActiveView::ParameterHub, "HUB".to_string()),
+                            (
+                                ActiveView::MidiPatchbay,
+                                format!("PATCHBAY ({})", self.router.active_route_count()),
+                            ),
+                            (
+                                ActiveView::MyStudio,
+                                format!("MY STUDIO ({})", self.studio.device_count()),
+                            ),
+                        ];
+                        for (tab_view, lbl) in view_tabs {
+                            let active = self.view == tab_view;
+                            let (fill, fg) = if active {
+                                (egui::Color32::WHITE, egui::Color32::BLACK)
+                            } else {
+                                (egui::Color32::from_black_alpha(110), egui::Color32::from_gray(215))
+                            };
+                            let btn = egui::Button::new(
+                                egui::RichText::new(lbl).monospace().strong().size(10.0).color(fg),
+                            )
+                            .fill(fill)
+                            .stroke(egui::Stroke::new(1.0f32, egui::Color32::from_white_alpha(65)))
+                            .rounding(egui::Rounding::ZERO)
+                            .min_size(egui::vec2(72.0, 26.0));
+                            if ui.add(btn).clicked() {
+                                self.view = tab_view;
                             }
                         }
                     });
@@ -241,18 +299,65 @@ impl eframe::App for MetroDesktopApp {
 
                     ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                         ui.label(
-                            egui::RichText::new("SYNTHS · PEDALS · RACK FX · MIXERS · NATIVE RUST ENGINE")
+                            egui::RichText::new(&self.status_line)
                                 .monospace()
                                 .size(11.0)
-                                .color(egui::Color32::from_gray(160)),
+                                .color(egui::Color32::from_gray(175)),
                         );
                     });
                 });
             });
 
-        // Central Panoramic Canvas
-        egui::CentralPanel::default().show(ctx, |ui| {
-            render_native_hub(ui, &mut self.hub, &self.theme, &self.store);
+        // Central Canvas: Scalable My Studio Workspace or Model Parameter Hub
+        egui::CentralPanel::default().show(ctx, |ui| match self.view {
+            ActiveView::MyStudio => {
+                match render_native_studio(ui, &self.studio, &mut self.studio_filter, &self.theme) {
+                    StudioUiAction::OpenHub(dev_id) => {
+                        if let Some(dev) = self.studio.get_device(&dev_id).cloned() {
+                            self.studio.selected_device_id = Some(dev.id);
+                            self.select_device(&dev.manufacturer, &dev.model);
+                            self.hub.active_patch_name = dev.active_patch_name;
+                            self.view = ActiveView::ParameterHub;
+                        }
+                    }
+                    StudioUiAction::SyncDevice(dev_id) => {
+                        if let Some(dev) = self.studio.get_device_mut(&dev_id) {
+                            dev.connection_status = match dev.connection_status {
+                                DeviceConnectionStatus::Online => DeviceConnectionStatus::Syncing,
+                                _ => DeviceConnectionStatus::Online,
+                            };
+                            self.status_line = format!(
+                                "SYSEX SYNC · {} ({} · CH {:02})",
+                                dev.user_alias.to_uppercase(),
+                                dev.midi_in_port,
+                                dev.midi_channel
+                            );
+                        }
+                    }
+                    StudioUiAction::RescanMidi => {
+                        self.status_line = format!(
+                            "MIDI BUS RESCANNED · {} PORTS · {} DEVICES ONLINE",
+                            self.studio.port_count(),
+                            self.studio.online_count()
+                        );
+                    }
+                    StudioUiAction::None => {}
+                }
+            }
+            ActiveView::MidiPatchbay => {
+                let res = render_native_patchbay(
+                    ui,
+                    &mut self.router,
+                    &mut self.selected_route_id,
+                    &self.theme,
+                );
+                if let Some(msg) = res.status_message {
+                    self.status_line = msg;
+                }
+            }
+            ActiveView::ParameterHub => {
+                render_native_hub(ui, &mut self.hub, &self.theme, &self.store);
+            }
         });
     }
 }
@@ -260,9 +365,9 @@ impl eframe::App for MetroDesktopApp {
 fn main() -> eframe::Result<()> {
     let native_options = eframe::NativeOptions {
         viewport: egui::ViewportBuilder::default()
-            .with_title("OmniPatch Metro — Synths, Pedals, Rack FX & Mixers")
-            .with_inner_size([1360.0, 780.0])
-            .with_min_inner_size([960.0, 560.0]),
+            .with_title("OmniPatch Metro — My Studio & Hardware Parameter Hubs")
+            .with_inner_size([1420.0, 840.0])
+            .with_min_inner_size([1020.0, 600.0]),
         ..Default::default()
     };
 

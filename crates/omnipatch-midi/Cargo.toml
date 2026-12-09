@@ -12,4 +12,6 @@ native-midi = ["dep:midir"]
 [dependencies]
 omnipatch-core = { path = "../omnipatch-core" }
 midir = { workspace = true, optional = true }
+serde.workspace = true
+serde_json.workspace = true
 thiserror.workspace = true
