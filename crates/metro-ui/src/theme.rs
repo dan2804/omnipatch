@@ -38,6 +38,42 @@ pub struct MetroPalette {
     pub stripes: Vec<String>,
 }
 
+/// High-level hardware category for organizing built-in Metro themes in UI dropdowns.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum ThemeGroup {
+    SynthsAndDrums,
+    PedalsAndRackFx,
+    DigitalMixers,
+}
+
+impl ThemeGroup {
+    /// All built-in theme groups in deterministic display order.
+    pub const ALL: [Self; 3] = [
+        Self::SynthsAndDrums,
+        Self::PedalsAndRackFx,
+        Self::DigitalMixers,
+    ];
+
+    /// Full Metro uppercase section heading.
+    pub fn label(&self) -> &'static str {
+        match self {
+            Self::SynthsAndDrums => "SYNTHS & DRUMS",
+            Self::PedalsAndRackFx => "PEDALS & RACK FX",
+            Self::DigitalMixers => "DIGITAL MIXERS",
+        }
+    }
+
+    /// Compact filter tab label.
+    pub fn short_label(&self) -> &'static str {
+        match self {
+            Self::SynthsAndDrums => "SYNTHS",
+            Self::PedalsAndRackFx => "PEDALS / FX",
+            Self::DigitalMixers => "MIXERS",
+        }
+    }
+}
+
 /// Complete theme definition for a Metro UI view.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct MetroTheme {
@@ -48,23 +84,37 @@ pub struct MetroTheme {
     pub palette: MetroPalette,
 }
 
+static BUILTIN_THEMES_GROUPED: OnceLock<Vec<(ThemeGroup, Vec<MetroTheme>)>> = OnceLock::new();
 static BUILTIN_THEMES: OnceLock<HashMap<String, MetroTheme>> = OnceLock::new();
 
 impl MetroTheme {
-    /// Returns all built-in hardware palettes loaded from `assets/themes/*.json` (cached once).
+    /// Returns all built-in hardware palettes organized into deterministic categories
+    /// matching `assets/themes/{synths,pedals_fx,mixers}.json` (cached once).
+    pub fn grouped_builtin() -> &'static [(ThemeGroup, Vec<MetroTheme>)] {
+        BUILTIN_THEMES_GROUPED.get_or_init(|| {
+            let sources = [
+                (ThemeGroup::SynthsAndDrums, include_str!("../assets/themes/synths.json")),
+                (ThemeGroup::PedalsAndRackFx, include_str!("../assets/themes/pedals_fx.json")),
+                (ThemeGroup::DigitalMixers, include_str!("../assets/themes/mixers.json")),
+            ];
+            sources
+                .into_iter()
+                .map(|(group, src)| {
+                    let batch: Vec<MetroTheme> =
+                        serde_json::from_str(src).expect("Invalid built-in MetroTheme JSON table");
+                    (group, batch)
+                })
+                .collect()
+        })
+    }
+
+    /// Returns all built-in hardware palettes indexed by canonical theme ID (cached once).
     pub fn all_builtin() -> &'static HashMap<String, MetroTheme> {
         BUILTIN_THEMES.get_or_init(|| {
-            let sources = [
-                include_str!("../assets/themes/synths.json"),
-                include_str!("../assets/themes/pedals_fx.json"),
-                include_str!("../assets/themes/mixers.json"),
-            ];
             let mut map = HashMap::new();
-            for src in sources {
-                let batch: Vec<MetroTheme> =
-                    serde_json::from_str(src).expect("Invalid built-in MetroTheme JSON table");
+            for (_, batch) in Self::grouped_builtin() {
                 for theme in batch {
-                    map.insert(theme.id.clone(), theme);
+                    map.insert(theme.id.clone(), theme.clone());
                 }
             }
             map

@@ -80,6 +80,43 @@ impl MetroHtmlRenderer {
             format!(r#"<span style="background-color: {}; flex: 1;"></span>"#, c)
         }).collect();
 
+        // Serialize grouped built-in themes for the interactive Metro Theme Dropdown
+        let grouped_themes_json = {
+            let payload: Vec<serde_json::Value> = MetroTheme::grouped_builtin()
+                .iter()
+                .map(|(group, themes)| {
+                    serde_json::json!({
+                        "group": group.short_label(),
+                        "label": group.label(),
+                        "themes": themes.iter().map(|t| serde_json::json!({
+                            "id": t.id,
+                            "name": t.name,
+                            "badge": t.manufacturer_badge,
+                            "page_bg": t.palette.page_bg,
+                            "accent": t.palette.accent_primary,
+                            "cols": [
+                                [t.palette.col1, t.palette.col1_text],
+                                [t.palette.col2, t.palette.col2_text],
+                                [t.palette.col3, t.palette.col3_text],
+                                [t.palette.col4, t.palette.col4_text],
+                                [t.palette.col5, t.palette.col5_text],
+                            ],
+                            "stripes": t.palette.stripes,
+                        })).collect::<Vec<_>>()
+                    })
+                })
+                .collect();
+            serde_json::to_string(&payload).unwrap_or_else(|_| "[]".to_string())
+        };
+
+        let active_swatches_html = format!(
+            r#"<span class="metro-dd-swatches"><span style="background:{c1}"></span><span style="background:{c2}"></span><span style="background:{c3}"></span><span style="background:{c4}"></span></span>"#,
+            c1 = theme.palette.col1,
+            c2 = theme.palette.col2,
+            c3 = theme.palette.col3,
+            c4 = theme.palette.col4,
+        );
+
         // RENDER ONLY THE ACTIVE CAPABILITY PIVOTS (No dummy/empty tabs for missing features!)
         let active_pivots = hub.capabilities.active_pivots();
         let mut pivot_nav_html = String::new();
@@ -240,6 +277,59 @@ impl MetroHtmlRenderer {
     .metro-tile:active {{
       transform: perspective(600px) scale(0.97) rotateX(2deg);
     }}
+
+    /* Self-contained Windows 8 Metro Theme Dropdown (works 100% offline) */
+    .metro-dd-wrap {{ position: relative; display: inline-block; }}
+    .metro-dd-trigger {{
+      display: flex; align-items: center; gap: 10px; min-width: 268px;
+      padding: 5px 10px; background: rgba(16, 16, 20, 0.78); color: #ffffff;
+      border: 2px solid rgba(255, 255, 255, 0.45); cursor: pointer; text-align: left;
+      font-family: inherit;
+    }}
+    .metro-dd-trigger:hover {{ background: rgba(24, 24, 30, 0.96); border-color: var(--accent); }}
+    .metro-dd-swatches {{ display: inline-flex; height: 16px; border: 1px solid rgba(255,255,255,0.4); flex-shrink: 0; }}
+    .metro-dd-swatches > span {{ display: block; width: 6px; height: 100%; }}
+    .metro-dd-label-col {{ display: flex; flex-direction: column; flex: 1; min-width: 0; line-height: 1.15; }}
+    .metro-dd-micro {{ font-size: 9px; font-family: 'JetBrains Mono', monospace; letter-spacing: 0.12em; color: rgba(255,255,255,0.62); text-transform: uppercase; }}
+    .metro-dd-active-name {{ font-size: 12px; font-weight: 700; color: #ffffff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }}
+    .metro-dd-caret {{ font-size: 10px; color: rgba(255,255,255,0.8); font-family: 'JetBrains Mono', monospace; padding-left: 4px; }}
+    .metro-dd-menu {{
+      position: absolute; left: 0; top: calc(100% + 4px); width: 376px;
+      background: #101014; border: 2px solid var(--accent); padding: 10px;
+      z-index: 60; color: #ffffff;
+    }}
+    .metro-dd-menu.is-hidden {{ display: none; }}
+    .metro-dd-head {{ display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }}
+    .metro-dd-title {{ font-size: 11px; font-family: 'JetBrains Mono', monospace; font-weight: 700; letter-spacing: 0.1em; }}
+    .metro-dd-count {{ font-size: 10px; font-family: 'JetBrains Mono', monospace; font-weight: 700; padding: 2px 6px; background: var(--accent); color: #000000; }}
+    .metro-dd-search {{
+      width: 100%; padding: 6px 8px; margin-bottom: 8px; font-size: 12px;
+      background: #1c1c24; border: 1px solid rgba(255,255,255,0.28); color: #ffffff; outline: none;
+    }}
+    .metro-dd-search:focus {{ border-color: #ffffff; }}
+    .metro-dd-tabs {{ display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-bottom: 8px; }}
+    .metro-dd-tab {{
+      padding: 5px 4px; font-size: 10px; font-family: 'JetBrains Mono', monospace; font-weight: 700;
+      text-transform: uppercase; border: 1px solid rgba(255,255,255,0.18); cursor: pointer;
+      background: #202028; color: rgba(255,255,255,0.82);
+    }}
+    .metro-dd-tab:hover {{ background: #2d2d38; }}
+    .metro-dd-tab.is-active {{ background: #ffffff; color: #000000; border-color: #ffffff; }}
+    .metro-dd-list {{ max-height: 350px; overflow-y: auto; border-top: 1px solid rgba(255,255,255,0.16); padding-top: 6px; padding-right: 4px; }}
+    .metro-dd-group {{
+      display: flex; justify-content: space-between; font-size: 10px; font-family: 'JetBrains Mono', monospace;
+      font-weight: 700; letter-spacing: 0.08em; color: var(--accent); padding: 8px 2px 4px;
+    }}
+    .metro-dd-row {{
+      width: 100%; display: flex; align-items: center; gap: 10px; padding: 6px 8px; margin-bottom: 3px;
+      border: none; border-left: 4px solid transparent; cursor: pointer; text-align: left;
+      background: #17171e; color: #ffffff; font-family: inherit;
+    }}
+    .metro-dd-row:hover {{ background: #2a2a36; }}
+    .metro-dd-row.is-active {{ background: #ffffff; color: #000000; }}
+    .metro-dd-row-name {{ font-size: 12px; font-weight: 600; flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }}
+    .metro-dd-row-badge {{ font-size: 9.5px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; opacity: 0.65; }}
+    .metro-dd-row.is-active .metro-dd-row-badge {{ opacity: 1; font-weight: 700; color: #000000; }}
   </style>
 </head>
 <body class="{mode_class} min-h-screen flex flex-col justify-between" id="metro-root" style="
@@ -248,16 +338,49 @@ impl MetroHtmlRenderer {
 ">
 
   <!-- Multi-Stripe Accent Ribbon -->
-  <div class="h-1.5 w-full flex">
+  <div class="h-1.5 w-full flex" id="metro-stripe-ribbon">
     {stripes_html}
   </div>
 
   <!-- Header -->
-  <header class="px-8 py-3.5 bg-black/40 border-b border-white/10 flex flex-wrap items-center justify-between gap-4">
-    <div class="flex items-center gap-6">
+  <header class="px-8 py-3 bg-black/40 border-b border-white/10 flex flex-wrap items-center justify-between gap-4 relative z-40">
+    <div class="flex items-center gap-4">
       <div class="flex items-center gap-2">
-        <span class="text-xs font-black uppercase tracking-widest px-2.5 py-1 text-black font-mono" style="background-color: {accent}">{badge}</span>
+        <span id="metro-header-badge" class="text-xs font-black uppercase tracking-widest px-2.5 py-1 text-black font-mono" style="background-color: {accent}">{badge}</span>
         <span class="text-sm font-bold tracking-widest uppercase font-mono">METRO UI ENGINE</span>
+      </div>
+
+      <!-- Metro Theme Dropdown (all 61 hardware palettes) -->
+      <div class="metro-dd-wrap" id="metro-theme-dropdown">
+        <button id="metro-theme-trigger" type="button" onclick="toggleThemeMenu()" class="metro-dd-trigger">
+          <span id="metro-theme-swatches">{active_swatches_html}</span>
+          <span class="metro-dd-label-col">
+            <span class="metro-dd-micro">THEME</span>
+            <span id="metro-theme-active-name" class="metro-dd-active-name">{theme_name}</span>
+          </span>
+          <span id="metro-theme-caret" class="metro-dd-caret">▼</span>
+        </button>
+
+        <div id="metro-theme-menu" class="metro-dd-menu is-hidden">
+          <div class="metro-dd-head">
+            <span class="metro-dd-title">HARDWARE THEMES</span>
+            <span id="metro-theme-count" class="metro-dd-count">61 PALETTES</span>
+          </div>
+          <input
+            id="metro-theme-search"
+            type="text"
+            placeholder="Search themes (Juno, DM2000, Strymon, d8b)..."
+            oninput="renderThemeList()"
+            class="metro-dd-search"
+          />
+          <div class="metro-dd-tabs" id="metro-theme-tabs">
+            <button type="button" data-group="ALL" onclick="setThemeGroup('ALL')" class="metro-dd-tab is-active">ALL</button>
+            <button type="button" data-group="SYNTHS" onclick="setThemeGroup('SYNTHS')" class="metro-dd-tab">SYNTHS</button>
+            <button type="button" data-group="PEDALS / FX" onclick="setThemeGroup('PEDALS / FX')" class="metro-dd-tab">PEDALS / FX</button>
+            <button type="button" data-group="MIXERS" onclick="setThemeGroup('MIXERS')" class="metro-dd-tab">MIXERS</button>
+          </div>
+          <div id="metro-theme-list" class="metro-dd-list"></div>
+        </div>
       </div>
     </div>
 
@@ -374,6 +497,129 @@ impl MetroHtmlRenderer {
       }});
       btnEl.className = 'py-2 text-xs font-bold cursor-pointer border-2 border-white bg-white text-black font-black';
     }}
+
+    // Metro Theme Dropdown (61 built-in hardware palettes)
+    const METRO_THEME_GROUPS = {grouped_themes_json};
+    let activeThemeId = "{theme_id}";
+    let activeThemeGroup = "ALL";
+
+    function toggleThemeMenu() {{
+      const menu = document.getElementById('metro-theme-menu');
+      const caret = document.getElementById('metro-theme-caret');
+      const isHidden = menu.classList.contains('is-hidden');
+      if (isHidden) {{
+        menu.classList.remove('is-hidden');
+        caret.textContent = '▲';
+        renderThemeList();
+        const input = document.getElementById('metro-theme-search');
+        if (input) input.focus();
+      }} else {{
+        menu.classList.add('is-hidden');
+        caret.textContent = '▼';
+      }}
+    }}
+
+    function setThemeGroup(group) {{
+      activeThemeGroup = group;
+      document.querySelectorAll('#metro-theme-tabs button').forEach(b => {{
+        if (b.getAttribute('data-group') === group) {{
+          b.className = 'metro-dd-tab is-active';
+        }} else {{
+          b.className = 'metro-dd-tab';
+        }}
+      }});
+      renderThemeList();
+    }}
+
+    function applyMetroTheme(theme) {{
+      activeThemeId = theme.id;
+      const root = document.getElementById('metro-root');
+      root.style.setProperty('--page-bg', theme.page_bg);
+      root.style.setProperty('--accent', theme.accent);
+
+      const badge = document.getElementById('metro-header-badge');
+      if (badge) badge.style.backgroundColor = theme.accent;
+
+      const ribbon = document.getElementById('metro-stripe-ribbon');
+      if (ribbon && theme.stripes) {{
+        ribbon.innerHTML = theme.stripes.map(c => `<span style="background-color:${{c}};flex:1;"></span>`).join('');
+      }}
+
+      const swatches = document.getElementById('metro-theme-swatches');
+      if (swatches) {{
+        swatches.innerHTML = `<span class="metro-dd-swatches">${{theme.cols.slice(0,4).map(c => `<span style="background:${{c[0]}}"></span>`).join('')}}</span>`;
+      }}
+
+      const nameEl = document.getElementById('metro-theme-active-name');
+      if (nameEl) nameEl.textContent = theme.name;
+
+      document.querySelectorAll('.metro-col-surface').forEach((col, i) => {{
+        const pair = theme.cols[i % theme.cols.length];
+        col.style.setProperty('--col-bg', pair[0]);
+        col.style.setProperty('--col-text', pair[1]);
+      }});
+
+      const menu = document.getElementById('metro-theme-menu');
+      const caret = document.getElementById('metro-theme-caret');
+      if (menu) menu.classList.add('is-hidden');
+      if (caret) caret.textContent = '▼';
+    }}
+
+    function renderThemeList() {{
+      const listEl = document.getElementById('metro-theme-list');
+      const countEl = document.getElementById('metro-theme-count');
+      const q = (document.getElementById('metro-theme-search')?.value || '').trim().toLowerCase();
+      let total = 0;
+      let shown = 0;
+      const html = [];
+
+      for (const grp of METRO_THEME_GROUPS) {{
+        total += grp.themes.length;
+        if (activeThemeGroup !== 'ALL' && grp.group !== activeThemeGroup) continue;
+        const matches = grp.themes.filter(t =>
+          !q || t.name.toLowerCase().includes(q) || t.badge.toLowerCase().includes(q) || t.id.toLowerCase().includes(q)
+        );
+        if (!matches.length) continue;
+        shown += matches.length;
+        html.push(`<div class="metro-dd-group"><span>${{grp.label}}</span><span style="opacity:0.55">(${{matches.length}})</span></div>`);
+        for (const t of matches) {{
+          const isActive = t.id === activeThemeId;
+          const rowCls = isActive ? 'metro-dd-row is-active' : 'metro-dd-row';
+          const sw = t.cols.slice(0,4).map(c => `<span style="background:${{c[0]}}"></span>`).join('');
+          html.push(`<button type="button" data-theme-id="${{t.id}}" class="${{rowCls}}" style="border-left-color:${{t.cols[0][0]}}"><span class="metro-dd-swatches">${{sw}}</span><span class="metro-dd-row-name">${{t.name}}</span><span class="metro-dd-row-badge">${{isActive ? 'ACTIVE' : t.badge}}</span></button>`);
+        }}
+      }}
+
+      if (!html.length) {{
+        html.push('<div style="padding:20px 0;text-align:center;font-size:12px;opacity:0.55">No matching hardware themes</div>');
+      }}
+
+      listEl.innerHTML = html.join('');
+      if (countEl) countEl.textContent = shown === total ? `${{total}} PALETTES` : `${{shown}} / ${{total}}`;
+
+      listEl.querySelectorAll('button[data-theme-id]').forEach(btn => {{
+        btn.addEventListener('click', () => {{
+          const id = btn.getAttribute('data-theme-id');
+          for (const grp of METRO_THEME_GROUPS) {{
+            const found = grp.themes.find(t => t.id === id);
+            if (found) {{
+              applyMetroTheme(found);
+              break;
+            }}
+          }}
+        }});
+      }});
+    }}
+
+    document.addEventListener('click', (e) => {{
+      const dd = document.getElementById('metro-theme-dropdown');
+      const menu = document.getElementById('metro-theme-menu');
+      const caret = document.getElementById('metro-theme-caret');
+      if (dd && menu && !menu.classList.contains('is-hidden') && !dd.contains(e.target)) {{
+        menu.classList.add('is-hidden');
+        if (caret) caret.textContent = '▼';
+      }}
+    }});
   </script>
 </body>
 </html>"#,
@@ -384,6 +630,10 @@ impl MetroHtmlRenderer {
             mode_class = mode_class,
             page_bg = theme.palette.page_bg,
             accent = theme.palette.accent_primary,
+            theme_id = theme.id,
+            theme_name = theme.name,
+            active_swatches_html = active_swatches_html,
+            grouped_themes_json = grouped_themes_json,
             stripes_html = stripes_html,
             pivot_nav_html = pivot_nav_html,
             columns_html = columns_html,

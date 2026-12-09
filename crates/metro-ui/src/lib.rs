@@ -29,7 +29,7 @@ pub use renderer::MetroHtmlRenderer;
 pub use showcase::*;
 pub use store::{ParamValue, ParameterStore};
 pub use studio::{CatalogEntry, DeviceConnectionStatus, StudioDevice, StudioWorkspace};
-pub use theme::{HardwarePaletteResolver, MetroPalette, MetroTheme, VibrancyMode};
+pub use theme::{HardwarePaletteResolver, MetroPalette, MetroTheme, ThemeGroup, VibrancyMode};
 pub use widget::{ParameterDef, WidgetType};
 #[cfg(feature = "native")]
 pub use egui_compat::native_ui;
@@ -353,6 +353,34 @@ mod tests {
                 rule.id
             );
         }
+    }
+
+    #[test]
+    fn test_grouped_builtin_themes_and_dropdown_renderer() {
+        use std::collections::HashSet;
+
+        let grouped = MetroTheme::grouped_builtin();
+        assert_eq!(grouped.len(), 3, "Expected 3 deterministic theme groups");
+        assert_eq!(grouped[0].0, ThemeGroup::SynthsAndDrums);
+        assert_eq!(grouped[1].0, ThemeGroup::PedalsAndRackFx);
+        assert_eq!(grouped[2].0, ThemeGroup::DigitalMixers);
+
+        let mut seen = HashSet::new();
+        for (_, list) in grouped {
+            assert!(!list.is_empty());
+            for t in list {
+                assert!(seen.insert(t.id.clone()), "Duplicate theme id '{}'", t.id);
+            }
+        }
+        assert_eq!(seen.len(), MetroTheme::all_builtin().len());
+        assert_eq!(seen.len(), 61);
+
+        let (hub, theme) = create_juno_106_hub();
+        let html = MetroHtmlRenderer::render_to_html(&hub, &theme);
+        assert!(html.contains("id=\"metro-theme-dropdown\""));
+        assert!(html.contains("HARDWARE THEMES"));
+        assert!(html.contains("yamaha_dm2000"));
+        assert!(html.contains("strymon_bigsky"));
     }
 
     #[test]
