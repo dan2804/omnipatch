@@ -1,19 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 72">
-  <!-- Yamaha WX5 / WX7 / WX11 Slim Piano-Black Sax-Key MIDI Wind Controller -->
-  <rect x="4" y="6" width="172" height="60" fill="#101218" stroke="#000" stroke-width="1.5"/>
-  <text x="12" y="16" fill="#ffffff" font-size="4.8" font-family="sans-serif" font-weight="bold">YAMAHA WX5 / WX7</text>
-  <text x="86" y="16" fill="#22c55e" font-size="3.3" font-family="monospace" font-weight="bold">LIP-REED WIND CONTROLLER</text>
-  <!-- Curved Reed Mouthpiece + Piano-Black Tube -->
-  <polygon points="10,35 26,29 26,41 10,38" fill="#18181b" stroke="#f8fafc" stroke-width="0.9"/>
-  <line x1="12" y1="36.5" x2="24" y2="38.5" stroke="#fbbf24" stroke-width="1.2"/>
-  <rect x="26" y="28" width="138" height="14" fill="#090a0f" stroke="#475569" stroke-width="1.2"/>
-  <!-- Mechanical Silver Sax-Style Key Cups -->
-  <circle cx="44" cy="35" r="3.6" fill="#cbd5e1" stroke="#334155"/><circle cx="55" cy="35" r="3.6" fill="#cbd5e1" stroke="#334155"/>
-  <circle cx="66" cy="35" r="3.6" fill="#cbd5e1" stroke="#334155"/><circle cx="80" cy="35" r="3.6" fill="#cbd5e1" stroke="#334155"/>
-  <circle cx="91" cy="35" r="3.6" fill="#cbd5e1" stroke="#334155"/><circle cx="102" cy="35" r="3.6" fill="#cbd5e1" stroke="#334155"/>
-  <rect x="114" y="31" width="12" height="8" fill="#27272a" stroke="#94a3b8"/>
-  <!-- Power LED & WX-Out / MIDI Tail -->
-  <circle cx="136" cy="35" r="2.2" fill="#22c55e"/>
-  <rect x="144" y="30" width="18" height="10" fill="#1e293b" stroke="#38bdf8"/><text x="147" y="37" fill="#38bdf8" font-size="3.4" font-family="monospace">WX</text>
-  <text x="14" y="57" fill="#94a3b8" font-size="3.4" font-family="monospace">SAX / FLUTE FINGERING · THUMB PITCH WHEEL · WX-OUT + MIDI</text>
+  <!-- Yamaha WX5 / WX7 / WX11 True Pearl-White & Graphite Wind Controller Silhouette -->
+  <!-- Saxophone-Style Mouthpiece with Artificial Reed -->
+  <polygon points="6,33 26,28 26,44 6,39" fill="#18181b" stroke="#52525b" stroke-width="1.1"/>
+  <line x1="8" y1="38.5" x2="22" y2="41.5" stroke="#f59e0b" stroke-width="1.4"/>
+  <!-- Sleek Pearl-White Sculpted Body with Matte-Graphite Grip Panels -->
+  <polygon points="26,27 152,25 152,47 26,45" fill="#f1f5f9" stroke="#64748b" stroke-width="1.4"/>
+  <rect x="26" y="27" width="16" height="18" fill="#334155"/>
+  <!-- Mechanical Boehm-Style Sculpted Saxophone Keywork -->
+  <circle cx="52" cy="36" r="3.4" fill="#cbd5e1" stroke="#334155" stroke-width="0.9"/><circle cx="52" cy="36" r="1.6" fill="#ffffff"/>
+  <circle cx="63" cy="36" r="3.4" fill="#cbd5e1" stroke="#334155" stroke-width="0.9"/><circle cx="63" cy="36" r="1.6" fill="#ffffff"/>
+  <circle cx="74" cy="36" r="3.4" fill="#cbd5e1" stroke="#334155" stroke-width="0.9"/><circle cx="74" cy="36" r="1.6" fill="#ffffff"/>
+  <rect x="82" y="28" width="6" height="3.5" fill="#475569"/>
+  <circle cx="94" cy="36" r="3.4" fill="#cbd5e1" stroke="#334155" stroke-width="0.9"/><circle cx="94" cy="36" r="1.6" fill="#ffffff"/>
+  <circle cx="105" cy="36" r="3.4" fill="#cbd5e1" stroke="#334155" stroke-width="0.9"/><circle cx="105" cy="36" r="1.6" fill="#ffffff"/>
+  <circle cx="116" cy="36" r="3.4" fill="#cbd5e1" stroke="#334155" stroke-width="0.9"/><circle cx="116" cy="36" r="1.6" fill="#ffffff"/>
+  <rect x="125" y="31" width="12" height="10" fill="#1e293b" stroke="#38bdf8" stroke-width="0.8"/>
+  <text x="127.5" y="37.8" fill="#7dd3fc" font-size="4.0" font-family="monospace" font-weight="bold">WX5</text>
+  <!-- Tapered Graphite Tail with WX Out & MIDI Out -->
+  <polygon points="152,25 172,29 172,43 152,47" fill="#334155" stroke="#1e293b" stroke-width="1.2"/>
+  <text x="50" y="44.2" fill="#0f172a" font-size="3.1" font-family="sans-serif" font-weight="bold">YAMAHA WX5</text>
 </svg>

@@ -1,25 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 72">
-  <!-- Axon AX-100 MkII 1U Rackmount Neural-Network GK-13 Converter -->
-  <rect x="4" y="14" width="172" height="44" fill="#334155" stroke="#0f172a" stroke-width="1.5"/>
-  <!-- 1U Rack Ears -->
-  <rect x="4" y="14" width="10" height="44" fill="#1e293b"/>
-  <circle cx="9" cy="23" r="2" fill="#090a0f"/><circle cx="9" cy="49" r="2" fill="#090a0f"/>
-  <rect x="166" y="14" width="10" height="44" fill="#1e293b"/>
-  <circle cx="171" cy="23" r="2" fill="#090a0f"/><circle cx="171" cy="49" r="2" fill="#090a0f"/>
-  <!-- Front Brushed Faceplate -->
-  <rect x="16" y="18" width="148" height="36" fill="#0f172a" stroke="#64748b" stroke-width="0.9"/>
-  <text x="21" y="26" fill="#38bdf8" font-size="4.8" font-family="sans-serif" font-weight="bold">AXON AX-100 MkII</text>
-  <text x="21" y="33" fill="#94a3b8" font-size="3.1" font-family="monospace">NEURAL GK-13 TO MIDI</text>
-  <!-- Backlit Blue LCD -->
-  <rect x="74" y="21" width="52" height="16" fill="#172554" stroke="#38bdf8" stroke-width="1"/>
-  <text x="77" y="28" fill="#e0f2fe" font-size="3.8" font-family="monospace" font-weight="bold">001 3-ZONE</text>
-  <text x="77" y="34" fill="#7dd3fc" font-size="2.9" font-family="monospace">PICK + FRET SPLIT</text>
-  <!-- 6-String Neural Transient Meter Bar -->
-  <rect x="21" y="40" width="16" height="4" fill="#22c55e"/><rect x="39" y="40" width="14" height="4" fill="#22c55e"/>
-  <rect x="55" y="40" width="12" height="4" fill="#f59e0b"/>
-  <rect x="21" y="46" width="18" height="4" fill="#22c55e"/><rect x="41" y="46" width="12" height="4" fill="#38bdf8"/>
-  <!-- Rotary Encoder + GK-13 Jack -->
-  <circle cx="142" cy="36" r="7" fill="#1e293b" stroke="#cbd5e1" stroke-width="1.3"/>
-  <circle cx="142" cy="36" r="2.5" fill="#38bdf8"/>
-  <circle cx="157" cy="44" r="3.5" fill="#090a0f" stroke="#94a3b8"/>
+  <!-- Axon AX-100 MkII Neural-Network Guitar-to-MIDI 1U Rack Unit -->
+  <rect x="2" y="14" width="176" height="44" fill="#1e293b" stroke="#090d14" stroke-width="1.8"/>
+  <rect x="2" y="14" width="9" height="44" fill="#0f172a" stroke="#1e293b" stroke-width="1"/>
+  <rect x="169" y="14" width="9" height="44" fill="#0f172a" stroke="#1e293b" stroke-width="1"/>
+  <circle cx="6.5" cy="22" r="2.0" fill="#090d14" stroke="#64748b" stroke-width="0.6"/><circle cx="6.5" cy="50" r="2.0" fill="#090d14" stroke="#64748b" stroke-width="0.6"/>
+  <circle cx="173.5" cy="22" r="2.0" fill="#090d14" stroke="#64748b" stroke-width="0.6"/><circle cx="173.5" cy="50" r="2.0" fill="#090d14" stroke="#64748b" stroke-width="0.6"/>
+  <rect x="14" y="17" width="152" height="3.0" fill="#38bdf8"/>
+  <text x="16" y="29" fill="#38bdf8" font-size="4.8" font-family="sans-serif" font-weight="900">AXON AX-100</text>
+  <text x="16" y="35.5" fill="#cbd5e1" font-size="3.0" font-family="monospace">NEURAL PICK-SPLIT MKII</text>
+  <!-- Center Backlit Blue LCD + 6 String Meter LEDs -->
+  <rect x="74" y="24" width="52" height="17" fill="#082f49" stroke="#38bdf8" stroke-width="1.0"/>
+  <text x="77" y="31.5" fill="#e0f2fe" font-size="3.9" font-family="monospace" font-weight="bold">P01 NEURAL</text>
+  <text x="77" y="37.5" fill="#7dd3fc" font-size="2.9" font-family="monospace">FRET+PICK</text>
+  <circle cx="144.0" cy="34.0" r="6.2" fill="#0f172a" stroke="#38bdf8" stroke-width="0.9"/><line x1="144.0" y1="34.0" x2="147.2" y2="29.7" stroke="#38bdf8" stroke-width="1.2"/>
+  <circle cx="22" cy="46" r="2.2" fill="#22c55e"/><circle cx="30" cy="46" r="2.2" fill="#22c55e"/>
+  <circle cx="38" cy="46" r="2.2" fill="#22c55e"/><circle cx="46" cy="46" r="2.2" fill="#facc15"/>
+  <circle cx="54" cy="46" r="2.2" fill="#38bdf8"/><circle cx="62" cy="46" r="2.2" fill="#38bdf8"/>
 </svg>

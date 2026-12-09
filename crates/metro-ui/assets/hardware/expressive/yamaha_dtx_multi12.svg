@@ -1,24 +1,27 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 72">
-  <!-- Yamaha DTX-MULTI 12 Electronic Percussion Pad -->
-  <rect x="4" y="5" width="172" height="62" fill="#111318" stroke="#050608" stroke-width="1.5"/>
-  <text x="10" y="15" fill="#f8fafc" font-size="4.8" font-family="sans-serif" font-weight="bold">YAMAHA DTX-MULTI 12</text>
-  <rect x="122" y="9" width="48" height="10" fill="#082f49" stroke="#38bdf8" stroke-width="0.9"/>
-  <text x="126" y="15.8" fill="#bae6fd" font-size="3.6" font-family="monospace">P01: STUDIO</text>
+  <!-- Yamaha DTX-MULTI 12 True Contoured 12-Pad Electronic Percussion Deck -->
+  <polygon points="14,5 166,5 170,63 158,68 22,68 10,63" fill="#181b22" stroke="#3f4654" stroke-width="1.6"/>
+  <!-- Top Recessed Blue Backlit LCD + Rotary Wheel + Yamaha Branding -->
+  <text x="19" y="15" fill="#f8fafc" font-size="4.0" font-family="sans-serif" font-weight="bold">YAMAHA DTX-MULTI 12</text>
+  <rect x="94" y="8.5" width="40" height="9.5" fill="#082f49" stroke="#38bdf8" stroke-width="0.9"/>
+  <text x="97" y="14.8" fill="#bae6fd" font-size="3.5" font-family="monospace">P01:STUDIO</text>
+  <circle cx="145" cy="13.5" r="4.0" fill="#27272a" stroke="#94a3b8" stroke-width="0.9"/>
+  <rect x="153" y="10" width="8" height="3" fill="#38bdf8"/><rect x="153" y="14.5" width="8" height="3" fill="#f59e0b"/>
   <!-- Top Row: 5 Narrow Raised Edge Pads -->
-  <rect x="12" y="22" width="29" height="8" fill="#334155" stroke="#64748b" stroke-width="0.9"/>
-  <rect x="44" y="22" width="29" height="8" fill="#334155" stroke="#64748b" stroke-width="0.9"/>
-  <rect x="76" y="22" width="29" height="8" fill="#0284c7" stroke="#7dd3fc" stroke-width="1"/>
-  <rect x="108" y="22" width="29" height="8" fill="#334155" stroke="#64748b" stroke-width="0.9"/>
-  <rect x="140" y="22" width="29" height="8" fill="#334155" stroke="#64748b" stroke-width="0.9"/>
+  <rect x="16" y="21" width="28" height="8.5" fill="#334155" stroke="#64748b" stroke-width="0.9"/>
+  <rect x="47" y="21" width="28" height="8.5" fill="#334155" stroke="#64748b" stroke-width="0.9"/>
+  <rect x="78" y="21" width="28" height="8.5" fill="#0284c7" stroke="#7dd3fc" stroke-width="1.0"/>
+  <rect x="109" y="21" width="28" height="8.5" fill="#334155" stroke="#64748b" stroke-width="0.9"/>
+  <rect x="140" y="21" width="24" height="8.5" fill="#334155" stroke="#64748b" stroke-width="0.9"/>
   <!-- Middle Row: 5 Main Square Strike Pads -->
-  <rect x="12" y="33" width="29" height="17" fill="#1e293b" stroke="#475569" stroke-width="1"/>
-  <rect x="44" y="33" width="29" height="17" fill="#1e293b" stroke="#38bdf8" stroke-width="1.1"/>
-  <rect x="76" y="33" width="29" height="17" fill="#1e293b" stroke="#475569" stroke-width="1"/>
-  <rect x="108" y="33" width="29" height="17" fill="#1e293b" stroke="#475569" stroke-width="1"/>
-  <rect x="140" y="33" width="29" height="17" fill="#1e293b" stroke="#475569" stroke-width="1"/>
-  <!-- Bottom Row: 2 Front-Edge Finger/Rim Pads + Control Strip -->
-  <rect x="12" y="53" width="46" height="9" fill="#27272a" stroke="#f59e0b" stroke-width="0.9"/>
-  <rect x="122" y="53" width="47" height="9" fill="#27272a" stroke="#f59e0b" stroke-width="0.9"/>
-  <rect x="64" y="53" width="52" height="9" fill="#090a0f" stroke="#475569" stroke-width="0.8"/>
-  <text x="70" y="59" fill="#94a3b8" font-size="3.4" font-family="monospace">12-ZONE MIDI</text>
+  <rect x="16" y="32" width="28" height="19" fill="#1e293b" stroke="#475569" stroke-width="1"/>
+  <rect x="47" y="32" width="28" height="19" fill="#1e293b" stroke="#38bdf8" stroke-width="1.1"/>
+  <rect x="78" y="32" width="28" height="19" fill="#1e293b" stroke="#475569" stroke-width="1"/>
+  <rect x="109" y="32" width="28" height="19" fill="#1e293b" stroke="#475569" stroke-width="1"/>
+  <rect x="140" y="32" width="24" height="19" fill="#1e293b" stroke="#475569" stroke-width="1"/>
+  <!-- Bottom Front-Edge Protruding Rim Pads -->
+  <polygon points="18,54 64,54 64,65 24,65" fill="#27272a" stroke="#f59e0b" stroke-width="1.0"/>
+  <polygon points="116,54 162,54 156,65 116,65" fill="#27272a" stroke="#f59e0b" stroke-width="1.0"/>
+  <rect x="70" y="55" width="40" height="8" fill="#090a0f" stroke="#475569" stroke-width="0.7"/>
+  <circle cx="80" cy="59" r="1.5" fill="#22c55e"/><circle cx="90" cy="59" r="1.5" fill="#38bdf8"/><circle cx="100" cy="59" r="1.5" fill="#ef4444"/>
 </svg>

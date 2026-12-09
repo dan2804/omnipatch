@@ -1,30 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 72">
-  <!-- Roland VG-99 Dual COSM Wing Chassis with D-Beam & Ribbon Controller -->
-  <polygon points="10,12 170,12 176,62 4,62" fill="#334155" stroke="#0f172a" stroke-width="1.5"/>
-  <polygon points="15,16 165,16 170,58 10,58" fill="#1e293b" stroke="#94a3b8" stroke-width="0.9"/>
-  <!-- Left Wing: COSM A + D-Beam -->
-  <text x="18" y="23" fill="#f8fafc" font-size="4.6" font-family="sans-serif" font-weight="bold">Roland VG-99</text>
-  <rect x="18" y="27" width="34" height="12" fill="#0f172a" stroke="#ef4444" stroke-width="1"/>
-  <circle cx="26" cy="33" r="3.5" fill="#dc2626"/>
-  <circle cx="26" cy="33" r="1.4" fill="#fca5a5"/>
-  <text x="33" y="34.5" fill="#fca5a5" font-size="3.4" font-family="monospace" font-weight="bold">D-BEAM</text>
-  <!-- Center Graphic LCD -->
-  <rect x="62" y="19" width="56" height="22" fill="#0c4a6e" stroke="#38bdf8" stroke-width="1.2"/>
-  <text x="66" y="27" fill="#e0f2fe" font-size="4.2" font-family="monospace" font-weight="bold">P001 DUAL COSM</text>
-  <rect x="66" y="30" width="22" height="3" fill="#f97316"/>
-  <rect x="92" y="30" width="22" height="3" fill="#38bdf8"/>
-  <text x="66" y="38" fill="#7dd3fc" font-size="3" font-family="monospace">CH A: STRAT · CH B: GR300</text>
-  <!-- Right Wing: Dual COSM A/B Knobs -->
-  <circle cx="132" cy="26" r="4" fill="#0f172a" stroke="#f97316" stroke-width="1.2"/>
-  <circle cx="144" cy="26" r="4" fill="#0f172a" stroke="#38bdf8" stroke-width="1.2"/>
-  <circle cx="156" cy="26" r="4" fill="#0f172a" stroke="#e2e8f0" stroke-width="1.2"/>
-  <text x="128" y="36" fill="#fdba74" font-size="3.2" font-family="monospace" font-weight="bold">COSM A / B</text>
-  <!-- Signature Ribbon Controller Strip along bottom -->
-  <rect x="20" y="45" width="96" height="9" fill="#090d16" stroke="#38bdf8" stroke-width="1.2"/>
-  <line x1="24" y1="49.5" x2="112" y2="49.5" stroke="#0284c7" stroke-width="2"/>
-  <rect x="64" y="46.5" width="8" height="6" fill="#38bdf8"/>
-  <text x="24" y="52.5" fill="#bae6fd" font-size="2.8" font-family="monospace" font-weight="bold">RIBBON CONTROLLER</text>
-  <!-- Bottom Right Value Wheel -->
-  <circle cx="144" cy="49" r="6" fill="#0f172a" stroke="#cbd5e1" stroke-width="1.4"/>
-  <circle cx="144" cy="49" r="2.2" fill="#f97316"/>
+  <!-- Roland VG-99 True Metallic Wing Desktop/Stand Dual-COSM Chassis -->
+  <polygon points="12,8 168,8 176,63 4,63" fill="#334155" stroke="#0f172a" stroke-width="1.6"/>
+  <polygon points="16,12 164,12 170,59 10,59" fill="#1e293b" stroke="#94a3b8" stroke-width="0.8"/>
+  <text x="18" y="20" fill="#f8fafc" font-size="4.4" font-family="sans-serif" font-weight="900">Roland VG-99</text>
+  <!-- Left D-Beam IR Dome -->
+  <circle cx="26" cy="31" r="4.6" fill="#450a0a" stroke="#ef4444" stroke-width="1.1"/><circle cx="26" cy="31" r="1.8" fill="#ef4444"/>
+  <text x="33" y="32.5" fill="#fca5a5" font-size="3.1" font-family="monospace" font-weight="bold">D-BEAM</text>
+  <!-- Center Dual-COSM Blue Graphic LCD -->
+  <rect x="60" y="15" width="58" height="23" fill="#082f49" stroke="#38bdf8" stroke-width="1.1"/>
+  <text x="64" y="22.5" fill="#e0f2fe" font-size="3.9" font-family="monospace" font-weight="bold">P001 DUAL COSM</text>
+  <rect x="64" y="26" width="23" height="3.2" fill="#f97316"/><rect x="91" y="26" width="23" height="3.2" fill="#38bdf8"/>
+  <text x="64" y="34.5" fill="#7dd3fc" font-size="2.9" font-family="monospace">A:STRAT · B:GR300</text>
+  <!-- Right COSM A/B Pointer Knobs -->
+  <circle cx="130.0" cy="23.0" r="3.8" fill="#0f172a" stroke="#f97316" stroke-width="0.9"/><line x1="130.0" y1="23.0" x2="131.8" y2="20.6" stroke="#f97316" stroke-width="1.2"/>
+  <circle cx="143.0" cy="23.0" r="3.8" fill="#0f172a" stroke="#38bdf8" stroke-width="0.9"/><line x1="143.0" y1="23.0" x2="143.0" y2="20.0" stroke="#38bdf8" stroke-width="1.2"/>
+  <circle cx="156.0" cy="23.0" r="3.8" fill="#0f172a" stroke="#e2e8f0" stroke-width="0.9"/><line x1="156.0" y1="23.0" x2="154.2" y2="20.6" stroke="#ffffff" stroke-width="1.2"/>
+  <!-- Bottom Iconic Long Touch Ribbon Controller + Value Dial -->
+  <rect x="18" y="44" width="106" height="9.5" fill="#090d16" stroke="#38bdf8" stroke-width="1.1"/>
+  <line x1="22" y1="48.8" x2="120" y2="48.8" stroke="#0284c7" stroke-width="2.0"/>
+  <rect x="66" y="45.5" width="8" height="6.5" fill="#38bdf8"/>
+  <circle cx="146" cy="48" r="6.8" fill="#0f172a" stroke="#cbd5e1" stroke-width="1.2"/><circle cx="148.5" cy="45.5" r="1.8" fill="#f97316"/>
 </svg>

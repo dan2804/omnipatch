@@ -1,18 +1,31 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 72">
-  <!-- BOSS DD-500 / MD-500 / RV-500 Iconic White/Silver 3-Stomp Enclosure -->
-  <rect x="16" y="5" width="148" height="62" fill="#e2e8f0" stroke="#0f172a" stroke-width="1.6"/>
-  <rect x="20" y="9" width="140" height="31" fill="#18181b"/>
-  <text x="24" y="16" fill="#ffffff" font-size="4.6" font-family="sans-serif" font-weight="bold">BOSS DD/MD/RV-500</text>
-  <!-- Crisp Backlit Blue-White LCD -->
-  <rect x="24" y="19" width="56" height="16" fill="#0f2942" stroke="#38bdf8" stroke-width="1"/>
-  <text x="27" y="26" fill="#e0f2fe" font-size="4" font-family="monospace" font-weight="bold">01A TAPE ECHO</text>
-  <text x="27" y="32" fill="#7dd3fc" font-size="3" font-family="monospace">32-BIT · 96 KHZ</text>
-  <!-- 6 Dark BOSS Fluted Knobs (2 rows of 3) -->
-  <circle cx="96" cy="20" r="4" fill="#27272a" stroke="#cbd5e1"/><circle cx="114" cy="20" r="4" fill="#27272a" stroke="#cbd5e1"/><circle cx="132" cy="20" r="4" fill="#27272a" stroke="#cbd5e1"/>
-  <circle cx="96" cy="32" r="4" fill="#27272a" stroke="#cbd5e1"/><circle cx="114" cy="32" r="4" fill="#27272a" stroke="#cbd5e1"/><circle cx="132" cy="32" r="4" fill="#27272a" stroke="#38bdf8"/>
-  <rect x="145" y="18" width="10" height="14" fill="#27272a" stroke="#64748b"/>
-  <!-- 3 Matte Black BOSS Footswitch Bars (A / B / TAP) -->
-  <rect x="24" y="45" width="38" height="18" fill="#18181b" stroke="#09090b"/><rect x="30" y="47" width="26" height="2.5" fill="#ef4444"/><text x="40" y="58" fill="#fff" font-size="4.4" font-family="monospace" font-weight="bold">A</text>
-  <rect x="71" y="45" width="38" height="18" fill="#18181b" stroke="#09090b"/><rect x="77" y="47" width="26" height="2.5" fill="#52525b"/><text x="87" y="58" fill="#fff" font-size="4.4" font-family="monospace" font-weight="bold">B</text>
-  <rect x="118" y="45" width="38" height="18" fill="#18181b" stroke="#09090b"/><rect x="124" y="47" width="26" height="2.5" fill="#38bdf8"/><text x="129" y="58" fill="#38bdf8" font-size="3.8" font-family="monospace" font-weight="bold">TAP</text>
+  <!-- BOSS DD-500 / MD-500 / RV-500 True Twin-Row 3-Stomp Brushed White Enclosure -->
+  <rect x="34" y="2" width="5" height="3" fill="#94a3b8"/><rect x="44" y="2" width="5" height="3" fill="#94a3b8"/>
+  <rect x="131" y="2" width="5" height="3" fill="#94a3b8"/><rect x="141" y="2" width="5" height="3" fill="#94a3b8"/>
+  <rect x="20" y="5" width="140" height="63" fill="#e2e8f0" stroke="#1e293b" stroke-width="1.7"/>
+  <!-- Upper Matte-Black Recessed Control Bay -->
+  <rect x="24" y="8" width="132" height="33" fill="#18181b" stroke="#3f3f46" stroke-width="0.9"/>
+  <!-- Left Large MODE Selector Knob + Center Backlit Blue-White Graphic LCD -->
+  <circle cx="36.0" cy="22.0" r="6.2" fill="#27272a" stroke="#e2e8f0" stroke-width="0.9"/><line x1="36.0" y1="22.0" x2="39.2" y2="17.7" stroke="#ffffff" stroke-width="1.2"/>
+  <text x="27" y="36" fill="#cbd5e1" font-size="2.8" font-family="sans-serif" font-weight="bold">BOSS 500</text>
+  <rect x="47" y="11" width="46" height="17" fill="#0f2942" stroke="#38bdf8" stroke-width="1.0"/>
+  <text x="49.5" y="18" fill="#e0f2fe" font-size="3.9" font-family="monospace" font-weight="bold">01A TAPE</text>
+  <text x="49.5" y="24.5" fill="#7dd3fc" font-size="3.0" font-family="monospace">480ms · 96k</text>
+  <!-- 4 Navigation Micro-Buttons Below LCD -->
+  <rect x="48" y="31" width="9" height="4" fill="#3f3f46"/><rect x="60" y="31" width="9" height="4" fill="#3f3f46"/>
+  <rect x="72" y="31" width="9" height="4" fill="#3f3f46"/><rect x="84" y="31" width="9" height="4" fill="#38bdf8"/>
+  <!-- Right 6 Fluted BOSS Pointer Knobs (2x3) -->
+  <circle cx="106.0" cy="17.0" r="4.0" fill="#27272a" stroke="#cbd5e1" stroke-width="0.9"/><line x1="106.0" y1="17.0" x2="107.6" y2="14.4" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="122.0" cy="17.0" r="4.0" fill="#27272a" stroke="#cbd5e1" stroke-width="0.9"/><line x1="122.0" y1="17.0" x2="122.0" y2="13.8" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="138.0" cy="17.0" r="4.0" fill="#27272a" stroke="#cbd5e1" stroke-width="0.9"/><line x1="138.0" y1="17.0" x2="136.1" y2="14.4" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="106.0" cy="31.0" r="4.0" fill="#27272a" stroke="#cbd5e1" stroke-width="0.9"/><line x1="106.0" y1="31.0" x2="104.4" y2="28.4" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="122.0" cy="31.0" r="4.0" fill="#27272a" stroke="#cbd5e1" stroke-width="0.9"/><line x1="122.0" y1="31.0" x2="124.2" y2="28.8" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="138.0" cy="31.0" r="4.0" fill="#27272a" stroke="#38bdf8" stroke-width="0.9"/><line x1="138.0" y1="31.0" x2="138.0" y2="27.8" stroke="#38bdf8" stroke-width="1.2"/>
+  <!-- 3 Iconic Matte-Black BOSS Footswitch Bars (A / B / TAP-CTL) -->
+  <rect x="26" y="45" width="38" height="19" fill="#18181b" stroke="#09090b" stroke-width="1.0"/>
+  <rect x="33" y="47.5" width="24" height="2.4" fill="#ef4444"/><text x="42.5" y="59" fill="#ffffff" font-size="4.4" font-family="sans-serif" font-weight="bold">A</text>
+  <rect x="71" y="45" width="38" height="19" fill="#18181b" stroke="#09090b" stroke-width="1.0"/>
+  <rect x="78" y="47.5" width="24" height="2.4" fill="#52525b"/><text x="87.5" y="59" fill="#ffffff" font-size="4.4" font-family="sans-serif" font-weight="bold">B</text>
+  <rect x="116" y="45" width="38" height="19" fill="#18181b" stroke="#09090b" stroke-width="1.0"/>
+  <rect x="123" y="47.5" width="24" height="2.4" fill="#38bdf8"/><text x="126.5" y="59" fill="#38bdf8" font-size="3.6" font-family="monospace" font-weight="bold">TAP</text>
 </svg>

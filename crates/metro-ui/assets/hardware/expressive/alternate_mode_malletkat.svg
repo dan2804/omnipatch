@@ -1,42 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 72">
-  <!-- Alternate Mode MalletKAT Pro / Grand MIDI Marimba Controller -->
-  <rect x="4" y="5" width="172" height="62" fill="#111113" stroke="#09090b" stroke-width="1.5"/>
-  <rect x="4" y="5" width="172" height="2.8" fill="#eab308"/>
-  <text x="10" y="16" fill="#facc15" font-size="4.8" font-family="sans-serif" font-weight="bold">ALTERNATE MODE MALLETKAT</text>
-  <rect x="128" y="10" width="42" height="9" fill="#09090b" stroke="#ef4444" stroke-width="0.8"/>
-  <text x="132" y="16" fill="#f87171" font-size="3.6" font-family="monospace">USR 01:VIB</text>
-  <!-- FSR Rubber Vibraphone / Marimba Bar Array -->
-  <rect x="12.0" y="42" width="7.4" height="20" fill="#27272a" stroke="#eab308" stroke-width="0.8"/>
-  <rect x="20.6" y="42" width="7.4" height="20" fill="#27272a" stroke="#eab308" stroke-width="0.8"/>
-  <rect x="29.2" y="42" width="7.4" height="20" fill="#27272a" stroke="#eab308" stroke-width="0.8"/>
-  <rect x="37.8" y="42" width="7.4" height="20" fill="#27272a" stroke="#eab308" stroke-width="0.8"/>
-  <rect x="46.4" y="42" width="7.4" height="20" fill="#27272a" stroke="#eab308" stroke-width="0.8"/>
-  <rect x="55.0" y="42" width="7.4" height="20" fill="#27272a" stroke="#eab308" stroke-width="0.8"/>
-  <rect x="63.6" y="42" width="7.4" height="20" fill="#27272a" stroke="#eab308" stroke-width="0.8"/>
-  <rect x="72.2" y="42" width="7.4" height="20" fill="#27272a" stroke="#eab308" stroke-width="0.8"/>
-  <rect x="80.8" y="42" width="7.4" height="20" fill="#27272a" stroke="#eab308" stroke-width="0.8"/>
-  <rect x="89.4" y="42" width="7.4" height="20" fill="#27272a" stroke="#eab308" stroke-width="0.8"/>
-  <rect x="98.0" y="42" width="7.4" height="20" fill="#27272a" stroke="#eab308" stroke-width="0.8"/>
-  <rect x="106.6" y="42" width="7.4" height="20" fill="#27272a" stroke="#eab308" stroke-width="0.8"/>
-  <rect x="115.2" y="42" width="7.4" height="20" fill="#27272a" stroke="#eab308" stroke-width="0.8"/>
-  <rect x="123.8" y="42" width="7.4" height="20" fill="#27272a" stroke="#eab308" stroke-width="0.8"/>
-  <rect x="132.4" y="42" width="7.4" height="20" fill="#27272a" stroke="#eab308" stroke-width="0.8"/>
-  <rect x="141.0" y="42" width="7.4" height="20" fill="#27272a" stroke="#eab308" stroke-width="0.8"/>
-  <rect x="149.6" y="42" width="7.4" height="20" fill="#27272a" stroke="#eab308" stroke-width="0.8"/>
-  <rect x="158.2" y="42" width="7.4" height="20" fill="#27272a" stroke="#eab308" stroke-width="0.8"/>
-  <rect x="16.5" y="23" width="6.4" height="17" fill="#18181b" stroke="#facc15" stroke-width="0.9"/>
-  <rect x="25.1" y="23" width="6.4" height="17" fill="#18181b" stroke="#facc15" stroke-width="0.9"/>
-  <rect x="42.3" y="23" width="6.4" height="17" fill="#18181b" stroke="#facc15" stroke-width="0.9"/>
-  <rect x="50.9" y="23" width="6.4" height="17" fill="#18181b" stroke="#facc15" stroke-width="0.9"/>
-  <rect x="59.5" y="23" width="6.4" height="17" fill="#18181b" stroke="#facc15" stroke-width="0.9"/>
-  <rect x="76.7" y="23" width="6.4" height="17" fill="#18181b" stroke="#facc15" stroke-width="0.9"/>
-  <rect x="85.3" y="23" width="6.4" height="17" fill="#18181b" stroke="#facc15" stroke-width="0.9"/>
-  <rect x="102.5" y="23" width="6.4" height="17" fill="#18181b" stroke="#facc15" stroke-width="0.9"/>
-  <rect x="111.1" y="23" width="6.4" height="17" fill="#18181b" stroke="#facc15" stroke-width="0.9"/>
-  <rect x="119.7" y="23" width="6.4" height="17" fill="#18181b" stroke="#facc15" stroke-width="0.9"/>
-  <rect x="136.9" y="23" width="6.4" height="17" fill="#18181b" stroke="#facc15" stroke-width="0.9"/>
-  <rect x="145.5" y="23" width="6.4" height="17" fill="#18181b" stroke="#facc15" stroke-width="0.9"/>
-  <!-- Highlight Active Struck Bars -->
-  <rect x="46.4" y="42" width="7.4" height="20" fill="#eab308" fill-opacity="0.35" stroke="#fef08a" stroke-width="1"/>
-  <rect x="98.0" y="42" width="7.4" height="20" fill="#eab308" fill-opacity="0.35" stroke="#fef08a" stroke-width="1"/>
+  <!-- Alternate Mode MalletKAT Pro / Grand True Wide MIDI Marimba Chassis -->
+  <rect x="4" y="10" width="172" height="53" fill="#141416" stroke="#3f3f46" stroke-width="1.5"/>
+  <rect x="4" y="10" width="172" height="3" fill="#eab308"/>
+  <text x="10" y="19" fill="#facc15" font-size="4.1" font-family="sans-serif" font-weight="bold">ALTERNATE MODE · MALLETKAT</text>
+  <rect x="132" y="14" width="38" height="6.5" fill="#09090b" stroke="#ef4444" stroke-width="0.8"/>
+  <text x="135" y="18.8" fill="#f87171" font-size="3.4" font-family="monospace">USR 01:VIB</text>
+  <rect x="12.0" y="40" width="7.5" height="20" fill="#27272a" stroke="#eab308" stroke-width="0.8"/><rect x="20.6" y="40" width="7.5" height="20" fill="#27272a" stroke="#eab308" stroke-width="0.8"/><rect x="29.2" y="40" width="7.5" height="20" fill="#27272a" stroke="#eab308" stroke-width="0.8"/><rect x="37.8" y="40" width="7.5" height="20" fill="#27272a" stroke="#eab308" stroke-width="0.8"/><rect x="46.4" y="40" width="7.5" height="20" fill="#27272a" stroke="#eab308" stroke-width="0.8"/><rect x="55.0" y="40" width="7.5" height="20" fill="#27272a" stroke="#eab308" stroke-width="0.8"/><rect x="63.6" y="40" width="7.5" height="20" fill="#27272a" stroke="#eab308" stroke-width="0.8"/><rect x="72.2" y="40" width="7.5" height="20" fill="#27272a" stroke="#eab308" stroke-width="0.8"/><rect x="80.8" y="40" width="7.5" height="20" fill="#27272a" stroke="#eab308" stroke-width="0.8"/><rect x="89.4" y="40" width="7.5" height="20" fill="#27272a" stroke="#eab308" stroke-width="0.8"/><rect x="98.0" y="40" width="7.5" height="20" fill="#27272a" stroke="#eab308" stroke-width="0.8"/><rect x="106.6" y="40" width="7.5" height="20" fill="#27272a" stroke="#eab308" stroke-width="0.8"/><rect x="115.2" y="40" width="7.5" height="20" fill="#27272a" stroke="#eab308" stroke-width="0.8"/><rect x="123.8" y="40" width="7.5" height="20" fill="#27272a" stroke="#eab308" stroke-width="0.8"/><rect x="132.4" y="40" width="7.5" height="20" fill="#27272a" stroke="#eab308" stroke-width="0.8"/><rect x="141.0" y="40" width="7.5" height="20" fill="#27272a" stroke="#eab308" stroke-width="0.8"/><rect x="149.6" y="40" width="7.5" height="20" fill="#27272a" stroke="#eab308" stroke-width="0.8"/><rect x="158.2" y="40" width="7.5" height="20" fill="#27272a" stroke="#eab308" stroke-width="0.8"/><rect x="16.5" y="22" width="6.4" height="16" fill="#18181b" stroke="#facc15" stroke-width="0.9"/><rect x="25.1" y="22" width="6.4" height="16" fill="#18181b" stroke="#facc15" stroke-width="0.9"/><rect x="42.3" y="22" width="6.4" height="16" fill="#18181b" stroke="#facc15" stroke-width="0.9"/><rect x="50.9" y="22" width="6.4" height="16" fill="#18181b" stroke="#facc15" stroke-width="0.9"/><rect x="59.5" y="22" width="6.4" height="16" fill="#18181b" stroke="#facc15" stroke-width="0.9"/><rect x="76.7" y="22" width="6.4" height="16" fill="#18181b" stroke="#facc15" stroke-width="0.9"/><rect x="85.3" y="22" width="6.4" height="16" fill="#18181b" stroke="#facc15" stroke-width="0.9"/><rect x="102.5" y="22" width="6.4" height="16" fill="#18181b" stroke="#facc15" stroke-width="0.9"/><rect x="111.1" y="22" width="6.4" height="16" fill="#18181b" stroke="#facc15" stroke-width="0.9"/><rect x="119.7" y="22" width="6.4" height="16" fill="#18181b" stroke="#facc15" stroke-width="0.9"/><rect x="136.9" y="22" width="6.4" height="16" fill="#18181b" stroke="#facc15" stroke-width="0.9"/><rect x="145.5" y="22" width="6.4" height="16" fill="#18181b" stroke="#facc15" stroke-width="0.9"/>
+  <rect x="46.4" y="40" width="7.5" height="20" fill="#eab308" fill-opacity="0.35" stroke="#fef08a" stroke-width="1"/>
+  <rect x="98.0" y="40" width="7.5" height="20" fill="#eab308" fill-opacity="0.35" stroke="#fef08a" stroke-width="1"/>
 </svg>

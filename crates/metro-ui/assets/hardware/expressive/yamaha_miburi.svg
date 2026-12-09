@@ -1,33 +1,27 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 72">
-  <!-- Yamaha Miburi (1994) Wearable Motion-Sensor MIDI Suit & Belt Synth -->
-  <rect x="4" y="5" width="172" height="62" fill="#0b1020" stroke="#04060d" stroke-width="1.5"/>
-  <text x="10" y="15" fill="#38bdf8" font-size="4.8" font-family="sans-serif" font-weight="bold">YAMAHA MIBURI (1994)</text>
-  <text x="10" y="21.5" fill="#f43f5e" font-size="3.2" font-family="monospace">WEARABLE MOTION MIDI SUIT</text>
-  <!-- Stylized Cybernetic Motion-Suit Figure (Left/Center) -->
-  <circle cx="52" cy="28" r="5" fill="#1e293b" stroke="#38bdf8" stroke-width="1.1"/>
-  <!-- Torso Harness -->
-  <polygon points="40,35 64,35 60,55 44,55" fill="#1e293b" stroke="#38bdf8" stroke-width="1.2"/>
-  <!-- Flex-Sensor Arms & Finger Grips -->
-  <polyline points="40,37 24,42 18,32" fill="none" stroke="#f43f5e" stroke-width="2.4"/>
-  <circle cx="18" cy="31" r="3.2" fill="#f43f5e" stroke="#fecdd3" stroke-width="0.8"/>
-  <polyline points="64,37 80,42 86,32" fill="none" stroke="#f43f5e" stroke-width="2.4"/>
-  <circle cx="86" cy="31" r="3.2" fill="#f43f5e" stroke="#fecdd3" stroke-width="0.8"/>
-  <!-- Joint Flex Sensor Nodes -->
-  <circle cx="24" cy="42" r="2.2" fill="#facc15"/>
-  <circle cx="80" cy="42" r="2.2" fill="#facc15"/>
+  <!-- Yamaha Miburi (1994) True Wearable Motion-Sensor Suit + Belt-Pack Synth (No Wrapper Box) -->
+  <!-- Cybernetic Sensor Vest & Articulated Flex-Sensor Arms -->
+  <circle cx="52" cy="14" r="6" fill="#1e293b" stroke="#38bdf8" stroke-width="1.3"/>
+  <polygon points="36,23 68,23 63,50 41,50" fill="#1e293b" stroke="#38bdf8" stroke-width="1.4"/>
+  <line x1="43" y1="31" x2="61" y2="31" stroke="#38bdf8" stroke-width="1.0"/>
+  <line x1="44" y1="39" x2="60" y2="39" stroke="#38bdf8" stroke-width="1.0"/>
+  <!-- Articulated Left & Right Flex-Sensor Arms + 8-Key Finger Grips -->
+  <polyline points="36,26 18,34 12,20" fill="none" stroke="#f43f5e" stroke-width="3.0"/>
+  <circle cx="12" cy="19" r="3.8" fill="#f43f5e" stroke="#fecdd3" stroke-width="0.9"/>
+  <circle cx="18" cy="34" r="2.6" fill="#facc15"/>
+  <polyline points="68,26 86,34 92,20" fill="none" stroke="#f43f5e" stroke-width="3.0"/>
+  <circle cx="92" cy="19" r="3.8" fill="#f43f5e" stroke="#fecdd3" stroke-width="0.9"/>
+  <circle cx="86" cy="34" r="2.6" fill="#facc15"/>
   <!-- Heel Trigger Switches -->
-  <line x1="47" y1="55" x2="43" y2="63" stroke="#94a3b8" stroke-width="2"/>
-  <line x1="57" y1="55" x2="61" y2="63" stroke="#94a3b8" stroke-width="2"/>
-  <rect x="38" y="61" width="8" height="3.5" fill="#22c55e"/>
-  <rect x="58" y="61" width="8" height="3.5" fill="#22c55e"/>
-  <!-- Right: Belt-Pack MIDI Tone Generator & Wireless Telemetry -->
-  <rect x="102" y="19" width="68" height="43" fill="#18181b" stroke="#38bdf8" stroke-width="1.1"/>
-  <rect x="107" y="23" width="58" height="12" fill="#020617" stroke="#22c55e" stroke-width="0.9"/>
-  <text x="110" y="29.5" fill="#4ade80" font-size="3.5" font-family="monospace">SUIT CH1-6</text>
-  <text x="110" y="33.5" fill="#94a3b8" font-size="2.9" font-family="monospace">6 FLEX + 8 GRIP</text>
-  <rect x="107" y="39" width="26" height="8" fill="#0284c7"/>
-  <text x="110" y="44.5" fill="#ffffff" font-size="3.2" font-family="monospace">L-GRIP</text>
-  <rect x="139" y="39" width="26" height="8" fill="#e11d48"/>
-  <text x="142" y="44.5" fill="#ffffff" font-size="3.2" font-family="monospace">R-GRIP</text>
-  <text x="107" y="56.5" fill="#fde047" font-size="3.2" font-family="monospace">BELT SYNTH · MIDI</text>
+  <line x1="46" y1="50" x2="42" y2="63" stroke="#94a3b8" stroke-width="2.4"/>
+  <line x1="58" y1="50" x2="62" y2="63" stroke="#94a3b8" stroke-width="2.4"/>
+  <rect x="36" y="61" width="10" height="4.5" fill="#22c55e"/><rect x="58" y="61" width="10" height="4.5" fill="#22c55e"/>
+  <!-- Cable to Iconic Belt-Pack MIDI Tone Generator -->
+  <path d="M64,46 Q86,58 104,44" fill="none" stroke="#64748b" stroke-width="1.4" stroke-dasharray="2,1.5"/>
+  <rect x="104" y="16" width="68" height="42" fill="#18181b" stroke="#38bdf8" stroke-width="1.4"/>
+  <text x="109" y="23.5" fill="#38bdf8" font-size="4.0" font-family="sans-serif" font-weight="bold">YAMAHA MIBURI</text>
+  <rect x="109" y="27" width="58" height="11" fill="#020617" stroke="#22c55e" stroke-width="0.9"/>
+  <text x="112" y="34" fill="#4ade80" font-size="3.8" font-family="monospace">XG SUIT CH1-6</text>
+  <rect x="109" y="42" width="17" height="7" fill="#0284c7"/><rect x="129" y="42" width="17" height="7" fill="#e11d48"/>
+  <rect x="149" y="42" width="18" height="7" fill="#facc15"/>
 </svg>

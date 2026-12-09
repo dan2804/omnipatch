@@ -1,64 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 72">
-  <!-- Expressive E Osmose 3D Polyphonic Keybed MPE Synth -->
-  <rect x="4" y="6" width="172" height="60" fill="#111318" stroke="#06070a" stroke-width="1.5"/>
-  <text x="10" y="15" fill="#f8fafc" font-size="4.6" font-family="sans-serif" font-weight="bold">EXPRESSIVE E OSMOSE</text>
-  <!-- Center Color OLED + 6 Encoders -->
-  <rect x="78" y="10" width="30" height="16" fill="#020617" stroke="#14b8a6" stroke-width="1"/>
-  <path d="M81,22 Q88,12 95,18 T105,14" fill="none" stroke="#2dd4bf" stroke-width="1.3"/>
-  <circle cx="116" cy="14" r="2.6" fill="#1e293b" stroke="#94a3b8" stroke-width="0.8"/>
-  <circle cx="125" cy="14" r="2.6" fill="#1e293b" stroke="#94a3b8" stroke-width="0.8"/>
-  <circle cx="134" cy="14" r="2.6" fill="#1e293b" stroke="#94a3b8" stroke-width="0.8"/>
-  <circle cx="116" cy="22" r="2.6" fill="#1e293b" stroke="#94a3b8" stroke-width="0.8"/>
-  <circle cx="125" cy="22" r="2.6" fill="#1e293b" stroke="#94a3b8" stroke-width="0.8"/>
-  <circle cx="134" cy="22" r="2.6" fill="#1e293b" stroke="#94a3b8" stroke-width="0.8"/>
-  <text x="142" y="16" fill="#14b8a6" font-size="3.1" font-family="monospace">EAGAN</text>
-  <text x="142" y="22" fill="#f472b6" font-size="3.1" font-family="monospace">MPE 3D</text>
-  <!-- Left Wooden Pitch/Mod Slider Bar -->
-  <rect x="10" y="35" width="10" height="27" fill="#1e293b" stroke="#475569" stroke-width="0.8"/>
-  <rect x="12" y="42" width="6" height="13" fill="#92400e" stroke="#f59e0b" stroke-width="0.7"/>
-  <!-- Signature Glowing Cyan/Magenta Keybed LED Bar -->
-  <rect x="24" y="31" width="144" height="3.2" fill="#14b8a6"/>
-  <rect x="96" y="31" width="72" height="3.2" fill="#ec4899"/>
-  <!-- 3D Expressive Keys -->
-  <rect x="24.0" y="35" width="5.3" height="27" fill="#f8fafc" stroke="#0f172a" stroke-width="0.6"/>
-  <rect x="30.0" y="35" width="5.3" height="27" fill="#f8fafc" stroke="#0f172a" stroke-width="0.6"/>
-  <rect x="36.0" y="35" width="5.3" height="27" fill="#f8fafc" stroke="#0f172a" stroke-width="0.6"/>
-  <rect x="42.0" y="35" width="5.3" height="27" fill="#f8fafc" stroke="#0f172a" stroke-width="0.6"/>
-  <rect x="48.0" y="35" width="5.3" height="27" fill="#f8fafc" stroke="#0f172a" stroke-width="0.6"/>
-  <rect x="54.0" y="35" width="5.3" height="27" fill="#f8fafc" stroke="#0f172a" stroke-width="0.6"/>
-  <rect x="60.0" y="35" width="5.3" height="27" fill="#f8fafc" stroke="#0f172a" stroke-width="0.6"/>
-  <rect x="66.0" y="35" width="5.3" height="27" fill="#f8fafc" stroke="#0f172a" stroke-width="0.6"/>
-  <rect x="72.0" y="35" width="5.3" height="27" fill="#f8fafc" stroke="#0f172a" stroke-width="0.6"/>
-  <rect x="78.0" y="35" width="5.3" height="27" fill="#f8fafc" stroke="#0f172a" stroke-width="0.6"/>
-  <rect x="84.0" y="35" width="5.3" height="27" fill="#f8fafc" stroke="#0f172a" stroke-width="0.6"/>
-  <rect x="90.0" y="35" width="5.3" height="27" fill="#f8fafc" stroke="#0f172a" stroke-width="0.6"/>
-  <rect x="96.0" y="35" width="5.3" height="27" fill="#f8fafc" stroke="#0f172a" stroke-width="0.6"/>
-  <rect x="102.0" y="35" width="5.3" height="27" fill="#f8fafc" stroke="#0f172a" stroke-width="0.6"/>
-  <rect x="108.0" y="35" width="5.3" height="27" fill="#f8fafc" stroke="#0f172a" stroke-width="0.6"/>
-  <rect x="114.0" y="35" width="5.3" height="27" fill="#f8fafc" stroke="#0f172a" stroke-width="0.6"/>
-  <rect x="120.0" y="35" width="5.3" height="27" fill="#f8fafc" stroke="#0f172a" stroke-width="0.6"/>
-  <rect x="126.0" y="35" width="5.3" height="27" fill="#f8fafc" stroke="#0f172a" stroke-width="0.6"/>
-  <rect x="132.0" y="35" width="5.3" height="27" fill="#f8fafc" stroke="#0f172a" stroke-width="0.6"/>
-  <rect x="138.0" y="35" width="5.3" height="27" fill="#f8fafc" stroke="#0f172a" stroke-width="0.6"/>
-  <rect x="144.0" y="35" width="5.3" height="27" fill="#f8fafc" stroke="#0f172a" stroke-width="0.6"/>
-  <rect x="150.0" y="35" width="5.3" height="27" fill="#f8fafc" stroke="#0f172a" stroke-width="0.6"/>
-  <rect x="156.0" y="35" width="5.3" height="27" fill="#f8fafc" stroke="#0f172a" stroke-width="0.6"/>
-  <rect x="162.0" y="35" width="5.3" height="27" fill="#f8fafc" stroke="#0f172a" stroke-width="0.6"/>
-  <rect x="27.8" y="35" width="3.4" height="16" fill="#09090b"/>
-  <rect x="33.8" y="35" width="3.4" height="16" fill="#09090b"/>
-  <rect x="45.8" y="35" width="3.4" height="16" fill="#09090b"/>
-  <rect x="51.8" y="35" width="3.4" height="16" fill="#09090b"/>
-  <rect x="57.8" y="35" width="3.4" height="16" fill="#09090b"/>
-  <rect x="69.8" y="35" width="3.4" height="16" fill="#09090b"/>
-  <rect x="75.8" y="35" width="3.4" height="16" fill="#09090b"/>
-  <rect x="87.8" y="35" width="3.4" height="16" fill="#09090b"/>
-  <rect x="93.8" y="35" width="3.4" height="16" fill="#09090b"/>
-  <rect x="99.8" y="35" width="3.4" height="16" fill="#09090b"/>
-  <rect x="111.8" y="35" width="3.4" height="16" fill="#09090b"/>
-  <rect x="117.8" y="35" width="3.4" height="16" fill="#09090b"/>
-  <rect x="129.8" y="35" width="3.4" height="16" fill="#09090b"/>
-  <rect x="135.8" y="35" width="3.4" height="16" fill="#09090b"/>
-  <rect x="141.8" y="35" width="3.4" height="16" fill="#09090b"/>
-  <rect x="153.8" y="35" width="3.4" height="16" fill="#09090b"/>
-  <rect x="159.8" y="35" width="3.4" height="16" fill="#09090b"/>
+  <!-- Expressive E Osmose True Sleek Black 49-Key MPE Synth Chassis -->
+  <polygon points="8,8 172,8 176,34 172,65 8,65 4,34" fill="#111318" stroke="#334155" stroke-width="1.5"/>
+  <!-- Center-Left Color OLED Screen + 6 Knurled Encoders + Mode Buttons -->
+  <text x="14" y="16" fill="#f8fafc" font-size="3.8" font-family="sans-serif" font-weight="bold">EXPRESSIVE E · OSMOSE</text>
+  <rect x="74" y="11" width="32" height="16" fill="#020617" stroke="#14b8a6" stroke-width="1.0"/>
+  <path d="M77,23 Q85,12 92,19 T103,15" fill="none" stroke="#2dd4bf" stroke-width="1.3"/>
+  <circle cx="114" cy="15" r="2.6" fill="#1e293b" stroke="#cbd5e1" stroke-width="0.8"/><line x1="114" y1="15" x2="115.5" y2="13" stroke="#14b8a6" stroke-width="1"/>
+  <circle cx="123" cy="15" r="2.6" fill="#1e293b" stroke="#cbd5e1" stroke-width="0.8"/><line x1="123" y1="15" x2="123" y2="12.5" stroke="#14b8a6" stroke-width="1"/>
+  <circle cx="132" cy="15" r="2.6" fill="#1e293b" stroke="#cbd5e1" stroke-width="0.8"/><line x1="132" y1="15" x2="130.5" y2="13" stroke="#14b8a6" stroke-width="1"/>
+  <circle cx="114" cy="23" r="2.6" fill="#1e293b" stroke="#cbd5e1" stroke-width="0.8"/>
+  <circle cx="123" cy="23" r="2.6" fill="#1e293b" stroke="#cbd5e1" stroke-width="0.8"/>
+  <circle cx="132" cy="23" r="2.6" fill="#1e293b" stroke="#cbd5e1" stroke-width="0.8"/>
+  <rect x="142" y="13" width="8" height="4" fill="#14b8a6"/><rect x="153" y="13" width="8" height="4" fill="#ec4899"/>
+  <rect x="142" y="20" width="8" height="4" fill="#334155"/><rect x="153" y="20" width="8" height="4" fill="#334155"/>
+  <!-- Left Wooden Pitch/Mod Touch Slider -->
+  <rect x="10" y="36" width="8" height="25" fill="#1e293b" stroke="#475569" stroke-width="0.8"/>
+  <rect x="11.5" y="42" width="5" height="12" fill="#92400e" stroke="#f59e0b" stroke-width="0.7"/>
+  <!-- Signature Glowing Cyan-to-Magenta 3D Keybed Light Bar -->
+  <rect x="22" y="31" width="74" height="3.2" fill="#14b8a6"/><rect x="96" y="31" width="71" height="3.2" fill="#ec4899"/>
+  <rect x="22.0" y="35" width="5.2" height="27" fill="#f8fafc" stroke="#0f172a" stroke-width="0.55"/><rect x="27.8" y="35" width="5.2" height="27" fill="#f8fafc" stroke="#0f172a" stroke-width="0.55"/><rect x="33.6" y="35" width="5.2" height="27" fill="#f8fafc" stroke="#0f172a" stroke-width="0.55"/><rect x="39.4" y="35" width="5.2" height="27" fill="#f8fafc" stroke="#0f172a" stroke-width="0.55"/><rect x="45.2" y="35" width="5.2" height="27" fill="#f8fafc" stroke="#0f172a" stroke-width="0.55"/><rect x="51.0" y="35" width="5.2" height="27" fill="#f8fafc" stroke="#0f172a" stroke-width="0.55"/><rect x="56.8" y="35" width="5.2" height="27" fill="#f8fafc" stroke="#0f172a" stroke-width="0.55"/><rect x="62.6" y="35" width="5.2" height="27" fill="#f8fafc" stroke="#0f172a" stroke-width="0.55"/><rect x="68.4" y="35" width="5.2" height="27" fill="#f8fafc" stroke="#0f172a" stroke-width="0.55"/><rect x="74.2" y="35" width="5.2" height="27" fill="#f8fafc" stroke="#0f172a" stroke-width="0.55"/><rect x="80.0" y="35" width="5.2" height="27" fill="#f8fafc" stroke="#0f172a" stroke-width="0.55"/><rect x="85.8" y="35" width="5.2" height="27" fill="#f8fafc" stroke="#0f172a" stroke-width="0.55"/><rect x="91.6" y="35" width="5.2" height="27" fill="#f8fafc" stroke="#0f172a" stroke-width="0.55"/><rect x="97.4" y="35" width="5.2" height="27" fill="#f8fafc" stroke="#0f172a" stroke-width="0.55"/><rect x="103.2" y="35" width="5.2" height="27" fill="#f8fafc" stroke="#0f172a" stroke-width="0.55"/><rect x="109.0" y="35" width="5.2" height="27" fill="#f8fafc" stroke="#0f172a" stroke-width="0.55"/><rect x="114.8" y="35" width="5.2" height="27" fill="#f8fafc" stroke="#0f172a" stroke-width="0.55"/><rect x="120.6" y="35" width="5.2" height="27" fill="#f8fafc" stroke="#0f172a" stroke-width="0.55"/><rect x="126.4" y="35" width="5.2" height="27" fill="#f8fafc" stroke="#0f172a" stroke-width="0.55"/><rect x="132.2" y="35" width="5.2" height="27" fill="#f8fafc" stroke="#0f172a" stroke-width="0.55"/><rect x="138.0" y="35" width="5.2" height="27" fill="#f8fafc" stroke="#0f172a" stroke-width="0.55"/><rect x="143.8" y="35" width="5.2" height="27" fill="#f8fafc" stroke="#0f172a" stroke-width="0.55"/><rect x="149.6" y="35" width="5.2" height="27" fill="#f8fafc" stroke="#0f172a" stroke-width="0.55"/><rect x="155.4" y="35" width="5.2" height="27" fill="#f8fafc" stroke="#0f172a" stroke-width="0.55"/><rect x="161.2" y="35" width="5.2" height="27" fill="#f8fafc" stroke="#0f172a" stroke-width="0.55"/><rect x="25.6" y="35" width="3.2" height="16" fill="#09090b"/><rect x="31.4" y="35" width="3.2" height="16" fill="#09090b"/><rect x="43.0" y="35" width="3.2" height="16" fill="#09090b"/><rect x="48.8" y="35" width="3.2" height="16" fill="#09090b"/><rect x="54.6" y="35" width="3.2" height="16" fill="#09090b"/><rect x="66.2" y="35" width="3.2" height="16" fill="#09090b"/><rect x="72.0" y="35" width="3.2" height="16" fill="#09090b"/><rect x="83.6" y="35" width="3.2" height="16" fill="#09090b"/><rect x="89.4" y="35" width="3.2" height="16" fill="#09090b"/><rect x="95.2" y="35" width="3.2" height="16" fill="#09090b"/><rect x="106.8" y="35" width="3.2" height="16" fill="#09090b"/><rect x="112.6" y="35" width="3.2" height="16" fill="#09090b"/><rect x="124.2" y="35" width="3.2" height="16" fill="#09090b"/><rect x="130.0" y="35" width="3.2" height="16" fill="#09090b"/><rect x="135.8" y="35" width="3.2" height="16" fill="#09090b"/><rect x="147.4" y="35" width="3.2" height="16" fill="#09090b"/><rect x="153.2" y="35" width="3.2" height="16" fill="#09090b"/>
 </svg>

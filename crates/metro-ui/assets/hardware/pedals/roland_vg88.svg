@@ -1,30 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 72">
-  <!-- Roland VG-88 / VG-88 V2 Metallic Slate-Blue Floorboard -->
-  <rect x="4" y="6" width="172" height="60" fill="#1e3a5f" stroke="#0f172a" stroke-width="1.5"/>
-  <rect x="8" y="10" width="124" height="52" fill="#1e293b" stroke="#38bdf8" stroke-width="0.8"/>
-  <text x="12" y="17" fill="#ffffff" font-size="4.8" font-family="sans-serif" font-weight="bold">Roland VG-88</text>
-  <text x="64" y="17" fill="#38bdf8" font-size="3.4" font-family="monospace" font-weight="bold">V-GUITAR V2</text>
-  <!-- Backlit Cyan-Green LCD -->
-  <rect x="13" y="20" width="48" height="14" fill="#083344" stroke="#22d3ee" stroke-width="1"/>
-  <text x="16" y="26.5" fill="#67e8f9" font-size="3.8" font-family="monospace" font-weight="bold">P01-1 TWIN</text>
-  <text x="16" y="31.5" fill="#a5f3fc" font-size="3" font-family="monospace">COSM · OPEN G</text>
-  <!-- Knobs & F1-F6 buttons -->
-  <circle cx="72" cy="26" r="5.5" fill="#0f172a" stroke="#94a3b8" stroke-width="1.2"/>
-  <circle cx="86" cy="26" r="3.5" fill="#0f172a" stroke="#38bdf8" stroke-width="1"/>
-  <circle cx="98" cy="26" r="3.5" fill="#0f172a" stroke="#38bdf8" stroke-width="1"/>
-  <circle cx="110" cy="26" r="3.5" fill="#0f172a" stroke="#f97316" stroke-width="1"/>
-  <!-- 4 Metallic Patch Pedals + CTL -->
-  <rect x="13" y="40" width="22" height="18" fill="#0f172a" stroke="#64748b" stroke-width="1"/><rect x="16" y="42" width="16" height="2.5" fill="#38bdf8"/><text x="22" y="54" fill="#fff" font-size="4" font-family="monospace">1</text>
-  <rect x="38" y="40" width="22" height="18" fill="#0f172a" stroke="#64748b" stroke-width="1"/><rect x="41" y="42" width="16" height="2.5" fill="#334155"/><text x="47" y="54" fill="#fff" font-size="4" font-family="monospace">2</text>
-  <rect x="63" y="40" width="22" height="18" fill="#0f172a" stroke="#64748b" stroke-width="1"/><rect x="66" y="42" width="16" height="2.5" fill="#334155"/><text x="72" y="54" fill="#fff" font-size="4" font-family="monospace">3</text>
-  <rect x="88" y="40" width="22" height="18" fill="#0f172a" stroke="#64748b" stroke-width="1"/><rect x="91" y="42" width="16" height="2.5" fill="#334155"/><text x="97" y="54" fill="#fff" font-size="4" font-family="monospace">4</text>
-  <rect x="113" y="40" width="15" height="18" fill="#7c2d12" stroke="#f97316" stroke-width="1"/><text x="115" y="51" fill="#fed7aa" font-size="3.2" font-family="monospace" font-weight="bold">CTL</text>
-  <!-- Expression Pedal -->
-  <rect x="138" y="10" width="32" height="52" fill="#0f172a" stroke="#38bdf8" stroke-width="1"/>
-  <rect x="142" y="14" width="24" height="44" fill="#1e293b"/>
-  <line x1="145" y1="20" x2="163" y2="20" stroke="#64748b" stroke-width="1.5"/>
-  <line x1="145" y1="28" x2="163" y2="28" stroke="#64748b" stroke-width="1.5"/>
-  <line x1="145" y1="36" x2="163" y2="36" stroke="#64748b" stroke-width="1.5"/>
-  <line x1="145" y1="44" x2="163" y2="44" stroke="#64748b" stroke-width="1.5"/>
-  <text x="147" y="55" fill="#38bdf8" font-size="3.4" font-family="monospace" font-weight="bold">EXP</text>
+  <!-- Roland VG-88 / V2 True Champagne-Silver Angled V-Guitar Floorboard -->
+  <polygon points="8,7 172,7 176,65 4,65" fill="#cbd5e1" stroke="#334155" stroke-width="1.6"/>
+  <rect x="12" y="10" width="118" height="26" fill="#1e293b" stroke="#475569" stroke-width="0.9"/>
+  <text x="16" y="17" fill="#38bdf8" font-size="4.4" font-family="sans-serif" font-weight="900">Roland VG-88</text>
+  <rect x="54" y="12" width="48" height="16" fill="#082f49" stroke="#38bdf8" stroke-width="1.0"/>
+  <text x="57" y="19" fill="#e0f2fe" font-size="3.7" font-family="monospace" font-weight="bold">01-1 TWIN</text>
+  <text x="57" y="24.5" fill="#7dd3fc" font-size="2.9" font-family="monospace">V-GUITAR V2</text>
+  <circle cx="114.0" cy="20.0" r="4.8" fill="#0f172a" stroke="#cbd5e1" stroke-width="0.9"/><line x1="114.0" y1="20.0" x2="116.4" y2="16.8" stroke="#38bdf8" stroke-width="1.2"/>
+  <!-- 4 Footswitch Pedals + Integrated Right Expression Pedal -->
+  <rect x="14" y="42" width="24" height="18" fill="#18181b" stroke="#475569"/><rect x="19" y="44" width="14" height="2" fill="#ef4444"/>
+  <rect x="42" y="42" width="24" height="18" fill="#18181b" stroke="#475569"/><rect x="47" y="44" width="14" height="2" fill="#52525b"/>
+  <rect x="70" y="42" width="24" height="18" fill="#18181b" stroke="#475569"/><rect x="75" y="44" width="14" height="2" fill="#52525b"/>
+  <rect x="98" y="42" width="24" height="18" fill="#18181b" stroke="#475569"/><rect x="103" y="44" width="14" height="2" fill="#38bdf8"/>
+  <polygon points="136,11 166,11 168,61 134,61" fill="#1e293b" stroke="#475569" stroke-width="1.2"/>
+  <text x="144" y="57" fill="#cbd5e1" font-size="3.0" font-family="monospace">EXP</text>
 </svg>

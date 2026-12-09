@@ -1,73 +1,25 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 72">
-  <!-- Korg Kaoss Pad KP3+ / Kaossilator Pro Glowing X/Y Touchpad -->
-  <rect x="4" y="5" width="172" height="62" fill="#111114" stroke="#050507" stroke-width="1.5"/>
-  <text x="10" y="14.5" fill="#ef4444" font-size="4.6" font-family="sans-serif" font-weight="bold">KORG KAOSS KP3+</text>
-  <!-- Left FX Depth & Program Controls -->
-  <rect x="10" y="19" width="42" height="12" fill="#09090b" stroke="#ef4444" stroke-width="0.9"/>
-  <text x="14" y="27" fill="#ef4444" font-size="5.2" font-family="monospace" font-weight="bold">LFO.08</text>
-  <rect x="12" y="36" width="38" height="5" fill="#27272a" stroke="#52525b"/>
-  <rect x="28" y="35" width="7" height="7" fill="#ef4444"/>
-  <!-- 4 Sample Bank Buttons -->
-  <rect x="10" y="47" width="9" height="12" fill="#22c55e" stroke="#09090b"/>
-  <rect x="21" y="47" width="9" height="12" fill="#ef4444" stroke="#09090b"/>
-  <rect x="32" y="47" width="9" height="12" fill="#f59e0b" stroke="#09090b"/>
-  <rect x="43" y="47" width="9" height="12" fill="#334155" stroke="#09090b"/>
-  <!-- Iconic 8x6 Illuminated Red/Amber X/Y Touchpad -->
-  <rect x="58" y="13" width="58" height="46" fill="#180507" stroke="#ef4444" stroke-width="1.4"/>
-  <rect x="62.0" y="17.0" width="4.4" height="4.4" fill="#450a0a"/>
-  <rect x="68.4" y="17.0" width="4.4" height="4.4" fill="#450a0a"/>
-  <rect x="74.8" y="17.0" width="4.4" height="4.4" fill="#450a0a"/>
-  <rect x="81.2" y="17.0" width="4.4" height="4.4" fill="#450a0a"/>
-  <rect x="87.6" y="17.0" width="4.4" height="4.4" fill="#450a0a"/>
-  <rect x="94.0" y="17.0" width="4.4" height="4.4" fill="#450a0a"/>
-  <rect x="100.4" y="17.0" width="4.4" height="4.4" fill="#450a0a"/>
-  <rect x="106.8" y="17.0" width="4.4" height="4.4" fill="#450a0a"/>
-  <rect x="62.0" y="23.4" width="4.4" height="4.4" fill="#450a0a"/>
-  <rect x="68.4" y="23.4" width="4.4" height="4.4" fill="#450a0a"/>
-  <rect x="74.8" y="23.4" width="4.4" height="4.4" fill="#450a0a"/>
-  <rect x="81.2" y="23.4" width="4.4" height="4.4" fill="#450a0a"/>
-  <rect x="87.6" y="23.4" width="4.4" height="4.4" fill="#ef4444"/>
-  <rect x="94.0" y="23.4" width="4.4" height="4.4" fill="#ef4444"/>
-  <rect x="100.4" y="23.4" width="4.4" height="4.4" fill="#450a0a"/>
-  <rect x="106.8" y="23.4" width="4.4" height="4.4" fill="#450a0a"/>
-  <rect x="62.0" y="29.8" width="4.4" height="4.4" fill="#450a0a"/>
-  <rect x="68.4" y="29.8" width="4.4" height="4.4" fill="#450a0a"/>
-  <rect x="74.8" y="29.8" width="4.4" height="4.4" fill="#450a0a"/>
-  <rect x="81.2" y="29.8" width="4.4" height="4.4" fill="#ef4444"/>
-  <rect x="87.6" y="29.8" width="4.4" height="4.4" fill="#fef08a"/>
-  <rect x="94.0" y="29.8" width="4.4" height="4.4" fill="#fef08a"/>
-  <rect x="100.4" y="29.8" width="4.4" height="4.4" fill="#ef4444"/>
-  <rect x="106.8" y="29.8" width="4.4" height="4.4" fill="#450a0a"/>
-  <rect x="62.0" y="36.2" width="4.4" height="4.4" fill="#450a0a"/>
-  <rect x="68.4" y="36.2" width="4.4" height="4.4" fill="#450a0a"/>
-  <rect x="74.8" y="36.2" width="4.4" height="4.4" fill="#450a0a"/>
-  <rect x="81.2" y="36.2" width="4.4" height="4.4" fill="#ef4444"/>
-  <rect x="87.6" y="36.2" width="4.4" height="4.4" fill="#fef08a"/>
-  <rect x="94.0" y="36.2" width="4.4" height="4.4" fill="#fef08a"/>
-  <rect x="100.4" y="36.2" width="4.4" height="4.4" fill="#ef4444"/>
-  <rect x="106.8" y="36.2" width="4.4" height="4.4" fill="#450a0a"/>
-  <rect x="62.0" y="42.6" width="4.4" height="4.4" fill="#450a0a"/>
-  <rect x="68.4" y="42.6" width="4.4" height="4.4" fill="#450a0a"/>
-  <rect x="74.8" y="42.6" width="4.4" height="4.4" fill="#450a0a"/>
-  <rect x="81.2" y="42.6" width="4.4" height="4.4" fill="#450a0a"/>
-  <rect x="87.6" y="42.6" width="4.4" height="4.4" fill="#ef4444"/>
-  <rect x="94.0" y="42.6" width="4.4" height="4.4" fill="#ef4444"/>
-  <rect x="100.4" y="42.6" width="4.4" height="4.4" fill="#450a0a"/>
-  <rect x="106.8" y="42.6" width="4.4" height="4.4" fill="#450a0a"/>
-  <rect x="62.0" y="49.0" width="4.4" height="4.4" fill="#450a0a"/>
-  <rect x="68.4" y="49.0" width="4.4" height="4.4" fill="#450a0a"/>
-  <rect x="74.8" y="49.0" width="4.4" height="4.4" fill="#450a0a"/>
-  <rect x="81.2" y="49.0" width="4.4" height="4.4" fill="#450a0a"/>
-  <rect x="87.6" y="49.0" width="4.4" height="4.4" fill="#450a0a"/>
-  <rect x="94.0" y="49.0" width="4.4" height="4.4" fill="#450a0a"/>
-  <rect x="100.4" y="49.0" width="4.4" height="4.4" fill="#450a0a"/>
-  <rect x="106.8" y="49.0" width="4.4" height="4.4" fill="#450a0a"/>
-  <!-- Right Program Wheel & MIDI Clock / Hold -->
-  <circle cx="145" cy="28" r="11" fill="#1f2937" stroke="#9ca3af" stroke-width="1.3"/>
-  <circle cx="145" cy="28" r="4" fill="#ef4444"/>
-  <rect x="124" y="45" width="20" height="8" fill="#ef4444"/>
-  <text x="127" y="50.5" fill="#ffffff" font-size="3.4" font-family="monospace">HOLD</text>
-  <rect x="148" y="45" width="20" height="8" fill="#27272a" stroke="#f59e0b"/>
-  <text x="151" y="50.5" fill="#fde047" font-size="3.4" font-family="monospace">TAP</text>
-  <text x="124" y="61" fill="#94a3b8" font-size="3.0" font-family="monospace">CC12 X · CC13 Y</text>
+  <!-- Korg Kaoss Pad KP3+ True Desktop Chassis & Panel Layout -->
+  <rect x="34" y="3" width="112" height="66" fill="#18181b" stroke="#09090b" stroke-width="1.8"/>
+  <rect x="37" y="6" width="106" height="10" fill="#27272a" stroke="#3f3f46" stroke-width="0.7"/>
+  <text x="39" y="12.2" fill="#e4e4e7" font-size="3.3" font-family="sans-serif" font-weight="900">KAOSS KP3+</text>
+  <rect x="72" y="7.5" width="22" height="7" fill="#09090b" stroke="#ef4444" stroke-width="0.7"/>
+  <text x="74.5" y="12.6" fill="#ef4444" font-size="4.3" font-family="monospace" font-weight="bold">LFO8</text>
+  <circle cx="103" cy="11" r="3.6" fill="#18181b" stroke="#a1a1aa" stroke-width="0.9"/><line x1="103" y1="11" x2="105" y2="8.5" stroke="#ef4444" stroke-width="1.2"/>
+  <rect x="112" y="8" width="5" height="2.4" fill="#ef4444"/><rect x="119" y="8" width="5" height="2.4" fill="#52525b"/><rect x="126" y="8" width="5" height="2.4" fill="#52525b"/><rect x="133" y="8" width="5" height="2.4" fill="#52525b"/>
+  <rect x="112" y="11.8" width="5" height="2.4" fill="#52525b"/><rect x="119" y="11.8" width="5" height="2.4" fill="#52525b"/><rect x="126" y="11.8" width="5" height="2.4" fill="#52525b"/><rect x="133" y="11.8" width="5" height="2.4" fill="#52525b"/>
+  <rect x="40" y="20" width="14" height="4.5" fill="#ef4444"/><text x="42.5" y="23.2" fill="#ffffff" font-size="2.6" font-family="monospace">HOLD</text>
+  <rect x="40" y="27" width="14" height="4.5" fill="#3f3f46"/><text x="41.5" y="30.2" fill="#e4e4e7" font-size="2.3" font-family="monospace">MOTION</text>
+  <rect x="40" y="34" width="14" height="4.5" fill="#3f3f46"/><text x="43" y="37.2" fill="#e4e4e7" font-size="2.5" font-family="monospace">MUTE</text>
+  <line x1="47" y1="42" x2="47" y2="55" stroke="#09090b" stroke-width="2.2"/><rect x="43" y="45" width="8" height="3.5" fill="#e4e4e7"/>
+  <rect x="59" y="17.5" width="46" height="39" fill="#120406" stroke="#ef4444" stroke-width="1.3"/>
+  <rect x="62.0" y="18.5" width="3.6" height="3.2" fill="#450a0a"/><rect x="67.0" y="18.5" width="3.6" height="3.2" fill="#450a0a"/><rect x="72.0" y="18.5" width="3.6" height="3.2" fill="#450a0a"/><rect x="77.0" y="18.5" width="3.6" height="3.2" fill="#450a0a"/><rect x="82.0" y="18.5" width="3.6" height="3.2" fill="#450a0a"/><rect x="87.0" y="18.5" width="3.6" height="3.2" fill="#450a0a"/><rect x="92.0" y="18.5" width="3.6" height="3.2" fill="#450a0a"/><rect x="97.0" y="18.5" width="3.6" height="3.2" fill="#450a0a"/><rect x="62.0" y="23.0" width="3.6" height="3.2" fill="#450a0a"/><rect x="67.0" y="23.0" width="3.6" height="3.2" fill="#450a0a"/><rect x="72.0" y="23.0" width="3.6" height="3.2" fill="#450a0a"/><rect x="77.0" y="23.0" width="3.6" height="3.2" fill="#450a0a"/><rect x="82.0" y="23.0" width="3.6" height="3.2" fill="#ef4444"/><rect x="87.0" y="23.0" width="3.6" height="3.2" fill="#ef4444"/><rect x="92.0" y="23.0" width="3.6" height="3.2" fill="#450a0a"/><rect x="97.0" y="23.0" width="3.6" height="3.2" fill="#450a0a"/><rect x="62.0" y="27.5" width="3.6" height="3.2" fill="#450a0a"/><rect x="67.0" y="27.5" width="3.6" height="3.2" fill="#450a0a"/><rect x="72.0" y="27.5" width="3.6" height="3.2" fill="#450a0a"/><rect x="77.0" y="27.5" width="3.6" height="3.2" fill="#ef4444"/><rect x="82.0" y="27.5" width="3.6" height="3.2" fill="#ef4444"/><rect x="87.0" y="27.5" width="3.6" height="3.2" fill="#ef4444"/><rect x="92.0" y="27.5" width="3.6" height="3.2" fill="#ef4444"/><rect x="97.0" y="27.5" width="3.6" height="3.2" fill="#450a0a"/><rect x="62.0" y="32.0" width="3.6" height="3.2" fill="#450a0a"/><rect x="67.0" y="32.0" width="3.6" height="3.2" fill="#450a0a"/><rect x="72.0" y="32.0" width="3.6" height="3.2" fill="#ef4444"/><rect x="77.0" y="32.0" width="3.6" height="3.2" fill="#ef4444"/><rect x="82.0" y="32.0" width="3.6" height="3.2" fill="#fef08a"/><rect x="87.0" y="32.0" width="3.6" height="3.2" fill="#fef08a"/><rect x="92.0" y="32.0" width="3.6" height="3.2" fill="#ef4444"/><rect x="97.0" y="32.0" width="3.6" height="3.2" fill="#ef4444"/><rect x="62.0" y="36.5" width="3.6" height="3.2" fill="#450a0a"/><rect x="67.0" y="36.5" width="3.6" height="3.2" fill="#450a0a"/><rect x="72.0" y="36.5" width="3.6" height="3.2" fill="#450a0a"/><rect x="77.0" y="36.5" width="3.6" height="3.2" fill="#ef4444"/><rect x="82.0" y="36.5" width="3.6" height="3.2" fill="#ef4444"/><rect x="87.0" y="36.5" width="3.6" height="3.2" fill="#ef4444"/><rect x="92.0" y="36.5" width="3.6" height="3.2" fill="#ef4444"/><rect x="97.0" y="36.5" width="3.6" height="3.2" fill="#450a0a"/><rect x="62.0" y="41.0" width="3.6" height="3.2" fill="#450a0a"/><rect x="67.0" y="41.0" width="3.6" height="3.2" fill="#450a0a"/><rect x="72.0" y="41.0" width="3.6" height="3.2" fill="#450a0a"/><rect x="77.0" y="41.0" width="3.6" height="3.2" fill="#450a0a"/><rect x="82.0" y="41.0" width="3.6" height="3.2" fill="#ef4444"/><rect x="87.0" y="41.0" width="3.6" height="3.2" fill="#ef4444"/><rect x="92.0" y="41.0" width="3.6" height="3.2" fill="#450a0a"/><rect x="97.0" y="41.0" width="3.6" height="3.2" fill="#450a0a"/><rect x="62.0" y="45.5" width="3.6" height="3.2" fill="#450a0a"/><rect x="67.0" y="45.5" width="3.6" height="3.2" fill="#450a0a"/><rect x="72.0" y="45.5" width="3.6" height="3.2" fill="#450a0a"/><rect x="77.0" y="45.5" width="3.6" height="3.2" fill="#450a0a"/><rect x="82.0" y="45.5" width="3.6" height="3.2" fill="#450a0a"/><rect x="87.0" y="45.5" width="3.6" height="3.2" fill="#450a0a"/><rect x="92.0" y="45.5" width="3.6" height="3.2" fill="#450a0a"/><rect x="97.0" y="45.5" width="3.6" height="3.2" fill="#450a0a"/><rect x="62.0" y="50.0" width="3.6" height="3.2" fill="#450a0a"/><rect x="67.0" y="50.0" width="3.6" height="3.2" fill="#450a0a"/><rect x="72.0" y="50.0" width="3.6" height="3.2" fill="#450a0a"/><rect x="77.0" y="50.0" width="3.6" height="3.2" fill="#450a0a"/><rect x="82.0" y="50.0" width="3.6" height="3.2" fill="#450a0a"/><rect x="87.0" y="50.0" width="3.6" height="3.2" fill="#450a0a"/><rect x="92.0" y="50.0" width="3.6" height="3.2" fill="#450a0a"/><rect x="97.0" y="50.0" width="3.6" height="3.2" fill="#450a0a"/>
+  <line x1="115" y1="20" x2="115" y2="52" stroke="#09090b" stroke-width="2.4"/><rect x="111" y="27" width="8" height="4" fill="#ef4444" stroke="#ffffff" stroke-width="0.5"/>
+  <line x1="129" y1="20" x2="129" y2="52" stroke="#09090b" stroke-width="2.4"/><rect x="125" y="36" width="8" height="4" fill="#cbd5e1"/>
+  <text x="110" y="56" fill="#a1a1aa" font-size="2.3" font-family="monospace">DEPTH</text>
+  <text x="125" y="56" fill="#a1a1aa" font-size="2.3" font-family="monospace">REL</text>
+  <rect x="40" y="59" width="22" height="7" fill="#22c55e" stroke="#09090b" stroke-width="0.9"/><text x="49" y="64" fill="#052e16" font-size="3.6" font-weight="bold">A</text>
+  <rect x="66" y="59" width="22" height="7" fill="#ef4444" stroke="#09090b" stroke-width="0.9"/><text x="75" y="64" fill="#ffffff" font-size="3.6" font-weight="bold">B</text>
+  <rect x="92" y="59" width="22" height="7" fill="#f59e0b" stroke="#09090b" stroke-width="0.9"/><text x="101" y="64" fill="#451a03" font-size="3.6" font-weight="bold">C</text>
+  <rect x="118" y="59" width="22" height="7" fill="#3f3f46" stroke="#71717a" stroke-width="0.9"/><text x="127" y="64" fill="#e4e4e7" font-size="3.6" font-weight="bold">D</text>
 </svg>

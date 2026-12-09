@@ -1,23 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 72">
-  <!-- Yamaha G10 Futuristic Ultrasonic Headless MIDI Guitar + G10C Rack Converter -->
-  <rect x="4" y="5" width="172" height="62" fill="#141820" stroke="#090a0f" stroke-width="1.5"/>
-  <!-- Upper Half: Futuristic Headless G10 Guitar Silhouette -->
-  <polygon points="14,15 62,11 66,31 16,35" fill="#cbd5e1" stroke="#334155" stroke-width="1"/>
-  <rect x="64" y="17" width="96" height="8" fill="#1e293b" stroke="#94a3b8" stroke-width="0.8"/>
-  <line x1="20" y1="19" x2="158" y2="19" stroke="#38bdf8" stroke-width="0.7"/>
-  <line x1="20" y1="21" x2="158" y2="21" stroke="#38bdf8" stroke-width="0.7"/>
-  <line x1="20" y1="23" x2="158" y2="23" stroke="#38bdf8" stroke-width="0.7"/>
-  <rect x="26" y="16" width="14" height="14" fill="#0f172a" stroke="#10b981" stroke-width="0.9"/>
-  <text x="112" y="14" fill="#e2e8f0" font-size="4.4" font-family="sans-serif" font-weight="bold">YAMAHA G10 / G10C</text>
-  <!-- Lower Half: 1U G10C Rack Converter with 6-String Emerald LED Meters -->
-  <rect x="10" y="40" width="160" height="22" fill="#0b0d12" stroke="#10b981" stroke-width="1"/>
-  <text x="14" y="48" fill="#10b981" font-size="3.8" font-family="monospace" font-weight="bold">G10C ULTRASONIC</text>
-  <rect x="14" y="51" width="38" height="7" fill="#052e16" stroke="#22c55e" stroke-width="0.8"/>
-  <text x="17" y="56" fill="#86efac" font-size="3.5" font-family="monospace">01 TX802</text>
-  <!-- 6 String Tracking LEDs -->
-  <rect x="64" y="45" width="7" height="12" fill="#10b981"/><rect x="74" y="48" width="7" height="9" fill="#10b981"/>
-  <rect x="84" y="44" width="7" height="13" fill="#22c55e"/><rect x="94" y="47" width="7" height="10" fill="#10b981"/>
-  <rect x="104" y="49" width="7" height="8" fill="#34d399"/><rect x="114" y="46" width="7" height="11" fill="#10b981"/>
-  <circle cx="144" cy="51" r="5" fill="#1e293b" stroke="#94a3b8"/>
-  <rect x="155" y="46" width="10" height="10" fill="#0f172a" stroke="#38bdf8"/><text x="157" y="53" fill="#38bdf8" font-size="3" font-family="monospace">BC</text>
+  <!-- Yamaha G10C Ultrasonic MIDI Guitar Converter 1U Rack Unit -->
+  <rect x="2" y="14" width="176" height="44" fill="#1e2228" stroke="#090a0f" stroke-width="1.8"/>
+  <rect x="2" y="14" width="9" height="44" fill="#111318" stroke="#090a0f" stroke-width="1"/>
+  <rect x="169" y="14" width="9" height="44" fill="#111318" stroke="#090a0f" stroke-width="1"/>
+  <circle cx="6.5" cy="22" r="2.0" fill="#090a0f" stroke="#64748b" stroke-width="0.6"/><circle cx="6.5" cy="50" r="2.0" fill="#090a0f" stroke="#64748b" stroke-width="0.6"/>
+  <circle cx="173.5" cy="22" r="2.0" fill="#090a0f" stroke="#64748b" stroke-width="0.6"/><circle cx="173.5" cy="50" r="2.0" fill="#090a0f" stroke="#64748b" stroke-width="0.6"/>
+  <rect x="14" y="17" width="152" height="3.2" fill="#14b8a6"/>
+  <text x="16" y="28" fill="#f8fafc" font-size="4.8" font-family="sans-serif" font-weight="900">YAMAHA G10C</text>
+  <text x="16" y="34" fill="#5eead4" font-size="3.1" font-family="monospace">ULTRASONIC MIDI CONVERTER</text>
+  <!-- 6-String LED Activity Bar -->
+  <rect x="16" y="42" width="7" height="5" fill="#14b8a6"/><rect x="25" y="42" width="7" height="5" fill="#14b8a6"/>
+  <rect x="34" y="42" width="7" height="5" fill="#2dd4bf"/><rect x="43" y="42" width="7" height="5" fill="#14b8a6"/>
+  <rect x="52" y="42" width="7" height="5" fill="#facc15"/><rect x="61" y="42" width="7" height="5" fill="#14b8a6"/>
+  <!-- Center Backlit Green 2x16 LCD -->
+  <rect x="76" y="25" width="52" height="17" fill="#052e16" stroke="#22c55e" stroke-width="1.0"/>
+  <text x="79" y="32.5" fill="#4ade80" font-size="3.9" font-family="monospace" font-weight="bold">P01 TX81Z</text>
+  <text x="79" y="38.5" fill="#86efac" font-size="2.9" font-family="monospace">6-CH POLY</text>
+  <!-- Right Edit Buttons & G10 Multi-Pin Input -->
+  <rect x="134" y="25" width="10" height="6" fill="#334155"/><rect x="147" y="25" width="10" height="6" fill="#334155"/>
+  <rect x="134" y="35" width="10" height="6" fill="#14b8a6"/><rect x="147" y="35" width="10" height="6" fill="#334155"/>
+  <circle cx="152" cy="49" r="3.6" fill="#090a0f" stroke="#94a3b8" stroke-width="1.0"/>
 </svg>

@@ -1,19 +1,24 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 72">
-  <!-- Eventide H90 / H9 Max Crisp Alabaster White Harmonizer -->
-  <rect x="16" y="5" width="148" height="62" fill="#f8fafc" stroke="#1e293b" stroke-width="1.6"/>
-  <rect x="20" y="9" width="140" height="54" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="0.9"/>
-  <text x="25" y="16" fill="#0f172a" font-size="4.8" font-family="sans-serif" font-weight="bold">Eventide H90</text>
-  <text x="86" y="16" fill="#dc2626" font-size="3.3" font-family="monospace" font-weight="bold">DUAL HARMONIZER</text>
-  <!-- Crisp Black OLED Screen + P / A / B Program Buttons -->
-  <rect x="25" y="19" width="60" height="16" fill="#090a0f" stroke="#334155"/>
-  <text x="28" y="26" fill="#38bdf8" font-size="4" font-family="monospace" font-weight="bold">01 BLACKHOLE</text>
-  <text x="28" y="32" fill="#f97316" font-size="3" font-family="monospace">A: H910 · B: POLY</text>
-  <!-- 3 Large Quick Knobs -->
-  <circle cx="102" cy="27" r="5.5" fill="#18181b" stroke="#94a3b8" stroke-width="1.2"/>
-  <circle cx="122" cy="27" r="5.5" fill="#18181b" stroke="#94a3b8" stroke-width="1.2"/>
-  <circle cx="142" cy="27" r="5.5" fill="#18181b" stroke="#dc2626" stroke-width="1.2"/>
-  <!-- 3 Glowing Ring Footswitches (P / A / B) -->
-  <circle cx="46" cy="50" r="6.5" fill="#e2e8f0" stroke="#ef4444" stroke-width="1.8"/><text x="44" y="52" fill="#0f172a" font-size="4" font-family="monospace" font-weight="bold">P</text>
-  <circle cx="90" cy="50" r="6.5" fill="#e2e8f0" stroke="#0284c7" stroke-width="1.8"/><text x="88" y="52" fill="#0f172a" font-size="4" font-family="monospace" font-weight="bold">A</text>
-  <circle cx="134" cy="50" r="6.5" fill="#e2e8f0" stroke="#f59e0b" stroke-width="1.8"/><text x="132" y="52" fill="#0f172a" font-size="4" font-family="monospace" font-weight="bold">B</text>
+  <!-- Eventide H90 True Off-White Dual-Algorithm Harmonizer Chassis -->
+  <rect x="38" y="2" width="5" height="3" fill="#94a3b8"/><rect x="48" y="2" width="5" height="3" fill="#94a3b8"/>
+  <rect x="127" y="2" width="5" height="3" fill="#94a3b8"/><rect x="137" y="2" width="5" height="3" fill="#94a3b8"/>
+  <rect x="24" y="5" width="132" height="63" fill="#f1f5f9" stroke="#334155" stroke-width="1.7"/>
+  <!-- Upper Dark Glass Display Strip (Programs + Preset A/B LEDs + High-Res OLED) -->
+  <rect x="28" y="8" width="124" height="20" fill="#0f172a" stroke="#334155" stroke-width="0.9"/>
+  <text x="32" y="15.5" fill="#ffffff" font-size="4.2" font-family="sans-serif" font-weight="900">Eventide H90</text>
+  <rect x="72" y="10.5" width="44" height="15" fill="#020617" stroke="#38bdf8" stroke-width="0.9"/>
+  <text x="74.5" y="17" fill="#38bdf8" font-size="3.4" font-family="monospace" font-weight="bold">A:POLYPHONY</text>
+  <text x="74.5" y="22.8" fill="#f472b6" font-size="3.4" font-family="monospace" font-weight="bold">B:BLACKHOLE</text>
+  <!-- 2 Large Push-Encoders Flanking the OLED -->
+  <circle cx="52.0" cy="21.0" r="4.4" fill="#e2e8f0" stroke="#0f172a" stroke-width="0.9"/><line x1="52.0" y1="21.0" x2="53.8" y2="18.1" stroke="#0f172a" stroke-width="1.2"/>
+  <circle cx="132.0" cy="18.0" r="5.2" fill="#1e293b" stroke="#e2e8f0" stroke-width="0.9"/><line x1="132.0" y1="18.0" x2="132.0" y2="13.6" stroke="#38bdf8" stroke-width="1.2"/>
+  <!-- Signature Row of 3 Large Quick Knobs + 2 Side Push-Knobs -->
+  <circle cx="46.0" cy="39.0" r="4.8" fill="#1e293b" stroke="#94a3b8" stroke-width="0.9"/><line x1="46.0" y1="39.0" x2="48.4" y2="35.8" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="76.0" cy="39.0" r="4.8" fill="#1e293b" stroke="#94a3b8" stroke-width="0.9"/><line x1="76.0" y1="39.0" x2="76.0" y2="35.0" stroke="#38bdf8" stroke-width="1.2"/>
+  <circle cx="104.0" cy="39.0" r="4.8" fill="#1e293b" stroke="#94a3b8" stroke-width="0.9"/><line x1="104.0" y1="39.0" x2="101.6" y2="35.8" stroke="#f472b6" stroke-width="1.2"/>
+  <circle cx="134.0" cy="39.0" r="4.8" fill="#1e293b" stroke="#94a3b8" stroke-width="0.9"/><line x1="134.0" y1="39.0" x2="136.4" y2="35.8" stroke="#ffffff" stroke-width="1.2"/>
+  <!-- 3 Chrome Footswitches with Dual-Color LED Halos -->
+  <circle cx="48.0" cy="49.6" r="1.6" fill="#38bdf8"/><circle cx="48.0" cy="57.0" r="4.8" fill="#e2e8f0" stroke="#0f172a" stroke-width="1.1"/><circle cx="48.0" cy="57.0" r="2.1" fill="#ffffff" stroke="#64748b" stroke-width="0.6"/>
+  <circle cx="90.0" cy="49.6" r="1.6" fill="#f472b6"/><circle cx="90.0" cy="57.0" r="4.8" fill="#e2e8f0" stroke="#0f172a" stroke-width="1.1"/><circle cx="90.0" cy="57.0" r="2.1" fill="#ffffff" stroke="#64748b" stroke-width="0.6"/>
+  <circle cx="132.0" cy="49.6" r="1.6" fill="#22c55e"/><circle cx="132.0" cy="57.0" r="4.8" fill="#e2e8f0" stroke="#0f172a" stroke-width="1.1"/><circle cx="132.0" cy="57.0" r="2.1" fill="#ffffff" stroke="#64748b" stroke-width="0.6"/>
 </svg>

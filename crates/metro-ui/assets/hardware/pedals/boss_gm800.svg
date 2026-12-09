@@ -1,22 +1,24 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 72">
-  <!-- BOSS GM-800 ZEN-Core Serial GK Guitar Synthesizer -->
-  <rect x="10" y="7" width="160" height="58" fill="#11131a" stroke="#000000" stroke-width="1.6"/>
-  <rect x="14" y="11" width="152" height="50" fill="#181b25" stroke="#2563eb" stroke-width="1"/>
-  <text x="19" y="18" fill="#ffffff" font-size="4.8" font-family="sans-serif" font-weight="bold">BOSS GM-800</text>
-  <text x="82" y="18" fill="#60a5fa" font-size="3.4" font-family="monospace" font-weight="bold">ZEN-CORE · SERIAL GK</text>
-  <!-- Crisp Blue OLED -->
-  <rect x="19" y="21" width="60" height="16" fill="#020617" stroke="#3b82f6" stroke-width="1.1"/>
-  <text x="23" y="28" fill="#93c5fd" font-size="4" font-family="monospace" font-weight="bold">001 JP-8 BRASS</text>
-  <text x="23" y="34" fill="#60a5fa" font-size="3" font-family="monospace">4 PARTS + RHYTHM</text>
-  <!-- 4 Illuminated Part Buttons (P1-P4 + R) -->
-  <rect x="86" y="22" width="13" height="10" fill="#2563eb"/><text x="89" y="29" fill="#fff" font-size="3.5" font-family="monospace" font-weight="bold">P1</text>
-  <rect x="102" y="22" width="13" height="10" fill="#0284c7"/><text x="105" y="29" fill="#fff" font-size="3.5" font-family="monospace" font-weight="bold">P2</text>
-  <rect x="118" y="22" width="13" height="10" fill="#4f46e5"/><text x="121" y="29" fill="#fff" font-size="3.5" font-family="monospace" font-weight="bold">P3</text>
-  <rect x="134" y="22" width="13" height="10" fill="#1e293b" stroke="#60a5fa"/><text x="137" y="29" fill="#93c5fd" font-size="3.5" font-family="monospace">P4</text>
-  <rect x="150" y="22" width="11" height="10" fill="#dc2626"/><text x="153.5" y="29" fill="#fff" font-size="3.5" font-family="monospace" font-weight="bold">R</text>
-  <!-- 4 Blue-Ring Footswitches -->
-  <circle cx="34" cy="50" r="6.5" fill="#090d16" stroke="#3b82f6" stroke-width="1.8"/><circle cx="34" cy="50" r="2.6" fill="#e2e8f0"/>
-  <circle cx="70" cy="50" r="6.5" fill="#090d16" stroke="#3b82f6" stroke-width="1.8"/><circle cx="70" cy="50" r="2.6" fill="#e2e8f0"/>
-  <circle cx="106" cy="50" r="6.5" fill="#090d16" stroke="#38bdf8" stroke-width="1.8"/><circle cx="106" cy="50" r="2.6" fill="#e2e8f0"/>
-  <circle cx="142" cy="50" r="6.5" fill="#090d16" stroke="#f59e0b" stroke-width="1.8"/><circle cx="142" cy="50" r="2.6" fill="#e2e8f0"/>
+  <!-- BOSS GM-800 True Compact Matte-Black ZEN-Core Guitar Synthesizer -->
+  <rect x="34" y="2" width="5" height="3" fill="#94a3b8"/><rect x="44" y="2" width="5" height="3" fill="#94a3b8"/>
+  <rect x="131" y="2" width="5" height="3" fill="#94a3b8"/><rect x="141" y="2" width="5" height="3" fill="#94a3b8"/>
+  <rect x="20" y="5" width="140" height="63" fill="#14161c" stroke="#334155" stroke-width="1.7"/>
+  <rect x="20" y="5" width="140" height="3" fill="#0ea5e9"/>
+  <text x="26" y="15.5" fill="#ffffff" font-size="4.2" font-family="sans-serif" font-weight="900">BOSS GM-800</text>
+  <text x="116" y="15.5" fill="#38bdf8" font-size="3.4" font-family="monospace" font-weight="bold">ZEN-CORE</text>
+  <!-- Center Graphic LCD + 4 Part Buttons (P1-P4 + RHY) -->
+  <rect x="28" y="19" width="58" height="18" fill="#020617" stroke="#38bdf8" stroke-width="1.0"/>
+  <text x="31" y="26.5" fill="#e0f2fe" font-size="3.8" font-family="monospace" font-weight="bold">S001 JUPITER</text>
+  <text x="31" y="33" fill="#7dd3fc" font-size="2.9" font-family="monospace">SERIAL GK · 4 PART</text>
+  <rect x="92" y="20" width="12" height="5" fill="#ef4444"/><rect x="107" y="20" width="12" height="5" fill="#f59e0b"/>
+  <rect x="122" y="20" width="12" height="5" fill="#22c55e"/><rect x="137" y="20" width="12" height="5" fill="#38bdf8"/>
+  <circle cx="100.0" cy="33.0" r="3.6" fill="#27272a" stroke="#cbd5e1" stroke-width="0.9"/><line x1="100.0" y1="33.0" x2="101.4" y2="30.8" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="116.0" cy="33.0" r="3.6" fill="#27272a" stroke="#cbd5e1" stroke-width="0.9"/><line x1="116.0" y1="33.0" x2="116.0" y2="30.2" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="132.0" cy="33.0" r="3.6" fill="#27272a" stroke="#cbd5e1" stroke-width="0.9"/><line x1="132.0" y1="33.0" x2="130.6" y2="30.8" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="146.0" cy="33.0" r="3.6" fill="#27272a" stroke="#38bdf8" stroke-width="0.9"/><line x1="146.0" y1="33.0" x2="147.7" y2="30.8" stroke="#38bdf8" stroke-width="1.2"/>
+  <!-- 4 Footswitch Bars (SCENE DN / UP / CTL1 / CTL2) -->
+  <rect x="26" y="45" width="29" height="18" fill="#1e293b" stroke="#090d14"/><rect x="31" y="47" width="19" height="2" fill="#38bdf8"/>
+  <rect x="60" y="45" width="29" height="18" fill="#1e293b" stroke="#090d14"/><rect x="65" y="47" width="19" height="2" fill="#38bdf8"/>
+  <rect x="94" y="45" width="29" height="18" fill="#1e293b" stroke="#090d14"/><rect x="99" y="47" width="19" height="2" fill="#ef4444"/>
+  <rect x="128" y="45" width="26" height="18" fill="#1e293b" stroke="#090d14"/><rect x="133" y="47" width="16" height="2" fill="#22c55e"/>
 </svg>

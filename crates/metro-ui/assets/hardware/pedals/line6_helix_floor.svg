@@ -1,29 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 72">
-  <!-- Line 6 Helix Floor Flagship with 12 OLED Scribble Strips & Treadle -->
-  <rect x="4" y="6" width="172" height="60" fill="#141418" stroke="#000" stroke-width="1.6"/>
-  <rect x="8" y="9" width="128" height="54" fill="#1e1e24" stroke="#52525b" stroke-width="0.9"/>
-  <text x="12" y="15.5" fill="#ffffff" font-size="4.4" font-family="sans-serif" font-weight="bold">LINE 6 HELIX FLOOR</text>
-  <!-- Center Color Signal Path Display -->
-  <rect x="46" y="17" width="54" height="14" fill="#090a0f" stroke="#ef4444" stroke-width="1"/>
-  <rect x="49" y="20" width="8" height="4" fill="#f59e0b"/><rect x="60" y="20" width="8" height="4" fill="#ef4444"/>
-  <rect x="71" y="20" width="8" height="4" fill="#3b82f6"/><rect x="82" y="20" width="8" height="4" fill="#22c55e"/>
-  <line x1="49" y1="27" x2="97" y2="27" stroke="#38bdf8" stroke-width="1.2"/>
-  <!-- 2 Rows of 5 OLED Scribble Strip Footswitches -->
-  <rect x="13" y="34" width="18" height="4" fill="#090a0f" stroke="#f59e0b"/><circle cx="22" cy="43" r="3.6" fill="#090a0f" stroke="#f59e0b" stroke-width="1.4"/>
-  <rect x="37" y="34" width="18" height="4" fill="#090a0f" stroke="#ef4444"/><circle cx="46" cy="43" r="3.6" fill="#090a0f" stroke="#ef4444" stroke-width="1.4"/>
-  <rect x="61" y="34" width="18" height="4" fill="#090a0f" stroke="#3b82f6"/><circle cx="70" cy="43" r="3.6" fill="#090a0f" stroke="#3b82f6" stroke-width="1.4"/>
-  <rect x="85" y="34" width="18" height="4" fill="#090a0f" stroke="#22c55e"/><circle cx="94" cy="43" r="3.6" fill="#090a0f" stroke="#22c55e" stroke-width="1.4"/>
-  <rect x="109" y="34" width="18" height="4" fill="#090a0f" stroke="#a855f7"/><circle cx="118" cy="43" r="3.6" fill="#090a0f" stroke="#a855f7" stroke-width="1.4"/>
-  <rect x="13" y="50" width="18" height="4" fill="#090a0f" stroke="#ef4444"/><circle cx="22" cy="58" r="3.6" fill="#090a0f" stroke="#ef4444" stroke-width="1.4"/>
-  <rect x="37" y="50" width="18" height="4" fill="#090a0f" stroke="#71717a"/><circle cx="46" cy="58" r="3.6" fill="#090a0f" stroke="#e4e4e7" stroke-width="1.2"/>
-  <rect x="61" y="50" width="18" height="4" fill="#090a0f" stroke="#71717a"/><circle cx="70" cy="58" r="3.6" fill="#090a0f" stroke="#e4e4e7" stroke-width="1.2"/>
-  <rect x="85" y="50" width="18" height="4" fill="#090a0f" stroke="#71717a"/><circle cx="94" cy="58" r="3.6" fill="#090a0f" stroke="#e4e4e7" stroke-width="1.2"/>
-  <rect x="109" y="50" width="18" height="4" fill="#090a0f" stroke="#f59e0b"/><circle cx="118" cy="58" r="3.6" fill="#090a0f" stroke="#f59e0b" stroke-width="1.4"/>
-  <!-- Heavy Cast Expression Treadle -->
-  <rect x="140" y="9" width="32" height="54" fill="#090a0f" stroke="#71717a" stroke-width="1.2"/>
-  <rect x="144" y="13" width="24" height="46" fill="#27272a"/>
-  <line x1="147" y1="22" x2="165" y2="22" stroke="#ef4444" stroke-width="1.6"/>
-  <line x1="147" y1="32" x2="165" y2="32" stroke="#71717a" stroke-width="1.6"/>
-  <line x1="147" y1="42" x2="165" y2="42" stroke="#71717a" stroke-width="1.6"/>
-  <text x="148" y="55" fill="#e4e4e7" font-size="3.4" font-family="monospace" font-weight="bold">EXP</text>
+  <!-- Line 6 Helix Floor True Flagship Floorboard with Scribble Strips & Expression Pedal -->
+  <rect x="4" y="6" width="172" height="60" fill="#18181b" stroke="#3f3f46" stroke-width="1.6"/>
+  <!-- Upper 6.2" Color LCD + 6 Parameter Knobs -->
+  <text x="10" y="13" fill="#ffffff" font-size="3.8" font-family="sans-serif" font-weight="900">HELIX FLOOR</text>
+  <rect x="44" y="9" width="76" height="17" fill="#090d16" stroke="#52525b" stroke-width="1.0"/>
+  <line x1="48" y1="15" x2="116" y2="15" stroke="#64748b" stroke-width="0.8"/>
+  <line x1="48" y1="21" x2="116" y2="21" stroke="#64748b" stroke-width="0.8"/>
+  <rect x="52" y="12.5" width="7" height="5" fill="#f97316"/><rect x="65" y="12.5" width="7" height="5" fill="#ef4444"/>
+  <rect x="78" y="12.5" width="7" height="5" fill="#22c55e"/><rect x="91" y="12.5" width="7" height="5" fill="#38bdf8"/>
+  <rect x="104" y="12.5" width="7" height="5" fill="#a855f7"/>
+  <!-- 10 Scribble-Strip Capacitive Footswitches (2x5) -->
+  <rect x="15" y="34.5" width="14" height="3.2" fill="#020617" stroke="#ef4444" stroke-width="0.6"/><circle cx="22" cy="43" r="4.0" fill="none" stroke="#ef4444" stroke-width="1.4"/><circle cx="22" cy="43" r="2.2" fill="#e2e8f0"/><rect x="39" y="34.5" width="14" height="3.2" fill="#020617" stroke="#f97316" stroke-width="0.6"/><circle cx="46" cy="43" r="4.0" fill="none" stroke="#f97316" stroke-width="1.4"/><circle cx="46" cy="43" r="2.2" fill="#e2e8f0"/><rect x="63" y="34.5" width="14" height="3.2" fill="#020617" stroke="#22c55e" stroke-width="0.6"/><circle cx="70" cy="43" r="4.0" fill="none" stroke="#22c55e" stroke-width="1.4"/><circle cx="70" cy="43" r="2.2" fill="#e2e8f0"/><rect x="87" y="34.5" width="14" height="3.2" fill="#020617" stroke="#38bdf8" stroke-width="0.6"/><circle cx="94" cy="43" r="4.0" fill="none" stroke="#38bdf8" stroke-width="1.4"/><circle cx="94" cy="43" r="2.2" fill="#e2e8f0"/><rect x="111" y="34.5" width="14" height="3.2" fill="#020617" stroke="#a855f7" stroke-width="0.6"/><circle cx="118" cy="43" r="4.0" fill="none" stroke="#a855f7" stroke-width="1.4"/><circle cx="118" cy="43" r="2.2" fill="#e2e8f0"/><rect x="15" y="50.5" width="14" height="3.2" fill="#020617" stroke="#eab308" stroke-width="0.6"/><circle cx="22" cy="59" r="4.0" fill="none" stroke="#eab308" stroke-width="1.4"/><circle cx="22" cy="59" r="2.2" fill="#e2e8f0"/><rect x="39" y="50.5" width="14" height="3.2" fill="#020617" stroke="#38bdf8" stroke-width="0.6"/><circle cx="46" cy="59" r="4.0" fill="none" stroke="#38bdf8" stroke-width="1.4"/><circle cx="46" cy="59" r="2.2" fill="#e2e8f0"/><rect x="63" y="50.5" width="14" height="3.2" fill="#020617" stroke="#ec4899" stroke-width="0.6"/><circle cx="70" cy="59" r="4.0" fill="none" stroke="#ec4899" stroke-width="1.4"/><circle cx="70" cy="59" r="2.2" fill="#e2e8f0"/><rect x="87" y="50.5" width="14" height="3.2" fill="#020617" stroke="#22c55e" stroke-width="0.6"/><circle cx="94" cy="59" r="4.0" fill="none" stroke="#22c55e" stroke-width="1.4"/><circle cx="94" cy="59" r="2.2" fill="#e2e8f0"/><rect x="111" y="50.5" width="14" height="3.2" fill="#020617" stroke="#ef4444" stroke-width="0.6"/><circle cx="118" cy="59" r="4.0" fill="none" stroke="#ef4444" stroke-width="1.4"/><circle cx="118" cy="59" r="2.2" fill="#e2e8f0"/>
+  <!-- Integrated Right Treadle Expression Pedal -->
+  <polygon points="140,10 170,10 172,62 138,62" fill="#27272a" stroke="#71717a" stroke-width="1.2"/>
+  <line x1="143" y1="18" x2="167" y2="18" stroke="#52525b" stroke-width="1.2"/>
+  <line x1="143" y1="26" x2="167" y2="26" stroke="#52525b" stroke-width="1.2"/>
+  <line x1="143" y1="34" x2="167" y2="34" stroke="#52525b" stroke-width="1.2"/>
+  <line x1="143" y1="42" x2="167" y2="42" stroke="#52525b" stroke-width="1.2"/>
+  <line x1="143" y1="50" x2="167" y2="50" stroke="#52525b" stroke-width="1.2"/>
+  <text x="148" y="59" fill="#94a3b8" font-size="3.1" font-family="monospace">EXP 1</text>
 </svg>

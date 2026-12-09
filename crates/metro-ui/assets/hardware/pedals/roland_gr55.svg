@@ -1,27 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 72">
-  <!-- Roland GR-55 Obsidian & Ice-Blue Floor Guitar Synth -->
-  <rect x="4" y="6" width="172" height="60" fill="#111827" stroke="#030712" stroke-width="1.5"/>
-  <rect x="8" y="10" width="124" height="52" fill="#181c26" stroke="#38bdf8" stroke-width="0.9"/>
-  <text x="12" y="17" fill="#ffffff" font-size="4.8" font-family="sans-serif" font-weight="bold">Roland GR-55</text>
-  <text x="64" y="17" fill="#38bdf8" font-size="3.3" font-family="monospace">GUITAR SYNTHESIZER</text>
-  <!-- Large Blue-White Graphic LCD -->
-  <rect x="14" y="20" width="54" height="16" fill="#0f2942" stroke="#38bdf8" stroke-width="1.1"/>
-  <text x="18" y="27" fill="#e0f2fe" font-size="4.2" font-family="monospace" font-weight="bold">L01-1 GR-300</text>
-  <text x="18" y="33" fill="#7dd3fc" font-size="3" font-family="monospace">PCM1 · PCM2 · COSM</text>
-  <!-- Tone Status LEDs + Encoder -->
-  <circle cx="76" cy="24" r="2" fill="#38bdf8"/><text x="80" y="25.5" fill="#bae6fd" font-size="2.8" font-family="monospace">PCM1</text>
-  <circle cx="76" cy="30" r="2" fill="#22c55e"/><text x="80" y="31.5" fill="#bbf7d0" font-size="2.8" font-family="monospace">PCM2</text>
-  <circle cx="76" cy="36" r="2" fill="#f97316"/><text x="80" y="37.5" fill="#fed7aa" font-size="2.8" font-family="monospace">MOD</text>
-  <circle cx="114" cy="28" r="6" fill="#0f172a" stroke="#94a3b8" stroke-width="1.3"/>
-  <!-- 3 Wide Silver Footswitches -->
-  <rect x="14" y="42" width="34" height="16" fill="#cbd5e1" stroke="#0f172a" stroke-width="1"/><rect x="18" y="44" width="26" height="3" fill="#0284c7"/><text x="28" y="55" fill="#0f172a" font-size="4.2" font-family="monospace" font-weight="bold">1</text>
-  <rect x="53" y="42" width="34" height="16" fill="#cbd5e1" stroke="#0f172a" stroke-width="1"/><rect x="57" y="44" width="26" height="3" fill="#475569"/><text x="67" y="55" fill="#0f172a" font-size="4.2" font-family="monospace" font-weight="bold">2</text>
-  <rect x="92" y="42" width="34" height="16" fill="#cbd5e1" stroke="#0f172a" stroke-width="1"/><rect x="96" y="44" width="26" height="3" fill="#ef4444"/><text x="103" y="55" fill="#0f172a" font-size="3.8" font-family="monospace" font-weight="bold">CTL</text>
-  <!-- Expression Pedal -->
-  <rect x="138" y="10" width="32" height="52" fill="#090d16" stroke="#475569" stroke-width="1.2"/>
-  <rect x="142" y="14" width="24" height="44" fill="#1e293b"/>
-  <line x1="145" y1="22" x2="163" y2="22" stroke="#64748b" stroke-width="1.6"/>
-  <line x1="145" y1="30" x2="163" y2="30" stroke="#64748b" stroke-width="1.6"/>
-  <line x1="145" y1="38" x2="163" y2="38" stroke="#64748b" stroke-width="1.6"/>
-  <text x="147" y="54" fill="#38bdf8" font-size="3.4" font-family="monospace" font-weight="bold">EXP</text>
+  <!-- Roland GR-55 True Gunmetal/Blue Guitar Synthesizer Floorboard -->
+  <polygon points="8,7 172,7 176,65 4,65" fill="#1e3a5f" stroke="#0f172a" stroke-width="1.6"/>
+  <rect x="12" y="10" width="118" height="27" fill="#0f172a" stroke="#38bdf8" stroke-width="0.9"/>
+  <text x="16" y="17.5" fill="#ffffff" font-size="4.4" font-family="sans-serif" font-weight="900">Roland GR-55</text>
+  <rect x="54" y="13" width="52" height="18" fill="#082f49" stroke="#38bdf8" stroke-width="1.0"/>
+  <text x="57" y="20.5" fill="#e0f2fe" font-size="3.8" font-family="monospace" font-weight="bold">LEAD 01:PCM</text>
+  <text x="57" y="26.5" fill="#7dd3fc" font-size="2.9" font-family="monospace">PCM1+PCM2+COSM</text>
+  <circle cx="117.0" cy="22.0" r="5.2" fill="#1e293b" stroke="#cbd5e1" stroke-width="0.9"/><line x1="117.0" y1="22.0" x2="119.2" y2="18.5" stroke="#38bdf8" stroke-width="1.2"/>
+  <!-- 3 Patch Pedals + CTL Pedal + Integrated Expression Pedal -->
+  <rect x="14" y="43" width="24" height="17" fill="#18181b" stroke="#475569"/><rect x="19" y="45" width="14" height="2" fill="#ef4444"/>
+  <rect x="42" y="43" width="24" height="17" fill="#18181b" stroke="#475569"/><rect x="47" y="45" width="14" height="2" fill="#38bdf8"/>
+  <rect x="70" y="43" width="24" height="17" fill="#18181b" stroke="#475569"/><rect x="75" y="45" width="14" height="2" fill="#22c55e"/>
+  <rect x="98" y="43" width="24" height="17" fill="#18181b" stroke="#475569"/><rect x="103" y="45" width="14" height="2" fill="#f59e0b"/>
+  <polygon points="136,11 166,11 168,61 134,61" fill="#111318" stroke="#64748b" stroke-width="1.2"/>
+  <text x="144" y="57" fill="#38bdf8" font-size="3.0" font-family="monospace">EXP</text>
 </svg>

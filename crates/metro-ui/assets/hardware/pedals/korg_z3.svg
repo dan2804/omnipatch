@@ -1,24 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 72">
-  <!-- Korg Z3 4-Operator FM Guitar Synthesizer -->
-  <rect x="6" y="7" width="168" height="58" fill="#18181b" stroke="#09090b" stroke-width="1.6"/>
-  <rect x="10" y="11" width="160" height="50" fill="#1f242d" stroke="#14b8a6" stroke-width="1"/>
-  <text x="16" y="19" fill="#ffffff" font-size="5" font-family="sans-serif" font-weight="bold">KORG Z3</text>
-  <text x="56" y="19" fill="#2dd4bf" font-size="3.5" font-family="monospace" font-weight="bold">4-OP FM GUITAR SYNTHESIZER</text>
-  <!-- Green Backlit LCD -->
-  <rect x="16" y="23" width="60" height="14" fill="#064e3b" stroke="#14b8a6" stroke-width="1"/>
-  <text x="20" y="30" fill="#99f6e4" font-size="4" font-family="monospace" font-weight="bold">001 FM E.PIANO</text>
-  <text x="20" y="35" fill="#5eead4" font-size="2.9" font-family="monospace">ALG 04 · ZD3 HEX</text>
-  <!-- 6-String LED Indicators -->
-  <circle cx="88" cy="27" r="2.2" fill="#2dd4bf"/><circle cx="96" cy="27" r="2.2" fill="#2dd4bf"/>
-  <circle cx="104" cy="27" r="2.2" fill="#2dd4bf"/><circle cx="112" cy="27" r="2.2" fill="#f59e0b"/>
-  <circle cx="120" cy="27" r="2.2" fill="#2dd4bf"/><circle cx="128" cy="27" r="2.2" fill="#2dd4bf"/>
-  <text x="86" y="35" fill="#94a3b8" font-size="3" font-family="monospace">STRINGS 1-6 TRACK</text>
-  <!-- Data Entry Slider -->
-  <rect x="142" y="22" width="22" height="14" fill="#0f172a" stroke="#475569"/>
-  <line x1="146" y1="29" x2="160" y2="29" stroke="#14b8a6" stroke-width="2"/>
-  <!-- 4 Bank/Patch Pedals -->
-  <rect x="16" y="43" width="32" height="14" fill="#0f172a" stroke="#14b8a6"/><text x="27" y="52" fill="#99f6e4" font-size="3.8" font-family="monospace">A</text>
-  <rect x="54" y="43" width="32" height="14" fill="#0f172a" stroke="#475569"/><text x="65" y="52" fill="#e2e8f0" font-size="3.8" font-family="monospace">B</text>
-  <rect x="92" y="43" width="32" height="14" fill="#0f172a" stroke="#475569"/><text x="103" y="52" fill="#e2e8f0" font-size="3.8" font-family="monospace">C</text>
-  <rect x="130" y="43" width="34" height="14" fill="#0f172a" stroke="#f59e0b"/><text x="139" y="52" fill="#fbbf24" font-size="3.6" font-family="monospace">HOLD</text>
+  <!-- Korg Z3 4-Op FM Guitar Synthesizer 1U Rack Unit -->
+  <rect x="2" y="14" width="176" height="44" fill="#18181b" stroke="#09090b" stroke-width="1.8"/>
+  <rect x="2" y="14" width="9" height="44" fill="#09090b" stroke="#27272a" stroke-width="1"/>
+  <rect x="169" y="14" width="9" height="44" fill="#09090b" stroke="#27272a" stroke-width="1"/>
+  <circle cx="6.5" cy="22" r="2.0" fill="#18181b" stroke="#71717a" stroke-width="0.6"/><circle cx="6.5" cy="50" r="2.0" fill="#18181b" stroke="#71717a" stroke-width="0.6"/>
+  <circle cx="173.5" cy="22" r="2.0" fill="#18181b" stroke="#71717a" stroke-width="0.6"/><circle cx="173.5" cy="50" r="2.0" fill="#18181b" stroke="#71717a" stroke-width="0.6"/>
+  <rect x="14" y="17" width="152" height="3.0" fill="#f97316"/>
+  <text x="16" y="29" fill="#ffffff" font-size="5.0" font-family="sans-serif" font-weight="900">KORG Z3</text>
+  <text x="16" y="35.5" fill="#fb923c" font-size="3.1" font-family="monospace">4-OP FM GUITAR SYNTH</text>
+  <rect x="74" y="24" width="54" height="17" fill="#052e16" stroke="#22c55e" stroke-width="1.0"/>
+  <text x="77" y="31.5" fill="#4ade80" font-size="3.9" font-family="monospace" font-weight="bold">I01 FM LEAD</text>
+  <text x="77" y="37.5" fill="#86efac" font-size="2.9" font-family="monospace">POLY 6-STR</text>
+  <rect x="134" y="25" width="9" height="5" fill="#f97316"/><rect x="146" y="25" width="9" height="5" fill="#3f3f46"/>
+  <rect x="134" y="34" width="9" height="5" fill="#3f3f46"/><rect x="146" y="34" width="9" height="5" fill="#3f3f46"/>
+  <rect x="16" y="45" width="146" height="4" fill="#27272a"/>
 </svg>

@@ -1,26 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 72">
-  <!-- Roland Octapad PAD-8 / PAD-80 / SPD-30 8-Pad Percussion Deck -->
-  <rect x="4" y="5" width="172" height="62" fill="#141418" stroke="#09090b" stroke-width="1.5"/>
-  <rect x="4" y="5" width="172" height="3" fill="#ef4444"/>
-  <text x="12" y="16" fill="#ffffff" font-size="4.8" font-family="sans-serif" font-weight="bold">ROLAND OCTAPAD</text>
-  <text x="72" y="16" fill="#ef4444" font-size="3.4" font-family="monospace">PAD-80 / SPD-30</text>
-  <rect x="132" y="10" width="36" height="9" fill="#082f49" stroke="#38bdf8" stroke-width="0.9"/>
-  <text x="135" y="16" fill="#bae6fd" font-size="3.5" font-family="monospace">KIT 04:808</text>
-  <!-- 8 Classic Isolated Percussion Pads -->
-  <rect x="12" y="22" width="35" height="17" fill="#1e293b" stroke="#ef4444" stroke-width="1.2"/>
-  <text x="16" y="33" fill="#94a3b8" font-size="3.4" font-family="monospace">PAD 1</text>
-  <rect x="51" y="22" width="35" height="17" fill="#0c4a6e" stroke="#38bdf8" stroke-width="1.2"/>
-  <text x="55" y="33" fill="#94a3b8" font-size="3.4" font-family="monospace">PAD 2</text>
-  <rect x="90" y="22" width="35" height="17" fill="#1e293b" stroke="#ef4444" stroke-width="1.2"/>
-  <text x="94" y="33" fill="#94a3b8" font-size="3.4" font-family="monospace">PAD 3</text>
-  <rect x="129" y="22" width="35" height="17" fill="#1e293b" stroke="#ef4444" stroke-width="1.2"/>
-  <text x="133" y="33" fill="#94a3b8" font-size="3.4" font-family="monospace">PAD 4</text>
-  <rect x="12" y="43" width="35" height="17" fill="#1e293b" stroke="#ef4444" stroke-width="1.2"/>
-  <text x="16" y="54" fill="#94a3b8" font-size="3.4" font-family="monospace">PAD 5</text>
-  <rect x="51" y="43" width="35" height="17" fill="#1e293b" stroke="#ef4444" stroke-width="1.2"/>
-  <text x="55" y="54" fill="#94a3b8" font-size="3.4" font-family="monospace">PAD 6</text>
-  <rect x="90" y="43" width="35" height="17" fill="#0c4a6e" stroke="#38bdf8" stroke-width="1.2"/>
-  <text x="94" y="54" fill="#94a3b8" font-size="3.4" font-family="monospace">PAD 7</text>
-  <rect x="129" y="43" width="35" height="17" fill="#1e293b" stroke="#ef4444" stroke-width="1.2"/>
-  <text x="133" y="54" fill="#94a3b8" font-size="3.4" font-family="monospace">PAD 8</text>
+  <!-- Roland Octapad SPD-30 / PAD-80 True Wedge Percussion Deck -->
+  <polygon points="14,5 166,5 170,67 10,67" fill="#18181b" stroke="#3f3f46" stroke-width="1.6"/>
+  <rect x="14" y="5" width="152" height="2.8" fill="#ef4444"/>
+  <!-- Upper Control Bay: Brand, Backlit LCD, 3 Knobs, Kit Buttons -->
+  <text x="18" y="16" fill="#ffffff" font-size="4.4" font-family="sans-serif" font-weight="900">Roland</text>
+  <text x="41" y="16" fill="#ef4444" font-size="4.2" font-family="sans-serif" font-weight="bold">OCTAPAD</text>
+  <rect x="74" y="10" width="38" height="10" fill="#082f49" stroke="#38bdf8" stroke-width="0.9"/>
+  <text x="77" y="16.5" fill="#bae6fd" font-size="3.6" font-family="monospace" font-weight="bold">01:STUDIO</text>
+  <circle cx="122" cy="15" r="3.2" fill="#27272a" stroke="#e4e4e7" stroke-width="0.8"/><line x1="122" y1="15" x2="124" y2="12.5" stroke="#ef4444" stroke-width="1.1"/>
+  <circle cx="132" cy="15" r="3.2" fill="#27272a" stroke="#e4e4e7" stroke-width="0.8"/><line x1="132" y1="15" x2="132" y2="12" stroke="#38bdf8" stroke-width="1.1"/>
+  <circle cx="142" cy="15" r="3.2" fill="#27272a" stroke="#e4e4e7" stroke-width="0.8"/>
+  <rect x="150" y="11" width="12" height="3.2" fill="#ef4444"/><rect x="150" y="16" width="12" height="3.2" fill="#38bdf8"/>
+  <!-- Exact 8 Isolated Percussion Rubber Pads (4x2) -->
+  <rect x="18" y="24" width="33" height="17.5" fill="#27272a" stroke="#ef4444" stroke-width="1.1"/><rect x="20" y="26" width="29" height="13.5" fill="#18181b"/><rect x="55" y="24" width="33" height="17.5" fill="#1e293b" stroke="#38bdf8" stroke-width="1.1"/><rect x="57" y="26" width="29" height="13.5" fill="#18181b"/><rect x="92" y="24" width="33" height="17.5" fill="#27272a" stroke="#ef4444" stroke-width="1.1"/><rect x="94" y="26" width="29" height="13.5" fill="#18181b"/><rect x="129" y="24" width="33" height="17.5" fill="#27272a" stroke="#ef4444" stroke-width="1.1"/><rect x="131" y="26" width="29" height="13.5" fill="#18181b"/><rect x="18" y="45" width="33" height="17.5" fill="#27272a" stroke="#ef4444" stroke-width="1.1"/><rect x="20" y="47" width="29" height="13.5" fill="#18181b"/><rect x="55" y="45" width="33" height="17.5" fill="#27272a" stroke="#ef4444" stroke-width="1.1"/><rect x="57" y="47" width="29" height="13.5" fill="#18181b"/><rect x="92" y="45" width="33" height="17.5" fill="#1e293b" stroke="#38bdf8" stroke-width="1.1"/><rect x="94" y="47" width="29" height="13.5" fill="#18181b"/><rect x="129" y="45" width="33" height="17.5" fill="#27272a" stroke="#ef4444" stroke-width="1.1"/><rect x="131" y="47" width="29" height="13.5" fill="#18181b"/>
 </svg>
