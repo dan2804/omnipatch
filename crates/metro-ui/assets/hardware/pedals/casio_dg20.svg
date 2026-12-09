@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 72">
+  <!-- Casio DG-20 80s Space-Age Digital Synth-Guitar -->
+  <rect x="4" y="5" width="172" height="62" fill="#18181b" stroke="#09090b" stroke-width="1.5"/>
+  <!-- Angular 80s Grey Body -->
+  <polygon points="10,16 74,12 84,32 76,58 14,56" fill="#475569" stroke="#94a3b8" stroke-width="1.2"/>
+  <!-- Built-in Speaker Grille -->
+  <circle cx="28" cy="44" r="9" fill="#1e293b" stroke="#94a3b8" stroke-width="0.9"/>
+  <circle cx="28" cy="44" r="5" fill="#0f172a"/>
+  <!-- Colored 80s Rhythm Pad & Tone Buttons -->
+  <rect x="20" y="20" width="9" height="6" fill="#ef4444"/><rect x="31" y="20" width="9" height="6" fill="#f59e0b"/>
+  <rect x="42" y="20" width="9" height="6" fill="#06b6d4"/><rect x="53" y="20" width="9" height="6" fill="#22c55e"/>
+  <rect x="44" y="34" width="28" height="14" fill="#0f172a" stroke="#cbd5e1" stroke-width="0.8"/>
+  <line x1="46" y1="38" x2="70" y2="38" stroke="#e2e8f0" stroke-width="0.7"/>
+  <line x1="46" y1="41" x2="70" y2="41" stroke="#e2e8f0" stroke-width="0.7"/>
+  <line x1="46" y1="44" x2="70" y2="44" stroke="#e2e8f0" stroke-width="0.7"/>
+  <!-- Rubber Touch Fretboard Neck -->
+  <rect x="82" y="28" width="84" height="14" fill="#0f172a" stroke="#38bdf8" stroke-width="1"/>
+  <line x1="94" y1="28" x2="94" y2="42" stroke="#334155" stroke-width="1.2"/>
+  <line x1="106" y1="28" x2="106" y2="42" stroke="#334155" stroke-width="1.2"/>
+  <line x1="118" y1="28" x2="118" y2="42" stroke="#334155" stroke-width="1.2"/>
+  <line x1="130" y1="28" x2="130" y2="42" stroke="#334155" stroke-width="1.2"/>
+  <line x1="142" y1="28" x2="142" y2="42" stroke="#334155" stroke-width="1.2"/>
+  <line x1="154" y1="28" x2="154" y2="42" stroke="#334155" stroke-width="1.2"/>
+  <text x="86" y="18" fill="#ffffff" font-size="4.8" font-family="sans-serif" font-weight="bold">CASIO DG-20</text>
+  <text x="86" y="54" fill="#38bdf8" font-size="3.5" font-family="monospace" font-weight="bold">DIGITAL GUITAR · 20 PCM · MIDI</text>
+</svg>

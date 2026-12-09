@@ -1,0 +1,24 @@
+{
+  "AX-100 Preset Chains": [
+    {
+      "name": "001 3-Zone Pick/Fret Split",
+      "category": "Multi-Zone"
+    },
+    {
+      "name": "002 Bass Low-2 / Piano High-4",
+      "category": "String Split"
+    },
+    {
+      "name": "003 Hold Pad + Lead Solo",
+      "category": "Hold Mode"
+    },
+    {
+      "name": "004 Bridge Pick Brass / Neck Pad",
+      "category": "Pick Split"
+    },
+    {
+      "name": "005 6-Ch MPE Bend Controller",
+      "category": "Mono MIDI"
+    }
+  ]
+}

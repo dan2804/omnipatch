@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 72">
+  <!-- Eventide H90 / H9 Max Crisp Alabaster White Harmonizer -->
+  <rect x="16" y="5" width="148" height="62" fill="#f8fafc" stroke="#1e293b" stroke-width="1.6"/>
+  <rect x="20" y="9" width="140" height="54" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="0.9"/>
+  <text x="25" y="16" fill="#0f172a" font-size="4.8" font-family="sans-serif" font-weight="bold">Eventide H90</text>
+  <text x="86" y="16" fill="#dc2626" font-size="3.3" font-family="monospace" font-weight="bold">DUAL HARMONIZER</text>
+  <!-- Crisp Black OLED Screen + P / A / B Program Buttons -->
+  <rect x="25" y="19" width="60" height="16" fill="#090a0f" stroke="#334155"/>
+  <text x="28" y="26" fill="#38bdf8" font-size="4" font-family="monospace" font-weight="bold">01 BLACKHOLE</text>
+  <text x="28" y="32" fill="#f97316" font-size="3" font-family="monospace">A: H910 · B: POLY</text>
+  <!-- 3 Large Quick Knobs -->
+  <circle cx="102" cy="27" r="5.5" fill="#18181b" stroke="#94a3b8" stroke-width="1.2"/>
+  <circle cx="122" cy="27" r="5.5" fill="#18181b" stroke="#94a3b8" stroke-width="1.2"/>
+  <circle cx="142" cy="27" r="5.5" fill="#18181b" stroke="#dc2626" stroke-width="1.2"/>
+  <!-- 3 Glowing Ring Footswitches (P / A / B) -->
+  <circle cx="46" cy="50" r="6.5" fill="#e2e8f0" stroke="#ef4444" stroke-width="1.8"/><text x="44" y="52" fill="#0f172a" font-size="4" font-family="monospace" font-weight="bold">P</text>
+  <circle cx="90" cy="50" r="6.5" fill="#e2e8f0" stroke="#0284c7" stroke-width="1.8"/><text x="88" y="52" fill="#0f172a" font-size="4" font-family="monospace" font-weight="bold">A</text>
+  <circle cx="134" cy="50" r="6.5" fill="#e2e8f0" stroke="#f59e0b" stroke-width="1.8"/><text x="132" y="52" fill="#0f172a" font-size="4" font-family="monospace" font-weight="bold">B</text>
+</svg>

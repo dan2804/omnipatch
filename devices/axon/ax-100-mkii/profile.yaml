@@ -1,0 +1,26 @@
+manufacturer: Axon
+model: AX-100 MkII
+type: Neural-Network GK-13 Guitar-to-MIDI Converter
+year: 2006
+device_class: guitar_pedal
+midi:
+  channels: 16
+  cc_map:
+    expression: 11
+    hold: 64
+    modulation: 1
+sysex:
+  header: F0 00 20 1F 00 01
+  device_id_byte: 4
+  checksum: none
+  commands:
+    request_patch: F0 00 20 1F 00 01 10 F7
+parameters:
+  - { id: split_zones, name: "Active Split Zones (1-12)", cc: 20, min: 1, max: 12, default: 3 }
+  - { id: pick_split, name: "Pick Position Split", cc: 21, min: 0, max: 127, default: 64 }
+  - { id: fret_split, name: "Fret Split Boundary", cc: 22, min: 0, max: 24, default: 12 }
+  - { id: neural_sens, name: "Neural Transient Sens", cc: 23, min: 0, max: 127, default: 90 }
+  - { id: arp_enable, name: "Zone Arpeggiator", cc: 24, min: 0, max: 1, default: 0 }
+  - { id: gm_synth_vol, name: "Onboard GM/XG Synth", cc: 7, min: 0, max: 127, default: 80 }
+banks:
+  - { name: AX-100 Preset Chains, type: RAM, size: 128 }

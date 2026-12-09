@@ -1,7 +1,8 @@
 manufacturer: Boss
 model: SY-1000
-type: Guitar Synthesizer & Modeling Processor
+type: Flagship Guitar Synthesizer & Modeling Processor
 year: 2020
+device_class: guitar_pedal
 midi:
   channels: 16
   cc_map:
@@ -13,12 +14,18 @@ midi:
 sysex:
   header: F0 41 10 00 00 00 68 12
   device_id_byte: 2
+  checksum: roland
   commands:
     request_patch: F0 41 10 00 00 00 68 11 [addr] [size] [chk] F7
+    parameter_edit: F0 41 10 00 00 00 68 12 [addr] [val] [chk] F7
+parameters:
+  - { id: inst1_level, name: "Inst 1 (Dynamic Synth)", cc: 20, min: 0, max: 100, default: 85 }
+  - { id: inst2_level, name: "Inst 2 (OSC / GR-300)", cc: 21, min: 0, max: 100, default: 75 }
+  - { id: inst3_level, name: "Inst 3 (Guitar Model)", cc: 22, min: 0, max: 100, default: 80 }
+  - { id: dyn_cutoff, name: "Dynamic Synth Cutoff", cc: 74, min: 0, max: 127, default: 88 }
+  - { id: dyn_res, name: "Dynamic Synth Reso", cc: 71, min: 0, max: 127, default: 44 }
+  - { id: step_seq_rate, name: "16-Step Seq Tempo", cc: 23, min: 0, max: 127, default: 64 }
+  - { id: master_reverb, name: "Master Reverb", cc: 91, min: 0, max: 127, default: 38 }
 banks:
-- name: Preset Sound Bank
-  type: ROM
-  size: 100
-- name: User Sound Bank
-  type: RAM
-  size: 100
+  - { name: Preset Sound Bank, type: ROM, size: 200 }
+  - { name: User Sound Bank, type: RAM, size: 200 }

@@ -205,10 +205,60 @@ pub enum SynthHardwareGraphic {
     EnsoniqFizmo,
     EmuOrbit3,
     WaldorfBlofeld,
-    // MIDI Guitar Pedals
+    // MIDI Guitar Pedals, V-Guitar & Classic MIDI Guitars
     #[serde(rename = "strymon_bigsky")]
     StrymonBigSky,
     ChaseBlissCxm1978,
+    #[serde(rename = "roland_vg8")]
+    RolandVg8,
+    #[serde(rename = "roland_vg88")]
+    RolandVg88,
+    #[serde(rename = "roland_vg99")]
+    RolandVg99,
+    #[serde(rename = "roland_vb99")]
+    RolandVb99,
+    #[serde(rename = "roland_gr55")]
+    RolandGr55,
+    #[serde(rename = "boss_gp10")]
+    BossGp10,
+    #[serde(rename = "boss_sy1000")]
+    BossSy1000,
+    #[serde(rename = "boss_gm800")]
+    BossGm800,
+    #[serde(rename = "yamaha_g10c")]
+    YamahaG10c,
+    #[serde(rename = "casio_pg380")]
+    CasioPg380,
+    #[serde(rename = "casio_dg20")]
+    CasioDg20,
+    #[serde(rename = "korg_z3")]
+    KorgZ3,
+    #[serde(rename = "axon_ax100")]
+    AxonAx100,
+    #[serde(rename = "boss_500_series")]
+    Boss500Series,
+    #[serde(rename = "boss_gt1000")]
+    BossGt1000,
+    #[serde(rename = "boss_es8")]
+    BossEs8,
+    #[serde(rename = "strymon_timeline")]
+    StrymonTimeline,
+    #[serde(rename = "strymon_nightsky")]
+    StrymonNightSky,
+    #[serde(rename = "eventide_h90")]
+    EventideH90,
+    #[serde(rename = "chase_bliss_mood")]
+    ChaseBlissMood,
+    #[serde(rename = "line6_hx_stomp")]
+    Line6HxStomp,
+    #[serde(rename = "line6_helix_floor")]
+    Line6HelixFloor,
+    #[serde(rename = "meris_lvx")]
+    MerisLvx,
+    #[serde(rename = "empress_zoia")]
+    EmpressZoia,
+    #[serde(rename = "hologram_microcosm")]
+    HologramMicrocosm,
     // MIDI Studio Rack Effects
     EventideH3000,
     LexiconPcm90,
@@ -267,6 +317,31 @@ impl SynthHardwareGraphic {
             SynthHardwareGraphic::WaldorfBlofeld => "Waldorf Blofeld Desktop",
             SynthHardwareGraphic::StrymonBigSky => "Strymon BigSky Reverb Pedal",
             SynthHardwareGraphic::ChaseBlissCxm1978 => "Chase Bliss CXM 1978 Automatone",
+            SynthHardwareGraphic::RolandVg8 => "Roland VG-8 / VG-8EX V-Guitar",
+            SynthHardwareGraphic::RolandVg88 => "Roland VG-88 / V2 V-Guitar",
+            SynthHardwareGraphic::RolandVg99 => "Roland VG-99 Dual COSM V-Guitar",
+            SynthHardwareGraphic::RolandVb99 => "Roland VB-99 Dual COSM V-Bass",
+            SynthHardwareGraphic::RolandGr55 => "Roland GR-55 Guitar Synthesizer",
+            SynthHardwareGraphic::BossGp10 => "BOSS GP-10 GK Guitar Processor",
+            SynthHardwareGraphic::BossSy1000 => "BOSS SY-1000 / VG-800 Flagship",
+            SynthHardwareGraphic::BossGm800 => "BOSS GM-800 ZEN-Core Guitar Synth",
+            SynthHardwareGraphic::YamahaG10c => "Yamaha G10 / G10C Ultrasonic MIDI Guitar",
+            SynthHardwareGraphic::CasioPg380 => "Casio PG-380 / MG-510 MIDI Guitar",
+            SynthHardwareGraphic::CasioDg20 => "Casio DG-20 Digital Synth-Guitar",
+            SynthHardwareGraphic::KorgZ3 => "Korg Z3 4-Op FM Guitar Synthesizer",
+            SynthHardwareGraphic::AxonAx100 => "Axon AX-100 MkII Neural GK-13 Converter",
+            SynthHardwareGraphic::Boss500Series => "BOSS DD-500 / MD-500 / RV-500 Pedal",
+            SynthHardwareGraphic::BossGt1000 => "BOSS GT-1000 / CORE AIRD Processor",
+            SynthHardwareGraphic::BossEs8 => "BOSS ES-8 8-Loop MIDI Switcher",
+            SynthHardwareGraphic::StrymonTimeline => "Strymon TimeLine / Volante Delay",
+            SynthHardwareGraphic::StrymonNightSky => "Strymon NightSky Time-Warped Reverb",
+            SynthHardwareGraphic::EventideH90 => "Eventide H90 / H9 Max Harmonizer",
+            SynthHardwareGraphic::ChaseBlissMood => "Chase Bliss MOOD MKII Micro-Looper",
+            SynthHardwareGraphic::Line6HxStomp => "Line 6 HX Stomp Compact Processor",
+            SynthHardwareGraphic::Line6HelixFloor => "Line 6 Helix Floor Dual-DSP Deck",
+            SynthHardwareGraphic::MerisLvx => "Meris LVX / MercuryX Modular Pedal",
+            SynthHardwareGraphic::EmpressZoia => "Empress Effects ZOIA Modular Grid",
+            SynthHardwareGraphic::HologramMicrocosm => "Hologram Microcosm Granular Looper",
             SynthHardwareGraphic::EventideH3000 => "Eventide H3000 Ultra-Harmonizer",
             SynthHardwareGraphic::LexiconPcm90 => "Lexicon PCM90 Digital Reverb",
             SynthHardwareGraphic::TcElectronic2290 => "TC Electronic 2290 Dynamic Delay",
@@ -314,6 +389,31 @@ impl SynthHardwareGraphic {
             SynthHardwareGraphic::WaldorfBlofeld => include_str!("../assets/hardware/synths/waldorf_blofeld.svg"),
             SynthHardwareGraphic::StrymonBigSky => include_str!("../assets/hardware/pedals/strymon_bigsky.svg"),
             SynthHardwareGraphic::ChaseBlissCxm1978 => include_str!("../assets/hardware/pedals/chase_bliss_cxm1978.svg"),
+            SynthHardwareGraphic::RolandVg8 => include_str!("../assets/hardware/pedals/roland_vg8.svg"),
+            SynthHardwareGraphic::RolandVg88 => include_str!("../assets/hardware/pedals/roland_vg88.svg"),
+            SynthHardwareGraphic::RolandVg99 => include_str!("../assets/hardware/pedals/roland_vg99.svg"),
+            SynthHardwareGraphic::RolandVb99 => include_str!("../assets/hardware/pedals/roland_vb99.svg"),
+            SynthHardwareGraphic::RolandGr55 => include_str!("../assets/hardware/pedals/roland_gr55.svg"),
+            SynthHardwareGraphic::BossGp10 => include_str!("../assets/hardware/pedals/boss_gp10.svg"),
+            SynthHardwareGraphic::BossSy1000 => include_str!("../assets/hardware/pedals/boss_sy1000.svg"),
+            SynthHardwareGraphic::BossGm800 => include_str!("../assets/hardware/pedals/boss_gm800.svg"),
+            SynthHardwareGraphic::YamahaG10c => include_str!("../assets/hardware/pedals/yamaha_g10c.svg"),
+            SynthHardwareGraphic::CasioPg380 => include_str!("../assets/hardware/pedals/casio_pg380.svg"),
+            SynthHardwareGraphic::CasioDg20 => include_str!("../assets/hardware/pedals/casio_dg20.svg"),
+            SynthHardwareGraphic::KorgZ3 => include_str!("../assets/hardware/pedals/korg_z3.svg"),
+            SynthHardwareGraphic::AxonAx100 => include_str!("../assets/hardware/pedals/axon_ax100.svg"),
+            SynthHardwareGraphic::Boss500Series => include_str!("../assets/hardware/pedals/boss_500_series.svg"),
+            SynthHardwareGraphic::BossGt1000 => include_str!("../assets/hardware/pedals/boss_gt1000.svg"),
+            SynthHardwareGraphic::BossEs8 => include_str!("../assets/hardware/pedals/boss_es8.svg"),
+            SynthHardwareGraphic::StrymonTimeline => include_str!("../assets/hardware/pedals/strymon_timeline.svg"),
+            SynthHardwareGraphic::StrymonNightSky => include_str!("../assets/hardware/pedals/strymon_nightsky.svg"),
+            SynthHardwareGraphic::EventideH90 => include_str!("../assets/hardware/pedals/eventide_h90.svg"),
+            SynthHardwareGraphic::ChaseBlissMood => include_str!("../assets/hardware/pedals/chase_bliss_mood.svg"),
+            SynthHardwareGraphic::Line6HxStomp => include_str!("../assets/hardware/pedals/line6_hx_stomp.svg"),
+            SynthHardwareGraphic::Line6HelixFloor => include_str!("../assets/hardware/pedals/line6_helix_floor.svg"),
+            SynthHardwareGraphic::MerisLvx => include_str!("../assets/hardware/pedals/meris_lvx.svg"),
+            SynthHardwareGraphic::EmpressZoia => include_str!("../assets/hardware/pedals/empress_zoia.svg"),
+            SynthHardwareGraphic::HologramMicrocosm => include_str!("../assets/hardware/pedals/hologram_microcosm.svg"),
             SynthHardwareGraphic::EventideH3000 => include_str!("../assets/hardware/rack_fx/eventide_h3000.svg"),
             SynthHardwareGraphic::LexiconPcm90 => include_str!("../assets/hardware/rack_fx/lexicon_pcm90.svg"),
             SynthHardwareGraphic::TcElectronic2290 => include_str!("../assets/hardware/rack_fx/tc_electronic_2290.svg"),

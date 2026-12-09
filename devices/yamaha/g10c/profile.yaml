@@ -1,0 +1,27 @@
+manufacturer: Yamaha
+model: G10C
+type: Ultrasonic MIDI Guitar Converter (G10 System)
+year: 1988
+device_class: guitar_pedal
+midi:
+  channels: 6
+  cc_map:
+    breath: 2
+    modulation: 1
+    volume: 7
+    sustain: 64
+sysex:
+  header: F0 43 10 7E
+  device_id_byte: 2
+  checksum: yamaha
+  commands:
+    request_patch: F0 43 20 7E 4C 4D 20 20 38 39 37 36 47 31 F7
+parameters:
+  - { id: str_sens, name: "6-String Ultrasonic Sens", cc: 20, min: 0, max: 127, default: 80 }
+  - { id: bend_range, name: "Optical Bend Range", cc: 21, min: 0, max: 24, default: 12 }
+  - { id: split_fret, name: "Fretboard Split Point", cc: 22, min: 0, max: 22, default: 12 }
+  - { id: breath_assign, name: "Breath Controller Depth", cc: 2, min: 0, max: 127, default: 64 }
+  - { id: vel_curve, name: "Pick Velocity Curve", cc: 23, min: 0, max: 7, default: 3 }
+  - { id: poly_mono, name: "Poly / 6-Ch Mono Mode", cc: 24, min: 0, max: 1, default: 1 }
+banks:
+  - { name: G10C Performance Memory, type: RAM, size: 64 }

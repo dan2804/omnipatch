@@ -1,0 +1,29 @@
+manufacturer: Boss
+model: VG-800
+type: Serial GK V-Guitar Modeling Processor
+year: 2025
+device_class: guitar_pedal
+midi:
+  channels: 16
+  cc_map:
+    expression: 11
+    ctl1: 80
+    ctl2: 81
+    string_bend: 16
+sysex:
+  header: F0 41 10 00 00 00 7D 12
+  device_id_byte: 2
+  checksum: roland
+  commands:
+    request_patch: F0 41 10 00 00 00 7D 11 [addr] [size] [chk] F7
+    parameter_edit: F0 41 10 00 00 00 7D 12 [addr] [val] [chk] F7
+parameters:
+  - { id: dual_inst_a, name: "Dual Guitar/Bass A", cc: 20, min: 0, max: 31, default: 1 }
+  - { id: dual_inst_b, name: "Dual Guitar/Bass B", cc: 21, min: 0, max: 31, default: 5 }
+  - { id: string_bend, name: "Pedal Steel String Bend", cc: 16, min: 0, max: 127, default: 0 }
+  - { id: alt_tuning, name: "Per-String Alt Tuning", cc: 22, min: 0, max: 30, default: 0 }
+  - { id: vio_guitar, name: "VIO Bowed Guitar Mix", cc: 23, min: 0, max: 127, default: 0 }
+  - { id: aird_gain, name: "Dual AIRD Amp Gain", cc: 24, min: 0, max: 127, default: 55 }
+  - { id: reverb_level, name: "Stereo Reverb", cc: 91, min: 0, max: 127, default: 36 }
+banks:
+  - { name: VG-800 Memory Bank, type: RAM, size: 150 }

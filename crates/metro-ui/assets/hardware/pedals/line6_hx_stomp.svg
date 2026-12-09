@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 72">
+  <!-- Line 6 HX Stomp Matte Obsidian Compact Helix Processor -->
+  <rect x="26" y="5" width="128" height="62" fill="#18181b" stroke="#000" stroke-width="1.6"/>
+  <rect x="30" y="9" width="120" height="54" fill="#27272a" stroke="#52525b" stroke-width="0.9"/>
+  <text x="35" y="16" fill="#ffffff" font-size="4.6" font-family="sans-serif" font-weight="bold">LINE 6 HX STOMP</text>
+  <!-- Color Signal-Chain LCD -->
+  <rect x="35" y="19" width="76" height="17" fill="#090a0f" stroke="#71717a" stroke-width="1"/>
+  <line x1="39" y1="27.5" x2="107" y2="27.5" stroke="#52525b" stroke-width="1.2"/>
+  <rect x="42" y="23" width="10" height="9" fill="#f59e0b"/>
+  <rect x="57" y="23" width="10" height="9" fill="#ef4444"/>
+  <rect x="72" y="23" width="10" height="9" fill="#3b82f6"/>
+  <rect x="87" y="23" width="10" height="9" fill="#22c55e"/>
+  <rect x="100" y="23" width="8" height="9" fill="#f97316"/>
+  <!-- 3 Side Parameter Knobs -->
+  <circle cx="126" cy="24" r="4" fill="#090a0f" stroke="#d4d4d8"/>
+  <circle cx="140" cy="24" r="4" fill="#090a0f" stroke="#d4d4d8"/>
+  <circle cx="133" cy="34" r="4" fill="#090a0f" stroke="#ef4444"/>
+  <!-- 3 Multicolor Capacitive LED Ring Footswitches -->
+  <circle cx="52" cy="51" r="6.5" fill="#090a0f" stroke="#f59e0b" stroke-width="2"/><circle cx="52" cy="51" r="2.6" fill="#e4e4e7"/>
+  <circle cx="90" cy="51" r="6.5" fill="#090a0f" stroke="#22c55e" stroke-width="2"/><circle cx="90" cy="51" r="2.6" fill="#e4e4e7"/>
+  <circle cx="128" cy="51" r="6.5" fill="#090a0f" stroke="#ef4444" stroke-width="2"/><circle cx="128" cy="51" r="2.6" fill="#e4e4e7"/>
+</svg>

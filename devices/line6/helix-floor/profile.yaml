@@ -1,0 +1,30 @@
+manufacturer: Line 6
+model: Helix Floor
+type: Flagship Dual-DSP Helix Multi-Effects Floorboard
+year: 2015
+device_class: guitar_pedal
+midi:
+  channels: 16
+  cc_map:
+    exp1: 1
+    exp2: 2
+    exp3: 3
+    snapshot: 69
+    tuner: 68
+    tap_tempo: 64
+sysex:
+  header: F0 00 01 0C 20
+  device_id_byte: 4
+  checksum: none
+  commands:
+    request_patch: F0 00 01 0C 20 00 F7
+parameters:
+  - { id: snapshot, name: "Active Snapshot (1-8)", cc: 69, min: 0, max: 7, default: 0 }
+  - { id: exp1, name: "Built-in Expression 1", cc: 1, min: 0, max: 127, default: 100 }
+  - { id: exp2, name: "Expression 2", cc: 2, min: 0, max: 127, default: 127 }
+  - { id: fs1, name: "Scribble Switch 1", cc: 49, min: 0, max: 127, default: 127 }
+  - { id: fs2, name: "Scribble Switch 2", cc: 50, min: 0, max: 127, default: 0 }
+  - { id: fs3, name: "Scribble Switch 3", cc: 51, min: 0, max: 127, default: 127 }
+banks:
+  - { name: Factory Setlist 1, type: ROM, size: 128 }
+  - { name: User Setlist 1, type: RAM, size: 128 }

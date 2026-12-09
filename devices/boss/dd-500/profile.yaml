@@ -1,0 +1,31 @@
+manufacturer: Boss
+model: DD-500
+type: 32-bit/96kHz Dual Digital Delay Pedal
+year: 2015
+device_class: guitar_pedal
+midi:
+  channels: 16
+  cc_map:
+    time: 16
+    feedback: 17
+    effect_level: 18
+    tone: 19
+    mod_depth: 20
+    tap_tempo: 80
+    bypass: 81
+sysex:
+  header: F0 41 10 00 00 00 1E 12
+  device_id_byte: 2
+  checksum: roland
+  commands:
+    request_patch: F0 41 10 00 00 00 1E 11 [addr] [size] [chk] F7
+    parameter_edit: F0 41 10 00 00 00 1E 12 [addr] [val] [chk] F7
+parameters:
+  - { id: delay_mode, name: "Delay Mode (12 Engines)", cc: 15, min: 0, max: 11, default: 2 }
+  - { id: time, name: "Delay Time", cc: 16, min: 0, max: 127, default: 54 }
+  - { id: feedback, name: "Feedback Repeats", cc: 17, min: 0, max: 127, default: 46 }
+  - { id: e_level, name: "Effect Level", cc: 18, min: 0, max: 127, default: 68 }
+  - { id: tone, name: "High-Cut Tone", cc: 19, min: 0, max: 127, default: 64 }
+  - { id: mod_depth, name: "Modulation Depth", cc: 20, min: 0, max: 127, default: 32 }
+banks:
+  - { name: DD-500 Memory Bank A/B, type: RAM, size: 198 }

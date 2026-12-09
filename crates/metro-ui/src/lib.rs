@@ -339,7 +339,7 @@ mod tests {
     fn test_declarative_assets_and_registry_integrity() {
         // Every rule in hardware_registry.json must resolve to a valid built-in theme and valid SVG
         let themes = MetroTheme::all_builtin();
-        assert_eq!(themes.len(), 61, "Expected 61 built-in hardware themes");
+        assert_eq!(themes.len(), 86, "Expected 86 built-in hardware themes");
 
         for rule in HardwareRegistry::rules() {
             assert!(
@@ -441,7 +441,7 @@ mod tests {
             }
         }
         assert_eq!(seen.len(), MetroTheme::all_builtin().len());
-        assert_eq!(seen.len(), 61);
+        assert_eq!(seen.len(), 86);
 
         let (hub, theme) = create_juno_106_hub();
         let html = MetroHtmlRenderer::render_to_html(&hub, &theme);
@@ -449,6 +449,92 @@ mod tests {
         assert!(html.contains("HARDWARE THEMES"));
         assert!(html.contains("yamaha_dm2000"));
         assert!(html.contains("strymon_bigsky"));
+        assert!(html.contains("roland_vg99"));
+        assert!(html.contains("casio_pg380"));
+    }
+
+    #[test]
+    fn test_vguitar_boss_gk_and_classic_midi_guitars() {
+        let cases = [
+            ("Roland", "VG-8", "roland_vg8", SynthHardwareGraphic::RolandVg8, "VG-8EX"),
+            ("Roland", "VG-8EX", "roland_vg8", SynthHardwareGraphic::RolandVg8, "VG-8EX"),
+            ("Roland", "VG-88", "roland_vg88", SynthHardwareGraphic::RolandVg88, "VG-88"),
+            ("Roland", "VG-88 V2", "roland_vg88", SynthHardwareGraphic::RolandVg88, "VG-88"),
+            ("Roland", "VG-99", "roland_vg99", SynthHardwareGraphic::RolandVg99, "D-BEAM"),
+            ("Roland", "VB-99", "roland_vb99", SynthHardwareGraphic::RolandVb99, "V-BASS"),
+            ("Roland", "GR-55", "roland_gr55", SynthHardwareGraphic::RolandGr55, "GR-55"),
+            ("Roland", "GR-700", "roland_gr55", SynthHardwareGraphic::RolandGr55, "GR-55"),
+            ("Boss", "GP-10", "boss_gp10", SynthHardwareGraphic::BossGp10, "GP-10"),
+            ("Boss", "SY-1000", "boss_sy1000", SynthHardwareGraphic::BossSy1000, "SY-1000"),
+            ("Boss", "VG-800", "boss_sy1000", SynthHardwareGraphic::BossSy1000, "VG-800"),
+            ("Boss", "GM-800", "boss_gm800", SynthHardwareGraphic::BossGm800, "ZEN-CORE"),
+            ("Yamaha", "G10C", "yamaha_g10c", SynthHardwareGraphic::YamahaG10c, "G10C"),
+            ("Casio", "PG-380", "casio_pg380", SynthHardwareGraphic::CasioPg380, "PG-380"),
+            ("Casio", "MG-510", "casio_pg380", SynthHardwareGraphic::CasioPg380, "PG-380"),
+            ("Casio", "DG-20", "casio_dg20", SynthHardwareGraphic::CasioDg20, "DG-20"),
+            ("Korg", "Z3", "korg_z3", SynthHardwareGraphic::KorgZ3, "KORG Z3"),
+            ("Axon", "AX-100 MkII", "axon_ax100", SynthHardwareGraphic::AxonAx100, "AX-100"),
+        ];
+
+        for (mfg, model, expected_theme, expected_graphic, expected_svg_label) in cases {
+            assert_eq!(
+                HardwareRegistry::resolve(mfg, model, "").device_class,
+                DeviceClass::GuitarPedal,
+                "model={model}"
+            );
+            assert_eq!(SynthGlyph::for_model(mfg, model), SynthGlyph::GuitarPedal, "model={model}");
+            assert_eq!(HardwarePaletteResolver::resolve(mfg, model).id, expected_theme, "model={model}");
+            let graphic = SynthHardwareGraphic::for_model(mfg, model);
+            assert_eq!(graphic, expected_graphic, "model={model}");
+            assert!(graphic.to_svg(180, 72).contains(expected_svg_label), "model={model}");
+        }
+
+        let (vg99, vg99_theme) = create_roland_vg99_hub();
+        assert_eq!(vg99.device_class, DeviceClass::GuitarPedal);
+        assert_eq!(vg99_theme.id, "roland_vg99");
+        let html = MetroHtmlRenderer::render_to_html(&vg99, &vg99_theme);
+        assert!(html.contains("roland vg-99"));
+        assert!(html.contains("dual cosm"));
+    }
+
+    #[test]
+    fn test_boss_500_and_boutique_midi_pedals() {
+        let cases = [
+            ("Boss", "DD-500", "boss_500_series", SynthHardwareGraphic::Boss500Series, "500"),
+            ("Boss", "MD-500", "boss_500_series", SynthHardwareGraphic::Boss500Series, "500"),
+            ("Boss", "RV-500", "boss_500_series", SynthHardwareGraphic::Boss500Series, "500"),
+            ("Boss", "GT-1000", "boss_gt1000", SynthHardwareGraphic::BossGt1000, "GT-1000"),
+            ("Boss", "GT-1000CORE", "boss_gt1000", SynthHardwareGraphic::BossGt1000, "GT-1000"),
+            ("Boss", "ES-8", "boss_es8", SynthHardwareGraphic::BossEs8, "ES-8"),
+            ("Strymon", "BigSky MX", "strymon_bigsky", SynthHardwareGraphic::StrymonBigSky, "BigSky"),
+            ("Strymon", "TimeLine", "strymon_timeline", SynthHardwareGraphic::StrymonTimeline, "TIMELINE"),
+            ("Strymon", "Volante", "strymon_timeline", SynthHardwareGraphic::StrymonTimeline, "TIMELINE"),
+            ("Strymon", "NightSky", "strymon_nightsky", SynthHardwareGraphic::StrymonNightSky, "NIGHTSKY"),
+            ("Eventide", "H90", "eventide_h90", SynthHardwareGraphic::EventideH90, "H90"),
+            ("Eventide", "H9 Max", "eventide_h90", SynthHardwareGraphic::EventideH90, "H90"),
+            ("Chase Bliss", "MOOD MKII", "chase_bliss_mood", SynthHardwareGraphic::ChaseBlissMood, "MOOD"),
+            ("Chase Bliss", "Preamp MKII", "chase_bliss_cxm1978", SynthHardwareGraphic::ChaseBlissCxm1978, "CXM"),
+            ("Line 6", "HX Stomp", "line6_hx_stomp", SynthHardwareGraphic::Line6HxStomp, "HX STOMP"),
+            ("Line 6", "Helix Floor", "line6_helix_floor", SynthHardwareGraphic::Line6HelixFloor, "HELIX"),
+            ("Meris", "LVX", "meris_lvx", SynthHardwareGraphic::MerisLvx, "LVX"),
+            ("Meris", "MercuryX", "meris_lvx", SynthHardwareGraphic::MerisLvx, "MercuryX"),
+            ("Source Audio", "Ventris", "strymon_bigsky", SynthHardwareGraphic::StrymonBigSky, "BigSky"),
+            ("Empress Effects", "ZOIA", "empress_zoia", SynthHardwareGraphic::EmpressZoia, "ZOIA"),
+            ("Hologram Electronics", "Microcosm", "hologram_microcosm", SynthHardwareGraphic::HologramMicrocosm, "MICROCOSM"),
+        ];
+
+        for (mfg, model, expected_theme, expected_graphic, expected_svg_label) in cases {
+            assert_eq!(
+                HardwareRegistry::resolve(mfg, model, "").device_class,
+                DeviceClass::GuitarPedal,
+                "model={model}"
+            );
+            assert_eq!(SynthGlyph::for_model(mfg, model), SynthGlyph::GuitarPedal, "model={model}");
+            assert_eq!(HardwarePaletteResolver::resolve(mfg, model).id, expected_theme, "model={model}");
+            let graphic = SynthHardwareGraphic::for_model(mfg, model);
+            assert_eq!(graphic, expected_graphic, "model={model}");
+            assert!(graphic.to_svg(180, 72).contains(expected_svg_label), "model={model}");
+        }
     }
 
     #[test]
@@ -463,6 +549,12 @@ mod tests {
             ("mackie/d8b/profile.yaml", DeviceClass::DigitalMixer, "mackie_d8b", "F0 00 00 66 05"),
             ("panasonic/wr-da7/profile.yaml", DeviceClass::DigitalMixer, "panasonic_wrda7", "F0 54 12 45"),
             ("strymon/mobius/profile.yaml", DeviceClass::GuitarPedal, "strymon_bigsky", "MIDI"),
+            ("roland/vg-99/profile.yaml", DeviceClass::GuitarPedal, "roland_vg99", "F0 41 10 00 00 24 12"),
+            ("boss/vg-800/profile.yaml", DeviceClass::GuitarPedal, "boss_sy1000", "F0 41 10 00 00 00 7D 12"),
+            ("boss/gm-800/profile.yaml", DeviceClass::GuitarPedal, "boss_gm800", "F0 41 10 00 00 00 78 12"),
+            ("yamaha/g10c/profile.yaml", DeviceClass::GuitarPedal, "yamaha_g10c", "F0 43 10 7E"),
+            ("casio/pg-380/profile.yaml", DeviceClass::GuitarPedal, "casio_pg380", "F0 44 03 00 70"),
+            ("axon/ax-100-mkii/profile.yaml", DeviceClass::GuitarPedal, "axon_ax100", "F0 00 20 1F"),
         ];
 
         let mut loader = omnipatch_profile::loader::ProfileRegistry::new();

@@ -1,0 +1,31 @@
+manufacturer: Strymon
+model: BigSky MX
+type: Dual-Engine Reverb & Impulse Response Workstation
+year: 2024
+device_class: guitar_pedal
+midi:
+  channels: 16
+  cc_map:
+    decay: 17
+    pre_delay: 18
+    mix: 19
+    tone: 20
+    mod: 21
+    infinite: 70
+    bypass: 102
+sysex:
+  header: F0 00 01 55 12
+  device_id_byte: 4
+  checksum: none
+  commands:
+    request_patch: F0 00 01 55 12 05 63 [preset] F7
+parameters:
+  - { id: machine_a, name: "Engine A Reverb Machine", cc: 15, min: 0, max: 11, default: 4 }
+  - { id: decay, name: "Decay Time", cc: 17, min: 0, max: 127, default: 72 }
+  - { id: pre_delay, name: "Pre-Delay", cc: 18, min: 0, max: 127, default: 24 }
+  - { id: mix, name: "Wet / Dry Mix", cc: 19, min: 0, max: 127, default: 64 }
+  - { id: tone, name: "Tone / Damp", cc: 20, min: 0, max: 127, default: 70 }
+  - { id: mod_depth, name: "Modulation Depth", cc: 21, min: 0, max: 127, default: 42 }
+  - { id: pan_spread, name: "Stereo Pan / Dual Balance", cc: 22, min: 0, max: 127, default: 64 }
+banks:
+  - { name: BigSky MX Dual Bank, type: RAM, size: 300 }

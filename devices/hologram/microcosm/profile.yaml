@@ -1,0 +1,30 @@
+manufacturer: Hologram Electronics
+model: Microcosm
+type: Granular Looper & Glitch Effects Pedal
+year: 2020
+device_class: guitar_pedal
+midi:
+  channels: 16
+  cc_map:
+    activity: 5
+    repeats: 6
+    mix: 7
+    time: 8
+    filter: 9
+    reverb: 12
+    bypass: 102
+sysex:
+  header: F0 00 21 63
+  device_id_byte: 3
+  checksum: none
+  commands:
+    request_patch: F0 00 21 63 00 F7
+parameters:
+  - { id: activity, name: "Granular Activity", cc: 5, min: 0, max: 127, default: 68 }
+  - { id: repeats, name: "Grain Repeats", cc: 6, min: 0, max: 127, default: 60 }
+  - { id: mix, name: "Effect Mix", cc: 7, min: 0, max: 127, default: 72 }
+  - { id: time, name: "Subdivision / Time", cc: 8, min: 0, max: 127, default: 64 }
+  - { id: filter, name: "Resonant Lowpass Filter", cc: 9, min: 0, max: 127, default: 88 }
+  - { id: space, name: "Space Reverb", cc: 12, min: 0, max: 127, default: 54 }
+banks:
+  - { name: Microcosm User Presets, type: RAM, size: 16 }

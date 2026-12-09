@@ -1,18 +1,31 @@
 manufacturer: Roland
 model: VG-8
-type: Original V-Guitar Modeling System
+type: Original V-Guitar COSM Modeling System
 year: 1995
+device_class: guitar_pedal
 midi:
   channels: 16
   cc_map:
     expression: 11
     ctrl1: 80
+    bank_select: 0
+    modulation: 1
 sysex:
   header: F0 41 10 65 12
   device_id_byte: 2
+  checksum: roland
   commands:
     request_patch: F0 41 10 65 11 [addr] [size] [chk] F7
+    parameter_edit: F0 41 10 65 12 [addr] [val] [chk] F7
+parameters:
+  - { id: cosm_guitar_type, name: "COSM Guitar Model", cc: 20, min: 0, max: 15, default: 1 }
+  - { id: pickup_pos, name: "Pickup Position", cc: 21, min: 0, max: 127, default: 64 }
+  - { id: alt_tuning, name: "Alternate Tuning", cc: 22, min: 0, max: 15, default: 0 }
+  - { id: amp_gain, name: "COSM Amp Gain", cc: 23, min: 0, max: 127, default: 58 }
+  - { id: hrm_mix, name: "HRM Poly Synth Mix", cc: 24, min: 0, max: 127, default: 40 }
+  - { id: chorus_depth, name: "Stereo Chorus Depth", cc: 93, min: 0, max: 127, default: 48 }
+  - { id: reverb_level, name: "Hall Reverb Level", cc: 91, min: 0, max: 127, default: 36 }
+  - { id: exp_pedal, name: "Expression Pedal", cc: 11, min: 0, max: 127, default: 100 }
 banks:
-- name: Preset Bank
-  type: ROM
-  size: 64
+  - { name: Preset Bank A, type: ROM, size: 64 }
+  - { name: User Bank, type: RAM, size: 64 }

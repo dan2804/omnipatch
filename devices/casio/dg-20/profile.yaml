@@ -1,0 +1,23 @@
+manufacturer: Casio
+model: DG-20
+type: Digital Synth-Guitar with 5-Pin MIDI Out
+year: 1987
+device_class: guitar_pedal
+midi:
+  channels: 6
+  cc_map:
+    volume: 7
+    rhythm_tempo: 20
+sysex:
+  header: F0 44 03 00 72
+  device_id_byte: 3
+  checksum: none
+  commands:
+    request_patch: F0 44 03 00 72 00 F7
+parameters:
+  - { id: tone_select, name: "PCM Tone (1-20)", cc: 20, min: 0, max: 19, default: 0 }
+  - { id: rhythm_select, name: "Rhythm Pattern (1-12)", cc: 21, min: 0, max: 11, default: 0 }
+  - { id: mute_sustain, name: "String Sustain / Mute", cc: 64, min: 0, max: 127, default: 64 }
+  - { id: transpose, name: "Key Transpose", cc: 22, min: 0, max: 24, default: 12 }
+banks:
+  - { name: Onboard PCM Tones, type: ROM, size: 20 }

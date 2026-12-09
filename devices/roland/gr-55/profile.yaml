@@ -1,29 +1,32 @@
 manufacturer: Roland
 model: GR-55
-type: Guitar Synthesizer & COSM Modeler
+type: Dual PCM + COSM Guitar Synthesizer
 year: 2011
+device_class: guitar_pedal
 midi:
   channels: 16
   cc_map:
-    volume: 7
-    pan: 10
     expression: 11
     ctl_pedal: 80
-    pcm1_level: 16
-    pcm2_level: 17
-    cosm_level: 18
+    exp_sw: 81
+    hold: 64
 sysex:
   header: F0 41 10 00 00 53 12
   device_id_byte: 2
+  checksum: roland
   commands:
     request_patch: F0 41 10 00 00 53 11 [addr] [size] [chk] F7
+    parameter_edit: F0 41 10 00 00 53 12 [addr] [val] [chk] F7
+parameters:
+  - { id: pcm1_level, name: "PCM Tone 1 Level", cc: 20, min: 0, max: 100, default: 80 }
+  - { id: pcm2_level, name: "PCM Tone 2 Level", cc: 21, min: 0, max: 100, default: 65 }
+  - { id: cosm_level, name: "COSM Modeling Level", cc: 22, min: 0, max: 100, default: 85 }
+  - { id: normal_pu, name: "Normal Pickup Level", cc: 23, min: 0, max: 100, default: 50 }
+  - { id: pcm1_cutoff, name: "PCM Filter Cutoff", cc: 74, min: 0, max: 127, default: 96 }
+  - { id: mfx_depth, name: "MFX Modulation Depth", cc: 93, min: 0, max: 127, default: 44 }
+  - { id: reverb_send, name: "Master Reverb Send", cc: 91, min: 0, max: 127, default: 40 }
 banks:
-- name: Lead Presets
-  type: ROM
-  size: 90
-- name: Rhythm Presets
-  type: ROM
-  size: 90
-- name: Other Presets
-  type: ROM
-  size: 90
+  - { name: Lead Preset Bank, type: ROM, size: 90 }
+  - { name: Rhythm Preset Bank, type: ROM, size: 90 }
+  - { name: Other Preset Bank, type: ROM, size: 90 }
+  - { name: User Bank, type: RAM, size: 297 }

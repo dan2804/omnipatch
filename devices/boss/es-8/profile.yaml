@@ -1,0 +1,33 @@
+manufacturer: Boss
+model: ES-8
+type: 8-Loop Programmable MIDI Effects Switching System
+year: 2015
+device_class: guitar_pedal
+midi:
+  channels: 16
+  cc_map:
+    loop1: 80
+    loop2: 81
+    loop3: 82
+    loop4: 83
+    loop5: 84
+    loop6: 85
+    loop7: 86
+    loop8: 87
+sysex:
+  header: F0 41 10 00 00 00 12 12
+  device_id_byte: 2
+  checksum: roland
+  commands:
+    request_patch: F0 41 10 00 00 00 12 11 [addr] [size] [chk] F7
+    parameter_edit: F0 41 10 00 00 00 12 12 [addr] [val] [chk] F7
+parameters:
+  - { id: loop1, name: "Loop 1 (Comp / Wah)", cc: 80, min: 0, max: 1, default: 1 }
+  - { id: loop2, name: "Loop 2 (Overdrive)", cc: 81, min: 0, max: 1, default: 1 }
+  - { id: loop3, name: "Loop 3 (Fuzz / Dist)", cc: 82, min: 0, max: 1, default: 0 }
+  - { id: loop4, name: "Loop 4 (Modulation)", cc: 83, min: 0, max: 1, default: 0 }
+  - { id: loop7, name: "Loop 7 (Stereo Delay)", cc: 86, min: 0, max: 1, default: 1 }
+  - { id: loop8, name: "Loop 8 (Stereo Reverb)", cc: 87, min: 0, max: 1, default: 1 }
+  - { id: parallel_mix, name: "Parallel Mixer Blend", cc: 20, min: 0, max: 127, default: 64 }
+banks:
+  - { name: ES-8 Patch Banks (800), type: RAM, size: 800 }

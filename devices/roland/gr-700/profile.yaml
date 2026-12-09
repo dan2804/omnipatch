@@ -1,0 +1,26 @@
+manufacturer: Roland
+model: GR-700
+type: 6-Voice Analog Guitar Synthesizer (G-707)
+year: 1984
+device_class: guitar_pedal
+midi:
+  channels: 6
+  cc_map:
+    modulation: 1
+    hold: 64
+    volume: 7
+sysex:
+  header: F0 41 36 00 20 20 01
+  device_id_byte: 2
+  checksum: none
+  commands:
+    request_patch: F0 41 35 00 20 20 01 F7
+parameters:
+  - { id: dco_range, name: "DCO 1/2 Range", cc: 20, min: 0, max: 2, default: 1 }
+  - { id: cross_mod, name: "DCO Cross Mod / Metal", cc: 21, min: 0, max: 127, default: 0 }
+  - { id: vcf_cutoff, name: "IR3109 VCF Cutoff", cc: 74, min: 0, max: 127, default: 84 }
+  - { id: vcf_res, name: "VCF Resonance", cc: 71, min: 0, max: 127, default: 36 }
+  - { id: env_attack, name: "Envelope Attack", cc: 73, min: 0, max: 127, default: 12 }
+  - { id: chorus_sw, name: "Analog BBD Chorus", cc: 93, min: 0, max: 1, default: 1 }
+banks:
+  - { name: Internal Analog Bank, type: RAM, size: 64 }

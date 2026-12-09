@@ -540,3 +540,62 @@ pub fn create_panasonic_wrda7_hub() -> (MetroHub, MetroTheme) {
 
     (hub, theme)
 }
+
+/// Roland VG-99 Dual COSM V-Guitar Showcase Hub (GK-13 Modeling, Alt Tuning, D-Beam & Ribbon).
+pub fn create_roland_vg99_hub() -> (MetroHub, MetroTheme) {
+    let theme = HardwarePaletteResolver::resolve("Roland", "VG-99");
+    let mut hub = MetroHub::new("roland vg-99", "dual cosm v-guitar · gk-13", "ROLAND")
+        .with_device_class(DeviceClass::GuitarPedal)
+        .with_capabilities(SynthCapabilities::guitar_pedal());
+    hub.active_patch_name = "P001: DUAL STRAT + GR-300 ANALOG".to_string();
+
+    let col1 = MetroColumn::new("vg99_cosm", "dual cosm a/b", &theme.palette.col1, &theme.palette.col1_text)
+        .with_pivot(MetroPivotItem::PedalEngine)
+        .with_width(340)
+        .with_subtitle("GK-13 HEXAPHONE · DUAL ENGINE")
+        .add_param(ParameterDef::new_segment(
+            "vg99_cosm_a",
+            "COSM A Guitar Model",
+            &["STRAT", "LP", "12-STR", "NYLON"],
+            0,
+        ))
+        .add_param(ParameterDef::new_segment(
+            "vg99_cosm_b",
+            "COSM B Synth / Model",
+            &["GR-300", "BOWED", "SITAR", "WAVE"],
+            0,
+        ))
+        .add_param(ParameterDef::new_slider("vg99_ab_mix", "Channel A / B Balance", 0, 127, 64, None).with_midi_cc(22))
+        .add_param(ParameterDef::new_slider("vg99_amp_gain", "COSM A Amp Gain", 0, 127, 58, None).with_midi_cc(24))
+        .add_param(ParameterDef::new_slider("vg99_rev", "Master Stereo Reverb", 0, 127, 42, None).with_midi_cc(91))
+        .with_footer("DUAL COSM ENGINE", "SYSEX F0 41 10 00 00 24 12");
+    hub.add_column(col1);
+
+    let col2 = MetroColumn::new("vg99_tune", "alt tuning & d-beam", &theme.palette.col2, &theme.palette.col2_text)
+        .with_pivot(MetroPivotItem::PedalEngine)
+        .with_width(320)
+        .with_subtitle("PER-STRING POLY PITCH")
+        .add_param(ParameterDef::new_segment(
+            "vg99_alt_tune",
+            "Polyphonic Tuning",
+            &["STD", "OPEN G", "DADGAD", "12-STR"],
+            1,
+        ))
+        .add_param(ParameterDef::new_slider("vg99_dbeam", "D-Beam Freeze / Pitch", 0, 127, 0, None).with_midi_cc(16))
+        .add_param(ParameterDef::new_slider("vg99_ribbon", "Ribbon Controller Pos", 0, 127, 64, None).with_midi_cc(17))
+        .add_param(ParameterDef::new_toggle("vg99_g2m", "Pitch-to-MIDI Out (6-Ch)", true))
+        .with_footer("ZERO-LATENCY POLY", "D-BEAM + RIBBON");
+    hub.add_column(col2);
+
+    let col3 = MetroColumn::new("vg99_ctrl", "switches & exp", &theme.palette.col3, &theme.palette.col3_text)
+        .with_pivot(MetroPivotItem::FootswitchExp)
+        .with_width(320)
+        .with_subtitle("FC-300 / GK S1-S2 ASSIGN")
+        .add_param(ParameterDef::new_footswitch("vg99_ctl1", "CTL 1 · COSM B SOLO", "#38bdf8", true, "SW 1"))
+        .add_param(ParameterDef::new_footswitch("vg99_ctl2", "CTL 2 · D-BEAM FREEZE", "#ef4444", false, "SW 2"))
+        .add_param(ParameterDef::new_slider("vg99_exp", "FC-300 Expression Pedal", 0, 127, 100, None).with_midi_cc(11))
+        .with_footer("8 ASSIGN SLOTS", "RRC2 / 5-PIN MIDI");
+    hub.add_column(col3);
+
+    (hub, theme)
+}

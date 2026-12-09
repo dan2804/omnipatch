@@ -1,0 +1,30 @@
+manufacturer: Boss
+model: RV-500
+type: 32-bit/96kHz Dual Reverb & Delay Workstation
+year: 2017
+device_class: guitar_pedal
+midi:
+  channels: 16
+  cc_map:
+    time: 16
+    pre_delay: 17
+    effect_level: 18
+    low_eq: 19
+    high_eq: 20
+    hold: 80
+sysex:
+  header: F0 41 10 00 00 00 40 12
+  device_id_byte: 2
+  checksum: roland
+  commands:
+    request_patch: F0 41 10 00 00 00 40 11 [addr] [size] [chk] F7
+    parameter_edit: F0 41 10 00 00 00 40 12 [addr] [val] [chk] F7
+parameters:
+  - { id: rev_mode, name: "Reverb Engine (12)", cc: 15, min: 0, max: 11, default: 1 }
+  - { id: decay_time, name: "Reverb Decay Time", cc: 16, min: 0, max: 127, default: 66 }
+  - { id: pre_delay, name: "Pre-Delay", cc: 17, min: 0, max: 127, default: 28 }
+  - { id: e_level, name: "Effect Level", cc: 18, min: 0, max: 127, default: 62 }
+  - { id: low_eq, name: "Low Damp EQ", cc: 19, min: 0, max: 127, default: 64 }
+  - { id: high_eq, name: "High Damp EQ", cc: 20, min: 0, max: 127, default: 58 }
+banks:
+  - { name: RV-500 Memory Bank, type: RAM, size: 198 }

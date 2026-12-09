@@ -148,5 +148,755 @@
         "#27272a"
       ]
     }
+  },
+  {
+    "id": "roland_vg8",
+    "name": "Roland VG-8EX Charcoal",
+    "manufacturer_badge": "ROLAND",
+    "mode": "solid_color",
+    "palette": {
+      "page_bg": "#111216",
+      "card_bg": "rgba(0, 0, 0, 0.24)",
+      "text_primary": "#ffffff",
+      "text_secondary": "#bbf7d0",
+      "accent_primary": "#22c55e",
+      "col1": "#f97316",
+      "col1_text": "#000000",
+      "col2": "#15803d",
+      "col2_text": "#ffffff",
+      "col3": "#3f3f46",
+      "col3_text": "#ffffff",
+      "col4": "#dc2626",
+      "col4_text": "#ffffff",
+      "col5": "#27272a",
+      "col5_text": "#ffffff",
+      "stripes": [
+        "#f97316",
+        "#22c55e",
+        "#dc2626",
+        "#3f3f46",
+        "#18181b"
+      ]
+    }
+  },
+  {
+    "id": "roland_vg88",
+    "name": "Roland VG-88 Slate Blue",
+    "manufacturer_badge": "ROLAND",
+    "mode": "solid_color",
+    "palette": {
+      "page_bg": "#0c1624",
+      "card_bg": "rgba(0, 0, 0, 0.22)",
+      "text_primary": "#ffffff",
+      "text_secondary": "#bae6fd",
+      "accent_primary": "#38bdf8",
+      "col1": "#1e3a5f",
+      "col1_text": "#ffffff",
+      "col2": "#0284c7",
+      "col2_text": "#ffffff",
+      "col3": "#ea580c",
+      "col3_text": "#ffffff",
+      "col4": "#0f766e",
+      "col4_text": "#ffffff",
+      "col5": "#334155",
+      "col5_text": "#ffffff",
+      "stripes": [
+        "#1e3a5f",
+        "#38bdf8",
+        "#22d3ee",
+        "#ea580c",
+        "#334155"
+      ]
+    }
+  },
+  {
+    "id": "roland_vg99",
+    "name": "Roland VG-99 Dual COSM",
+    "manufacturer_badge": "ROLAND",
+    "mode": "solid_color",
+    "palette": {
+      "page_bg": "#101520",
+      "card_bg": "rgba(0, 0, 0, 0.22)",
+      "text_primary": "#ffffff",
+      "text_secondary": "#e0f2fe",
+      "accent_primary": "#0ea5e9",
+      "col1": "#0284c7",
+      "col1_text": "#ffffff",
+      "col2": "#f97316",
+      "col2_text": "#000000",
+      "col3": "#dc2626",
+      "col3_text": "#ffffff",
+      "col4": "#475569",
+      "col4_text": "#ffffff",
+      "col5": "#1e293b",
+      "col5_text": "#ffffff",
+      "stripes": [
+        "#0284c7",
+        "#38bdf8",
+        "#f97316",
+        "#dc2626",
+        "#64748b"
+      ]
+    }
+  },
+  {
+    "id": "roland_vb99",
+    "name": "Roland VB-99 V-Bass Cobalt",
+    "manufacturer_badge": "ROLAND",
+    "mode": "solid_color",
+    "palette": {
+      "page_bg": "#0a1026",
+      "card_bg": "rgba(0, 0, 0, 0.22)",
+      "text_primary": "#ffffff",
+      "text_secondary": "#bfdbfe",
+      "accent_primary": "#2563eb",
+      "col1": "#1d4ed8",
+      "col1_text": "#ffffff",
+      "col2": "#06b6d4",
+      "col2_text": "#000000",
+      "col3": "#dc2626",
+      "col3_text": "#ffffff",
+      "col4": "#312e81",
+      "col4_text": "#ffffff",
+      "col5": "#1e293b",
+      "col5_text": "#ffffff",
+      "stripes": [
+        "#1d4ed8",
+        "#3b82f6",
+        "#06b6d4",
+        "#dc2626",
+        "#312e81"
+      ]
+    }
+  },
+  {
+    "id": "roland_gr55",
+    "name": "Roland GR-55 Ice Synth",
+    "manufacturer_badge": "ROLAND",
+    "mode": "solid_color",
+    "palette": {
+      "page_bg": "#0b111b",
+      "card_bg": "rgba(0, 0, 0, 0.24)",
+      "text_primary": "#ffffff",
+      "text_secondary": "#bae6fd",
+      "accent_primary": "#38bdf8",
+      "col1": "#0369a1",
+      "col1_text": "#ffffff",
+      "col2": "#16a34a",
+      "col2_text": "#ffffff",
+      "col3": "#ea580c",
+      "col3_text": "#ffffff",
+      "col4": "#cbd5e1",
+      "col4_text": "#000000",
+      "col5": "#1f2937",
+      "col5_text": "#ffffff",
+      "stripes": [
+        "#38bdf8",
+        "#0369a1",
+        "#22c55e",
+        "#f97316",
+        "#cbd5e1"
+      ]
+    }
+  },
+  {
+    "id": "boss_gp10",
+    "name": "BOSS GP-10 Vivid Yellow",
+    "manufacturer_badge": "BOSS",
+    "mode": "solid_color",
+    "palette": {
+      "page_bg": "#15130b",
+      "card_bg": "rgba(0, 0, 0, 0.24)",
+      "text_primary": "#ffffff",
+      "text_secondary": "#fef08a",
+      "accent_primary": "#facc15",
+      "col1": "#eab308",
+      "col1_text": "#000000",
+      "col2": "#18181b",
+      "col2_text": "#ffffff",
+      "col3": "#0284c7",
+      "col3_text": "#ffffff",
+      "col4": "#dc2626",
+      "col4_text": "#ffffff",
+      "col5": "#3f3f46",
+      "col5_text": "#ffffff",
+      "stripes": [
+        "#facc15",
+        "#eab308",
+        "#18181b",
+        "#0284c7",
+        "#ef4444"
+      ]
+    }
+  },
+  {
+    "id": "boss_sy1000",
+    "name": "BOSS SY-1000 / VG-800 Neon Halo",
+    "manufacturer_badge": "BOSS",
+    "mode": "solid_color",
+    "palette": {
+      "page_bg": "#0b0d14",
+      "card_bg": "rgba(0, 0, 0, 0.24)",
+      "text_primary": "#ffffff",
+      "text_secondary": "#a5f3fc",
+      "accent_primary": "#06b6d4",
+      "col1": "#0891b2",
+      "col1_text": "#ffffff",
+      "col2": "#f59e0b",
+      "col2_text": "#000000",
+      "col3": "#10b981",
+      "col3_text": "#000000",
+      "col4": "#db2777",
+      "col4_text": "#ffffff",
+      "col5": "#1e293b",
+      "col5_text": "#ffffff",
+      "stripes": [
+        "#06b6d4",
+        "#f59e0b",
+        "#10b981",
+        "#ec4899",
+        "#38bdf8"
+      ]
+    }
+  },
+  {
+    "id": "boss_gm800",
+    "name": "BOSS GM-800 ZEN-Core Blue",
+    "manufacturer_badge": "BOSS",
+    "mode": "solid_color",
+    "palette": {
+      "page_bg": "#0a0e1a",
+      "card_bg": "rgba(0, 0, 0, 0.24)",
+      "text_primary": "#ffffff",
+      "text_secondary": "#bfdbfe",
+      "accent_primary": "#3b82f6",
+      "col1": "#2563eb",
+      "col1_text": "#ffffff",
+      "col2": "#4f46e5",
+      "col2_text": "#ffffff",
+      "col3": "#0284c7",
+      "col3_text": "#ffffff",
+      "col4": "#dc2626",
+      "col4_text": "#ffffff",
+      "col5": "#1e293b",
+      "col5_text": "#ffffff",
+      "stripes": [
+        "#2563eb",
+        "#3b82f6",
+        "#4f46e5",
+        "#38bdf8",
+        "#dc2626"
+      ]
+    }
+  },
+  {
+    "id": "yamaha_g10c",
+    "name": "Yamaha G10C Ultrasonic Silver",
+    "manufacturer_badge": "YAMAHA",
+    "mode": "solid_color",
+    "palette": {
+      "page_bg": "#0e1419",
+      "card_bg": "rgba(0, 0, 0, 0.24)",
+      "text_primary": "#ffffff",
+      "text_secondary": "#a7f3d0",
+      "accent_primary": "#10b981",
+      "col1": "#059669",
+      "col1_text": "#ffffff",
+      "col2": "#94a3b8",
+      "col2_text": "#000000",
+      "col3": "#0284c7",
+      "col3_text": "#ffffff",
+      "col4": "#334155",
+      "col4_text": "#ffffff",
+      "col5": "#1e293b",
+      "col5_text": "#ffffff",
+      "stripes": [
+        "#10b981",
+        "#cbd5e1",
+        "#38bdf8",
+        "#334155",
+        "#059669"
+      ]
+    }
+  },
+  {
+    "id": "casio_pg380",
+    "name": "Casio PG-380 Midnight iPD",
+    "manufacturer_badge": "CASIO",
+    "mode": "solid_color",
+    "palette": {
+      "page_bg": "#0b1224",
+      "card_bg": "rgba(0, 0, 0, 0.22)",
+      "text_primary": "#ffffff",
+      "text_secondary": "#fde68a",
+      "accent_primary": "#1d4ed8",
+      "col1": "#1d4ed8",
+      "col1_text": "#ffffff",
+      "col2": "#d97706",
+      "col2_text": "#000000",
+      "col3": "#0284c7",
+      "col3_text": "#ffffff",
+      "col4": "#f8fafc",
+      "col4_text": "#000000",
+      "col5": "#1e293b",
+      "col5_text": "#ffffff",
+      "stripes": [
+        "#1d4ed8",
+        "#38bdf8",
+        "#f59e0b",
+        "#f8fafc",
+        "#1e3a8a"
+      ]
+    }
+  },
+  {
+    "id": "casio_dg20",
+    "name": "Casio DG-20 Retro 80s",
+    "manufacturer_badge": "CASIO",
+    "mode": "solid_color",
+    "palette": {
+      "page_bg": "#14161c",
+      "card_bg": "rgba(0, 0, 0, 0.24)",
+      "text_primary": "#ffffff",
+      "text_secondary": "#e2e8f0",
+      "accent_primary": "#06b6d4",
+      "col1": "#475569",
+      "col1_text": "#ffffff",
+      "col2": "#ef4444",
+      "col2_text": "#ffffff",
+      "col3": "#f59e0b",
+      "col3_text": "#000000",
+      "col4": "#06b6d4",
+      "col4_text": "#000000",
+      "col5": "#22c55e",
+      "col5_text": "#000000",
+      "stripes": [
+        "#475569",
+        "#ef4444",
+        "#f59e0b",
+        "#06b6d4",
+        "#22c55e"
+      ]
+    }
+  },
+  {
+    "id": "korg_z3",
+    "name": "Korg Z3 4-Op FM Teal",
+    "manufacturer_badge": "KORG",
+    "mode": "solid_color",
+    "palette": {
+      "page_bg": "#0e1517",
+      "card_bg": "rgba(0, 0, 0, 0.24)",
+      "text_primary": "#ffffff",
+      "text_secondary": "#99f6e4",
+      "accent_primary": "#14b8a6",
+      "col1": "#0d9488",
+      "col1_text": "#ffffff",
+      "col2": "#f59e0b",
+      "col2_text": "#000000",
+      "col3": "#334155",
+      "col3_text": "#ffffff",
+      "col4": "#065f46",
+      "col4_text": "#ffffff",
+      "col5": "#1f2937",
+      "col5_text": "#ffffff",
+      "stripes": [
+        "#14b8a6",
+        "#0d9488",
+        "#f59e0b",
+        "#334155",
+        "#065f46"
+      ]
+    }
+  },
+  {
+    "id": "axon_ax100",
+    "name": "Axon AX-100 Neural Slate",
+    "manufacturer_badge": "AXON",
+    "mode": "solid_color",
+    "palette": {
+      "page_bg": "#0d1320",
+      "card_bg": "rgba(0, 0, 0, 0.24)",
+      "text_primary": "#ffffff",
+      "text_secondary": "#bae6fd",
+      "accent_primary": "#38bdf8",
+      "col1": "#0284c7",
+      "col1_text": "#ffffff",
+      "col2": "#16a34a",
+      "col2_text": "#ffffff",
+      "col3": "#f59e0b",
+      "col3_text": "#000000",
+      "col4": "#334155",
+      "col4_text": "#ffffff",
+      "col5": "#1e293b",
+      "col5_text": "#ffffff",
+      "stripes": [
+        "#38bdf8",
+        "#0284c7",
+        "#22c55e",
+        "#f59e0b",
+        "#475569"
+      ]
+    }
+  },
+  {
+    "id": "boss_500_series",
+    "name": "BOSS 500-Series Studio White",
+    "manufacturer_badge": "BOSS",
+    "mode": "solid_color",
+    "palette": {
+      "page_bg": "#11131a",
+      "card_bg": "rgba(0, 0, 0, 0.24)",
+      "text_primary": "#ffffff",
+      "text_secondary": "#bae6fd",
+      "accent_primary": "#0284c7",
+      "col1": "#e2e8f0",
+      "col1_text": "#000000",
+      "col2": "#0284c7",
+      "col2_text": "#ffffff",
+      "col3": "#ef4444",
+      "col3_text": "#ffffff",
+      "col4": "#18181b",
+      "col4_text": "#ffffff",
+      "col5": "#334155",
+      "col5_text": "#ffffff",
+      "stripes": [
+        "#e2e8f0",
+        "#38bdf8",
+        "#0284c7",
+        "#ef4444",
+        "#18181b"
+      ]
+    }
+  },
+  {
+    "id": "boss_gt1000",
+    "name": "BOSS GT-1000 AIRD Obsidian",
+    "manufacturer_badge": "BOSS",
+    "mode": "solid_color",
+    "palette": {
+      "page_bg": "#0b0d12",
+      "card_bg": "rgba(0, 0, 0, 0.24)",
+      "text_primary": "#ffffff",
+      "text_secondary": "#cbd5e1",
+      "accent_primary": "#38bdf8",
+      "col1": "#1e293b",
+      "col1_text": "#ffffff",
+      "col2": "#0284c7",
+      "col2_text": "#ffffff",
+      "col3": "#f59e0b",
+      "col3_text": "#000000",
+      "col4": "#ef4444",
+      "col4_text": "#ffffff",
+      "col5": "#334155",
+      "col5_text": "#ffffff",
+      "stripes": [
+        "#38bdf8",
+        "#cbd5e1",
+        "#f59e0b",
+        "#ef4444",
+        "#1e293b"
+      ]
+    }
+  },
+  {
+    "id": "boss_es8",
+    "name": "BOSS ES-8 Loop Switcher",
+    "manufacturer_badge": "BOSS",
+    "mode": "solid_color",
+    "palette": {
+      "page_bg": "#0d0f14",
+      "card_bg": "rgba(0, 0, 0, 0.24)",
+      "text_primary": "#ffffff",
+      "text_secondary": "#fde68a",
+      "accent_primary": "#f59e0b",
+      "col1": "#22c55e",
+      "col1_text": "#000000",
+      "col2": "#f59e0b",
+      "col2_text": "#000000",
+      "col3": "#ef4444",
+      "col3_text": "#ffffff",
+      "col4": "#0284c7",
+      "col4_text": "#ffffff",
+      "col5": "#1c1f29",
+      "col5_text": "#ffffff",
+      "stripes": [
+        "#22c55e",
+        "#f59e0b",
+        "#ef4444",
+        "#38bdf8",
+        "#1c1f29"
+      ]
+    }
+  },
+  {
+    "id": "strymon_timeline",
+    "name": "Strymon TimeLine Titanium",
+    "manufacturer_badge": "STRYMON",
+    "mode": "solid_color",
+    "palette": {
+      "page_bg": "#11161e",
+      "card_bg": "rgba(0, 0, 0, 0.22)",
+      "text_primary": "#ffffff",
+      "text_secondary": "#fde68a",
+      "accent_primary": "#f59e0b",
+      "col1": "#64748b",
+      "col1_text": "#ffffff",
+      "col2": "#f59e0b",
+      "col2_text": "#000000",
+      "col3": "#22c55e",
+      "col3_text": "#000000",
+      "col4": "#ef4444",
+      "col4_text": "#ffffff",
+      "col5": "#1e293b",
+      "col5_text": "#ffffff",
+      "stripes": [
+        "#94a3b8",
+        "#64748b",
+        "#f59e0b",
+        "#22c55e",
+        "#ef4444"
+      ]
+    }
+  },
+  {
+    "id": "strymon_nightsky",
+    "name": "Strymon NightSky Indigo",
+    "manufacturer_badge": "STRYMON",
+    "mode": "solid_color",
+    "palette": {
+      "page_bg": "#0c0a24",
+      "card_bg": "rgba(0, 0, 0, 0.22)",
+      "text_primary": "#ffffff",
+      "text_secondary": "#c7d2fe",
+      "accent_primary": "#818cf8",
+      "col1": "#312e81",
+      "col1_text": "#ffffff",
+      "col2": "#38bdf8",
+      "col2_text": "#000000",
+      "col3": "#c084fc",
+      "col3_text": "#000000",
+      "col4": "#f472b6",
+      "col4_text": "#000000",
+      "col5": "#1e1b4b",
+      "col5_text": "#ffffff",
+      "stripes": [
+        "#312e81",
+        "#818cf8",
+        "#38bdf8",
+        "#c084fc",
+        "#f472b6"
+      ]
+    }
+  },
+  {
+    "id": "eventide_h90",
+    "name": "Eventide H90 Alabaster",
+    "manufacturer_badge": "EVENTIDE",
+    "mode": "solid_color",
+    "palette": {
+      "page_bg": "#121318",
+      "card_bg": "rgba(0, 0, 0, 0.22)",
+      "text_primary": "#ffffff",
+      "text_secondary": "#e2e8f0",
+      "accent_primary": "#dc2626",
+      "col1": "#f1f5f9",
+      "col1_text": "#000000",
+      "col2": "#dc2626",
+      "col2_text": "#ffffff",
+      "col3": "#0284c7",
+      "col3_text": "#ffffff",
+      "col4": "#f59e0b",
+      "col4_text": "#000000",
+      "col5": "#1e293b",
+      "col5_text": "#ffffff",
+      "stripes": [
+        "#f8fafc",
+        "#dc2626",
+        "#0284c7",
+        "#f59e0b",
+        "#18181b"
+      ]
+    }
+  },
+  {
+    "id": "chase_bliss_mood",
+    "name": "Chase Bliss MOOD Coral Pink",
+    "manufacturer_badge": "CHASE BLISS",
+    "mode": "solid_color",
+    "palette": {
+      "page_bg": "#1e0e18",
+      "card_bg": "rgba(0, 0, 0, 0.22)",
+      "text_primary": "#ffffff",
+      "text_secondary": "#fbcfe8",
+      "accent_primary": "#ec4899",
+      "col1": "#ec4899",
+      "col1_text": "#ffffff",
+      "col2": "#f472b6",
+      "col2_text": "#000000",
+      "col3": "#fef3c7",
+      "col3_text": "#000000",
+      "col4": "#38bdf8",
+      "col4_text": "#000000",
+      "col5": "#831843",
+      "col5_text": "#ffffff",
+      "stripes": [
+        "#ec4899",
+        "#f472b6",
+        "#fef3c7",
+        "#38bdf8",
+        "#831843"
+      ]
+    }
+  },
+  {
+    "id": "line6_hx_stomp",
+    "name": "Line 6 HX Stomp Obsidian",
+    "manufacturer_badge": "LINE 6",
+    "mode": "solid_color",
+    "palette": {
+      "page_bg": "#0d0d10",
+      "card_bg": "rgba(0, 0, 0, 0.24)",
+      "text_primary": "#ffffff",
+      "text_secondary": "#e4e4e7",
+      "accent_primary": "#ef4444",
+      "col1": "#dc2626",
+      "col1_text": "#ffffff",
+      "col2": "#f59e0b",
+      "col2_text": "#000000",
+      "col3": "#22c55e",
+      "col3_text": "#000000",
+      "col4": "#3b82f6",
+      "col4_text": "#ffffff",
+      "col5": "#27272a",
+      "col5_text": "#ffffff",
+      "stripes": [
+        "#ef4444",
+        "#f59e0b",
+        "#22c55e",
+        "#3b82f6",
+        "#27272a"
+      ]
+    }
+  },
+  {
+    "id": "line6_helix_floor",
+    "name": "Line 6 Helix Scribble Deck",
+    "manufacturer_badge": "LINE 6",
+    "mode": "solid_color",
+    "palette": {
+      "page_bg": "#0a0a0d",
+      "card_bg": "rgba(0, 0, 0, 0.25)",
+      "text_primary": "#ffffff",
+      "text_secondary": "#e4e4e7",
+      "accent_primary": "#f97316",
+      "col1": "#ea580c",
+      "col1_text": "#ffffff",
+      "col2": "#dc2626",
+      "col2_text": "#ffffff",
+      "col3": "#2563eb",
+      "col3_text": "#ffffff",
+      "col4": "#9333ea",
+      "col4_text": "#ffffff",
+      "col5": "#18181b",
+      "col5_text": "#ffffff",
+      "stripes": [
+        "#ea580c",
+        "#ef4444",
+        "#3b82f6",
+        "#22c55e",
+        "#a855f7"
+      ]
+    }
+  },
+  {
+    "id": "meris_lvx",
+    "name": "Meris LVX / MercuryX Satin",
+    "manufacturer_badge": "MERIS",
+    "mode": "solid_color",
+    "palette": {
+      "page_bg": "#110f1a",
+      "card_bg": "rgba(0, 0, 0, 0.22)",
+      "text_primary": "#ffffff",
+      "text_secondary": "#fbcfe8",
+      "accent_primary": "#ec4899",
+      "col1": "#f8fafc",
+      "col1_text": "#000000",
+      "col2": "#ec4899",
+      "col2_text": "#ffffff",
+      "col3": "#38bdf8",
+      "col3_text": "#000000",
+      "col4": "#a855f7",
+      "col4_text": "#ffffff",
+      "col5": "#1e293b",
+      "col5_text": "#ffffff",
+      "stripes": [
+        "#f8fafc",
+        "#ec4899",
+        "#38bdf8",
+        "#a855f7",
+        "#22c55e"
+      ]
+    }
+  },
+  {
+    "id": "empress_zoia",
+    "name": "Empress ZOIA Modular Grid",
+    "manufacturer_badge": "EMPRESS",
+    "mode": "solid_color",
+    "palette": {
+      "page_bg": "#0c0d12",
+      "card_bg": "rgba(0, 0, 0, 0.25)",
+      "text_primary": "#ffffff",
+      "text_secondary": "#bae6fd",
+      "accent_primary": "#22c55e",
+      "col1": "#22c55e",
+      "col1_text": "#000000",
+      "col2": "#38bdf8",
+      "col2_text": "#000000",
+      "col3": "#facc15",
+      "col3_text": "#000000",
+      "col4": "#ec4899",
+      "col4_text": "#ffffff",
+      "col5": "#a855f7",
+      "col5_text": "#ffffff",
+      "stripes": [
+        "#38bdf8",
+        "#22c55e",
+        "#facc15",
+        "#ec4899",
+        "#a855f7"
+      ]
+    }
+  },
+  {
+    "id": "hologram_microcosm",
+    "name": "Hologram Microcosm Mosaic",
+    "manufacturer_badge": "HOLOGRAM",
+    "mode": "solid_color",
+    "palette": {
+      "page_bg": "#13141a",
+      "card_bg": "rgba(0, 0, 0, 0.22)",
+      "text_primary": "#ffffff",
+      "text_secondary": "#e2e8f0",
+      "accent_primary": "#10b981",
+      "col1": "#f1f5f9",
+      "col1_text": "#000000",
+      "col2": "#10b981",
+      "col2_text": "#000000",
+      "col3": "#f59e0b",
+      "col3_text": "#000000",
+      "col4": "#3b82f6",
+      "col4_text": "#ffffff",
+      "col5": "#a855f7",
+      "col5_text": "#ffffff",
+      "stripes": [
+        "#ef4444",
+        "#f59e0b",
+        "#10b981",
+        "#3b82f6",
+        "#a855f7"
+      ]
+    }
   }
 ]

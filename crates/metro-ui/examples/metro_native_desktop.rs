@@ -1,8 +1,9 @@
 use eframe::egui;
 use metro_ui::{
     create_eventide_h3000_hub, create_juno_106_hub, create_mackie_d8b_hub,
-    create_panasonic_wrda7_hub, create_roland_vmc7200_hub, create_strymon_bigsky_hub,
-    create_tascam_dm4800_hub, create_triton_hub, create_yamaha_02r_hub, create_yamaha_dm2000_hub,
+    create_panasonic_wrda7_hub, create_roland_vg99_hub, create_roland_vmc7200_hub,
+    create_strymon_bigsky_hub, create_tascam_dm4800_hub, create_triton_hub, create_yamaha_02r_hub,
+    create_yamaha_dm2000_hub,
     native_ui::{
         apply_metro_style, device_class_color, hex_to_color32, metro_device_dropdown,
         metro_theme_dropdown, render_native_hub, render_native_patchbay, render_native_studio,
@@ -19,7 +20,33 @@ const SHOWCASE_MODELS: &[(&str, &str)] = &[
     ("Yamaha", "DX7-II FD"),
     ("Korg", "Triton Classic"),
     ("Strymon", "Strymon BigSky"),
+    ("Strymon", "TimeLine"),
+    ("Strymon", "NightSky"),
     ("Chase Bliss", "CXM 1978"),
+    ("Chase Bliss", "MOOD MKII"),
+    ("Boss", "DD-500"),
+    ("Boss", "GT-1000"),
+    ("Boss", "ES-8"),
+    ("Eventide", "H90"),
+    ("Line 6", "HX Stomp"),
+    ("Line 6", "Helix Floor"),
+    ("Meris", "LVX"),
+    ("Empress Effects", "ZOIA"),
+    ("Hologram Electronics", "Microcosm"),
+    ("Roland", "VG-8EX"),
+    ("Roland", "VG-88 V2"),
+    ("Roland", "VG-99"),
+    ("Roland", "VB-99"),
+    ("Roland", "GR-55"),
+    ("Boss", "GP-10"),
+    ("Boss", "SY-1000"),
+    ("Boss", "VG-800"),
+    ("Boss", "GM-800"),
+    ("Yamaha", "G10C"),
+    ("Casio", "PG-380"),
+    ("Casio", "DG-20"),
+    ("Korg", "Z3"),
+    ("Axon", "AX-100 MkII"),
     ("Eventide", "Eventide H3000"),
     ("Lexicon", "Lexicon PCM90"),
     ("TC Electronic", "TC 2290"),
@@ -101,8 +128,24 @@ impl MetroDesktopApp {
 
         let mut new_hub = match DeviceClass::for_model(model) {
             DeviceClass::GuitarPedal => {
-                let (mut h, _) = create_strymon_bigsky_hub();
-                h.title = model.to_lowercase();
+                let lower = model.to_lowercase();
+                let (mut h, _) = if lower.contains("vg-")
+                    || lower.contains("vb-")
+                    || lower.contains("gr-")
+                    || lower.contains("gp-")
+                    || lower.contains("sy-")
+                    || lower.contains("gm-")
+                    || lower.contains("g10")
+                    || lower.contains("pg-")
+                    || lower.contains("dg-")
+                    || lower.contains("ax-100")
+                    || lower == "z3"
+                {
+                    create_roland_vg99_hub()
+                } else {
+                    create_strymon_bigsky_hub()
+                };
+                h.title = format!("{} {}", mfg.to_lowercase(), lower);
                 h.manufacturer_badge = mfg.to_uppercase();
                 h
             }

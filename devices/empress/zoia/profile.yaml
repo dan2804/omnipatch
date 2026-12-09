@@ -1,0 +1,27 @@
+manufacturer: Empress Effects
+model: ZOIA
+type: Modular Synthesizer & Multi-Effects Grid Pedal
+year: 2019
+device_class: guitar_pedal
+midi:
+  channels: 16
+  cc_map:
+    stomp_left: 60
+    stomp_mid: 61
+    stomp_right: 62
+    expression: 11
+    macro1: 20
+    macro2: 21
+sysex:
+  header: F0 00 21 3B
+  device_id_byte: 3
+  checksum: none
+  commands:
+    request_patch: F0 00 21 3B 00 F7
+parameters:
+  - { id: macro1, name: "Modular CV Macro 1", cc: 20, min: 0, max: 127, default: 64 }
+  - { id: macro2, name: "Modular CV Macro 2", cc: 21, min: 0, max: 127, default: 64 }
+  - { id: mix, name: "Master Wet / Dry", cc: 22, min: 0, max: 127, default: 72 }
+  - { id: exp, name: "Expression CV Bus", cc: 11, min: 0, max: 127, default: 100 }
+banks:
+  - { name: ZOIA Patch Memory, type: RAM, size: 64 }

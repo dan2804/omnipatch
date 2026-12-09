@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 72">
+  <!-- Casio PG-380 / MG-510 FujiGen iPD Synthesizer Electric MIDI Guitar -->
+  <rect x="4" y="5" width="172" height="62" fill="#0f172a" stroke="#020617" stroke-width="1.5"/>
+  <!-- Midnight-Blue Strat Guitar Body -->
+  <path d="M16,24 C16,12 36,10 52,18 C64,22 72,14 78,24 C84,36 80,54 62,58 C42,62 16,58 16,42 Z" fill="#1d4ed8" stroke="#93c5fd" stroke-width="1.2"/>
+  <!-- White Pearl Pickguard & Pickups -->
+  <path d="M28,24 C40,20 56,22 68,30 L64,50 C50,52 34,48 28,40 Z" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.8"/>
+  <rect x="34" y="29" width="4" height="14" fill="#18181b"/><rect x="44" y="29" width="4" height="14" fill="#18181b"/>
+  <!-- Hex MIDI Pickup & Gold iPD ROM Card Slot -->
+  <rect x="54" y="29" width="3" height="14" fill="#f59e0b"/>
+  <rect x="20" y="45" width="14" height="5" fill="#f59e0b" stroke="#78350f" stroke-width="0.8"/>
+  <!-- Guitar Neck & Headstock -->
+  <rect x="76" y="32" width="76" height="9" fill="#78350f" stroke="#d97706" stroke-width="0.8"/>
+  <polygon points="152,29 172,31 170,43 152,41" fill="#1e3a8a" stroke="#93c5fd" stroke-width="0.9"/>
+  <line x1="34" y1="34" x2="162" y2="34" stroke="#e2e8f0" stroke-width="0.6"/>
+  <line x1="34" y1="36.5" x2="162" y2="36.5" stroke="#e2e8f0" stroke-width="0.6"/>
+  <line x1="34" y1="39" x2="162" y2="39" stroke="#e2e8f0" stroke-width="0.6"/>
+  <!-- Onboard iPD Control Panel Legend -->
+  <text x="86" y="17" fill="#ffffff" font-size="4.8" font-family="sans-serif" font-weight="bold">CASIO PG-380</text>
+  <text x="86" y="24" fill="#38bdf8" font-size="3.4" font-family="monospace" font-weight="bold">iPD SYNTH · 5-PIN MIDI OUT</text>
+  <rect x="86" y="49" width="14" height="8" fill="#1e293b" stroke="#38bdf8"/><text x="88" y="55" fill="#38bdf8" font-size="3.2" font-family="monospace">iPD</text>
+  <rect x="104" y="49" width="18" height="8" fill="#1e293b" stroke="#f59e0b"/><text x="106" y="55" fill="#fbbf24" font-size="3.2" font-family="monospace">ROM</text>
+  <rect x="126" y="49" width="22" height="8" fill="#1e293b" stroke="#10b981"/><text x="128" y="55" fill="#34d399" font-size="3.2" font-family="monospace">MIDI</text>
+</svg>

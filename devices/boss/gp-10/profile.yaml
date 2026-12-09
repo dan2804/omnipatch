@@ -1,18 +1,27 @@
 manufacturer: Boss
 model: GP-10
-type: Guitar Processor with Synth & Modeling
+type: GK Guitar Modeling & OSC Synth Processor
 year: 2014
+device_class: guitar_pedal
 midi:
   channels: 16
   cc_map:
     expression: 11
-    ctl: 80
+    ctl1: 80
+    ctl2: 81
 sysex:
-  header: F0 41 10 00 00 7A 12
+  header: F0 41 10 00 00 00 05 12
   device_id_byte: 2
+  checksum: roland
   commands:
-    request_patch: F0 41 10 00 00 7A 11 [addr] [size] [chk] F7
+    request_patch: F0 41 10 00 00 00 05 11 [addr] [size] [chk] F7
+    parameter_edit: F0 41 10 00 00 00 05 12 [addr] [val] [chk] F7
+parameters:
+  - { id: model_type, name: "Guitar / Synth Model", cc: 20, min: 0, max: 31, default: 0 }
+  - { id: alt_tune, name: "Instant Alt Tuning", cc: 21, min: 0, max: 24, default: 0 }
+  - { id: osc_cutoff, name: "OSC Synth Cutoff", cc: 74, min: 0, max: 127, default: 92 }
+  - { id: osc_res, name: "OSC Synth Resonance", cc: 71, min: 0, max: 127, default: 40 }
+  - { id: amp_gain, name: "COSM Amp Gain", cc: 22, min: 0, max: 127, default: 60 }
+  - { id: reverb_mix, name: "Stereo Reverb Level", cc: 91, min: 0, max: 127, default: 35 }
 banks:
-- name: Preset Patches
-  type: ROM
-  size: 99
+  - { name: GP-10 Patch Memory, type: RAM, size: 99 }

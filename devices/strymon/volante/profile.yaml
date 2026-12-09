@@ -1,0 +1,31 @@
+manufacturer: Strymon
+model: Volante
+type: Magnetic Drum, Tape & Studio Echo Machine
+year: 2019
+device_class: guitar_pedal
+midi:
+  channels: 16
+  cc_map:
+    mechanics: 14
+    wear: 15
+    low_cut: 16
+    time: 17
+    spacing: 18
+    repeats: 20
+    spring_reverb: 22
+    bypass: 102
+sysex:
+  header: F0 00 01 55 12
+  device_id_byte: 4
+  checksum: none
+  commands:
+    request_patch: F0 00 01 55 12 06 63 [preset] F7
+parameters:
+  - { id: mechanics, name: "Tape Mechanics / Wow", cc: 14, min: 0, max: 127, default: 36 }
+  - { id: wear, name: "Magnetic Wear", cc: 15, min: 0, max: 127, default: 42 }
+  - { id: time, name: "Echo Time", cc: 17, min: 0, max: 127, default: 58 }
+  - { id: spacing, name: "Head Spacing (Even/Triplet)", cc: 18, min: 0, max: 127, default: 64 }
+  - { id: repeats, name: "Feedback Repeats", cc: 20, min: 0, max: 127, default: 52 }
+  - { id: spring, name: "Spring Tank Reverb", cc: 22, min: 0, max: 127, default: 38 }
+banks:
+  - { name: Volante Magnetic Presets, type: RAM, size: 300 }

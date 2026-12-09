@@ -1,0 +1,30 @@
+manufacturer: Chase Bliss
+model: Preamp MKII
+type: Automatone Motorized Fader Overdrive & Fuzz
+year: 2020
+device_class: guitar_pedal
+midi:
+  channels: 16
+  cc_map:
+    volume: 14
+    treble: 15
+    mids: 16
+    freq: 17
+    bass: 18
+    gain: 19
+    bypass: 102
+sysex:
+  header: F0 00 21 56
+  device_id_byte: 3
+  checksum: none
+  commands:
+    request_patch: F0 00 21 56 01 F7
+parameters:
+  - { id: volume, name: "Output Volume Fader", cc: 14, min: 0, max: 127, default: 76 }
+  - { id: treble, name: "Treble Fader", cc: 15, min: 0, max: 127, default: 68 }
+  - { id: mids, name: "Parametric Mids Fader", cc: 16, min: 0, max: 127, default: 72 }
+  - { id: freq, name: "Mid Frequency Fader", cc: 17, min: 0, max: 127, default: 58 }
+  - { id: bass, name: "Bass Fader", cc: 18, min: 0, max: 127, default: 64 }
+  - { id: gain, name: "Analog Gain Fader", cc: 19, min: 0, max: 127, default: 84 }
+banks:
+  - { name: Automatone Preset Banks, type: RAM, size: 30 }

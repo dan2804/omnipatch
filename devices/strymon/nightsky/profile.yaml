@@ -1,0 +1,31 @@
+manufacturer: Strymon
+model: NightSky
+type: Time-Warped Reverberator & 8-Step Pitch Sequencer
+year: 2020
+device_class: guitar_pedal
+midi:
+  channels: 16
+  cc_map:
+    length: 12
+    size: 13
+    mix: 14
+    low_cut: 16
+    high_cut: 17
+    shimmer: 22
+    glimmer: 23
+    bypass: 102
+sysex:
+  header: F0 00 01 55 12
+  device_id_byte: 4
+  checksum: none
+  commands:
+    request_patch: F0 00 01 55 12 07 63 [preset] F7
+parameters:
+  - { id: length, name: "Reverb Core Length", cc: 12, min: 0, max: 127, default: 80 }
+  - { id: size_pitch, name: "Core Size / Pitch Warp", cc: 13, min: 0, max: 127, default: 64 }
+  - { id: mix, name: "Reverb / Dry Mix", cc: 14, min: 0, max: 127, default: 68 }
+  - { id: high_cut, name: "Synth 4-Pole LPF Cutoff", cc: 17, min: 0, max: 127, default: 78 }
+  - { id: shimmer, name: "Harmonic Shimmer", cc: 22, min: 0, max: 127, default: 50 }
+  - { id: drive, name: "Core Saturation Drive", cc: 24, min: 0, max: 127, default: 28 }
+banks:
+  - { name: NightSky User Presets, type: RAM, size: 300 }

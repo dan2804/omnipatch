@@ -1,0 +1,23 @@
+manufacturer: Casio
+model: MG-510
+type: Hexaphonic MIDI Electric Guitar
+year: 1987
+device_class: guitar_pedal
+midi:
+  channels: 6
+  cc_map:
+    volume: 7
+    pitch_bend_mode: 20
+sysex:
+  header: F0 44 03 00 74
+  device_id_byte: 3
+  checksum: none
+  commands:
+    request_patch: F0 44 03 00 74 00 F7
+parameters:
+  - { id: chrom_mode, name: "Chromatic Quantize", cc: 20, min: 0, max: 1, default: 0 }
+  - { id: oct_down, name: "Octave Down Switch", cc: 21, min: 0, max: 1, default: 0 }
+  - { id: base_channel, name: "MIDI Base Channel", cc: 22, min: 1, max: 16, default: 1 }
+  - { id: hex_sens, name: "Hex Pickup Sensitivity", cc: 23, min: 0, max: 127, default: 88 }
+banks:
+  - { name: MIDI Performance Setups, type: RAM, size: 16 }

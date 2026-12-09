@@ -1,0 +1,29 @@
+manufacturer: Source Audio
+model: Ventris
+type: Dual DSP True-Spillover Reverb Pedal
+year: 2017
+device_class: guitar_pedal
+midi:
+  channels: 16
+  cc_map:
+    time: 1
+    pre_delay: 2
+    mix: 3
+    treble: 4
+    control1: 5
+    control2: 6
+    bypass: 38
+sysex:
+  header: F0 00 01 66
+  device_id_byte: 3
+  checksum: none
+  commands:
+    request_patch: F0 00 01 66 00 F7
+parameters:
+  - { id: time, name: "Decay Time", cc: 1, min: 0, max: 127, default: 68 }
+  - { id: pre_delay, name: "Pre-Delay", cc: 2, min: 0, max: 127, default: 24 }
+  - { id: mix, name: "Effect Mix", cc: 3, min: 0, max: 127, default: 60 }
+  - { id: treble, name: "Treble Damping", cc: 4, min: 0, max: 127, default: 72 }
+  - { id: mod_depth, name: "Engine A+B Mod Depth", cc: 5, min: 0, max: 127, default: 36 }
+banks:
+  - { name: Ventris Neuro MIDI Bank, type: RAM, size: 128 }

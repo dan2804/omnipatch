@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 72">
+  <!-- Hologram Electronics Microcosm Matte-White Granular Looper -->
+  <rect x="20" y="5" width="140" height="62" fill="#f8fafc" stroke="#1e293b" stroke-width="1.6"/>
+  <rect x="24" y="9" width="132" height="54" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="0.9"/>
+  <text x="29" y="16" fill="#0f172a" font-size="4.6" font-family="sans-serif" font-weight="bold">HOLOGRAM MICROCOSM</text>
+  <!-- Signature Rainbow-Coded Granular Algorithm Selector Ring -->
+  <circle cx="50" cy="34" r="13" fill="none" stroke="#ef4444" stroke-width="2" stroke-dasharray="10 72"/>
+  <circle cx="50" cy="34" r="13" fill="none" stroke="#f59e0b" stroke-width="2" stroke-dasharray="10 72" stroke-dashoffset="-14"/>
+  <circle cx="50" cy="34" r="13" fill="none" stroke="#10b981" stroke-width="2" stroke-dasharray="10 72" stroke-dashoffset="-28"/>
+  <circle cx="50" cy="34" r="13" fill="none" stroke="#3b82f6" stroke-width="2" stroke-dasharray="10 72" stroke-dashoffset="-42"/>
+  <circle cx="50" cy="34" r="13" fill="none" stroke="#a855f7" stroke-width="2" stroke-dasharray="10 72" stroke-dashoffset="-56"/>
+  <circle cx="50" cy="34" r="7.5" fill="#18181b" stroke="#94a3b8" stroke-width="1.1"/>
+  <!-- 6 Clean Matte Knobs (2 rows of 3) -->
+  <circle cx="84" cy="24" r="4.5" fill="#18181b" stroke="#94a3b8"/>
+  <circle cx="106" cy="24" r="4.5" fill="#18181b" stroke="#94a3b8"/>
+  <circle cx="128" cy="24" r="4.5" fill="#18181b" stroke="#94a3b8"/>
+  <circle cx="84" cy="38" r="4.5" fill="#18181b" stroke="#94a3b8"/>
+  <circle cx="106" cy="38" r="4.5" fill="#18181b" stroke="#94a3b8"/>
+  <circle cx="128" cy="38" r="4.5" fill="#18181b" stroke="#94a3b8"/>
+  <!-- Dual Footswitches (BYPASS / TAP-HOLD) -->
+  <circle cx="62" cy="54" r="5" fill="#cbd5e1" stroke="#0f172a" stroke-width="1.2"/>
+  <circle cx="118" cy="54" r="5" fill="#cbd5e1" stroke="#0f172a" stroke-width="1.2"/>
+  <text x="140" y="56" fill="#64748b" font-size="3" font-family="monospace">LOOPER</text>
+</svg>
