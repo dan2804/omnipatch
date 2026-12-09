@@ -1,0 +1,24 @@
+manufacturer: Casio
+model: DH-100
+type: Digital Horn MIDI Wind Instrument (5-Pin MIDI Out)
+year: 1988
+device_class: synthesizer
+midi:
+  channels: 16
+  cc_map:
+    breath_ctrl: 2
+    volume: 7
+    portamento: 65
+sysex:
+  header: F0 44 03 00 76
+  device_id_byte: 3
+  checksum: none
+  commands:
+    request_patch: F0 44 03 00 76 00 F7
+parameters:
+  - { id: breath_mode, name: "Breath Dynamics Mode", cc: 2, min: 0, max: 127, default: 96 }
+  - { id: tone_voice, name: "Onboard Horn Voice (1-6)", cc: 20, min: 0, max: 5, default: 0 }
+  - { id: portamento, name: "Portamento Glide Key", cc: 65, min: 0, max: 127, default: 64 }
+  - { id: transpose, name: "Key Transpose", cc: 21, min: 0, max: 24, default: 12 }
+banks:
+  - { name: Digital Horn Tones, type: ROM, size: 6 }

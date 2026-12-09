@@ -339,7 +339,7 @@ mod tests {
     fn test_declarative_assets_and_registry_integrity() {
         // Every rule in hardware_registry.json must resolve to a valid built-in theme and valid SVG
         let themes = MetroTheme::all_builtin();
-        assert_eq!(themes.len(), 86, "Expected 86 built-in hardware themes");
+        assert_eq!(themes.len(), 95, "Expected 95 built-in hardware themes");
 
         for rule in HardwareRegistry::rules() {
             assert!(
@@ -441,7 +441,7 @@ mod tests {
             }
         }
         assert_eq!(seen.len(), MetroTheme::all_builtin().len());
-        assert_eq!(seen.len(), 86);
+        assert_eq!(seen.len(), 95);
 
         let (hub, theme) = create_juno_106_hub();
         let html = MetroHtmlRenderer::render_to_html(&hub, &theme);
@@ -535,6 +535,41 @@ mod tests {
             assert_eq!(graphic, expected_graphic, "model={model}");
             assert!(graphic.to_svg(180, 72).contains(expected_svg_label), "model={model}");
         }
+    }
+
+    #[test]
+    fn test_midi_wind_controllers_and_synths() {
+        let cases = [
+            ("Akai", "EWI1000 / EWV2000", "akai_ewi4000s", SynthHardwareGraphic::AkaiEwi4000s, "EWI4000s"),
+            ("Akai", "EWI3020m", "akai_ewi4000s", SynthHardwareGraphic::AkaiEwi4000s, "EWI4000s"),
+            ("Akai", "EWI4000S", "akai_ewi4000s", SynthHardwareGraphic::AkaiEwi4000s, "EWI4000s"),
+            ("Akai", "EWI5000", "akai_ewi5000", SynthHardwareGraphic::AkaiEwi5000, "EWI5000"),
+            ("Akai", "EWI Solo", "akai_ewi5000", SynthHardwareGraphic::AkaiEwi5000, "SOLO"),
+            ("Yamaha", "WX7", "yamaha_wx5", SynthHardwareGraphic::YamahaWx5, "WX5"),
+            ("Yamaha", "WX11", "yamaha_wx5", SynthHardwareGraphic::YamahaWx5, "WX5"),
+            ("Yamaha", "WX5", "yamaha_wx5", SynthHardwareGraphic::YamahaWx5, "WX5"),
+            ("Yamaha", "VL70-m", "yamaha_vl70m", SynthHardwareGraphic::YamahaVl70m, "VL70-m"),
+            ("Yamaha", "YDS-150", "yamaha_yds150", SynthHardwareGraphic::YamahaYds150, "YDS-150"),
+            ("Roland", "Aerophone AE-10", "roland_ae30_pro", SynthHardwareGraphic::RolandAe30Pro, "Aerophone"),
+            ("Roland", "Aerophone AE-20", "roland_ae30_pro", SynthHardwareGraphic::RolandAe30Pro, "Aerophone"),
+            ("Roland", "Aerophone Pro AE-30", "roland_ae30_pro", SynthHardwareGraphic::RolandAe30Pro, "AE-30"),
+            ("Casio", "DH-100", "casio_dh100", SynthHardwareGraphic::CasioDh100, "DH-100"),
+            ("Berglund Instruments", "NuEVI", "berglund_nuevi", SynthHardwareGraphic::BerglundNuevi, "NuEVI"),
+            ("Berglund Instruments", "NuRAD", "berglund_nurad", SynthHardwareGraphic::BerglundNurad, "NuRAD"),
+        ];
+
+        for (mfg, model, expected_theme, expected_graphic, expected_svg_label) in cases {
+            assert_eq!(HardwarePaletteResolver::resolve(mfg, model).id, expected_theme, "model={model}");
+            let graphic = SynthHardwareGraphic::for_model(mfg, model);
+            assert_eq!(graphic, expected_graphic, "model={model}");
+            assert!(graphic.to_svg(180, 72).contains(expected_svg_label), "model={model}");
+        }
+
+        let (ewi, ewi_theme) = create_akai_ewi4000s_hub();
+        assert_eq!(ewi_theme.id, "akai_ewi4000s");
+        let html = MetroHtmlRenderer::render_to_html(&ewi, &ewi_theme);
+        assert!(html.contains("akai ewi4000s"));
+        assert!(html.contains("breath & bite sensors"));
     }
 
     #[test]

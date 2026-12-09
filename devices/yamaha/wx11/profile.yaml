@@ -1,0 +1,21 @@
+manufacturer: Yamaha
+model: WX11
+type: MIDI Wind Controller (Paired with WT11)
+year: 1989
+device_class: synthesizer
+midi:
+  channels: 16
+  cc_map:
+    breath_ctrl: 2
+    volume: 7
+sysex:
+  header: F0 43 10 28
+  device_id_byte: 2
+  checksum: none
+  commands:
+    request_patch: F0 43 20 28 F7
+parameters:
+  - { id: wind_gain, name: "Breath Gain Curve", cc: 2, min: 0, max: 127, default: 92 }
+  - { id: lip_bend, name: "Lip Reed Bend Range", cc: 1, min: 0, max: 127, default: 54 }
+banks:
+  - { name: WX11 Setups, type: RAM, size: 16 }

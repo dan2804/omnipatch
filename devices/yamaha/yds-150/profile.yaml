@@ -1,0 +1,24 @@
+manufacturer: Yamaha
+model: YDS-150
+type: Integrated Bell Digital Saxophone (USB-MIDI)
+year: 2020
+device_class: synthesizer
+midi:
+  channels: 16
+  cc_map:
+    breath_ctrl: 2
+    volume: 7
+    reverb: 91
+sysex:
+  header: F0 43 10 7F 1C
+  device_id_byte: 2
+  checksum: none
+  commands:
+    request_patch: F0 43 20 7F 1C F7
+parameters:
+  - { id: breath_resp, name: "Bell Breath Response", cc: 2, min: 0, max: 127, default: 96 }
+  - { id: voice_select, name: "Sax / Wind Voice (73)", cc: 20, min: 0, max: 72, default: 0 }
+  - { id: thumb_ctrl, name: "Analog Thumb Pitch", cc: 1, min: 0, max: 127, default: 64 }
+  - { id: reverb_lvl, name: "Room Reverb", cc: 91, min: 0, max: 127, default: 40 }
+banks:
+  - { name: YDS-150 Saxophone Voices, type: ROM, size: 73 }

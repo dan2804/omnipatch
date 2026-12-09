@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 72">
+  <!-- Yamaha VL70-m Half-Rack Virtual Acoustic Physical-Modeling Wind Tone Generator -->
+  <rect x="16" y="10" width="148" height="52" fill="#1e242d" stroke="#090a0f" stroke-width="1.6"/>
+  <rect x="20" y="14" width="140" height="44" fill="#141820" stroke="#38bdf8" stroke-width="0.9"/>
+  <text x="25" y="22" fill="#ffffff" font-size="4.8" font-family="sans-serif" font-weight="bold">YAMAHA VL70-m</text>
+  <text x="86" y="22" fill="#38bdf8" font-size="3.3" font-family="monospace" font-weight="bold">VIRTUAL ACOUSTIC</text>
+  <!-- Signature Backlit Green-Amber VA LCD -->
+  <rect x="25" y="26" width="66" height="18" fill="#14532d" stroke="#4ade80" stroke-width="1.1"/>
+  <text x="29" y="34" fill="#bbf7d0" font-size="4.2" font-family="monospace" font-weight="bold">Pr1:001 SaxLead</text>
+  <text x="29" y="40.5" fill="#86efac" font-size="3" font-family="monospace">VA BREATH · GROWL · TURBO</text>
+  <!-- Circular WX Input Jack + Value Buttons + Volume Knob -->
+  <circle cx="105" cy="35" r="5" fill="#090a0f" stroke="#38bdf8" stroke-width="1.2"/>
+  <circle cx="105" cy="35" r="2" fill="#38bdf8"/>
+  <text x="99" y="46" fill="#7dd3fc" font-size="3" font-family="monospace">WX IN</text>
+  <rect x="118" y="27" width="12" height="6" fill="#27272a" stroke="#94a3b8"/>
+  <rect x="118" y="36" width="12" height="6" fill="#27272a" stroke="#94a3b8"/>
+  <circle cx="146" cy="35" r="6" fill="#0f172a" stroke="#cbd5e1" stroke-width="1.3"/>
+  <rect x="25" y="48" width="130" height="4" fill="#0284c7"/>
+</svg>

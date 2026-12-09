@@ -259,6 +259,25 @@ pub enum SynthHardwareGraphic {
     EmpressZoia,
     #[serde(rename = "hologram_microcosm")]
     HologramMicrocosm,
+    // MIDI Wind Controllers & Wind Synthesizers
+    #[serde(rename = "akai_ewi4000s")]
+    AkaiEwi4000s,
+    #[serde(rename = "akai_ewi5000")]
+    AkaiEwi5000,
+    #[serde(rename = "yamaha_wx5")]
+    YamahaWx5,
+    #[serde(rename = "yamaha_vl70m")]
+    YamahaVl70m,
+    #[serde(rename = "yamaha_yds150")]
+    YamahaYds150,
+    #[serde(rename = "roland_ae30_pro")]
+    RolandAe30Pro,
+    #[serde(rename = "casio_dh100")]
+    CasioDh100,
+    #[serde(rename = "berglund_nuevi")]
+    BerglundNuevi,
+    #[serde(rename = "berglund_nurad")]
+    BerglundNurad,
     // MIDI Studio Rack Effects
     EventideH3000,
     LexiconPcm90,
@@ -342,6 +361,15 @@ impl SynthHardwareGraphic {
             SynthHardwareGraphic::MerisLvx => "Meris LVX / MercuryX Modular Pedal",
             SynthHardwareGraphic::EmpressZoia => "Empress Effects ZOIA Modular Grid",
             SynthHardwareGraphic::HologramMicrocosm => "Hologram Microcosm Granular Looper",
+            SynthHardwareGraphic::AkaiEwi4000s => "Akai EWI4000s / EWI1000 Wind Synth",
+            SynthHardwareGraphic::AkaiEwi5000 => "Akai EWI5000 / EWI Solo Wind Instrument",
+            SynthHardwareGraphic::YamahaWx5 => "Yamaha WX5 / WX7 / WX11 Wind Controller",
+            SynthHardwareGraphic::YamahaVl70m => "Yamaha VL70-m Virtual Acoustic Wind Synth",
+            SynthHardwareGraphic::YamahaYds150 => "Yamaha YDS-150 Digital Saxophone",
+            SynthHardwareGraphic::RolandAe30Pro => "Roland Aerophone Pro AE-30 / AE-20",
+            SynthHardwareGraphic::CasioDh100 => "Casio DH-100 Digital Horn",
+            SynthHardwareGraphic::BerglundNuevi => "Berglund NuEVI Valve Wind Controller",
+            SynthHardwareGraphic::BerglundNurad => "Berglund NuRAD EWI Wind Controller",
             SynthHardwareGraphic::EventideH3000 => "Eventide H3000 Ultra-Harmonizer",
             SynthHardwareGraphic::LexiconPcm90 => "Lexicon PCM90 Digital Reverb",
             SynthHardwareGraphic::TcElectronic2290 => "TC Electronic 2290 Dynamic Delay",
@@ -414,6 +442,15 @@ impl SynthHardwareGraphic {
             SynthHardwareGraphic::MerisLvx => include_str!("../assets/hardware/pedals/meris_lvx.svg"),
             SynthHardwareGraphic::EmpressZoia => include_str!("../assets/hardware/pedals/empress_zoia.svg"),
             SynthHardwareGraphic::HologramMicrocosm => include_str!("../assets/hardware/pedals/hologram_microcosm.svg"),
+            SynthHardwareGraphic::AkaiEwi4000s => include_str!("../assets/hardware/wind/akai_ewi4000s.svg"),
+            SynthHardwareGraphic::AkaiEwi5000 => include_str!("../assets/hardware/wind/akai_ewi5000.svg"),
+            SynthHardwareGraphic::YamahaWx5 => include_str!("../assets/hardware/wind/yamaha_wx5.svg"),
+            SynthHardwareGraphic::YamahaVl70m => include_str!("../assets/hardware/wind/yamaha_vl70m.svg"),
+            SynthHardwareGraphic::YamahaYds150 => include_str!("../assets/hardware/wind/yamaha_yds150.svg"),
+            SynthHardwareGraphic::RolandAe30Pro => include_str!("../assets/hardware/wind/roland_ae30_pro.svg"),
+            SynthHardwareGraphic::CasioDh100 => include_str!("../assets/hardware/wind/casio_dh100.svg"),
+            SynthHardwareGraphic::BerglundNuevi => include_str!("../assets/hardware/wind/berglund_nuevi.svg"),
+            SynthHardwareGraphic::BerglundNurad => include_str!("../assets/hardware/wind/berglund_nurad.svg"),
             SynthHardwareGraphic::EventideH3000 => include_str!("../assets/hardware/rack_fx/eventide_h3000.svg"),
             SynthHardwareGraphic::LexiconPcm90 => include_str!("../assets/hardware/rack_fx/lexicon_pcm90.svg"),
             SynthHardwareGraphic::TcElectronic2290 => include_str!("../assets/hardware/rack_fx/tc_electronic_2290.svg"),

@@ -1,0 +1,26 @@
+manufacturer: Roland
+model: Aerophone AE-20
+type: ZEN-Core & SuperNATURAL Digital Wind Instrument
+year: 2022
+device_class: synthesizer
+midi:
+  channels: 16
+  cc_map:
+    breath_ctrl: 2
+    bite_ctrl: 1
+    cutoff: 74
+    resonance: 71
+    reverb: 91
+sysex:
+  header: F0 41 10 00 00 00 74 12
+  device_id_byte: 2
+  checksum: roland
+  commands:
+    request_patch: F0 41 10 00 00 00 74 11 [addr] [size] [chk] F7
+parameters:
+  - { id: breath_sens, name: "Breath Sensor (CC#2)", cc: 2, min: 0, max: 127, default: 100 }
+  - { id: bite_sens, name: "Bite Sensor Vibrato", cc: 1, min: 0, max: 127, default: 52 }
+  - { id: zencore_cut, name: "ZEN-Core Filter Cutoff", cc: 74, min: 0, max: 127, default: 88 }
+  - { id: mfx_reverb, name: "Hall Reverb", cc: 91, min: 0, max: 127, default: 42 }
+banks:
+  - { name: AE-20 Scenes, type: ROM, size: 260 }

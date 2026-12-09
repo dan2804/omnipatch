@@ -1,0 +1,27 @@
+manufacturer: Akai
+model: EWI1000 / EWV2000
+type: Original Analog Electronic Wind Synthesizer (Steiner)
+year: 1987
+device_class: synthesizer
+midi:
+  channels: 16
+  cc_map:
+    breath_ctrl: 2
+    glide: 5
+    volume: 7
+    mod_wheel: 1
+sysex:
+  header: F0 47 00 40
+  device_id_byte: 2
+  checksum: none
+  commands:
+    request_patch: F0 47 00 40 00 F7
+parameters:
+  - { id: breath_sens, name: "Breath Sensor Gain", cc: 2, min: 0, max: 127, default: 96 }
+  - { id: bite_vibrato, name: "Bite Vibrato Depth", cc: 1, min: 0, max: 127, default: 44 }
+  - { id: glide_time, name: "Thumb Glide Time", cc: 5, min: 0, max: 127, default: 32 }
+  - { id: vcf_cutoff, name: "Analog VCF Cutoff", cc: 74, min: 0, max: 127, default: 84 }
+  - { id: vcf_res, name: "Analog VCF Resonance", cc: 71, min: 0, max: 127, default: 38 }
+  - { id: formant_filter, name: "Formant Filter Sweep", cc: 20, min: 0, max: 127, default: 64 }
+banks:
+  - { name: EWV2000 Analog Presets, type: RAM, size: 64 }

@@ -599,3 +599,52 @@ pub fn create_roland_vg99_hub() -> (MetroHub, MetroTheme) {
 
     (hub, theme)
 }
+
+/// Akai EWI4000s Virtual Analog Wind Synthesizer Showcase Hub (Breath CC#2, Bite, Glide & Dual VA Engine).
+pub fn create_akai_ewi4000s_hub() -> (MetroHub, MetroTheme) {
+    let theme = HardwarePaletteResolver::resolve("Akai", "EWI4000S");
+    let mut hub = MetroHub::new("akai ewi4000s", "virtual analog wind synth · cc#2", "AKAI")
+        .with_device_class(DeviceClass::Synthesizer)
+        .with_capabilities(SynthCapabilities::analog_with_effects());
+    hub.active_patch_name = "P01: BRECKER ANALOG WIND LEAD".to_string();
+
+    let col1 = MetroColumn::new("ewi_breath", "breath & bite sensors", &theme.palette.col1, &theme.palette.col1_text)
+        .with_pivot(MetroPivotItem::Voice)
+        .with_width(330)
+        .with_subtitle("CC#2 BREATH · LIP PRESSURE")
+        .add_param(ParameterDef::new_segment(
+            "ewi_fingering",
+            "Fingering Mode",
+            &["EWI", "SAX", "FLUTE", "EVI"],
+            0,
+        ))
+        .add_param(ParameterDef::new_slider("ewi_breath", "Breath Sensitivity (CC#2)", 0, 127, 98, None).with_midi_cc(2))
+        .add_param(ParameterDef::new_slider("ewi_bite", "Bite Vibrato Depth (CC#1)", 0, 127, 48, None).with_midi_cc(1))
+        .add_param(ParameterDef::new_slider("ewi_glide", "Thumb Glide Plate (CC#5)", 0, 127, 30, None).with_midi_cc(5))
+        .add_param(ParameterDef::new_toggle("ewi_oct_hold", "Octave Roller Hold / Chord", false))
+        .with_footer("8-OCTAVE ROLLERS", "SYSEX F0 47 00 5D");
+    hub.add_column(col1);
+
+    let col2 = MetroColumn::new("ewi_va", "dual va osc & filter", &theme.palette.col2, &theme.palette.col2_text)
+        .with_pivot(MetroPivotItem::Voice)
+        .with_width(330)
+        .with_subtitle("2-OSC SAW/TRI/PULSE · DUAL VCF")
+        .add_param(ParameterDef::new_slider("ewi_cutoff", "Formant VCF Cutoff", 0, 127, 86, None).with_midi_cc(74))
+        .add_param(ParameterDef::new_slider("ewi_res", "VCF Resonance", 0, 127, 42, None).with_midi_cc(71))
+        .add_param(ParameterDef::new_slider("ewi_noise", "Breath Air / Noise Mix", 0, 127, 28, None).with_midi_cc(21))
+        .add_param(ParameterDef::new_slider("ewi_sub", "Osc 2 Sub-Octave Blend", 0, 127, 54, None).with_midi_cc(22))
+        .with_footer("ONBOARD VA ENGINE", "BREATH → FILTER MOD");
+    hub.add_column(col2);
+
+    let col3 = MetroColumn::new("ewi_fx", "wind fx & reverb", &theme.palette.col3, &theme.palette.col3_text)
+        .with_pivot(MetroPivotItem::Effects)
+        .with_width(310)
+        .with_subtitle("CHORUS · DELAY · HALL")
+        .add_param(ParameterDef::new_slider("ewi_chorus", "Stereo Ensemble Chorus", 0, 127, 36, None).with_midi_cc(93))
+        .add_param(ParameterDef::new_slider("ewi_delay", "Tempo Sync Delay", 0, 127, 24, None).with_midi_cc(94))
+        .add_param(ParameterDef::new_slider("ewi_reverb", "Concert Hall Reverb", 0, 127, 44, None).with_midi_cc(91))
+        .with_footer("5-PIN DIN MIDI", "100 INTERNAL PATCHES");
+    hub.add_column(col3);
+
+    (hub, theme)
+}

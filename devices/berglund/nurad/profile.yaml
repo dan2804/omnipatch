@@ -1,0 +1,28 @@
+manufacturer: Berglund Instruments
+model: NuRAD
+type: Flagship EWI-Fingering MIDI Wind Controller (5-Pin & USB MIDI)
+year: 2020
+device_class: synthesizer
+midi:
+  channels: 16
+  cc_map:
+    breath_ctrl: 2
+    bite_ctrl: 1
+    lip_ctrl: 16
+    glide: 5
+    tilt_ctrl: 17
+    volume: 7
+sysex:
+  header: F0 7D 4E 52
+  device_id_byte: 2
+  checksum: none
+  commands:
+    request_patch: F0 7D 4E 52 00 F7
+parameters:
+  - { id: breath_cc, name: "Breath Sensor Curve (CC#2)", cc: 2, min: 0, max: 127, default: 100 }
+  - { id: bite_sens, name: "Bite Vibrato / Bend", cc: 1, min: 0, max: 127, default: 54 }
+  - { id: lip_pad, name: "Lip Sensor (CC#16)", cc: 16, min: 0, max: 127, default: 40 }
+  - { id: glide, name: "Thumb Glide Bar (CC#5)", cc: 5, min: 0, max: 127, default: 28 }
+  - { id: tilt, name: "Gyro Tilt Sensor (CC#17)", cc: 17, min: 0, max: 127, default: 64 }
+banks:
+  - { name: NuRAD Expressive Setups, type: RAM, size: 32 }

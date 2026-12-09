@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 72">
+  <!-- Casio DH-100 1988 Metallic-Silver Digital Horn with 5-Pin MIDI Out -->
+  <rect x="4" y="6" width="172" height="60" fill="#18181b" stroke="#09090b" stroke-width="1.5"/>
+  <text x="12" y="16" fill="#ffffff" font-size="4.8" font-family="sans-serif" font-weight="bold">CASIO DH-100</text>
+  <text x="72" y="16" fill="#38bdf8" font-size="3.3" font-family="monospace" font-weight="bold">DIGITAL HORN · 5-PIN MIDI</text>
+  <!-- Iconic Curved 80s Silver Horn Silhouette -->
+  <polygon points="10,33 24,30 24,39 10,37" fill="#090a0f" stroke="#cbd5e1"/>
+  <path d="M24,28 L126,28 L148,18 L166,24 L158,48 L124,42 L24,42 Z" fill="#cbd5e1" stroke="#334155" stroke-width="1.2"/>
+  <rect x="26" y="38" width="96" height="3" fill="#0284c7"/>
+  <!-- 80s Key Buttons -->
+  <rect x="34" y="31" width="8" height="5" fill="#18181b"/><rect x="45" y="31" width="8" height="5" fill="#18181b"/>
+  <rect x="56" y="31" width="8" height="5" fill="#18181b"/><rect x="70" y="31" width="8" height="5" fill="#18181b"/>
+  <rect x="81" y="31" width="8" height="5" fill="#18181b"/><rect x="92" y="31" width="8" height="5" fill="#ef4444"/>
+  <!-- Built-in Bell Speaker Grille -->
+  <circle cx="146" cy="33" r="9" fill="#1e293b" stroke="#475569" stroke-width="1.1"/>
+  <circle cx="146" cy="33" r="5" fill="#0f172a"/>
+  <text x="14" y="57" fill="#cbd5e1" font-size="3.4" font-family="monospace">BREATH DYNAMICS · PORTAMENTO · 6 PCM VOICES · MIDI OUT</text>
+</svg>

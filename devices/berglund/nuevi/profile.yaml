@@ -1,0 +1,27 @@
+manufacturer: Berglund Instruments
+model: NuEVI
+type: Valve-Fingering Electronic Valve MIDI Wind Controller
+year: 2018
+device_class: synthesizer
+midi:
+  channels: 16
+  cc_map:
+    breath_ctrl: 2
+    bite_vibrato: 1
+    lip_portamento: 5
+    extra_ctrl: 16
+    volume: 7
+sysex:
+  header: F0 7D 4E 45
+  device_id_byte: 2
+  checksum: none
+  commands:
+    request_patch: F0 7D 4E 45 00 F7
+parameters:
+  - { id: breath_cc, name: "Breath Sensor Curve (CC#2)", cc: 2, min: 0, max: 127, default: 100 }
+  - { id: bite_vib, name: "Bite Lever Vibrato", cc: 1, min: 0, max: 127, default: 56 }
+  - { id: portamento, name: "Thumb Portamento Strip", cc: 5, min: 0, max: 127, default: 32 }
+  - { id: rotator, name: "Harmony Rotator Interval", cc: 20, min: 0, max: 12, default: 0 }
+  - { id: extra_pad, name: "Extra Sensor CC#16", cc: 16, min: 0, max: 127, default: 0 }
+banks:
+  - { name: NuEVI Valve Setups, type: RAM, size: 32 }

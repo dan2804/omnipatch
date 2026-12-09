@@ -662,6 +662,118 @@
     "theme_id": "hologram_microcosm"
   },
   {
+    "id": "akai_ewi5000",
+    "any_model": [
+      "ewi5000",
+      "ewi 5000",
+      "ewi solo"
+    ],
+    "device_class": "synthesizer",
+    "glyph": "compact_lead",
+    "graphic": "akai_ewi5000",
+    "theme_id": "akai_ewi5000"
+  },
+  {
+    "id": "akai_ewi4000s",
+    "any_model": [
+      "ewi4000",
+      "ewi 4000",
+      "ewi3020",
+      "ewi3000",
+      "ewi1000",
+      "ewv2000",
+      "ewi usb"
+    ],
+    "device_class": "synthesizer",
+    "glyph": "compact_lead",
+    "graphic": "akai_ewi4000s",
+    "theme_id": "akai_ewi4000s"
+  },
+  {
+    "id": "yamaha_vl70m",
+    "any_model": [
+      "vl70-m",
+      "vl70m",
+      "vl1",
+      "vl7",
+      "wt11"
+    ],
+    "device_class": "synthesizer",
+    "glyph": "rack_module",
+    "graphic": "yamaha_vl70m",
+    "theme_id": "yamaha_vl70m"
+  },
+  {
+    "id": "yamaha_yds150",
+    "any_model": [
+      "yds-150",
+      "yds150",
+      "yds-120"
+    ],
+    "device_class": "synthesizer",
+    "glyph": "compact_lead",
+    "graphic": "yamaha_yds150",
+    "theme_id": "yamaha_yds150"
+  },
+  {
+    "id": "yamaha_wx5",
+    "any_model": [
+      "wx5",
+      "wx7",
+      "wx11"
+    ],
+    "device_class": "synthesizer",
+    "glyph": "compact_lead",
+    "graphic": "yamaha_wx5",
+    "theme_id": "yamaha_wx5"
+  },
+  {
+    "id": "roland_ae30_pro",
+    "any_model": [
+      "aerophone",
+      "ae-30",
+      "ae-20",
+      "ae-10"
+    ],
+    "device_class": "synthesizer",
+    "glyph": "compact_lead",
+    "graphic": "roland_ae30_pro",
+    "theme_id": "roland_ae30_pro"
+  },
+  {
+    "id": "casio_dh100",
+    "any_model": [
+      "dh-100",
+      "dh-200",
+      "dh-500",
+      "dh-800"
+    ],
+    "device_class": "synthesizer",
+    "glyph": "compact_lead",
+    "graphic": "casio_dh100",
+    "theme_id": "casio_dh100"
+  },
+  {
+    "id": "berglund_nuevi",
+    "any_model": [
+      "nuevi"
+    ],
+    "device_class": "synthesizer",
+    "glyph": "compact_lead",
+    "graphic": "berglund_nuevi",
+    "theme_id": "berglund_nuevi"
+  },
+  {
+    "id": "berglund_nurad",
+    "any_model": [
+      "nurad"
+    ],
+    "device_class": "synthesizer",
+    "glyph": "compact_lead",
+    "graphic": "berglund_nurad",
+    "theme_id": "berglund_nurad"
+  },
+  {
     "id": "strymon_bigsky",
     "any_mfg": [
       "strymon",

@@ -1,0 +1,27 @@
+manufacturer: Akai
+model: EWI Solo
+type: Electronic Wind Instrument with Built-In Speaker & USB-MIDI
+year: 2020
+device_class: synthesizer
+midi:
+  channels: 16
+  cc_map:
+    breath_ctrl: 2
+    glide: 5
+    volume: 7
+    reverb: 91
+    delay: 94
+sysex:
+  header: F0 47 7F 4D
+  device_id_byte: 2
+  checksum: none
+  commands:
+    request_patch: F0 47 7F 4D 00 F7
+parameters:
+  - { id: breath_gain, name: "Breath Sensor Gain", cc: 2, min: 0, max: 127, default: 96 }
+  - { id: bite_depth, name: "Bite Pitch / Vibrato", cc: 1, min: 0, max: 127, default: 42 }
+  - { id: glide, name: "Glide Plate Time", cc: 5, min: 0, max: 127, default: 24 }
+  - { id: reverb, name: "Onboard Reverb", cc: 91, min: 0, max: 127, default: 40 }
+  - { id: delay, name: "Stereo Delay", cc: 94, min: 0, max: 127, default: 22 }
+banks:
+  - { name: EWI Solo 200 Voices, type: ROM, size: 200 }

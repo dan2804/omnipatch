@@ -1,22 +1,33 @@
 manufacturer: Akai
 model: EWI4000S
-type: Electronic Wind Instrument Synthesizer
+type: Virtual Analog Electronic Wind Synthesizer
 year: 2006
+device_class: synthesizer
 midi:
   channels: 16
   cc_map:
     breath_ctrl: 2
-    pitch_bend: 0
     glide: 5
     volume: 7
     pan: 10
     mod_wheel: 1
+    cutoff: 74
+    resonance: 71
 sysex:
   header: F0 47 00 5D
   device_id_byte: 2
+  checksum: none
   commands:
     request_patch: F0 47 00 5D 40 [prog] F7
+    parameter_edit: F0 47 00 5D 20 [param] [val] F7
+parameters:
+  - { id: breath_sens, name: "Breath Sensitivity (CC#2)", cc: 2, min: 0, max: 127, default: 98 }
+  - { id: bite_sens, name: "Bite Vibrato Depth", cc: 1, min: 0, max: 127, default: 48 }
+  - { id: glide_time, name: "Thumb Glide Time (CC#5)", cc: 5, min: 0, max: 127, default: 30 }
+  - { id: osc_filter_cut, name: "VA Osc Filter Cutoff", cc: 74, min: 0, max: 127, default: 86 }
+  - { id: osc_filter_res, name: "VA Osc Filter Reso", cc: 71, min: 0, max: 127, default: 42 }
+  - { id: noise_breath, name: "Breath Noise Level", cc: 21, min: 0, max: 127, default: 28 }
+  - { id: chorus_depth, name: "Stereo Chorus", cc: 93, min: 0, max: 127, default: 36 }
+  - { id: reverb_mix, name: "Hall Reverb", cc: 91, min: 0, max: 127, default: 40 }
 banks:
-- name: Internal Preset Sounds
-  type: ROM
-  size: 100
+  - { name: Internal Preset Sounds, type: RAM, size: 100 }

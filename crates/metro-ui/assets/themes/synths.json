@@ -961,5 +961,275 @@
         "#a4c400"
       ]
     }
+  },
+  {
+    "id": "akai_ewi4000s",
+    "name": "Akai EWI4000s Silver Crimson",
+    "manufacturer_badge": "AKAI",
+    "mode": "solid_color",
+    "palette": {
+      "page_bg": "#111319",
+      "card_bg": "rgba(0, 0, 0, 0.24)",
+      "text_primary": "#ffffff",
+      "text_secondary": "#fca5a5",
+      "accent_primary": "#ef4444",
+      "col1": "#dc2626",
+      "col1_text": "#ffffff",
+      "col2": "#cbd5e1",
+      "col2_text": "#000000",
+      "col3": "#0284c7",
+      "col3_text": "#ffffff",
+      "col4": "#f59e0b",
+      "col4_text": "#000000",
+      "col5": "#1e293b",
+      "col5_text": "#ffffff",
+      "stripes": [
+        "#dc2626",
+        "#cbd5e1",
+        "#38bdf8",
+        "#f59e0b",
+        "#1e293b"
+      ]
+    }
+  },
+  {
+    "id": "akai_ewi5000",
+    "name": "Akai EWI5000 Obsidian",
+    "manufacturer_badge": "AKAI",
+    "mode": "solid_color",
+    "palette": {
+      "page_bg": "#0c0e14",
+      "card_bg": "rgba(0, 0, 0, 0.24)",
+      "text_primary": "#ffffff",
+      "text_secondary": "#bae6fd",
+      "accent_primary": "#38bdf8",
+      "col1": "#18181b",
+      "col1_text": "#ffffff",
+      "col2": "#ef4444",
+      "col2_text": "#ffffff",
+      "col3": "#0284c7",
+      "col3_text": "#ffffff",
+      "col4": "#e2e8f0",
+      "col4_text": "#000000",
+      "col5": "#334155",
+      "col5_text": "#ffffff",
+      "stripes": [
+        "#ef4444",
+        "#38bdf8",
+        "#f8fafc",
+        "#334155",
+        "#18181b"
+      ]
+    }
+  },
+  {
+    "id": "yamaha_wx5",
+    "name": "Yamaha WX5 Reed Noir",
+    "manufacturer_badge": "YAMAHA",
+    "mode": "solid_color",
+    "palette": {
+      "page_bg": "#0d1016",
+      "card_bg": "rgba(0, 0, 0, 0.24)",
+      "text_primary": "#ffffff",
+      "text_secondary": "#bbf7d0",
+      "accent_primary": "#22c55e",
+      "col1": "#16a34a",
+      "col1_text": "#ffffff",
+      "col2": "#cbd5e1",
+      "col2_text": "#000000",
+      "col3": "#0284c7",
+      "col3_text": "#ffffff",
+      "col4": "#f59e0b",
+      "col4_text": "#000000",
+      "col5": "#1e293b",
+      "col5_text": "#ffffff",
+      "stripes": [
+        "#22c55e",
+        "#cbd5e1",
+        "#38bdf8",
+        "#fbbf24",
+        "#18181b"
+      ]
+    }
+  },
+  {
+    "id": "yamaha_vl70m",
+    "name": "Yamaha VL70-m Virtual Acoustic",
+    "manufacturer_badge": "YAMAHA",
+    "mode": "solid_color",
+    "palette": {
+      "page_bg": "#0e131b",
+      "card_bg": "rgba(0, 0, 0, 0.24)",
+      "text_primary": "#ffffff",
+      "text_secondary": "#bbf7d0",
+      "accent_primary": "#0284c7",
+      "col1": "#0284c7",
+      "col1_text": "#ffffff",
+      "col2": "#15803d",
+      "col2_text": "#ffffff",
+      "col3": "#38bdf8",
+      "col3_text": "#000000",
+      "col4": "#334155",
+      "col4_text": "#ffffff",
+      "col5": "#1e293b",
+      "col5_text": "#ffffff",
+      "stripes": [
+        "#0284c7",
+        "#38bdf8",
+        "#4ade80",
+        "#15803d",
+        "#334155"
+      ]
+    }
+  },
+  {
+    "id": "yamaha_yds150",
+    "name": "Yamaha YDS-150 Gold Brass",
+    "manufacturer_badge": "YAMAHA",
+    "mode": "solid_color",
+    "palette": {
+      "page_bg": "#14110c",
+      "card_bg": "rgba(0, 0, 0, 0.24)",
+      "text_primary": "#ffffff",
+      "text_secondary": "#fef08a",
+      "accent_primary": "#eab308",
+      "col1": "#ca8a04",
+      "col1_text": "#000000",
+      "col2": "#facc15",
+      "col2_text": "#000000",
+      "col3": "#18181b",
+      "col3_text": "#ffffff",
+      "col4": "#713f12",
+      "col4_text": "#ffffff",
+      "col5": "#3f3f46",
+      "col5_text": "#ffffff",
+      "stripes": [
+        "#facc15",
+        "#eab308",
+        "#ca8a04",
+        "#713f12",
+        "#18181b"
+      ]
+    }
+  },
+  {
+    "id": "roland_ae30_pro",
+    "name": "Roland Aerophone Pro Graphite",
+    "manufacturer_badge": "ROLAND",
+    "mode": "solid_color",
+    "palette": {
+      "page_bg": "#10131c",
+      "card_bg": "rgba(0, 0, 0, 0.24)",
+      "text_primary": "#ffffff",
+      "text_secondary": "#bae6fd",
+      "accent_primary": "#38bdf8",
+      "col1": "#475569",
+      "col1_text": "#ffffff",
+      "col2": "#0284c7",
+      "col2_text": "#ffffff",
+      "col3": "#f8fafc",
+      "col3_text": "#000000",
+      "col4": "#1e293b",
+      "col4_text": "#ffffff",
+      "col5": "#334155",
+      "col5_text": "#ffffff",
+      "stripes": [
+        "#cbd5e1",
+        "#475569",
+        "#38bdf8",
+        "#0284c7",
+        "#1e293b"
+      ]
+    }
+  },
+  {
+    "id": "casio_dh100",
+    "name": "Casio DH-100 Silver Horn",
+    "manufacturer_badge": "CASIO",
+    "mode": "solid_color",
+    "palette": {
+      "page_bg": "#14161b",
+      "card_bg": "rgba(0, 0, 0, 0.24)",
+      "text_primary": "#ffffff",
+      "text_secondary": "#e2e8f0",
+      "accent_primary": "#0284c7",
+      "col1": "#94a3b8",
+      "col1_text": "#000000",
+      "col2": "#0284c7",
+      "col2_text": "#ffffff",
+      "col3": "#ef4444",
+      "col3_text": "#ffffff",
+      "col4": "#334155",
+      "col4_text": "#ffffff",
+      "col5": "#18181b",
+      "col5_text": "#ffffff",
+      "stripes": [
+        "#cbd5e1",
+        "#94a3b8",
+        "#0284c7",
+        "#ef4444",
+        "#18181b"
+      ]
+    }
+  },
+  {
+    "id": "berglund_nuevi",
+    "name": "Berglund NuEVI Cobalt Valve",
+    "manufacturer_badge": "BERGLUND",
+    "mode": "solid_color",
+    "palette": {
+      "page_bg": "#0a1020",
+      "card_bg": "rgba(0, 0, 0, 0.22)",
+      "text_primary": "#ffffff",
+      "text_secondary": "#bae6fd",
+      "accent_primary": "#2563eb",
+      "col1": "#1d4ed8",
+      "col1_text": "#ffffff",
+      "col2": "#38bdf8",
+      "col2_text": "#000000",
+      "col3": "#f8fafc",
+      "col3_text": "#000000",
+      "col4": "#1e3a8a",
+      "col4_text": "#ffffff",
+      "col5": "#0f172a",
+      "col5_text": "#ffffff",
+      "stripes": [
+        "#1d4ed8",
+        "#3b82f6",
+        "#38bdf8",
+        "#f8fafc",
+        "#1e3a8a"
+      ]
+    }
+  },
+  {
+    "id": "berglund_nurad",
+    "name": "Berglund NuRAD Ember EWI",
+    "manufacturer_badge": "BERGLUND",
+    "mode": "solid_color",
+    "palette": {
+      "page_bg": "#110f14",
+      "card_bg": "rgba(0, 0, 0, 0.24)",
+      "text_primary": "#ffffff",
+      "text_secondary": "#fed7aa",
+      "accent_primary": "#f97316",
+      "col1": "#ea580c",
+      "col1_text": "#ffffff",
+      "col2": "#dc2626",
+      "col2_text": "#ffffff",
+      "col3": "#e2e8f0",
+      "col3_text": "#000000",
+      "col4": "#38bdf8",
+      "col4_text": "#000000",
+      "col5": "#18181b",
+      "col5_text": "#ffffff",
+      "stripes": [
+        "#f97316",
+        "#dc2626",
+        "#e2e8f0",
+        "#38bdf8",
+        "#18181b"
+      ]
+    }
   }
 ]

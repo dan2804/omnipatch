@@ -1,0 +1,26 @@
+manufacturer: Akai
+model: EWI3020m
+type: Dual-VCO Analog Wind Synthesizer Module
+year: 1995
+device_class: synthesizer
+midi:
+  channels: 16
+  cc_map:
+    breath_ctrl: 2
+    glide: 5
+    volume: 7
+    mod_wheel: 1
+sysex:
+  header: F0 47 00 4B
+  device_id_byte: 2
+  checksum: none
+  commands:
+    request_patch: F0 47 00 4B 00 F7
+parameters:
+  - { id: breath_ctrl, name: "Breath Depth (CC#2)", cc: 2, min: 0, max: 127, default: 100 }
+  - { id: vco_mix, name: "VCO 1 / VCO 2 Mix", cc: 20, min: 0, max: 127, default: 64 }
+  - { id: vcf_cutoff, name: "Analog VCF Cutoff", cc: 74, min: 0, max: 127, default: 82 }
+  - { id: vcf_res, name: "Analog VCF Resonance", cc: 71, min: 0, max: 127, default: 40 }
+  - { id: glide, name: "Portamento Glide", cc: 5, min: 0, max: 127, default: 28 }
+banks:
+  - { name: EWI3020m Analog Bank, type: RAM, size: 50 }

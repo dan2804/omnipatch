@@ -1,20 +1,25 @@
 manufacturer: Yamaha
 model: WX5
-type: Wind MIDI Controller
+type: Flagship MIDI Wind Controller (Sax / Flute)
 year: 1998
+device_class: synthesizer
 midi:
   channels: 16
   cc_map:
     breath_ctrl: 2
-    pitch_bend: 0
-    mod_wheel: 1
     volume: 7
+    expression: 11
+    mod_wheel: 1
 sysex:
-  header: F0 43 00 00
+  header: F0 43 10 57
   device_id_byte: 2
+  checksum: none
   commands:
-    sync: F8
+    request_patch: F0 43 20 57 F7
+parameters:
+  - { id: breath_curve, name: "Breath Curve (CC#2)", cc: 2, min: 0, max: 127, default: 100 }
+  - { id: lip_sensor, name: "Lip Reed Pitch Bend", cc: 1, min: 0, max: 127, default: 64 }
+  - { id: fingering, name: "Fingering (Sax A/B/C/Flute)", cc: 20, min: 0, max: 3, default: 0 }
+  - { id: key_delay, name: "Key Delay Glitch Filter", cc: 21, min: 0, max: 15, default: 4 }
 banks:
-- name: Controller Setups
-  type: ROM
-  size: 16
+  - { name: WX5 Controller Modes, type: RAM, size: 16 }

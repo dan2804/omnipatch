@@ -1,0 +1,23 @@
+manufacturer: Yamaha
+model: WX7
+type: Lip-Pressure Reed MIDI Wind Controller (BT7)
+year: 1987
+device_class: synthesizer
+midi:
+  channels: 16
+  cc_map:
+    breath_ctrl: 2
+    volume: 7
+    pitch_bend: 0
+sysex:
+  header: F0 43 10 27
+  device_id_byte: 2
+  checksum: none
+  commands:
+    request_patch: F0 43 20 27 F7
+parameters:
+  - { id: wind_gain, name: "Wind Zero / Gain", cc: 2, min: 0, max: 127, default: 96 }
+  - { id: lip_tight, name: "Lip Reed Tightness", cc: 1, min: 0, max: 127, default: 64 }
+  - { id: key_hold, name: "Key Hold / Drone Mode", cc: 64, min: 0, max: 1, default: 0 }
+banks:
+  - { name: WX7 Controller Setups, type: RAM, size: 16 }

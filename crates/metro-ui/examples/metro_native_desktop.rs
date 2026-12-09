@@ -1,9 +1,9 @@
 use eframe::egui;
 use metro_ui::{
-    create_eventide_h3000_hub, create_juno_106_hub, create_mackie_d8b_hub,
-    create_panasonic_wrda7_hub, create_roland_vg99_hub, create_roland_vmc7200_hub,
-    create_strymon_bigsky_hub, create_tascam_dm4800_hub, create_triton_hub, create_yamaha_02r_hub,
-    create_yamaha_dm2000_hub,
+    create_akai_ewi4000s_hub, create_eventide_h3000_hub, create_juno_106_hub,
+    create_mackie_d8b_hub, create_panasonic_wrda7_hub, create_roland_vg99_hub,
+    create_roland_vmc7200_hub, create_strymon_bigsky_hub, create_tascam_dm4800_hub,
+    create_triton_hub, create_yamaha_02r_hub, create_yamaha_dm2000_hub,
     native_ui::{
         apply_metro_style, device_class_color, hex_to_color32, metro_device_dropdown,
         metro_theme_dropdown, render_native_hub, render_native_patchbay, render_native_studio,
@@ -19,6 +19,15 @@ const SHOWCASE_MODELS: &[(&str, &str)] = &[
     ("Roland", "TR-808"),
     ("Yamaha", "DX7-II FD"),
     ("Korg", "Triton Classic"),
+    ("Akai", "EWI4000S"),
+    ("Akai", "EWI5000"),
+    ("Yamaha", "WX5"),
+    ("Yamaha", "VL70-m"),
+    ("Yamaha", "YDS-150"),
+    ("Roland", "Aerophone Pro AE-30"),
+    ("Casio", "DH-100"),
+    ("Berglund Instruments", "NuEVI"),
+    ("Berglund Instruments", "NuRAD"),
     ("Strymon", "Strymon BigSky"),
     ("Strymon", "TimeLine"),
     ("Strymon", "NightSky"),
@@ -176,8 +185,21 @@ impl MetroDesktopApp {
             }
             _ if model == "Triton Classic" => create_triton_hub().0,
             _ => {
-                let (mut h, _) = create_juno_106_hub();
-                h.title = model.to_lowercase();
+                let lower = model.to_lowercase();
+                let (mut h, _) = if lower.contains("ewi")
+                    || lower.contains("wx")
+                    || lower.contains("vl70")
+                    || lower.contains("yds-")
+                    || lower.contains("aerophone")
+                    || lower.contains("dh-100")
+                    || lower.contains("nuevi")
+                    || lower.contains("nurad")
+                {
+                    create_akai_ewi4000s_hub()
+                } else {
+                    create_juno_106_hub()
+                };
+                h.title = format!("{} {}", mfg.to_lowercase(), lower);
                 h.manufacturer_badge = mfg.to_uppercase();
                 h
             }
