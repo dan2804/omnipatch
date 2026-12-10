@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 72">
+  <!-- Novation K-Station (2002) — 1:1 Reference-First Metro Redesign -->
+  <!-- Compact Brushed Metallic Silver 25-Key Chassis -->
+  <rect x="26" y="7" width="128" height="58" fill="#cbd5e1" stroke="#334155" stroke-width="1.2"/>
+  <rect x="26" y="7" width="6" height="58" fill="#94a3b8"/>
+  <rect x="148" y="7" width="6" height="58" fill="#94a3b8"/>
+  <!-- Iconic Cerulean-Blue Top Header Strip -->
+  <rect x="32.5" y="9.0" width="115.0" height="4.0" fill="#2583d1"/>
+  <text x="34.5" y="12.0" fill="#f8fafc" font-size="2.9" font-family="sans-serif" font-weight="900">novation</text>
+  <text x="64.0" y="12.0" fill="#e0f2fe" font-size="2.9" font-family="sans-serif" font-weight="bold">K-STATION</text>
+  <!-- Upper Silver Synth Panel -->
+  <rect x="32.5" y="13.4" width="115.0" height="14.5" fill="#e2e8f0" stroke="#94a3b8" stroke-width="0.4"/>
+  <circle cx="36.5" cy="17.2" r="1.9" fill="#14171c" stroke="#475569" stroke-width="0.4"/>  <circle cx="43.7" cy="17.2" r="1.9" fill="#14171c" stroke="#475569" stroke-width="0.4"/>  <circle cx="50.9" cy="17.2" r="1.9" fill="#14171c" stroke="#475569" stroke-width="0.4"/>  <circle cx="58.1" cy="17.2" r="1.9" fill="#14171c" stroke="#475569" stroke-width="0.4"/>  <circle cx="65.3" cy="17.2" r="1.9" fill="#14171c" stroke="#475569" stroke-width="0.4"/>  <circle cx="72.5" cy="17.2" r="1.9" fill="#14171c" stroke="#475569" stroke-width="0.4"/>  <circle cx="79.7" cy="17.2" r="1.9" fill="#14171c" stroke="#475569" stroke-width="0.4"/>  <circle cx="86.9" cy="17.2" r="1.9" fill="#14171c" stroke="#475569" stroke-width="0.4"/>  <circle cx="94.1" cy="17.2" r="1.9" fill="#14171c" stroke="#475569" stroke-width="0.4"/>  <circle cx="101.3" cy="17.2" r="1.9" fill="#14171c" stroke="#475569" stroke-width="0.4"/>  <circle cx="108.5" cy="17.2" r="1.9" fill="#14171c" stroke="#475569" stroke-width="0.4"/>  <circle cx="58.0" cy="24.2" r="1.9" fill="#14171c" stroke="#475569" stroke-width="0.4"/>  <circle cx="66.5" cy="24.2" r="1.9" fill="#14171c" stroke="#475569" stroke-width="0.4"/>  <circle cx="84.5" cy="24.2" r="1.9" fill="#14171c" stroke="#475569" stroke-width="0.4"/>  <circle cx="92.5" cy="24.2" r="1.9" fill="#14171c" stroke="#475569" stroke-width="0.4"/>
+  <line x1="123.5" y1="15.0" x2="123.5" y2="26.5" stroke="#1e293b" stroke-width="1.0"/>  <rect x="122.0" y="17.0" width="3.0" height="1.5" fill="#14171c"/>  <line x1="128.7" y1="15.0" x2="128.7" y2="26.5" stroke="#1e293b" stroke-width="1.0"/>  <rect x="127.2" y="19.4" width="3.0" height="1.5" fill="#14171c"/>  <line x1="133.9" y1="15.0" x2="133.9" y2="26.5" stroke="#1e293b" stroke-width="1.0"/>  <rect x="132.4" y="21.8" width="3.0" height="1.5" fill="#14171c"/>  <line x1="139.1" y1="15.0" x2="139.1" y2="26.5" stroke="#1e293b" stroke-width="1.0"/>  <rect x="137.6" y="17.0" width="3.0" height="1.5" fill="#14171c"/>
+  <!-- Iconic Black Lower Horizontal Strip + Centered 2-Line Blue LCD -->
+  <rect x="32.5" y="28.5" width="115.0" height="9.2" fill="#181b22"/>
+  <circle cx="41.5" cy="33.0" r="2.2" fill="#14171c" stroke="#2563eb" stroke-width="0.95"/><circle cx="51.5" cy="33.0" r="2.2" fill="#14171c" stroke="#2563eb" stroke-width="0.95"/><circle cx="67.5" cy="33.0" r="2.2" fill="#14171c" stroke="#2563eb" stroke-width="0.95"/><circle cx="102.5" cy="33.0" r="2.2" fill="#14171c" stroke="#2563eb" stroke-width="0.95"/>
+  <rect x="75.5" y="30.4" width="21.0" height="5.4" fill="#1d4ed8" stroke="#60a5fa" stroke-width="0.5"/>
+  <rect x="77.0" y="32.2" width="18.0" height="1.8" fill="#93c5fd" opacity="0.7"/>
+  <!-- Left Dark Pitch & Mod Wheels -->
+  <rect x="34.5" y="43.5" width="3.8" height="12.0" fill="#14171c" stroke="#475569" stroke-width="0.4"/>
+  <rect x="41.0" y="43.5" width="3.8" height="12.0" fill="#14171c" stroke="#475569" stroke-width="0.4"/>
+  <!-- 25 Full-Size Keys -->
+  <rect x="50.0" y="39.2" width="96.5" height="23.5" fill="#f8fafc" stroke="#0f172a" stroke-width="0.6"/>
+  <line x1="56.43" y1="39.2" x2="56.43" y2="62.7" stroke="#cbd5e1" stroke-width="0.35"/>
+  <line x1="62.87" y1="39.2" x2="62.87" y2="62.7" stroke="#cbd5e1" stroke-width="0.35"/>
+  <line x1="69.30" y1="39.2" x2="69.30" y2="62.7" stroke="#cbd5e1" stroke-width="0.35"/>
+  <line x1="75.73" y1="39.2" x2="75.73" y2="62.7" stroke="#cbd5e1" stroke-width="0.35"/>
+  <line x1="82.17" y1="39.2" x2="82.17" y2="62.7" stroke="#cbd5e1" stroke-width="0.35"/>
+  <line x1="88.60" y1="39.2" x2="88.60" y2="62.7" stroke="#cbd5e1" stroke-width="0.35"/>
+  <line x1="95.03" y1="39.2" x2="95.03" y2="62.7" stroke="#cbd5e1" stroke-width="0.35"/>
+  <line x1="101.47" y1="39.2" x2="101.47" y2="62.7" stroke="#cbd5e1" stroke-width="0.35"/>
+  <line x1="107.90" y1="39.2" x2="107.90" y2="62.7" stroke="#cbd5e1" stroke-width="0.35"/>
+  <line x1="114.33" y1="39.2" x2="114.33" y2="62.7" stroke="#cbd5e1" stroke-width="0.35"/>
+  <line x1="120.77" y1="39.2" x2="120.77" y2="62.7" stroke="#cbd5e1" stroke-width="0.35"/>
+  <line x1="127.20" y1="39.2" x2="127.20" y2="62.7" stroke="#cbd5e1" stroke-width="0.35"/>
+  <line x1="133.63" y1="39.2" x2="133.63" y2="62.7" stroke="#cbd5e1" stroke-width="0.35"/>
+  <line x1="140.07" y1="39.2" x2="140.07" y2="62.7" stroke="#cbd5e1" stroke-width="0.35"/>
+  <rect x="54.44" y="39.2" width="3.99" height="14.3" fill="#111318"/>
+  <rect x="60.87" y="39.2" width="3.99" height="14.3" fill="#111318"/>
+  <rect x="73.74" y="39.2" width="3.99" height="14.3" fill="#111318"/>
+  <rect x="80.17" y="39.2" width="3.99" height="14.3" fill="#111318"/>
+  <rect x="86.61" y="39.2" width="3.99" height="14.3" fill="#111318"/>
+  <rect x="99.47" y="39.2" width="3.99" height="14.3" fill="#111318"/>
+  <rect x="105.91" y="39.2" width="3.99" height="14.3" fill="#111318"/>
+  <rect x="118.77" y="39.2" width="3.99" height="14.3" fill="#111318"/>
+  <rect x="125.21" y="39.2" width="3.99" height="14.3" fill="#111318"/>
+  <rect x="131.64" y="39.2" width="3.99" height="14.3" fill="#111318"/>
+</svg>

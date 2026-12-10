@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 72">
+  <!-- Novation Supernova II Pro-X Rack (2001) — 1:1 Reference-First Metro Redesign -->
+  <!-- 3U Cobalt-Blue Rackmount Chassis + Bolted Rack Ears -->
+  <rect x="10" y="13" width="160" height="46" fill="#234d9c" stroke="#0c1d47" stroke-width="1.3"/>
+  <rect x="10" y="13" width="8.5" height="46" fill="#1d3f82" stroke="#0f172a" stroke-width="0.6"/>
+  <rect x="161.5" y="13" width="8.5" height="46" fill="#1d3f82" stroke="#0f172a" stroke-width="0.6"/>
+  <!-- 3U Rack Mounting Holes -->
+  <circle cx="14.2" cy="20.5" r="1.5" fill="#090a0d" stroke="#64748b" stroke-width="0.45"/>
+  <circle cx="14.2" cy="51.5" r="1.5" fill="#090a0d" stroke="#64748b" stroke-width="0.45"/>
+  <circle cx="165.8" cy="20.5" r="1.5" fill="#090a0d" stroke="#64748b" stroke-width="0.45"/>
+  <circle cx="165.8" cy="51.5" r="1.5" fill="#090a0d" stroke="#64748b" stroke-width="0.45"/>
+  <!-- Top Branding + Centered 2-Line Blue LCD -->
+  <text x="20.5" y="18.0" fill="#f8fafc" font-size="3.1" font-family="sans-serif" font-weight="900">novation</text>
+  <text x="72.5" y="17.8" fill="#e0f2fe" font-size="2.9" font-family="sans-serif" font-weight="bold">SUPERNOVA II</text>
+  <text x="148.5" y="18.5" fill="#cbd5e1" font-size="3.4" font-family="sans-serif" font-style="italic" font-weight="900">ASM</text>
+  <rect x="65.0" y="19.5" width="35.0" height="8.5" fill="#0f172a" stroke="#60a5fa" stroke-width="0.55"/>
+  <rect x="66.8" y="21.0" width="31.4" height="5.5" fill="#3b82f6"/>
+  <!-- Left Column: Master Volume + Phones & 2 Front Input 1/4" Jacks -->
+  <line x1="31.5" y1="14" x2="31.5" y2="58" stroke="#60a5fa" stroke-width="0.55"/>
+  <circle cx="25.0" cy="27.5" r="2.6" fill="#111318" stroke="#cbd5e1" stroke-width="0.45"/>
+  <circle cx="25.0" cy="39.0" r="1.7" fill="#0d0f13" stroke="#94a3b8" stroke-width="0.5"/>
+  <circle cx="25.0" cy="46.2" r="1.7" fill="#0d0f13" stroke="#94a3b8" stroke-width="0.5"/>
+  <circle cx="25.0" cy="53.4" r="1.7" fill="#0d0f13" stroke="#94a3b8" stroke-width="0.5"/>
+  <!-- Horizontal Section Rule + LEDs + Dense Knob Grid -->
+  <line x1="32" y1="30.5" x2="161" y2="30.5" stroke="#60a5fa" stroke-width="0.55"/>
+  <circle cx="38.0" cy="33.5" r="0.7" fill="#ef4444"/><circle cx="46.5" cy="33.5" r="0.7" fill="#ef4444"/><circle cx="55.0" cy="33.5" r="0.7" fill="#22c55e"/><circle cx="63.5" cy="33.5" r="0.7" fill="#ef4444"/><circle cx="72.0" cy="33.5" r="0.7" fill="#ef4444"/><circle cx="80.5" cy="33.5" r="0.7" fill="#22c55e"/><circle cx="89.0" cy="33.5" r="0.7" fill="#ef4444"/><circle cx="97.5" cy="33.5" r="0.7" fill="#ef4444"/><circle cx="106.0" cy="33.5" r="0.7" fill="#22c55e"/><circle cx="114.5" cy="33.5" r="0.7" fill="#ef4444"/><circle cx="123.0" cy="33.5" r="0.7" fill="#ef4444"/><circle cx="131.5" cy="33.5" r="0.7" fill="#22c55e"/><circle cx="140.0" cy="33.5" r="0.7" fill="#ef4444"/><circle cx="148.5" cy="33.5" r="0.7" fill="#ef4444"/>
+  <circle cx="36" cy="24.0" r="2.2" fill="#111318" stroke="#93c5fd" stroke-width="0.4"/>  <circle cx="44" cy="24.0" r="2.2" fill="#111318" stroke="#93c5fd" stroke-width="0.4"/>  <circle cx="52" cy="24.0" r="2.2" fill="#111318" stroke="#93c5fd" stroke-width="0.4"/>  <circle cx="108" cy="24.0" r="2.2" fill="#111318" stroke="#93c5fd" stroke-width="0.4"/>  <circle cx="128" cy="24.0" r="2.2" fill="#111318" stroke="#93c5fd" stroke-width="0.4"/>  <circle cx="138" cy="24.0" r="2.2" fill="#111318" stroke="#93c5fd" stroke-width="0.4"/>  <circle cx="148" cy="24.0" r="2.2" fill="#111318" stroke="#93c5fd" stroke-width="0.4"/>  <circle cx="38" cy="39.5" r="2.2" fill="#111318" stroke="#93c5fd" stroke-width="0.4"/>  <circle cx="46" cy="39.5" r="2.2" fill="#111318" stroke="#93c5fd" stroke-width="0.4"/>  <circle cx="54" cy="39.5" r="2.2" fill="#111318" stroke="#93c5fd" stroke-width="0.4"/>  <circle cx="64" cy="39.5" r="2.2" fill="#111318" stroke="#93c5fd" stroke-width="0.4"/>  <circle cx="72" cy="39.5" r="2.2" fill="#111318" stroke="#93c5fd" stroke-width="0.4"/>  <circle cx="80" cy="39.5" r="2.2" fill="#111318" stroke="#93c5fd" stroke-width="0.4"/>  <circle cx="90" cy="39.5" r="2.2" fill="#111318" stroke="#93c5fd" stroke-width="0.4"/>  <circle cx="98" cy="39.5" r="2.2" fill="#111318" stroke="#93c5fd" stroke-width="0.4"/>  <circle cx="106" cy="39.5" r="2.2" fill="#111318" stroke="#93c5fd" stroke-width="0.4"/>  <circle cx="118" cy="39.5" r="2.2" fill="#111318" stroke="#93c5fd" stroke-width="0.4"/>  <circle cx="126" cy="39.5" r="2.2" fill="#111318" stroke="#93c5fd" stroke-width="0.4"/>  <circle cx="134" cy="39.5" r="2.2" fill="#111318" stroke="#93c5fd" stroke-width="0.4"/>  <circle cx="144" cy="39.5" r="2.2" fill="#111318" stroke="#93c5fd" stroke-width="0.4"/>  <circle cx="152" cy="39.5" r="2.2" fill="#111318" stroke="#93c5fd" stroke-width="0.4"/>  <circle cx="38" cy="51.5" r="2.2" fill="#111318" stroke="#93c5fd" stroke-width="0.4"/>  <circle cx="46" cy="51.5" r="2.2" fill="#111318" stroke="#93c5fd" stroke-width="0.4"/>  <circle cx="54" cy="51.5" r="2.2" fill="#111318" stroke="#93c5fd" stroke-width="0.4"/>  <circle cx="64" cy="51.5" r="2.2" fill="#111318" stroke="#93c5fd" stroke-width="0.4"/>  <circle cx="72" cy="51.5" r="2.2" fill="#111318" stroke="#93c5fd" stroke-width="0.4"/>  <circle cx="80" cy="51.5" r="2.2" fill="#111318" stroke="#93c5fd" stroke-width="0.4"/>  <circle cx="90" cy="51.5" r="2.2" fill="#111318" stroke="#93c5fd" stroke-width="0.4"/>  <circle cx="98" cy="51.5" r="2.2" fill="#111318" stroke="#93c5fd" stroke-width="0.4"/>  <circle cx="106" cy="51.5" r="2.2" fill="#111318" stroke="#93c5fd" stroke-width="0.4"/>  <circle cx="118" cy="51.5" r="2.2" fill="#111318" stroke="#93c5fd" stroke-width="0.4"/>  <circle cx="126" cy="51.5" r="2.2" fill="#111318" stroke="#93c5fd" stroke-width="0.4"/>  <circle cx="134" cy="51.5" r="2.2" fill="#111318" stroke="#93c5fd" stroke-width="0.4"/>  <circle cx="144" cy="51.5" r="2.2" fill="#111318" stroke="#93c5fd" stroke-width="0.4"/>  <circle cx="152" cy="51.5" r="2.2" fill="#111318" stroke="#93c5fd" stroke-width="0.4"/>
+  <!-- Iconic Bright Magenta PRO-X 48-Voice Corner Badge -->
+  <polygon points="150,58.5 161,58.5 161,47.5" fill="#ec4899"/>
+</svg>

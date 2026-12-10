@@ -635,7 +635,7 @@ mod tests {
 
     #[test]
     fn test_per_device_icon_autodiscovery() {
-        assert!(SynthHardwareGraphic::custom_device_icon_count() >= 38);
+        assert!(SynthHardwareGraphic::custom_device_icon_count() >= 52);
         for (mfg, model, needle) in [
             ("Roland", "VG-99", "V-GUITAR"),
             ("Roland", "VB-99", "V-BASS"),
@@ -676,6 +676,20 @@ mod tests {
             ("Oberheim", "OB-X8", "OB-X8"),
             ("Oberheim", "OB-Xk", "Xk"),
             ("Oberheim", "Xpander", "Xpander"),
+            ("Novation", "Bass Station", "BASS STATION"),
+            ("Novation", "Bass Station 2", "BASS STATION II"),
+            ("Novation", "Circuit", "CIRCUIT"),
+            ("Novation", "Circuit Tracks", "CIRCUIT TRACKS"),
+            ("Novation", "K-Station", "K-STATION"),
+            ("Novation", "KS4", "KS4"),
+            ("Novation", "KS-Rack", "KSrack"),
+            ("Novation", "MiniNova", "MININOVA"),
+            ("Novation", "Nova", "NOVA"),
+            ("Novation", "Peak", "PEAK"),
+            ("Novation", "Summit", "SUMMIT"),
+            ("Novation", "Supernova 2", "SUPERNOVA II"),
+            ("Novation", "SN2 Pro-X Kbd", "PRO-X"),
+            ("Novation", "SN2 Pro-X Rack", "SUPERNOVA II"),
         ] {
             assert!(
                 SynthHardwareGraphic::has_custom_device_icon(mfg, model),

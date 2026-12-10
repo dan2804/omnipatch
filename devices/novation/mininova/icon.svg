@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 72">
+  <!-- Novation MiniNova (2012) — 1:1 Reference-First Metro Redesign -->
+  <!-- Matte Black Outer Frame + Metallic Cobalt-Blue Panel -->
+  <rect x="16" y="7" width="148" height="58" fill="#16191f" stroke="#090a0d" stroke-width="1.3"/>
+  <rect x="21" y="9.5" width="138" height="27.2" fill="#1d448f" stroke="#60a5fa" stroke-width="0.55"/>
+  <!-- Black XLR Vocoder Mic Socket Top-Left -->
+  <circle cx="29.5" cy="15.0" r="3.2" fill="#0d0f13" stroke="#94a3b8" stroke-width="0.55"/>
+  <circle cx="29.5" cy="24.5" r="2.0" fill="#14171c" stroke="#cbd5e1" stroke-width="0.45"/>
+  <circle cx="29.5" cy="31.5" r="2.0" fill="#14171c" stroke="#cbd5e1" stroke-width="0.45"/>
+  <!-- MININOVA Logo + 2-Line Bright Blue Backlit LCD -->
+  <text x="41.0" y="13.8" fill="#f8fafc" font-size="3.7" font-family="sans-serif" font-weight="900">MININOVA</text>
+  <rect x="41.0" y="15.5" width="24.0" height="10.2" fill="#0f172a" stroke="#60a5fa" stroke-width="0.5"/>
+  <rect x="42.5" y="17.0" width="21.0" height="7.2" fill="#38bdf8"/>
+  <!-- Two Signature Large Silver-Ringed Knobs (Type/Data + Big Filter Cutoff) -->
+  <circle cx="81.0" cy="19.5" r="4.0" fill="#14171c" stroke="#e2e8f0" stroke-width="1.1"/>
+  <circle cx="99.5" cy="19.5" r="4.0" fill="#14171c" stroke="#e2e8f0" stroke-width="1.1"/>
+  <!-- Top-Right Parameter Matrix Legend Grid + 4 Knobs -->
+  <rect x="111.5" y="11.5" width="44.0" height="8.5" fill="#1e3a8a" stroke="#93c5fd" stroke-width="0.4"/>
+  <line x1="111.5" y1="15.8" x2="155.5" y2="15.8" stroke="#93c5fd" stroke-width="0.35"/>
+  <circle cx="116.5" cy="24.2" r="2.2" fill="#14171c" stroke="#cbd5e1" stroke-width="0.5"/><circle cx="126.7" cy="24.2" r="2.2" fill="#14171c" stroke="#cbd5e1" stroke-width="0.5"/><circle cx="136.9" cy="24.2" r="2.2" fill="#14171c" stroke="#cbd5e1" stroke-width="0.5"/><circle cx="147.1" cy="24.2" r="2.2" fill="#14171c" stroke="#cbd5e1" stroke-width="0.5"/>
+  <!-- Iconic Row of 8 Backlit Square Animate / Arp Pads (1-8) -->
+  <rect x="78.5" y="29.8" width="6.2" height="4.6" fill="#1e3a8a" stroke="#93c5fd" stroke-width="0.55"/><rect x="87.8" y="29.8" width="6.2" height="4.6" fill="#1e3a8a" stroke="#93c5fd" stroke-width="0.55"/><rect x="97.1" y="29.8" width="6.2" height="4.6" fill="#1e3a8a" stroke="#93c5fd" stroke-width="0.55"/><rect x="106.4" y="29.8" width="6.2" height="4.6" fill="#1e3a8a" stroke="#93c5fd" stroke-width="0.55"/><rect x="115.7" y="29.8" width="6.2" height="4.6" fill="#1e3a8a" stroke="#93c5fd" stroke-width="0.55"/><rect x="125.0" y="29.8" width="6.2" height="4.6" fill="#1e3a8a" stroke="#93c5fd" stroke-width="0.55"/><rect x="134.3" y="29.8" width="6.2" height="4.6" fill="#1e3a8a" stroke="#93c5fd" stroke-width="0.55"/><rect x="143.6" y="29.8" width="6.2" height="4.6" fill="#1e3a8a" stroke="#93c5fd" stroke-width="0.55"/>
+  <!-- Lower-Left Blue-Backlit Pitch & Mod Wheels -->
+  <rect x="24.0" y="42.5" width="4.2" height="15.5" fill="#0d0f13" stroke="#3b82f6" stroke-width="0.7"/>
+  <rect x="31.5" y="42.5" width="4.2" height="15.5" fill="#0d0f13" stroke="#3b82f6" stroke-width="0.7"/>
+  <!-- 37 Mini-Keys -->
+  <rect x="41.0" y="38.5" width="118.0" height="24.0" fill="#f8fafc" stroke="#0f172a" stroke-width="0.6"/>
+  <line x1="46.36" y1="38.5" x2="46.36" y2="62.5" stroke="#cbd5e1" stroke-width="0.35"/>
+  <line x1="51.73" y1="38.5" x2="51.73" y2="62.5" stroke="#cbd5e1" stroke-width="0.35"/>
+  <line x1="57.09" y1="38.5" x2="57.09" y2="62.5" stroke="#cbd5e1" stroke-width="0.35"/>
+  <line x1="62.45" y1="38.5" x2="62.45" y2="62.5" stroke="#cbd5e1" stroke-width="0.35"/>
+  <line x1="67.82" y1="38.5" x2="67.82" y2="62.5" stroke="#cbd5e1" stroke-width="0.35"/>
+  <line x1="73.18" y1="38.5" x2="73.18" y2="62.5" stroke="#cbd5e1" stroke-width="0.35"/>
+  <line x1="78.55" y1="38.5" x2="78.55" y2="62.5" stroke="#cbd5e1" stroke-width="0.35"/>
+  <line x1="83.91" y1="38.5" x2="83.91" y2="62.5" stroke="#cbd5e1" stroke-width="0.35"/>
+  <line x1="89.27" y1="38.5" x2="89.27" y2="62.5" stroke="#cbd5e1" stroke-width="0.35"/>
+  <line x1="94.64" y1="38.5" x2="94.64" y2="62.5" stroke="#cbd5e1" stroke-width="0.35"/>
+  <line x1="100.00" y1="38.5" x2="100.00" y2="62.5" stroke="#cbd5e1" stroke-width="0.35"/>
+  <line x1="105.36" y1="38.5" x2="105.36" y2="62.5" stroke="#cbd5e1" stroke-width="0.35"/>
+  <line x1="110.73" y1="38.5" x2="110.73" y2="62.5" stroke="#cbd5e1" stroke-width="0.35"/>
+  <line x1="116.09" y1="38.5" x2="116.09" y2="62.5" stroke="#cbd5e1" stroke-width="0.35"/>
+  <line x1="121.45" y1="38.5" x2="121.45" y2="62.5" stroke="#cbd5e1" stroke-width="0.35"/>
+  <line x1="126.82" y1="38.5" x2="126.82" y2="62.5" stroke="#cbd5e1" stroke-width="0.35"/>
+  <line x1="132.18" y1="38.5" x2="132.18" y2="62.5" stroke="#cbd5e1" stroke-width="0.35"/>
+  <line x1="137.55" y1="38.5" x2="137.55" y2="62.5" stroke="#cbd5e1" stroke-width="0.35"/>
+  <line x1="142.91" y1="38.5" x2="142.91" y2="62.5" stroke="#cbd5e1" stroke-width="0.35"/>
+  <line x1="148.27" y1="38.5" x2="148.27" y2="62.5" stroke="#cbd5e1" stroke-width="0.35"/>
+  <line x1="153.64" y1="38.5" x2="153.64" y2="62.5" stroke="#cbd5e1" stroke-width="0.35"/>
+  <rect x="44.70" y="38.5" width="3.33" height="14.6" fill="#111318"/>
+  <rect x="50.06" y="38.5" width="3.33" height="14.6" fill="#111318"/>
+  <rect x="60.79" y="38.5" width="3.33" height="14.6" fill="#111318"/>
+  <rect x="66.16" y="38.5" width="3.33" height="14.6" fill="#111318"/>
+  <rect x="71.52" y="38.5" width="3.33" height="14.6" fill="#111318"/>
+  <rect x="82.25" y="38.5" width="3.33" height="14.6" fill="#111318"/>
+  <rect x="87.61" y="38.5" width="3.33" height="14.6" fill="#111318"/>
+  <rect x="98.34" y="38.5" width="3.33" height="14.6" fill="#111318"/>
+  <rect x="103.70" y="38.5" width="3.33" height="14.6" fill="#111318"/>
+  <rect x="109.06" y="38.5" width="3.33" height="14.6" fill="#111318"/>
+  <rect x="119.79" y="38.5" width="3.33" height="14.6" fill="#111318"/>
+  <rect x="125.16" y="38.5" width="3.33" height="14.6" fill="#111318"/>
+  <rect x="135.88" y="38.5" width="3.33" height="14.6" fill="#111318"/>
+  <rect x="141.25" y="38.5" width="3.33" height="14.6" fill="#111318"/>
+  <rect x="146.61" y="38.5" width="3.33" height="14.6" fill="#111318"/>
+</svg>
