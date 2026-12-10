@@ -635,7 +635,7 @@ mod tests {
 
     #[test]
     fn test_per_device_icon_autodiscovery() {
-        assert!(SynthHardwareGraphic::custom_device_icon_count() >= 12);
+        assert!(SynthHardwareGraphic::custom_device_icon_count() >= 20);
         for (mfg, model, needle) in [
             ("Roland", "VG-99", "V-GUITAR"),
             ("Roland", "VB-99", "V-BASS"),
@@ -649,6 +649,14 @@ mod tests {
             ("Elektron", "Machinedrum", "MACHINEDRUM"),
             ("Elektron", "Monomachine", "MONOMACHINE"),
             ("Elektron", "Analog Keys", "KEYS"),
+            ("Arturia", "MicroFreak", "FREAK"),
+            ("Arturia", "MiniFreak", "MINIFREAK"),
+            ("Arturia", "MiniBrute", "MINIBRUTE"),
+            ("Arturia", "MiniBrute 2", "MINIBRUTE 2"),
+            ("Arturia", "DrumBrute", "DRUMBRUTE"),
+            ("Arturia", "MatrixBrute", "MATRIXBRUTE"),
+            ("Arturia", "PolyBrute", "POLYBRUTE"),
+            ("Arturia", "PolyBrute 12", "POLYBRUTE 12"),
         ] {
             assert!(
                 SynthHardwareGraphic::has_custom_device_icon(mfg, model),

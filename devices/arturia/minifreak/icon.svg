@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 72">
+  <!-- Arturia MiniFreak — 1:1 Reference-First Metro Redesign -->
+  <rect x="18" y="2" width="144" height="68" fill="#181a1f" stroke="#3f3f46" stroke-width="1.3"/>
+  <!-- Top Row: 7x11 Mod Matrix + Silver Knob + 4 ORANGE Osc Knobs + Analog Filter + Digital FX + Master -->
+  <line x1="22.5" y1="8.5" x2="40.5" y2="8.5" stroke="#64748b" stroke-width="0.4"/><line x1="22.5" y1="9.8" x2="40.5" y2="9.8" stroke="#64748b" stroke-width="0.4"/><line x1="22.5" y1="11.2" x2="40.5" y2="11.2" stroke="#64748b" stroke-width="0.4"/><line x1="22.5" y1="12.6" x2="40.5" y2="12.6" stroke="#64748b" stroke-width="0.4"/><line x1="22.5" y1="13.9" x2="40.5" y2="13.9" stroke="#64748b" stroke-width="0.4"/><line x1="22.5" y1="15.2" x2="40.5" y2="15.2" stroke="#64748b" stroke-width="0.4"/><line x1="22.5" y1="16.6" x2="40.5" y2="16.6" stroke="#64748b" stroke-width="0.4"/><line x1="24.0" y1="7.5" x2="24.0" y2="17.2" stroke="#64748b" stroke-width="0.4"/><line x1="25.6" y1="7.5" x2="25.6" y2="17.2" stroke="#64748b" stroke-width="0.4"/><line x1="27.3" y1="7.5" x2="27.3" y2="17.2" stroke="#64748b" stroke-width="0.4"/><line x1="28.9" y1="7.5" x2="28.9" y2="17.2" stroke="#64748b" stroke-width="0.4"/><line x1="30.6" y1="7.5" x2="30.6" y2="17.2" stroke="#64748b" stroke-width="0.4"/><line x1="32.2" y1="7.5" x2="32.2" y2="17.2" stroke="#64748b" stroke-width="0.4"/><line x1="33.9" y1="7.5" x2="33.9" y2="17.2" stroke="#64748b" stroke-width="0.4"/><line x1="35.5" y1="7.5" x2="35.5" y2="17.2" stroke="#64748b" stroke-width="0.4"/><line x1="37.2" y1="7.5" x2="37.2" y2="17.2" stroke="#64748b" stroke-width="0.4"/><line x1="38.9" y1="7.5" x2="38.9" y2="17.2" stroke="#64748b" stroke-width="0.4"/>
+  <circle cx="46.2" cy="12.5" r="2.3" fill="#e2e8f0" stroke="#0f172a" stroke-width="0.5"/>
+  <circle cx="62.2" cy="11.2" r="2.2" fill="#111318" stroke="#64748b" stroke-width="0.5"/>
+  <circle cx="68.8" cy="11.2" r="2.1" fill="#f97316" stroke="#9a3412" stroke-width="0.5"/><circle cx="75.0" cy="11.2" r="2.1" fill="#f97316" stroke="#9a3412" stroke-width="0.5"/><circle cx="81.2" cy="11.2" r="2.1" fill="#f97316" stroke="#9a3412" stroke-width="0.5"/><circle cx="87.4" cy="11.2" r="2.1" fill="#f97316" stroke="#9a3412" stroke-width="0.5"/>
+  <circle cx="94.0" cy="11.2" r="2.2" fill="#111318" stroke="#64748b" stroke-width="0.5"/>
+  <circle cx="107.8" cy="11.2" r="2.2" fill="#111318" stroke="#64748b" stroke-width="0.5"/>
+  <circle cx="113.8" cy="11.2" r="2.2" fill="#111318" stroke="#64748b" stroke-width="0.5"/>
+  <circle cx="119.8" cy="11.2" r="2.2" fill="#111318" stroke="#64748b" stroke-width="0.5"/>
+  <circle cx="133.5" cy="11.2" r="2.2" fill="#111318" stroke="#64748b" stroke-width="0.5"/>
+  <circle cx="139.5" cy="11.2" r="2.2" fill="#111318" stroke="#64748b" stroke-width="0.5"/>
+  <circle cx="145.5" cy="11.2" r="2.2" fill="#111318" stroke="#64748b" stroke-width="0.5"/>
+  <circle cx="155.0" cy="11.2" r="2.4" fill="#111318" stroke="#94a3b8" stroke-width="0.5"/>
+
+  <!-- Middle Row: Blue-Ringed Shift + Octave + LFO + Centered Dark OLED w/ Silver Encoder + Cycling Env + ADSR -->
+  <circle cx="22.8" cy="23.5" r="1.9" fill="#1e293b" stroke="#38bdf8" stroke-width="0.9"/>
+  <circle cx="29.0" cy="23.5" r="1.8" fill="#111318" stroke="#64748b" stroke-width="0.5"/>
+  <circle cx="33.5" cy="23.5" r="1.8" fill="#111318" stroke="#64748b" stroke-width="0.5"/>
+  <circle cx="49.5" cy="23.5" r="2.2" fill="#111318" stroke="#64748b" stroke-width="0.5"/>
+  <circle cx="62.2" cy="23.5" r="2.2" fill="#111318" stroke="#64748b" stroke-width="0.5"/>
+  <!-- Centered OLED + Silver Preset Encoder -->
+  <rect x="72.0" y="19.2" width="25.5" height="9.2" fill="#090a0d" stroke="#334155" stroke-width="0.7"/>
+  <text x="80.5" y="24.5" fill="#e2e8f0" font-size="2.4" font-family="monospace">FREAK</text>
+  <circle cx="93.5" cy="23.8" r="2.3" fill="#e2e8f0" stroke="#0f172a" stroke-width="0.6"/>
+  <circle cx="107.8" cy="23.5" r="2.2" fill="#111318" stroke="#64748b" stroke-width="0.5"/>
+  <circle cx="113.8" cy="23.5" r="2.2" fill="#111318" stroke="#64748b" stroke-width="0.5"/>
+  <circle cx="119.8" cy="23.5" r="2.2" fill="#111318" stroke="#64748b" stroke-width="0.5"/>
+  <circle cx="133.5" cy="23.5" r="2.2" fill="#111318" stroke="#64748b" stroke-width="0.5"/>
+  <circle cx="139.5" cy="23.5" r="2.2" fill="#111318" stroke="#64748b" stroke-width="0.5"/>
+  <circle cx="145.5" cy="23.5" r="2.2" fill="#111318" stroke="#64748b" stroke-width="0.5"/>
+  <circle cx="151.5" cy="23.5" r="2.2" fill="#111318" stroke="#64748b" stroke-width="0.5"/>
+
+  <!-- Sequencer Strip + MINIFREAK Silkscreen + Signature Thin ORANGE Keybed Accent Stripe -->
+  <rect x="20.5" y="31.5" width="138" height="6.2" fill="#111318" stroke="#27272a" stroke-width="0.5"/>
+  <text x="143.5" y="35.8" fill="#f8fafc" font-size="3.0" font-family="sans-serif" font-weight="bold">MINIFREAK</text>
+  <rect x="41.5" y="40.5" width="115.2" height="1.5" fill="#ea580c"/>
+
+  <!-- Lower-Left Dual Vertical Capacitive Pitch/Macro Touch Strips with Cyan LED Meters -->
+  <rect x="24.8" y="44.2" width="4.4" height="22.5" fill="#090a0d" stroke="#3f3f46" stroke-width="0.6"/>
+  <rect x="30.4" y="44.2" width="4.4" height="22.5" fill="#090a0d" stroke="#3f3f46" stroke-width="0.6"/>
+  <circle cx="22.8" cy="47.5" r="0.55" fill="#38bdf8"/><circle cx="36.2" cy="47.5" r="0.55" fill="#38bdf8"/><circle cx="22.8" cy="49.9" r="0.55" fill="#38bdf8"/><circle cx="36.2" cy="49.9" r="0.55" fill="#38bdf8"/><circle cx="22.8" cy="52.3" r="0.55" fill="#38bdf8"/><circle cx="36.2" cy="52.3" r="0.55" fill="#38bdf8"/><circle cx="22.8" cy="54.7" r="0.55" fill="#38bdf8"/><circle cx="36.2" cy="54.7" r="0.55" fill="#38bdf8"/><circle cx="22.8" cy="57.1" r="0.55" fill="#38bdf8"/><circle cx="36.2" cy="57.1" r="0.55" fill="#38bdf8"/><circle cx="22.8" cy="59.5" r="0.55" fill="#38bdf8"/><circle cx="36.2" cy="59.5" r="0.55" fill="#38bdf8"/><circle cx="22.8" cy="61.9" r="0.55" fill="#38bdf8"/><circle cx="36.2" cy="61.9" r="0.55" fill="#38bdf8"/><circle cx="22.8" cy="64.3" r="0.55" fill="#38bdf8"/><circle cx="36.2" cy="64.3" r="0.55" fill="#38bdf8"/>
+
+  <!-- 37-Key Slim White/Black Keybed -->
+  <rect x="41.50" y="42.2" width="4.7" height="24.8" fill="#f8fafc" stroke="#18181b" stroke-width="0.45"/><rect x="46.72" y="42.2" width="4.7" height="24.8" fill="#f8fafc" stroke="#18181b" stroke-width="0.45"/><rect x="51.94" y="42.2" width="4.7" height="24.8" fill="#f8fafc" stroke="#18181b" stroke-width="0.45"/><rect x="57.16" y="42.2" width="4.7" height="24.8" fill="#f8fafc" stroke="#18181b" stroke-width="0.45"/><rect x="62.38" y="42.2" width="4.7" height="24.8" fill="#f8fafc" stroke="#18181b" stroke-width="0.45"/><rect x="67.60" y="42.2" width="4.7" height="24.8" fill="#f8fafc" stroke="#18181b" stroke-width="0.45"/><rect x="72.82" y="42.2" width="4.7" height="24.8" fill="#f8fafc" stroke="#18181b" stroke-width="0.45"/><rect x="78.04" y="42.2" width="4.7" height="24.8" fill="#f8fafc" stroke="#18181b" stroke-width="0.45"/><rect x="83.26" y="42.2" width="4.7" height="24.8" fill="#f8fafc" stroke="#18181b" stroke-width="0.45"/><rect x="88.48" y="42.2" width="4.7" height="24.8" fill="#f8fafc" stroke="#18181b" stroke-width="0.45"/><rect x="93.70" y="42.2" width="4.7" height="24.8" fill="#f8fafc" stroke="#18181b" stroke-width="0.45"/><rect x="98.92" y="42.2" width="4.7" height="24.8" fill="#f8fafc" stroke="#18181b" stroke-width="0.45"/><rect x="104.14" y="42.2" width="4.7" height="24.8" fill="#f8fafc" stroke="#18181b" stroke-width="0.45"/><rect x="109.36" y="42.2" width="4.7" height="24.8" fill="#f8fafc" stroke="#18181b" stroke-width="0.45"/><rect x="114.58" y="42.2" width="4.7" height="24.8" fill="#f8fafc" stroke="#18181b" stroke-width="0.45"/><rect x="119.80" y="42.2" width="4.7" height="24.8" fill="#f8fafc" stroke="#18181b" stroke-width="0.45"/><rect x="125.02" y="42.2" width="4.7" height="24.8" fill="#f8fafc" stroke="#18181b" stroke-width="0.45"/><rect x="130.24" y="42.2" width="4.7" height="24.8" fill="#f8fafc" stroke="#18181b" stroke-width="0.45"/><rect x="135.46" y="42.2" width="4.7" height="24.8" fill="#f8fafc" stroke="#18181b" stroke-width="0.45"/><rect x="140.68" y="42.2" width="4.7" height="24.8" fill="#f8fafc" stroke="#18181b" stroke-width="0.45"/><rect x="145.90" y="42.2" width="4.7" height="24.8" fill="#f8fafc" stroke="#18181b" stroke-width="0.45"/><rect x="151.12" y="42.2" width="4.7" height="24.8" fill="#f8fafc" stroke="#18181b" stroke-width="0.45"/><rect x="44.70" y="42.2" width="2.8" height="14.5" fill="#09090b"/><rect x="49.92" y="42.2" width="2.8" height="14.5" fill="#09090b"/><rect x="60.36" y="42.2" width="2.8" height="14.5" fill="#09090b"/><rect x="65.58" y="42.2" width="2.8" height="14.5" fill="#09090b"/><rect x="70.80" y="42.2" width="2.8" height="14.5" fill="#09090b"/><rect x="81.24" y="42.2" width="2.8" height="14.5" fill="#09090b"/><rect x="86.46" y="42.2" width="2.8" height="14.5" fill="#09090b"/><rect x="96.90" y="42.2" width="2.8" height="14.5" fill="#09090b"/><rect x="102.12" y="42.2" width="2.8" height="14.5" fill="#09090b"/><rect x="107.34" y="42.2" width="2.8" height="14.5" fill="#09090b"/><rect x="117.78" y="42.2" width="2.8" height="14.5" fill="#09090b"/><rect x="123.00" y="42.2" width="2.8" height="14.5" fill="#09090b"/><rect x="133.44" y="42.2" width="2.8" height="14.5" fill="#09090b"/><rect x="138.66" y="42.2" width="2.8" height="14.5" fill="#09090b"/><rect x="143.88" y="42.2" width="2.8" height="14.5" fill="#09090b"/>
+</svg>
