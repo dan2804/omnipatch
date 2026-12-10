@@ -57,7 +57,8 @@ fn collect_device_icons(devices_dir: &Path) -> Vec<DiscoveredIcon> {
                     .ok()
                     .and_then(|y| {
                         let m = parse_yaml_field(&y, "manufacturer")?;
-                        let n = parse_yaml_field(&y, "model")?;
+                        let n = parse_yaml_field(&y, "model")
+                            .or_else(|| parse_yaml_field(&y, "name"))?;
                         Some((m, n))
                     });
                 found.push(DiscoveredIcon {
