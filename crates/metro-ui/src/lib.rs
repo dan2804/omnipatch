@@ -635,7 +635,7 @@ mod tests {
 
     #[test]
     fn test_per_device_icon_autodiscovery() {
-        assert!(SynthHardwareGraphic::custom_device_icon_count() >= 52);
+        assert!(SynthHardwareGraphic::custom_device_icon_count() >= 61);
         for (mfg, model, needle) in [
             ("Roland", "VG-99", "V-GUITAR"),
             ("Roland", "VB-99", "V-BASS"),
@@ -690,6 +690,15 @@ mod tests {
             ("Novation", "Supernova 2", "SUPERNOVA II"),
             ("Novation", "SN2 Pro-X Kbd", "PRO-X"),
             ("Novation", "SN2 Pro-X Rack", "SUPERNOVA II"),
+            ("Kurzweil", "Forte", "Forte"),
+            ("Kurzweil", "K150", "150"),
+            ("Kurzweil", "K1000", "K1000"),
+            ("Kurzweil", "K2000", "K2000"),
+            ("Kurzweil", "K2500", "K2500"),
+            ("Kurzweil", "K2600", "K2600"),
+            ("Kurzweil", "K2700", "K2700"),
+            ("Kurzweil", "PC2R", "PC2R"),
+            ("Kurzweil", "PC3", "PC3"),
         ] {
             assert!(
                 SynthHardwareGraphic::has_custom_device_icon(mfg, model),

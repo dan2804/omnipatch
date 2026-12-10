@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 72">
+  <!-- Kurzweil Forte (2014) — 1:1 Reference-First Metro Redesign -->
+  <!-- Brushed Matte-Black 88-Key Stage Piano / V.A.S.T. Chassis -->
+  <rect x="4" y="11" width="172" height="50" fill="#1e2229" stroke="#090a0d" stroke-width="1.3"/>
+  <rect x="4" y="34" width="172" height="3.2" fill="#14171c"/>
+  <!-- Top-Left White KURZWEIL + Top-Right Bold White Forte -->
+  <text x="11.0" y="17.0" fill="#f8fafc" font-size="3.6" font-family="sans-serif" font-weight="900">KURZWEIL</text>
+  <text x="150.5" y="18.0" fill="#f8fafc" font-size="4.6" font-family="sans-serif" font-style="italic" font-weight="900">Forte</text>
+  <!-- Left Master Volume + 3 EQ Knobs -->
+  <line x1="27.5" y1="21.0" x2="27.5" y2="29.5" stroke="#090a0d" stroke-width="1.0"/>
+  <rect x="26.3" y="24.0" width="2.4" height="1.5" fill="#cbd5e1"/>
+  <circle cx="34.5" cy="18.5" r="1.4" fill="#111318" stroke="#94a3b8" stroke-width="0.4"/>
+  <circle cx="34.5" cy="23.0" r="1.4" fill="#111318" stroke="#94a3b8" stroke-width="0.4"/>
+  <circle cx="34.5" cy="27.5" r="1.4" fill="#111318" stroke="#94a3b8" stroke-width="0.4"/>
+  <!-- 9 Drawbar Sliders + Glowing Cyan LED-Bar Indicators -->
+  <rect x="42.7" y="17.8" width="2.6" height="1.2" fill="#38bdf8"/>  <line x1="44.0" y1="21.0" x2="44.0" y2="30.2" stroke="#090a0d" stroke-width="1.1"/>  <rect x="42.8" y="23.0" width="2.4" height="1.6" fill="#cbd5e1"/>  <rect x="46.5" y="17.8" width="2.6" height="1.2" fill="#38bdf8"/>  <line x1="47.8" y1="21.0" x2="47.8" y2="30.2" stroke="#090a0d" stroke-width="1.1"/>  <rect x="46.6" y="24.8" width="2.4" height="1.6" fill="#cbd5e1"/>  <rect x="50.3" y="17.8" width="2.6" height="1.2" fill="#38bdf8"/>  <line x1="51.6" y1="21.0" x2="51.6" y2="30.2" stroke="#090a0d" stroke-width="1.1"/>  <rect x="50.4" y="26.6" width="2.4" height="1.6" fill="#cbd5e1"/>  <rect x="54.1" y="17.8" width="2.6" height="1.2" fill="#38bdf8"/>  <line x1="55.4" y1="21.0" x2="55.4" y2="30.2" stroke="#090a0d" stroke-width="1.1"/>  <rect x="54.2" y="23.0" width="2.4" height="1.6" fill="#cbd5e1"/>  <rect x="57.9" y="17.8" width="2.6" height="1.2" fill="#38bdf8"/>  <line x1="59.2" y1="21.0" x2="59.2" y2="30.2" stroke="#090a0d" stroke-width="1.1"/>  <rect x="58.0" y="24.8" width="2.4" height="1.6" fill="#cbd5e1"/>  <rect x="61.7" y="17.8" width="2.6" height="1.2" fill="#38bdf8"/>  <line x1="63.0" y1="21.0" x2="63.0" y2="30.2" stroke="#090a0d" stroke-width="1.1"/>  <rect x="61.8" y="26.6" width="2.4" height="1.6" fill="#cbd5e1"/>  <rect x="65.5" y="17.8" width="2.6" height="1.2" fill="#38bdf8"/>  <line x1="66.8" y1="21.0" x2="66.8" y2="30.2" stroke="#090a0d" stroke-width="1.1"/>  <rect x="65.6" y="23.0" width="2.4" height="1.6" fill="#cbd5e1"/>  <rect x="69.3" y="17.8" width="2.6" height="1.2" fill="#38bdf8"/>  <line x1="70.6" y1="21.0" x2="70.6" y2="30.2" stroke="#090a0d" stroke-width="1.1"/>  <rect x="69.4" y="24.8" width="2.4" height="1.6" fill="#cbd5e1"/>  <rect x="73.1" y="17.8" width="2.6" height="1.2" fill="#38bdf8"/>  <line x1="74.4" y1="21.0" x2="74.4" y2="30.2" stroke="#090a0d" stroke-width="1.1"/>  <rect x="73.2" y="26.6" width="2.4" height="1.6" fill="#cbd5e1"/>
+  <!-- Centered Widescreen Color LCD (Blue Forte Graphic) -->
+  <rect x="83.0" y="15.8" width="21.0" height="11.2" fill="#090a0d" stroke="#475569" stroke-width="0.5"/>
+  <rect x="84.5" y="17.2" width="18.0" height="8.4" fill="#1e293b"/>
+  <polygon points="84.5,25.6 93.0,25.6 84.5,19.0" fill="#3b82f6"/>
+  <rect x="86.5" y="18.5" width="14.0" height="1.1" fill="#e2e8f0"/>
+  <!-- Large Circular Alpha Dial + Right Category Matrix -->
+  <circle cx="117.5" cy="22.8" r="3.8" fill="#111318" stroke="#94a3b8" stroke-width="0.55"/>
+  <rect x="128.0" y="17.5" width="13.0" height="11.5" fill="#14171c" stroke="#475569" stroke-width="0.4"/>
+  <!-- Left Pitch & Mod Wheels with Blue LED Accent -->
+  <rect x="9.0" y="42.5" width="3.0" height="10.5" fill="#0d0f13" stroke="#38bdf8" stroke-width="0.45"/>
+  <rect x="14.0" y="42.5" width="3.0" height="10.5" fill="#0d0f13" stroke="#38bdf8" stroke-width="0.45"/>
+  <!-- 88-Key Weighted Keybed -->
+  <rect x="21.0" y="38.0" width="151.5" height="20.5" fill="#f8fafc" stroke="#0f172a" stroke-width="0.55"/>
+  <line x1="23.91" y1="38.0" x2="23.91" y2="58.5" stroke="#cbd5e1" stroke-width="0.28"/>
+  <line x1="26.83" y1="38.0" x2="26.83" y2="58.5" stroke="#cbd5e1" stroke-width="0.28"/>
+  <line x1="29.74" y1="38.0" x2="29.74" y2="58.5" stroke="#cbd5e1" stroke-width="0.28"/>
+  <line x1="32.65" y1="38.0" x2="32.65" y2="58.5" stroke="#cbd5e1" stroke-width="0.28"/>
+  <line x1="35.57" y1="38.0" x2="35.57" y2="58.5" stroke="#cbd5e1" stroke-width="0.28"/>
+  <line x1="38.48" y1="38.0" x2="38.48" y2="58.5" stroke="#cbd5e1" stroke-width="0.28"/>
+  <line x1="41.39" y1="38.0" x2="41.39" y2="58.5" stroke="#cbd5e1" stroke-width="0.28"/>
+  <line x1="44.31" y1="38.0" x2="44.31" y2="58.5" stroke="#cbd5e1" stroke-width="0.28"/>
+  <line x1="47.22" y1="38.0" x2="47.22" y2="58.5" stroke="#cbd5e1" stroke-width="0.28"/>
+  <line x1="50.13" y1="38.0" x2="50.13" y2="58.5" stroke="#cbd5e1" stroke-width="0.28"/>
+  <line x1="53.05" y1="38.0" x2="53.05" y2="58.5" stroke="#cbd5e1" stroke-width="0.28"/>
+  <line x1="55.96" y1="38.0" x2="55.96" y2="58.5" stroke="#cbd5e1" stroke-width="0.28"/>
+  <line x1="58.88" y1="38.0" x2="58.88" y2="58.5" stroke="#cbd5e1" stroke-width="0.28"/>
+  <line x1="61.79" y1="38.0" x2="61.79" y2="58.5" stroke="#cbd5e1" stroke-width="0.28"/>
+  <line x1="64.70" y1="38.0" x2="64.70" y2="58.5" stroke="#cbd5e1" stroke-width="0.28"/>
+  <line x1="67.62" y1="38.0" x2="67.62" y2="58.5" stroke="#cbd5e1" stroke-width="0.28"/>
+  <line x1="70.53" y1="38.0" x2="70.53" y2="58.5" stroke="#cbd5e1" stroke-width="0.28"/>
+  <line x1="73.44" y1="38.0" x2="73.44" y2="58.5" stroke="#cbd5e1" stroke-width="0.28"/>
+  <line x1="76.36" y1="38.0" x2="76.36" y2="58.5" stroke="#cbd5e1" stroke-width="0.28"/>
+  <line x1="79.27" y1="38.0" x2="79.27" y2="58.5" stroke="#cbd5e1" stroke-width="0.28"/>
+  <line x1="82.18" y1="38.0" x2="82.18" y2="58.5" stroke="#cbd5e1" stroke-width="0.28"/>
+  <line x1="85.10" y1="38.0" x2="85.10" y2="58.5" stroke="#cbd5e1" stroke-width="0.28"/>
+  <line x1="88.01" y1="38.0" x2="88.01" y2="58.5" stroke="#cbd5e1" stroke-width="0.28"/>
+  <line x1="90.92" y1="38.0" x2="90.92" y2="58.5" stroke="#cbd5e1" stroke-width="0.28"/>
+  <line x1="93.84" y1="38.0" x2="93.84" y2="58.5" stroke="#cbd5e1" stroke-width="0.28"/>
+  <line x1="96.75" y1="38.0" x2="96.75" y2="58.5" stroke="#cbd5e1" stroke-width="0.28"/>
+  <line x1="99.66" y1="38.0" x2="99.66" y2="58.5" stroke="#cbd5e1" stroke-width="0.28"/>
+  <line x1="102.58" y1="38.0" x2="102.58" y2="58.5" stroke="#cbd5e1" stroke-width="0.28"/>
+  <line x1="105.49" y1="38.0" x2="105.49" y2="58.5" stroke="#cbd5e1" stroke-width="0.28"/>
+  <line x1="108.40" y1="38.0" x2="108.40" y2="58.5" stroke="#cbd5e1" stroke-width="0.28"/>
+  <line x1="111.32" y1="38.0" x2="111.32" y2="58.5" stroke="#cbd5e1" stroke-width="0.28"/>
+  <line x1="114.23" y1="38.0" x2="114.23" y2="58.5" stroke="#cbd5e1" stroke-width="0.28"/>
+  <line x1="117.14" y1="38.0" x2="117.14" y2="58.5" stroke="#cbd5e1" stroke-width="0.28"/>
+  <line x1="120.06" y1="38.0" x2="120.06" y2="58.5" stroke="#cbd5e1" stroke-width="0.28"/>
+  <line x1="122.97" y1="38.0" x2="122.97" y2="58.5" stroke="#cbd5e1" stroke-width="0.28"/>
+  <line x1="125.88" y1="38.0" x2="125.88" y2="58.5" stroke="#cbd5e1" stroke-width="0.28"/>
+  <line x1="128.80" y1="38.0" x2="128.80" y2="58.5" stroke="#cbd5e1" stroke-width="0.28"/>
+  <line x1="131.71" y1="38.0" x2="131.71" y2="58.5" stroke="#cbd5e1" stroke-width="0.28"/>
+  <line x1="134.62" y1="38.0" x2="134.62" y2="58.5" stroke="#cbd5e1" stroke-width="0.28"/>
+  <line x1="137.54" y1="38.0" x2="137.54" y2="58.5" stroke="#cbd5e1" stroke-width="0.28"/>
+  <line x1="140.45" y1="38.0" x2="140.45" y2="58.5" stroke="#cbd5e1" stroke-width="0.28"/>
+  <line x1="143.37" y1="38.0" x2="143.37" y2="58.5" stroke="#cbd5e1" stroke-width="0.28"/>
+  <line x1="146.28" y1="38.0" x2="146.28" y2="58.5" stroke="#cbd5e1" stroke-width="0.28"/>
+  <line x1="149.19" y1="38.0" x2="149.19" y2="58.5" stroke="#cbd5e1" stroke-width="0.28"/>
+  <line x1="152.11" y1="38.0" x2="152.11" y2="58.5" stroke="#cbd5e1" stroke-width="0.28"/>
+  <line x1="155.02" y1="38.0" x2="155.02" y2="58.5" stroke="#cbd5e1" stroke-width="0.28"/>
+  <line x1="157.93" y1="38.0" x2="157.93" y2="58.5" stroke="#cbd5e1" stroke-width="0.28"/>
+  <line x1="160.85" y1="38.0" x2="160.85" y2="58.5" stroke="#cbd5e1" stroke-width="0.28"/>
+  <line x1="163.76" y1="38.0" x2="163.76" y2="58.5" stroke="#cbd5e1" stroke-width="0.28"/>
+  <line x1="166.67" y1="38.0" x2="166.67" y2="58.5" stroke="#cbd5e1" stroke-width="0.28"/>
+  <line x1="169.59" y1="38.0" x2="169.59" y2="58.5" stroke="#cbd5e1" stroke-width="0.28"/>
+  <rect x="23.04" y="38.0" width="1.75" height="12.5" fill="#111318"/>
+  <rect x="25.95" y="38.0" width="1.75" height="12.5" fill="#111318"/>
+  <rect x="31.78" y="38.0" width="1.75" height="12.5" fill="#111318"/>
+  <rect x="34.69" y="38.0" width="1.75" height="12.5" fill="#111318"/>
+  <rect x="37.61" y="38.0" width="1.75" height="12.5" fill="#111318"/>
+  <rect x="43.43" y="38.0" width="1.75" height="12.5" fill="#111318"/>
+  <rect x="46.35" y="38.0" width="1.75" height="12.5" fill="#111318"/>
+  <rect x="52.17" y="38.0" width="1.75" height="12.5" fill="#111318"/>
+  <rect x="55.09" y="38.0" width="1.75" height="12.5" fill="#111318"/>
+  <rect x="58.00" y="38.0" width="1.75" height="12.5" fill="#111318"/>
+  <rect x="63.83" y="38.0" width="1.75" height="12.5" fill="#111318"/>
+  <rect x="66.74" y="38.0" width="1.75" height="12.5" fill="#111318"/>
+  <rect x="72.57" y="38.0" width="1.75" height="12.5" fill="#111318"/>
+  <rect x="75.48" y="38.0" width="1.75" height="12.5" fill="#111318"/>
+  <rect x="78.40" y="38.0" width="1.75" height="12.5" fill="#111318"/>
+  <rect x="84.22" y="38.0" width="1.75" height="12.5" fill="#111318"/>
+  <rect x="87.14" y="38.0" width="1.75" height="12.5" fill="#111318"/>
+  <rect x="92.96" y="38.0" width="1.75" height="12.5" fill="#111318"/>
+  <rect x="95.88" y="38.0" width="1.75" height="12.5" fill="#111318"/>
+  <rect x="98.79" y="38.0" width="1.75" height="12.5" fill="#111318"/>
+  <rect x="104.62" y="38.0" width="1.75" height="12.5" fill="#111318"/>
+  <rect x="107.53" y="38.0" width="1.75" height="12.5" fill="#111318"/>
+  <rect x="113.36" y="38.0" width="1.75" height="12.5" fill="#111318"/>
+  <rect x="116.27" y="38.0" width="1.75" height="12.5" fill="#111318"/>
+  <rect x="119.18" y="38.0" width="1.75" height="12.5" fill="#111318"/>
+  <rect x="125.01" y="38.0" width="1.75" height="12.5" fill="#111318"/>
+  <rect x="127.92" y="38.0" width="1.75" height="12.5" fill="#111318"/>
+  <rect x="133.75" y="38.0" width="1.75" height="12.5" fill="#111318"/>
+  <rect x="136.66" y="38.0" width="1.75" height="12.5" fill="#111318"/>
+  <rect x="139.58" y="38.0" width="1.75" height="12.5" fill="#111318"/>
+  <rect x="145.40" y="38.0" width="1.75" height="12.5" fill="#111318"/>
+  <rect x="148.32" y="38.0" width="1.75" height="12.5" fill="#111318"/>
+  <rect x="154.15" y="38.0" width="1.75" height="12.5" fill="#111318"/>
+  <rect x="157.06" y="38.0" width="1.75" height="12.5" fill="#111318"/>
+  <rect x="159.97" y="38.0" width="1.75" height="12.5" fill="#111318"/>
+  <rect x="165.80" y="38.0" width="1.75" height="12.5" fill="#111318"/>
+  <rect x="168.71" y="38.0" width="1.75" height="12.5" fill="#111318"/>
+</svg>
