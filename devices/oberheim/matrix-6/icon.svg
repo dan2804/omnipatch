@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 72">
+  <!-- Oberheim Matrix-6 (1985) — 1:1 Reference-First Metro Redesign -->
+  <!-- Matte Black Chassis + Black Molded Plastic End Cheeks (No Wood) -->
+  <rect x="6" y="6" width="168" height="60" fill="#1e2229" stroke="#090a0d" stroke-width="1.3"/>
+  <rect x="6" y="6" width="4.5" height="60" fill="#15181d" stroke="#090a0d" stroke-width="0.7"/>
+  <rect x="169.5" y="6" width="4.5" height="60" fill="#15181d" stroke="#090a0d" stroke-width="0.7"/>
+  <!-- Upper Membrane Control Panel Frame -->
+  <rect x="11" y="10.5" width="158" height="23.5" fill="#1a1f27" stroke="#2563eb" stroke-width="0.6"/>
+  <rect x="11.5" y="11.2" width="62.5" height="1.3" fill="#2563eb"/>
+  <!-- Far-Left VOLUME Slider -->
+  <rect x="15.0" y="15.5" width="2.2" height="11.0" fill="#090a0d"/>
+  <rect x="14.2" y="21.0" width="3.8" height="2.2" fill="#cbd5e1"/>
+  <!-- 3x4 Membrane Keypad + Bright Red STORE Key + Arrow Row -->
+  <rect x="21.5" y="13.5" width="3.0" height="2.8" fill="#64748b"/>  <rect x="25.3" y="13.5" width="3.0" height="2.8" fill="#64748b"/>  <rect x="29.1" y="13.5" width="3.0" height="2.8" fill="#64748b"/>  <rect x="21.5" y="17.1" width="3.0" height="2.8" fill="#64748b"/>  <rect x="25.3" y="17.1" width="3.0" height="2.8" fill="#64748b"/>  <rect x="29.1" y="17.1" width="3.0" height="2.8" fill="#64748b"/>  <rect x="21.5" y="20.7" width="3.0" height="2.8" fill="#64748b"/>  <rect x="25.3" y="20.7" width="3.0" height="2.8" fill="#64748b"/>  <rect x="29.1" y="20.7" width="3.0" height="2.8" fill="#64748b"/>  <rect x="21.5" y="24.3" width="3.0" height="2.8" fill="#dc2626"/>  <rect x="25.3" y="24.3" width="3.0" height="2.8" fill="#64748b"/>  <rect x="29.1" y="24.3" width="3.0" height="2.8" fill="#64748b"/>  <rect x="20.2" y="28.6" width="3.0" height="2.6" fill="#475569"/>  <rect x="24.0" y="28.6" width="3.0" height="2.6" fill="#475569"/>  <rect x="27.8" y="28.6" width="3.0" height="2.6" fill="#475569"/>  <rect x="31.6" y="28.6" width="3.0" height="2.6" fill="#475569"/>
+  <!-- VFD Window + Mode Select Membrane Buttons (Blue PATCHES/SPLITS + Orange MASTER) -->
+  <rect x="38.0" y="13.5" width="21.5" height="4.8" fill="#052e16" stroke="#1e293b" stroke-width="0.5"/>
+  <rect x="39.5" y="14.9" width="18.5" height="2.0" fill="#22c55e" opacity="0.7"/>
+  <rect x="38.0" y="20.0" width="24.0" height="10.5" fill="#273142"/>
+  <rect x="64.5" y="20.5" width="6.2" height="2.6" fill="#2563eb"/>
+  <rect x="64.5" y="24.2" width="6.2" height="2.6" fill="#60a5fa"/>
+  <rect x="64.5" y="27.9" width="6.2" height="2.6" fill="#f97316"/>
+  <!-- Right Two-Thirds Printed Parameter Matrix Tables -->
+  <rect x="76" y="12.5" width="44" height="1.4" fill="#2563eb"/>  <line x1="76" y1="15.8" x2="120" y2="15.8" stroke="#475569" stroke-width="0.45"/>  <line x1="76" y1="18.5" x2="120" y2="18.5" stroke="#475569" stroke-width="0.45"/>  <line x1="76" y1="21.2" x2="120" y2="21.2" stroke="#475569" stroke-width="0.45"/>  <line x1="76" y1="23.9" x2="120" y2="23.9" stroke="#475569" stroke-width="0.45"/>  <line x1="76" y1="26.6" x2="120" y2="26.6" stroke="#475569" stroke-width="0.45"/>  <line x1="76" y1="29.3" x2="120" y2="29.3" stroke="#475569" stroke-width="0.45"/>  <rect x="77.0" y="15.0" width="5.5" height="15.0" fill="#94a3b8" opacity="0.22"/>  <rect x="85.5" y="15.0" width="5.5" height="15.0" fill="#94a3b8" opacity="0.22"/>  <rect x="94.0" y="15.0" width="5.5" height="15.0" fill="#94a3b8" opacity="0.22"/>  <rect x="102.5" y="15.0" width="5.5" height="15.0" fill="#94a3b8" opacity="0.22"/>  <rect x="122" y="12.5" width="24" height="1.4" fill="#2563eb"/>  <line x1="122" y1="15.8" x2="146" y2="15.8" stroke="#475569" stroke-width="0.45"/>  <line x1="122" y1="18.5" x2="146" y2="18.5" stroke="#475569" stroke-width="0.45"/>  <line x1="122" y1="21.2" x2="146" y2="21.2" stroke="#475569" stroke-width="0.45"/>  <line x1="122" y1="23.9" x2="146" y2="23.9" stroke="#475569" stroke-width="0.45"/>  <line x1="122" y1="26.6" x2="146" y2="26.6" stroke="#475569" stroke-width="0.45"/>  <line x1="122" y1="29.3" x2="146" y2="29.3" stroke="#475569" stroke-width="0.45"/>  <rect x="123.0" y="15.0" width="5.5" height="15.0" fill="#94a3b8" opacity="0.22"/>  <rect x="131.5" y="15.0" width="5.5" height="15.0" fill="#94a3b8" opacity="0.22"/>  <rect x="148" y="12.5" width="19" height="1.4" fill="#2563eb"/>  <line x1="148" y1="15.8" x2="167" y2="15.8" stroke="#475569" stroke-width="0.45"/>  <line x1="148" y1="18.5" x2="167" y2="18.5" stroke="#475569" stroke-width="0.45"/>  <line x1="148" y1="21.2" x2="167" y2="21.2" stroke="#475569" stroke-width="0.45"/>  <line x1="148" y1="23.9" x2="167" y2="23.9" stroke="#475569" stroke-width="0.45"/>  <line x1="148" y1="26.6" x2="167" y2="26.6" stroke="#475569" stroke-width="0.45"/>  <line x1="148" y1="29.3" x2="167" y2="29.3" stroke="#475569" stroke-width="0.45"/>  <rect x="149.0" y="15.0" width="5.5" height="15.0" fill="#94a3b8" opacity="0.22"/>  <rect x="157.5" y="15.0" width="5.5" height="15.0" fill="#94a3b8" opacity="0.22"/>
+  <!-- Nameplate Rail: Matrix-6 Left, Oberheim Right -->
+  <rect x="11" y="34.5" width="158" height="6.2" fill="#121418"/>
+  <text x="14.5" y="39.2" fill="#f8fafc" font-size="4.8" font-family="serif" font-weight="bold">Matrix-6</text>
+  <text x="140.0" y="39.2" fill="#f8fafc" font-size="4.8" font-family="serif" font-weight="bold">Oberheim</text>
+  <!-- Left Dual Performance Levers Block -->
+  <rect x="11" y="41.2" width="16" height="23.2" fill="#181b21" stroke="#090a0d" stroke-width="0.5"/>
+  <rect x="12.4" y="42.4" width="13.2" height="1.1" fill="#2563eb"/>
+  <rect x="12.4" y="62.2" width="13.2" height="1.1" fill="#2563eb"/>
+  <rect x="15.0" y="47.2" width="8.0" height="9.2" fill="#090a0d" stroke="#334155" stroke-width="0.5"/>
+  <rect x="16.4" y="49.5" width="2.2" height="4.8" fill="#475569"/>
+  <rect x="19.4" y="49.5" width="2.2" height="4.8" fill="#475569"/>
+  <!-- 61-Key Full-Size Keybed -->
+  <rect x="28.5" y="41.2" width="140.0" height="23.2" fill="#f8fafc" stroke="#0f172a" stroke-width="0.6"/>
+  <line x1="32.39" y1="41.2" x2="32.39" y2="64.4" stroke="#cbd5e1" stroke-width="0.35"/>
+  <line x1="36.28" y1="41.2" x2="36.28" y2="64.4" stroke="#cbd5e1" stroke-width="0.35"/>
+  <line x1="40.17" y1="41.2" x2="40.17" y2="64.4" stroke="#cbd5e1" stroke-width="0.35"/>
+  <line x1="44.06" y1="41.2" x2="44.06" y2="64.4" stroke="#cbd5e1" stroke-width="0.35"/>
+  <line x1="47.94" y1="41.2" x2="47.94" y2="64.4" stroke="#cbd5e1" stroke-width="0.35"/>
+  <line x1="51.83" y1="41.2" x2="51.83" y2="64.4" stroke="#cbd5e1" stroke-width="0.35"/>
+  <line x1="55.72" y1="41.2" x2="55.72" y2="64.4" stroke="#cbd5e1" stroke-width="0.35"/>
+  <line x1="59.61" y1="41.2" x2="59.61" y2="64.4" stroke="#cbd5e1" stroke-width="0.35"/>
+  <line x1="63.50" y1="41.2" x2="63.50" y2="64.4" stroke="#cbd5e1" stroke-width="0.35"/>
+  <line x1="67.39" y1="41.2" x2="67.39" y2="64.4" stroke="#cbd5e1" stroke-width="0.35"/>
+  <line x1="71.28" y1="41.2" x2="71.28" y2="64.4" stroke="#cbd5e1" stroke-width="0.35"/>
+  <line x1="75.17" y1="41.2" x2="75.17" y2="64.4" stroke="#cbd5e1" stroke-width="0.35"/>
+  <line x1="79.06" y1="41.2" x2="79.06" y2="64.4" stroke="#cbd5e1" stroke-width="0.35"/>
+  <line x1="82.94" y1="41.2" x2="82.94" y2="64.4" stroke="#cbd5e1" stroke-width="0.35"/>
+  <line x1="86.83" y1="41.2" x2="86.83" y2="64.4" stroke="#cbd5e1" stroke-width="0.35"/>
+  <line x1="90.72" y1="41.2" x2="90.72" y2="64.4" stroke="#cbd5e1" stroke-width="0.35"/>
+  <line x1="94.61" y1="41.2" x2="94.61" y2="64.4" stroke="#cbd5e1" stroke-width="0.35"/>
+  <line x1="98.50" y1="41.2" x2="98.50" y2="64.4" stroke="#cbd5e1" stroke-width="0.35"/>
+  <line x1="102.39" y1="41.2" x2="102.39" y2="64.4" stroke="#cbd5e1" stroke-width="0.35"/>
+  <line x1="106.28" y1="41.2" x2="106.28" y2="64.4" stroke="#cbd5e1" stroke-width="0.35"/>
+  <line x1="110.17" y1="41.2" x2="110.17" y2="64.4" stroke="#cbd5e1" stroke-width="0.35"/>
+  <line x1="114.06" y1="41.2" x2="114.06" y2="64.4" stroke="#cbd5e1" stroke-width="0.35"/>
+  <line x1="117.94" y1="41.2" x2="117.94" y2="64.4" stroke="#cbd5e1" stroke-width="0.35"/>
+  <line x1="121.83" y1="41.2" x2="121.83" y2="64.4" stroke="#cbd5e1" stroke-width="0.35"/>
+  <line x1="125.72" y1="41.2" x2="125.72" y2="64.4" stroke="#cbd5e1" stroke-width="0.35"/>
+  <line x1="129.61" y1="41.2" x2="129.61" y2="64.4" stroke="#cbd5e1" stroke-width="0.35"/>
+  <line x1="133.50" y1="41.2" x2="133.50" y2="64.4" stroke="#cbd5e1" stroke-width="0.35"/>
+  <line x1="137.39" y1="41.2" x2="137.39" y2="64.4" stroke="#cbd5e1" stroke-width="0.35"/>
+  <line x1="141.28" y1="41.2" x2="141.28" y2="64.4" stroke="#cbd5e1" stroke-width="0.35"/>
+  <line x1="145.17" y1="41.2" x2="145.17" y2="64.4" stroke="#cbd5e1" stroke-width="0.35"/>
+  <line x1="149.06" y1="41.2" x2="149.06" y2="64.4" stroke="#cbd5e1" stroke-width="0.35"/>
+  <line x1="152.94" y1="41.2" x2="152.94" y2="64.4" stroke="#cbd5e1" stroke-width="0.35"/>
+  <line x1="156.83" y1="41.2" x2="156.83" y2="64.4" stroke="#cbd5e1" stroke-width="0.35"/>
+  <line x1="160.72" y1="41.2" x2="160.72" y2="64.4" stroke="#cbd5e1" stroke-width="0.35"/>
+  <line x1="164.61" y1="41.2" x2="164.61" y2="64.4" stroke="#cbd5e1" stroke-width="0.35"/>
+  <rect x="31.18" y="41.2" width="2.41" height="14.2" fill="#111318"/>
+  <rect x="35.07" y="41.2" width="2.41" height="14.2" fill="#111318"/>
+  <rect x="42.85" y="41.2" width="2.41" height="14.2" fill="#111318"/>
+  <rect x="46.74" y="41.2" width="2.41" height="14.2" fill="#111318"/>
+  <rect x="50.63" y="41.2" width="2.41" height="14.2" fill="#111318"/>
+  <rect x="58.41" y="41.2" width="2.41" height="14.2" fill="#111318"/>
+  <rect x="62.29" y="41.2" width="2.41" height="14.2" fill="#111318"/>
+  <rect x="70.07" y="41.2" width="2.41" height="14.2" fill="#111318"/>
+  <rect x="73.96" y="41.2" width="2.41" height="14.2" fill="#111318"/>
+  <rect x="77.85" y="41.2" width="2.41" height="14.2" fill="#111318"/>
+  <rect x="85.63" y="41.2" width="2.41" height="14.2" fill="#111318"/>
+  <rect x="89.52" y="41.2" width="2.41" height="14.2" fill="#111318"/>
+  <rect x="97.29" y="41.2" width="2.41" height="14.2" fill="#111318"/>
+  <rect x="101.18" y="41.2" width="2.41" height="14.2" fill="#111318"/>
+  <rect x="105.07" y="41.2" width="2.41" height="14.2" fill="#111318"/>
+  <rect x="112.85" y="41.2" width="2.41" height="14.2" fill="#111318"/>
+  <rect x="116.74" y="41.2" width="2.41" height="14.2" fill="#111318"/>
+  <rect x="124.52" y="41.2" width="2.41" height="14.2" fill="#111318"/>
+  <rect x="128.41" y="41.2" width="2.41" height="14.2" fill="#111318"/>
+  <rect x="132.29" y="41.2" width="2.41" height="14.2" fill="#111318"/>
+  <rect x="140.07" y="41.2" width="2.41" height="14.2" fill="#111318"/>
+  <rect x="143.96" y="41.2" width="2.41" height="14.2" fill="#111318"/>
+  <rect x="151.74" y="41.2" width="2.41" height="14.2" fill="#111318"/>
+  <rect x="155.63" y="41.2" width="2.41" height="14.2" fill="#111318"/>
+  <rect x="159.52" y="41.2" width="2.41" height="14.2" fill="#111318"/>
+</svg>

@@ -635,7 +635,7 @@ mod tests {
 
     #[test]
     fn test_per_device_icon_autodiscovery() {
-        assert!(SynthHardwareGraphic::custom_device_icon_count() >= 28);
+        assert!(SynthHardwareGraphic::custom_device_icon_count() >= 38);
         for (mfg, model, needle) in [
             ("Roland", "VG-99", "V-GUITAR"),
             ("Roland", "VB-99", "V-BASS"),
@@ -666,6 +666,16 @@ mod tests {
             ("Access", "Virus KC", "VIRUS KC"),
             ("Access", "Virus Rack XL", "RACK XL"),
             ("Access", "Virus TI", "VIRUS | TI"),
+            ("Oberheim", "Cyclone", "yclone"),
+            ("Oberheim", "Matrix-1000", "Matrix-1000"),
+            ("Oberheim", "Matrix-12", "Matrix-12"),
+            ("Oberheim", "Matrix-6", "Matrix-6"),
+            ("Oberheim", "OB-12", "OB·12"),
+            ("Oberheim", "OB-8", "OB-8"),
+            ("Oberheim", "OB-Mx", "OB·Mx"),
+            ("Oberheim", "OB-X8", "OB-X8"),
+            ("Oberheim", "OB-Xk", "Xk"),
+            ("Oberheim", "Xpander", "Xpander"),
         ] {
             assert!(
                 SynthHardwareGraphic::has_custom_device_icon(mfg, model),
