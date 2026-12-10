@@ -634,6 +634,34 @@ mod tests {
     }
 
     #[test]
+    fn test_per_device_icon_autodiscovery() {
+        assert!(SynthHardwareGraphic::custom_device_icon_count() >= 12);
+        for (mfg, model, needle) in [
+            ("Roland", "VG-99", "V-GUITAR"),
+            ("Roland", "VB-99", "V-BASS"),
+            ("Yamaha", "YDS-150", "YDS-150"),
+            ("Elektron", "Digitakt", "Digitakt"),
+            ("Elektron", "Digitone", "Digitone"),
+            ("Elektron", "Syntakt", "Syntakt"),
+            ("Elektron", "Octatrack", "Octatrack"),
+            ("Elektron", "Analog Four", "Analog Four"),
+            ("Elektron", "Analog Rytm", "Analog Rytm"),
+            ("Elektron", "Machinedrum", "MACHINEDRUM"),
+            ("Elektron", "Monomachine", "MONOMACHINE"),
+            ("Elektron", "Analog Keys", "KEYS"),
+        ] {
+            assert!(
+                SynthHardwareGraphic::has_custom_device_icon(mfg, model),
+                "missing custom icon for {mfg} {model}"
+            );
+            assert!(
+                SynthHardwareGraphic::svg_for_device(mfg, model, 180, 72).contains(needle),
+                "custom icon for {mfg} {model} missing '{needle}'"
+            );
+        }
+    }
+
+    #[test]
     fn test_metro_hub_from_real_yaml_profiles() {
         use std::path::Path;
 

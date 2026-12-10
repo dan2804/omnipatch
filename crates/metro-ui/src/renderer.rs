@@ -927,8 +927,8 @@ impl MetroHtmlRenderer {
                         "status": d.connection_status.badge_text(),
                         "patch": d.active_patch_name,
                         "color": d.accent_color_hex(),
-                        "svgCard": d.graphic.to_svg(160, 64),
-                        "svgMini": d.graphic.to_svg(82, 33),
+                        "svgCard": crate::icon::SynthHardwareGraphic::svg_for_device(&d.manufacturer, &d.model, 160, 64),
+                        "svgMini": crate::icon::SynthHardwareGraphic::svg_for_device(&d.manufacturer, &d.model, 82, 33),
                     })
                 })
                 .collect();

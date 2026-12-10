@@ -3,6 +3,10 @@ use serde::{Deserialize, Serialize};
 
 use crate::registry::HardwareRegistry;
 
+mod generated_device_icons {
+    include!(concat!(env!("OUT_DIR"), "/device_icons.rs"));
+}
+
 /// High-contrast, minimalist Windows 8 Metro vector glyph types for hardware devices.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
@@ -618,5 +622,26 @@ impl SynthHardwareGraphic {
     /// real-life graphic via the unified declarative `HardwareRegistry`.
     pub fn for_model(manufacturer: &str, model: &str) -> Self {
         HardwareRegistry::resolve(manufacturer, model, "").graphic
+    }
+
+    /// Resolves the highest-fidelity SVG for a specific `(manufacturer, model)`:
+    /// 1. Uses a dedicated per-device `devices/<mfg>/<model>/icon.svg` embedded at compile time
+    ///    by `build.rs` when available.
+    /// 2. Falls back cleanly to the matched `SynthHardwareGraphic` from `HardwareRegistry`.
+    pub fn svg_for_device(manufacturer: &str, model: &str, width: u32, height: u32) -> String {
+        if let Some(raw) = generated_device_icons::lookup_custom_device_icon(manufacturer, model) {
+            return Self::size_svg(raw, width, height);
+        }
+        Self::for_model(manufacturer, model).to_svg(width, height)
+    }
+
+    /// Returns `true` if a dedicated per-device `devices/<mfg>/<model>/icon.svg` exists.
+    pub fn has_custom_device_icon(manufacturer: &str, model: &str) -> bool {
+        generated_device_icons::lookup_custom_device_icon(manufacturer, model).is_some()
+    }
+
+    /// Total number of dedicated per-device `devices/<mfg>/<model>/icon.svg` files embedded.
+    pub fn custom_device_icon_count() -> usize {
+        generated_device_icons::CUSTOM_DEVICE_ICON_COUNT
     }
 }

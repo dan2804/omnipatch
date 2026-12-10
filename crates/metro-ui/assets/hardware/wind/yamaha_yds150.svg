@@ -1,20 +1,59 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 72">
-  <!-- Yamaha YDS-150 Digital Saxophone True Curved Brass Bell Silhouette -->
-  <!-- Sax Mouthpiece & Curved Golden Brass Neck -->
-  <polygon points="8,36 22,32 22,42 8,39" fill="#18181b" stroke="#52525b" stroke-width="1.0"/>
-  <polygon points="22,33 36,30 36,44 22,41" fill="#eab308" stroke="#a16207" stroke-width="1.0"/>
-  <!-- Matte-Black Cylindrical Digital Sax Body with Authentic Golden Sax Key Cups -->
-  <polygon points="36,27 132,26 132,48 36,47" fill="#18181b" stroke="#475569" stroke-width="1.4"/>
-  <!-- Gold Saxophone Key Cups + Mother-of-Pearl Inlays -->
-  <circle cx="50" cy="37" r="4.0" fill="#facc15" stroke="#a16207" stroke-width="0.9"/><circle cx="50" cy="37" r="2.0" fill="#fef9c3"/>
-  <circle cx="62" cy="37" r="4.0" fill="#facc15" stroke="#a16207" stroke-width="0.9"/><circle cx="62" cy="37" r="2.0" fill="#fef9c3"/>
-  <circle cx="74" cy="37" r="4.0" fill="#facc15" stroke="#a16207" stroke-width="0.9"/><circle cx="74" cy="37" r="2.0" fill="#fef9c3"/>
-  <circle cx="91" cy="37" r="4.0" fill="#facc15" stroke="#a16207" stroke-width="0.9"/><circle cx="91" cy="37" r="2.0" fill="#fef9c3"/>
-  <circle cx="103" cy="37" r="4.0" fill="#facc15" stroke="#a16207" stroke-width="0.9"/><circle cx="103" cy="37" r="2.0" fill="#fef9c3"/>
-  <circle cx="115" cy="37" r="4.0" fill="#facc15" stroke="#a16207" stroke-width="0.9"/><circle cx="115" cy="37" r="2.0" fill="#fef9c3"/>
-  <rect x="44" y="44" width="38" height="2" fill="#eab308"/>
-  <text x="86" y="46.2" fill="#facc15" font-size="3.1" font-family="sans-serif" font-weight="bold">YDS-150</text>
-  <!-- Signature Upward-Curving Integrated Acoustic Golden Brass Bell -->
-  <path d="M132,26 L146,26 Q156,26 158,12 L172,10 Q174,48 148,50 L132,48 Z" fill="#eab308" stroke="#a16207" stroke-width="1.4"/>
-  <ellipse cx="165" cy="11" rx="7" ry="2.4" fill="#713f12" stroke="#fef08a" stroke-width="0.8"/>
+  <!-- Yamaha YDS-150 Digital Saxophone — 1:1 Reference-First Straight Soprano Metro Redesign -->
+  <!-- Mouthpiece (Matte Black) + Gold-Brass Ligature & Dual Screws -->
+  <polygon points="7,34.5 18,32.2 18,39.8 7,37.5" fill="#18181b" stroke="#3f3f46" stroke-width="0.9"/>
+  <rect x="17" y="31.5" width="7" height="9.0" fill="#eab308" stroke="#a16207" stroke-width="0.8"/>
+  <rect x="18.6" y="33.4" width="3.8" height="5.2" fill="#18181b"/>
+  <circle cx="20.5" cy="36.0" r="1.1" fill="#facc15"/>
+  <rect x="17.5" y="29.8" width="2.2" height="1.8" fill="#fde047"/><rect x="21.2" y="29.8" width="2.2" height="1.8" fill="#fde047"/>
+
+  <!-- Tapered Matte-Black Neck + Signature Oval Dual-Slotted Acoustic Speaker Vent (||) -->
+  <polygon points="24,32.0 48,29.5 48,42.5 24,40.0" fill="#23262c" stroke="#0f1115" stroke-width="1.1"/>
+  <ellipse cx="42" cy="36" rx="4.2" ry="5.6" fill="#14161a" stroke="#3f4654" stroke-width="0.8"/>
+  <rect x="40.6" y="33.0" width="1.1" height="6.0" fill="#090a0d"/>
+  <rect x="42.6" y="33.0" width="1.1" height="6.0" fill="#090a0d"/>
+
+  <!-- Straight Matte-Black Main Polymer Body & Beveled Base Collar -->
+  <polygon points="48,29.5 123,28.5 128,31.2 128,40.8 123,43.5 48,42.5" fill="#1c1f24" stroke="#090a0d" stroke-width="1.2"/>
+
+  <!-- Authentic Matte-Black Acoustic Saxophone Side Keywork -->
+  <!-- 3 Protruding Angled Side Palm / Trill Paddle Keys (Upper Edge) -->
+  <polygon points="56,28.5 64,23.5 68,25.5 61,29.2" fill="#18181b" stroke="#52525b" stroke-width="0.7"/>
+  <polygon points="65,28.5 73,23.0 77,25.2 70,29.2" fill="#18181b" stroke="#52525b" stroke-width="0.7"/>
+  <polygon points="75,28.5 85,22.2 89,25.4 80,29.2" fill="#18181b" stroke="#52525b" stroke-width="0.7"/>
+  <!-- 4 Stacked Matte-Black Pinky Spatula Keys & Lower Lever Guards (Lower Edge) -->
+  <rect x="82" y="43.0" width="7" height="4.8" fill="#18181b" stroke="#52525b" stroke-width="0.7"/>
+  <rect x="90" y="43.0" width="7" height="5.4" fill="#18181b" stroke="#52525b" stroke-width="0.7"/>
+  <rect x="98" y="43.0" width="7" height="4.8" fill="#18181b" stroke="#52525b" stroke-width="0.7"/>
+  <rect x="106" y="43.0" width="7" height="4.2" fill="#18181b" stroke="#52525b" stroke-width="0.7"/>
+  <!-- Matte-Black Key Rods Spanning Upper & Lower Stacks -->
+  <line x1="51" y1="31.8" x2="117" y2="31.5" stroke="#3f4654" stroke-width="1.0"/>
+  <line x1="51" y1="40.2" x2="117" y2="40.5" stroke="#3f4654" stroke-width="1.0"/>
+
+  <!-- Upper Stack: 3 Matte-Black Key Cups with Small Gold-Rimmed Pearl Touchpieces -->
+  <circle cx="57" cy="36" r="3.4" fill="#111318" stroke="#52525b" stroke-width="0.7"/>
+  <circle cx="57" cy="36" r="1.9" fill="#e7e2d0" stroke="#ca8a04" stroke-width="0.8"/>
+  <circle cx="65.5" cy="36" r="3.4" fill="#111318" stroke="#52525b" stroke-width="0.7"/>
+  <circle cx="65.5" cy="36" r="1.9" fill="#e7e2d0" stroke="#ca8a04" stroke-width="0.8"/>
+  <circle cx="74" cy="36" r="3.4" fill="#111318" stroke="#52525b" stroke-width="0.7"/>
+  <circle cx="74" cy="36" r="1.9" fill="#e7e2d0" stroke="#ca8a04" stroke-width="0.8"/>
+
+  <!-- Lower Stack: 3 Matte-Black Key Cups with Small Gold-Rimmed Pearl Touchpieces -->
+  <circle cx="94" cy="36" r="3.5" fill="#111318" stroke="#52525b" stroke-width="0.7"/>
+  <circle cx="94" cy="36" r="2.0" fill="#e7e2d0" stroke="#ca8a04" stroke-width="0.8"/>
+  <circle cx="102.5" cy="36" r="3.5" fill="#111318" stroke="#52525b" stroke-width="0.7"/>
+  <circle cx="102.5" cy="36" r="2.0" fill="#e7e2d0" stroke="#ca8a04" stroke-width="0.8"/>
+  <circle cx="111" cy="36" r="3.5" fill="#111318" stroke="#52525b" stroke-width="0.7"/>
+  <circle cx="111" cy="36" r="2.0" fill="#e7e2d0" stroke="#ca8a04" stroke-width="0.8"/>
+
+  <!-- STRAIGHT Gleaming Gold-Lacquered Integrated Acoustic Brass Bell -->
+  <path d="M128,31.2 L154,29.6 Q165,28.8 170,18.5 L173,18.5 L173,53.5 L170,53.5 Q165,43.2 154,42.4 L128,40.8 Z" fill="#eab308" stroke="#a16207" stroke-width="1.2"/>
+  <!-- Specular Brass Highlight Band Along Straight Bell Tube -->
+  <path d="M129,33.2 L156,32.2 Q165,31.8 169,24.5 L169,34.5 L129,35.2 Z" fill="#fef08a" opacity="0.65"/>
+  <!-- Wide Circular Gold Bell Rim (Seen in Slight 3/4 Profile) -->
+  <ellipse cx="171.8" cy="36" rx="2.8" ry="17.5" fill="#713f12" stroke="#facc15" stroke-width="1.3"/>
+  <ellipse cx="171.4" cy="36" rx="1.4" ry="13.5" fill="#422006"/>
+
+  <!-- Subtle Gold Silkscreen Label on Matte-Black Lower Collar -->
+  <text x="115.8" y="37.2" fill="#facc15" font-size="2.3" font-family="sans-serif" font-weight="bold">YDS-150</text>
 </svg>

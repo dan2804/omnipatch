@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 72">
+  <!-- Roland VB-99 V-Bass System — 1:1 Reference-First Metro Redesign -->
+  <!-- Main Brushed Metallic Chassis (True 1.74:1 Proportion, Dark Top/Bottom Trim, Side Bevels) -->
+  <rect x="29" y="1.5" width="122" height="69" fill="#181b20" stroke="#0f172a" stroke-width="1.2"/>
+  <rect x="30.5" y="3" width="119" height="65.5" fill="#5f6a77"/>
+  <rect x="30.5" y="3" width="3.2" height="65.5" fill="#4a5460"/>
+  <rect x="146.3" y="3" width="3.2" height="65.5" fill="#4a5460"/>
+
+  <!-- Top-Left: Roland Logo + Oval Black D-BEAM Sensor + 2 Blue LEDs + 3 Mode Buttons -->
+  <text x="35" y="9.2" fill="#f1f5f9" font-size="4.2" font-family="sans-serif" font-weight="900">Roland</text>
+  <polygon points="36,15 41,13 48,13 53,15 48,17 41,17" fill="#111318" stroke="#475569" stroke-width="0.6"/>
+  <circle cx="44.5" cy="15" r="1.2" fill="#334155"/>
+  <circle cx="39.5" cy="18.6" r="1.2" fill="#334155"/>
+  <circle cx="49.5" cy="18.6" r="1.2" fill="#334155"/>
+  <text x="39.8" y="22.4" fill="#f1f5f9" font-size="2.2" font-family="sans-serif" font-weight="bold">D-BEAM</text>
+  <rect x="40.2" y="24.2" width="3.8" height="2.2" fill="#18181b"/><rect x="41.0" y="24.6" width="2.2" height="0.7" fill="#ef4444"/>
+  <rect x="45.6" y="24.2" width="3.8" height="2.2" fill="#18181b"/>
+  <rect x="42.9" y="29.4" width="3.8" height="2.2" fill="#18181b"/>
+
+  <!-- Top-Center: Signature Stadium Pill Bezel Wrapping Graphic LCD + Large Round PATCH/VALUE Dial -->
+  <polygon points="51,8 103,8 106,12 106,19 103,23 51,23 47,18 47,13" fill="#4c5561" stroke="#1e293b" stroke-width="0.9"/>
+  <rect x="57" y="10.2" width="42" height="10.8" fill="#2c3742" stroke="#090b0f" stroke-width="0.7"/>
+  <text x="58.6" y="14.6" fill="#e2e8f0" font-size="3.4" font-family="monospace" font-weight="bold">099 V-BASS</text>
+  <text x="58.6" y="18.8" fill="#94a3b8" font-size="2.3" font-family="monospace">COSM A+B · EL+AC</text>
+  <!-- Large Black PATCH/VALUE Rotary Dial Seamlessly Joined on Right of Bezel -->
+  <circle cx="110.5" cy="15.5" r="7.4" fill="#181b20" stroke="#090b0f" stroke-width="1.0"/>
+  <circle cx="110.5" cy="15.5" r="5.6" fill="#22262e" stroke="#3f4654" stroke-width="0.6"/>
+  <circle cx="110.5" cy="11.6" r="1.5" fill="#111318"/>
+  <!-- CATEGORY Button Beside Dial -->
+  <rect x="119.5" y="14.5" width="4.4" height="2.6" fill="#18181b" stroke="#475569" stroke-width="0.4"/>
+
+  <!-- Top-Right: VG-99 / VB-99 Branding + Square POWER Button + OUTPUT LEVEL Knob -->
+  <text x="114.5" y="8.8" fill="#f1f5f9" font-size="4.1" font-family="sans-serif" font-weight="900">VB-99</text>
+  <text x="115.2" y="11.2" fill="#f1f5f9" font-size="1.9" font-family="sans-serif">V-Bass System</text>
+  <rect x="134.5" y="6.8" width="6.2" height="5.2" fill="#18181b" stroke="#09090b" stroke-width="0.7"/>
+  <circle cx="137.6" cy="17.8" r="2.2" fill="#18181b" stroke="#09090b" stroke-width="0.5"/><circle cx="137.6" cy="17.8" r="1.4" fill="#e2e8f0"/>
+
+  <!-- Below LCD: 6 Silver-Capped Knobs + 6 Black F1-F6 Buttons -->
+  <circle cx="60.5" cy="26.5" r="2.1" fill="#18181b" stroke="#09090b" stroke-width="0.5"/><circle cx="60.5" cy="26.5" r="1.4" fill="#e2e8f0"/><rect x="58.6" y="30.2" width="3.8" height="2.1" fill="#18181b"/><circle cx="67.3" cy="26.5" r="2.1" fill="#18181b" stroke="#09090b" stroke-width="0.5"/><circle cx="67.3" cy="26.5" r="1.4" fill="#e2e8f0"/><rect x="65.4" y="30.2" width="3.8" height="2.1" fill="#18181b"/><circle cx="74.1" cy="26.5" r="2.1" fill="#18181b" stroke="#09090b" stroke-width="0.5"/><circle cx="74.1" cy="26.5" r="1.4" fill="#e2e8f0"/><rect x="72.2" y="30.2" width="3.8" height="2.1" fill="#18181b"/><circle cx="80.9" cy="26.5" r="2.1" fill="#18181b" stroke="#09090b" stroke-width="0.5"/><circle cx="80.9" cy="26.5" r="1.4" fill="#e2e8f0"/><rect x="79.0" y="30.2" width="3.8" height="2.1" fill="#18181b"/><circle cx="87.7" cy="26.5" r="2.1" fill="#18181b" stroke="#09090b" stroke-width="0.5"/><circle cx="87.7" cy="26.5" r="1.4" fill="#e2e8f0"/><rect x="85.8" y="30.2" width="3.8" height="2.1" fill="#18181b"/><circle cx="94.5" cy="26.5" r="2.1" fill="#18181b" stroke="#09090b" stroke-width="0.5"/><circle cx="94.5" cy="26.5" r="1.4" fill="#e2e8f0"/><rect x="92.6" y="30.2" width="3.8" height="2.1" fill="#18181b"/>
+
+  <!-- Center-Right: EXIT / WRITE / PAGE < > + 4-Button Column (TO MIDI / SYSTEM / GLOBAL / TUNER) -->
+  <rect x="106.5" y="25.0" width="3.8" height="2.2" fill="#18181b"/>
+  <rect x="111.5" y="25.0" width="3.8" height="2.2" fill="#18181b"/><rect x="111.5" y="23.6" width="3.8" height="0.9" fill="#ea580c"/>
+  <rect x="106.5" y="30.2" width="3.8" height="2.2" fill="#18181b"/>
+  <rect x="111.5" y="30.2" width="3.8" height="2.2" fill="#18181b"/>
+  <rect x="108.8" y="35.8" width="3.8" height="2.2" fill="#18181b"/>
+  <rect x="108.8" y="41.0" width="3.8" height="2.2" fill="#18181b"/>
+  <rect x="108.8" y="46.2" width="3.8" height="2.2" fill="#18181b"/>
+  <rect x="108.8" y="51.4" width="3.8" height="2.2" fill="#18181b"/>
+
+  <!-- Far Right: Vertical Recessed RIBBON CONTROLLER + 3 Mode Buttons + V Emblem + 13-Pin GK IN -->
+  <rect x="117.6" y="25.0" width="3.8" height="2.2" fill="#18181b"/><rect x="118.4" y="25.4" width="2.2" height="0.7" fill="#27272a"/>
+  <rect x="122.8" y="25.0" width="3.8" height="2.2" fill="#18181b"/><rect x="123.6" y="25.4" width="2.2" height="0.7" fill="#ef4444"/>
+  <rect x="120.2" y="30.2" width="3.8" height="2.2" fill="#18181b"/>
+  <!-- Iconic V-Guitar / V-Bass Emblem -->
+  <polygon points="116,36 121,36 123,41 126,36 130,36 124,44 121,44" fill="#18181b" stroke="#f59e0b" stroke-width="0.7"/>
+  <text x="116" y="40.8" fill="#f8fafc" font-size="2.3" font-family="sans-serif" font-weight="bold">V-BASS</text>
+  <!-- Recessed Oval Black 13-Pin GK IN Port -->
+  <polygon points="119,46 127,46 127,54 125,58 121,58 119,54" fill="#0f1115" stroke="#334155" stroke-width="0.6"/>
+  <circle cx="123" cy="49.5" r="2.2" fill="#1e293b"/>
+  <!-- VERTICAL Recessed Black Ribbon Controller Strip -->
+  <rect x="133.2" y="23.5" width="8.6" height="40.5" fill="#111318" stroke="#3f4654" stroke-width="0.8"/>
+  <rect x="134.8" y="26.0" width="5.4" height="35.5" fill="#1c2028"/>
+
+  <!-- Lower-Left Dual-Channel COSM A/B Matrix (6 Dark-Grey Vertical Panel Columns) -->
+  <rect x="39.5" y="35.6" width="11.2" height="19.6" fill="#474f5b"/>
+  <rect x="51.6" y="35.6" width="6.8" height="19.6" fill="#474f5b"/>
+  <rect x="59.3" y="35.6" width="6.2" height="19.6" fill="#474f5b"/>
+  <rect x="66.4" y="35.6" width="6.2" height="19.6" fill="#474f5b"/>
+  <rect x="73.5" y="35.6" width="18.2" height="19.6" fill="#474f5b"/>
+  <rect x="92.8" y="35.6" width="12.6" height="19.6" fill="#474f5b"/>
+  <rect x="39.5" y="35.6" width="17.5" height="5.6" fill="#14181f" stroke="#090b0f" stroke-width="0.5"/><rect x="41.8" y="37.2" width="5.2" height="2.5" fill="#bef264" stroke="#65a30d" stroke-width="0.5"/>
+  <!-- Horizontal Dual Signal-Chain Lines (Row A & Row B) -->
+  <line x1="42" y1="44.2" x2="79" y2="44.2" stroke="#090b0f" stroke-width="1.0"/>
+  <line x1="42" y1="50.2" x2="79" y2="50.2" stroke="#090b0f" stroke-width="1.0"/>
+  <!-- Backlit Amber COSM A / B Channel Buttons -->
+  <rect x="43.0" y="42.8" width="4.4" height="2.8" fill="#fbbf24" stroke="#b45309" stroke-width="0.4"/>
+  <rect x="43.0" y="48.8" width="4.4" height="2.8" fill="#fbbf24" stroke="#b45309" stroke-width="0.4"/>
+  <rect x="52.8" y="42.8" width="4.4" height="2.8" fill="#fbbf24" stroke="#b45309" stroke-width="0.4"/>
+  <rect x="52.8" y="48.8" width="4.4" height="2.8" fill="#27272a" stroke="#64748b" stroke-width="0.4"/>
+  <rect x="60.2" y="42.8" width="4.4" height="2.8" fill="#fbbf24" stroke="#b45309" stroke-width="0.4"/>
+  <rect x="60.2" y="48.8" width="4.4" height="2.8" fill="#fbbf24" stroke="#b45309" stroke-width="0.4"/>
+  <rect x="67.3" y="42.8" width="4.4" height="2.8" fill="#fbbf24" stroke="#b45309" stroke-width="0.4"/>
+  <rect x="67.3" y="48.8" width="4.4" height="2.8" fill="#fbbf24" stroke="#b45309" stroke-width="0.4"/>
+  <rect x="74.4" y="42.8" width="4.4" height="2.8" fill="#fbbf24" stroke="#b45309" stroke-width="0.4"/>
+  <rect x="74.4" y="48.8" width="4.4" height="2.8" fill="#fbbf24" stroke="#b45309" stroke-width="0.4"/>
+  <!-- MIXER: DELAY/REVERB + DYNAMIC (red LEDs) + Black BALANCE Box (A-B Meter + Metallic Knob) -->
+  <rect x="74.8" y="37.4" width="3.8" height="2.2" fill="#18181b"/><rect x="75.6" y="37.8" width="2.2" height="0.7" fill="#ef4444"/>
+  <rect x="85.8" y="37.4" width="3.8" height="2.2" fill="#18181b"/><rect x="86.6" y="37.8" width="2.2" height="0.7" fill="#ef4444"/>
+  <rect x="79.8" y="42.2" width="11.0" height="10.8" fill="#111318" stroke="#090b0f" stroke-width="0.5"/>
+  <rect x="81.6" y="43.5" width="1.8" height="0.8" fill="#64748b"/><rect x="81.6" y="45.3" width="1.8" height="0.8" fill="#64748b"/><rect x="81.6" y="47.1" width="1.8" height="1.0" fill="#ef4444"/><rect x="81.6" y="48.9" width="1.8" height="0.8" fill="#64748b"/><rect x="81.6" y="50.7" width="1.8" height="0.8" fill="#64748b"/>
+  <circle cx="87.4" cy="47.6" r="2.1" fill="#18181b" stroke="#09090b" stroke-width="0.5"/><circle cx="87.4" cy="47.6" r="1.4" fill="#e2e8f0"/>
+  <!-- MASTER: CHAIN / CTRL ASSIGN / NAME + Metallic LEVEL Knob -->
+  <rect x="94.2" y="37.4" width="3.8" height="2.2" fill="#18181b"/>
+  <rect x="94.2" y="43.2" width="3.8" height="2.2" fill="#18181b"/>
+  <rect x="94.2" y="49.2" width="3.8" height="2.2" fill="#18181b"/>
+  <circle cx="101.8" cy="47.6" r="2.1" fill="#18181b" stroke="#09090b" stroke-width="0.5"/><circle cx="101.8" cy="47.6" r="1.4" fill="#e2e8f0"/>
+
+  <!-- Bottom Row: V-LINK (Blue 3x3) + DIRECT PATCH 1-5 + CONTROL 1-2 -->
+  <rect x="39.5" y="56.2" width="10.2" height="8.0" fill="#14171d"/>
+  <rect x="41.2" y="56.7" width="6.8" height="1.2" fill="#ea580c"/>
+  <rect x="42.0" y="58.6" width="5.2" height="4.2" fill="#1e293b"/><rect x="43.3" y="59.5" width="2.6" height="2.4" fill="#3b82f6"/>
+  <rect x="50.8" y="56.2" width="38.2" height="8.0" fill="#474f5b"/>
+  <rect x="52.0" y="58.0" width="5.8" height="4.4" fill="#18181b" stroke="#09090b" stroke-width="0.5"/><rect x="53.6" y="59.0" width="2.6" height="2.4" fill="#ef4444"/><rect x="59.2" y="58.0" width="5.8" height="4.4" fill="#18181b" stroke="#09090b" stroke-width="0.5"/><rect x="60.8" y="59.0" width="2.6" height="2.4" fill="#3f3f46"/><rect x="66.4" y="58.0" width="5.8" height="4.4" fill="#18181b" stroke="#09090b" stroke-width="0.5"/><rect x="68.0" y="59.0" width="2.6" height="2.4" fill="#3f3f46"/><rect x="73.6" y="58.0" width="5.8" height="4.4" fill="#18181b" stroke="#09090b" stroke-width="0.5"/><rect x="75.2" y="59.0" width="2.6" height="2.4" fill="#3f3f46"/><rect x="80.8" y="58.0" width="5.8" height="4.4" fill="#18181b" stroke="#09090b" stroke-width="0.5"/><rect x="82.4" y="59.0" width="2.6" height="2.4" fill="#3f3f46"/>
+  <rect x="90.6" y="56.2" width="14.8" height="8.0" fill="#474f5b"/>
+  <rect x="91.8" y="58.0" width="5.8" height="4.4" fill="#18181b" stroke="#09090b" stroke-width="0.5"/><rect x="93.4" y="59.0" width="2.6" height="2.4" fill="#ef4444"/><rect x="98.8" y="58.0" width="5.8" height="4.4" fill="#18181b" stroke="#09090b" stroke-width="0.5"/><rect x="100.4" y="59.0" width="2.6" height="2.4" fill="#ef4444"/>
+</svg>

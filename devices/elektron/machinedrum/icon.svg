@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 72">
+  <!-- Elektron Machinedrum SPS-1 — 1:1 Reference-First Metro Redesign -->
+  <!-- Brushed Silver-Aluminium Desktop Chassis -->
+  <rect x="25" y="2.5" width="130" height="67" fill="#d4d4d0" stroke="#52525b" stroke-width="1.4"/>
+  <!-- Corner & Edge Hex Screws -->
+  <circle cx="28" cy="5.5" r="1.0" fill="#71717a"/><circle cx="152" cy="5.5" r="1.0" fill="#71717a"/>
+  <circle cx="28" cy="66.5" r="1.0" fill="#71717a"/><circle cx="152" cy="66.5" r="1.0" fill="#71717a"/>
+  <!-- Thin Subtle Panel Divider Lines -->
+  <line x1="25" y1="39.5" x2="155" y2="39.5" stroke="#a1a1aa" stroke-width="0.6"/>
+  <line x1="25" y1="53.5" x2="155" y2="53.5" stroke="#a1a1aa" stroke-width="0.6"/>
+  <line x1="102.5" y1="39.5" x2="102.5" y2="53.5" stroke="#a1a1aa" stroke-width="0.6"/>
+
+  <!-- Top-Left: MASTER VOLUME, CLASSIC/EXTENDED, White FUNCTION + 2x8 LED Matrix + OVERSIZED Rotary Wheel -->
+  <circle cx="31.5" cy="11.5" r="2.8" fill="#18181b" stroke="#52525b" stroke-width="0.6"/>
+  <circle cx="30.2" cy="18.2" r="0.8" fill="#ef4444"/><circle cx="30.2" cy="20.4" r="0.8" fill="#f97316"/>
+  <rect x="29.0" y="22.8" width="5.2" height="2.6" fill="#18181b"/>
+  <rect x="28.6" y="31.5" width="6.6" height="4.4" fill="#f8fafc" stroke="#991b1b" stroke-width="0.8"/>
+  <circle cx="41.5" cy="11.5" r="0.7" fill="#ef4444"/><circle cx="44.1" cy="11.5" r="0.7" fill="#ef4444"/><circle cx="46.7" cy="11.5" r="0.7" fill="#ef4444"/><circle cx="49.3" cy="11.5" r="0.7" fill="#ef4444"/><circle cx="51.9" cy="11.5" r="0.7" fill="#ef4444"/><circle cx="54.5" cy="11.5" r="0.7" fill="#ef4444"/><circle cx="57.1" cy="11.5" r="0.7" fill="#ef4444"/><circle cx="59.7" cy="11.5" r="0.7" fill="#ef4444"/><circle cx="41.5" cy="15.3" r="0.7" fill="#ef4444"/><circle cx="44.1" cy="15.3" r="0.7" fill="#ef4444"/><circle cx="46.7" cy="15.3" r="0.7" fill="#ef4444"/><circle cx="49.3" cy="15.3" r="0.7" fill="#991b1b"/><circle cx="51.9" cy="15.3" r="0.7" fill="#991b1b"/><circle cx="54.5" cy="15.3" r="0.7" fill="#991b1b"/><circle cx="57.1" cy="15.3" r="0.7" fill="#991b1b"/><circle cx="59.7" cy="15.3" r="0.7" fill="#991b1b"/>
+  <!-- Iconic Huge Black Oversized Sound Selection Rotary Dial -->
+  <circle cx="51.2" cy="28.2" r="9.0" fill="#18181b" stroke="#3f3f46" stroke-width="1.0"/>
+  <circle cx="51.2" cy="28.2" r="7.2" fill="#27272a"/>
+  <circle cx="54.2" cy="24.2" r="1.6" fill="#09090b"/>
+
+  <!-- Center Square Black Window with Blazing RED-Backlit LCD -->
+  <rect x="65.5" y="6.2" width="37" height="33" fill="#0c0d10" stroke="#27272a" stroke-width="0.9"/>
+  <text x="72.5" y="14.5" fill="#e2e8f0" font-size="3.1" font-family="sans-serif" font-weight="bold">MACHINEDRUM</text>
+  <rect x="70.5" y="17.2" width="27" height="14.5" fill="#dc2626" stroke="#7f1d1d" stroke-width="0.8"/>
+  <rect x="72.2" y="19.0" width="7" height="10.8" fill="#7f1d1d" opacity="0.6"/>
+  <circle cx="83" cy="22.5" r="1.5" fill="none" stroke="#450a0a" stroke-width="0.6"/>
+  <circle cx="88" cy="22.5" r="1.5" fill="none" stroke="#450a0a" stroke-width="0.6"/>
+  <circle cx="93" cy="22.5" r="1.5" fill="none" stroke="#450a0a" stroke-width="0.6"/>
+  <circle cx="83" cy="27.5" r="1.5" fill="none" stroke="#450a0a" stroke-width="0.6"/>
+  <circle cx="88" cy="27.5" r="1.5" fill="none" stroke="#450a0a" stroke-width="0.6"/>
+  <circle cx="93" cy="27.5" r="1.5" fill="none" stroke="#450a0a" stroke-width="0.6"/>
+  <text x="71" y="36.2" fill="#ef4444" font-size="2.7" font-family="sans-serif" font-weight="bold">SPS-1</text>
+
+  <!-- Top-Right: White elektron Logo + LEVEL Knob + TEMPO + 2x4 Encoders (A-H) + LFO -->
+  <text x="122" y="10.8" fill="#f8fafc" font-size="4.4" font-family="sans-serif" font-weight="bold">elektron</text>
+  <circle cx="109.2" cy="18.5" r="2.7" fill="#18181b" stroke="#52525b" stroke-width="0.6"/>
+  <rect x="106.5" y="28.5" width="5.2" height="2.6" fill="#18181b"/>
+  <circle cx="119.5" cy="18.5" r="3.0" fill="#18181b" stroke="#52525b" stroke-width="0.6"/><circle cx="119.5" cy="18.5" r="2.0" fill="#27272a"/><circle cx="129.1" cy="18.5" r="3.0" fill="#18181b" stroke="#52525b" stroke-width="0.6"/><circle cx="129.1" cy="18.5" r="2.0" fill="#27272a"/><circle cx="138.7" cy="18.5" r="3.0" fill="#18181b" stroke="#52525b" stroke-width="0.6"/><circle cx="138.7" cy="18.5" r="2.0" fill="#27272a"/><circle cx="148.3" cy="18.5" r="3.0" fill="#18181b" stroke="#52525b" stroke-width="0.6"/><circle cx="148.3" cy="18.5" r="2.0" fill="#27272a"/><circle cx="119.5" cy="29.0" r="3.0" fill="#18181b" stroke="#52525b" stroke-width="0.6"/><circle cx="119.5" cy="29.0" r="2.0" fill="#27272a"/><circle cx="129.1" cy="29.0" r="3.0" fill="#18181b" stroke="#52525b" stroke-width="0.6"/><circle cx="129.1" cy="29.0" r="2.0" fill="#27272a"/><circle cx="138.7" cy="29.0" r="3.0" fill="#18181b" stroke="#52525b" stroke-width="0.6"/><circle cx="138.7" cy="29.0" r="2.0" fill="#27272a"/><circle cx="148.3" cy="29.0" r="3.0" fill="#18181b" stroke="#52525b" stroke-width="0.6"/><circle cx="148.3" cy="29.0" r="2.0" fill="#27272a"/>
+  <rect x="142.5" y="34.8" width="5.6" height="3.2" fill="#f8fafc" stroke="#52525b" stroke-width="0.5"/>
+
+  <!-- Middle Row: Pattern Selection (L), White YES/NO + Arrows (C), Red COPY/CLEAR/PASTE + GLOBAL/SONG (R) -->
+  <rect x="28.8" y="41.8" width="5.2" height="2.8" fill="#18181b"/>
+  <rect x="36.2" y="47.8" width="5.2" height="2.8" fill="#18181b"/>
+  <rect x="43.0" y="47.8" width="5.2" height="2.8" fill="#18181b"/>
+  <rect x="49.8" y="47.8" width="5.2" height="2.8" fill="#18181b"/>
+  <rect x="56.6" y="47.8" width="5.2" height="2.8" fill="#18181b"/>
+  <rect x="72.5" y="41.8" width="5.6" height="3.0" fill="#f8fafc" stroke="#52525b" stroke-width="0.5"/>
+  <rect x="72.5" y="47.8" width="5.6" height="3.0" fill="#f8fafc" stroke="#52525b" stroke-width="0.5"/>
+  <rect x="88.0" y="41.8" width="5.4" height="3.0" fill="#18181b"/>
+  <rect x="81.2" y="47.8" width="5.4" height="3.0" fill="#18181b"/>
+  <rect x="88.0" y="47.8" width="5.4" height="3.0" fill="#18181b"/>
+  <rect x="94.8" y="47.8" width="5.4" height="3.0" fill="#18181b"/>
+  <!-- Red COPY, Black CLEAR, White PASTE -->
+  <rect x="108.5" y="47.8" width="5.6" height="3.0" fill="#ef4444" stroke="#991b1b" stroke-width="0.5"/>
+  <rect x="115.6" y="47.8" width="5.6" height="3.0" fill="#18181b"/>
+  <rect x="122.7" y="47.8" width="5.6" height="3.0" fill="#f8fafc" stroke="#52525b" stroke-width="0.5"/>
+  <rect x="135.8" y="47.8" width="5.6" height="3.0" fill="#18181b"/>
+  <rect x="143.5" y="47.8" width="5.6" height="3.0" fill="#18181b"/>
+
+  <!-- Bottom Row: 16 Square Black Trig Keys + Scale Setup -->
+  <circle cx="31.6" cy="55.6" r="0.85" fill="#ef4444"/><rect x="28.8" y="58.2" width="5.5" height="6.2" fill="#18181b" stroke="#09090b" stroke-width="0.6"/><circle cx="38.6" cy="55.6" r="0.85" fill="#7f1d1d"/><rect x="35.8" y="58.2" width="5.5" height="6.2" fill="#18181b" stroke="#09090b" stroke-width="0.6"/><circle cx="45.6" cy="55.6" r="0.85" fill="#7f1d1d"/><rect x="42.8" y="58.2" width="5.5" height="6.2" fill="#18181b" stroke="#09090b" stroke-width="0.6"/><circle cx="52.6" cy="55.6" r="0.85" fill="#7f1d1d"/><rect x="49.8" y="58.2" width="5.5" height="6.2" fill="#18181b" stroke="#09090b" stroke-width="0.6"/><circle cx="59.6" cy="55.6" r="0.85" fill="#ef4444"/><rect x="56.8" y="58.2" width="5.5" height="6.2" fill="#18181b" stroke="#09090b" stroke-width="0.6"/><circle cx="66.6" cy="55.6" r="0.85" fill="#7f1d1d"/><rect x="63.8" y="58.2" width="5.5" height="6.2" fill="#18181b" stroke="#09090b" stroke-width="0.6"/><circle cx="73.6" cy="55.6" r="0.85" fill="#7f1d1d"/><rect x="70.8" y="58.2" width="5.5" height="6.2" fill="#18181b" stroke="#09090b" stroke-width="0.6"/><circle cx="80.6" cy="55.6" r="0.85" fill="#7f1d1d"/><rect x="77.8" y="58.2" width="5.5" height="6.2" fill="#18181b" stroke="#09090b" stroke-width="0.6"/><circle cx="87.6" cy="55.6" r="0.85" fill="#ef4444"/><rect x="84.8" y="58.2" width="5.5" height="6.2" fill="#18181b" stroke="#09090b" stroke-width="0.6"/><circle cx="94.6" cy="55.6" r="0.85" fill="#7f1d1d"/><rect x="91.8" y="58.2" width="5.5" height="6.2" fill="#18181b" stroke="#09090b" stroke-width="0.6"/><circle cx="101.6" cy="55.6" r="0.85" fill="#7f1d1d"/><rect x="98.8" y="58.2" width="5.5" height="6.2" fill="#18181b" stroke="#09090b" stroke-width="0.6"/><circle cx="108.6" cy="55.6" r="0.85" fill="#7f1d1d"/><rect x="105.8" y="58.2" width="5.5" height="6.2" fill="#18181b" stroke="#09090b" stroke-width="0.6"/><circle cx="115.6" cy="55.6" r="0.85" fill="#ef4444"/><rect x="112.8" y="58.2" width="5.5" height="6.2" fill="#18181b" stroke="#09090b" stroke-width="0.6"/><circle cx="122.6" cy="55.6" r="0.85" fill="#7f1d1d"/><rect x="119.8" y="58.2" width="5.5" height="6.2" fill="#18181b" stroke="#09090b" stroke-width="0.6"/><circle cx="129.6" cy="55.6" r="0.85" fill="#7f1d1d"/><rect x="126.8" y="58.2" width="5.5" height="6.2" fill="#18181b" stroke="#09090b" stroke-width="0.6"/><circle cx="136.6" cy="55.6" r="0.85" fill="#7f1d1d"/><rect x="133.8" y="58.2" width="5.5" height="6.2" fill="#18181b" stroke="#09090b" stroke-width="0.6"/>
+  <rect x="143.5" y="60.4" width="5.8" height="3.6" fill="#18181b"/>
+</svg>
