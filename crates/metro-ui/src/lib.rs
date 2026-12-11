@@ -635,7 +635,7 @@ mod tests {
 
     #[test]
     fn test_per_device_icon_autodiscovery() {
-        assert!(SynthHardwareGraphic::custom_device_icon_count() >= 78);
+        assert!(SynthHardwareGraphic::custom_device_icon_count() >= 97);
         for (mfg, model, needle) in [
             ("Roland", "VG-99", "V-GUITAR"),
             ("Roland", "VB-99", "V-BASS"),
@@ -716,6 +716,25 @@ mod tests {
             ("Waldorf", "STVC", "STVC"),
             ("Waldorf", "Waldorf Wave", "Wave"),
             ("Waldorf", "Zarenbourg", "Zarenbourg"),
+            ("Moog", "Grandmother", "GRANDMOTHER"),
+            ("Moog", "Matriarch", "MATRIARCH"),
+            ("Moog", "Little Phatty", "Little Phatty"),
+            ("Moog", "Slim Phatty", "Slim Phatty"),
+            ("Moog", "Memorymoog", "memorymoog"),
+            ("Moog", "Minimoog D", "Model D"),
+            ("Moog", "Minimoog Voyager", "VOYAGER"),
+            ("Moog", "Minitaur", "MINITAUR"),
+            ("Moog", "Sirin", "SIRIN"),
+            ("Moog", "Moog One", "Moog One"),
+            ("Moog", "One CC", "ONE CC"),
+            ("Moog", "Moog Prodigy", "PRODIGY"),
+            ("Moog", "Moog Source", "Source"),
+            ("Moog", "Mother-32", "MOTHER-32"),
+            ("Moog", "Subharmonicon", "SUBHARMONICON"),
+            ("Moog", "Sub Phatty", "SUB PHATTY"),
+            ("Moog", "Sub 37", "SUB 37"),
+            ("Moog", "Subsequent 37", "SUBSEQUENT 37"),
+            ("Moog", "Theremini", "Theremini"),
         ] {
             assert!(
                 SynthHardwareGraphic::has_custom_device_icon(mfg, model),
