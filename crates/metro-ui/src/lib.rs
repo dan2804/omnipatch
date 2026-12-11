@@ -635,7 +635,7 @@ mod tests {
 
     #[test]
     fn test_per_device_icon_autodiscovery() {
-        assert!(SynthHardwareGraphic::custom_device_icon_count() >= 61);
+        assert!(SynthHardwareGraphic::custom_device_icon_count() >= 78);
         for (mfg, model, needle) in [
             ("Roland", "VG-99", "V-GUITAR"),
             ("Roland", "VB-99", "V-BASS"),
@@ -699,6 +699,23 @@ mod tests {
             ("Kurzweil", "K2700", "K2700"),
             ("Kurzweil", "PC2R", "PC2R"),
             ("Kurzweil", "PC3", "PC3"),
+            ("Waldorf", "4-Pole", "4pole"),
+            ("Waldorf", "Blofeld", "blofeld"),
+            ("Waldorf", "Kyra", "KYRA"),
+            ("Waldorf", "M", ">M<"),
+            ("Waldorf", "Micro Q", ">Q<"),
+            ("Waldorf", "Microwave 1", "WAVE"),
+            ("Waldorf", "Microwave 2", "Microwave II"),
+            ("Waldorf", "Microwave XT", ">XT<"),
+            ("Waldorf", "Pulse", "Pulse"),
+            ("Waldorf", "Pulse 2", "pulse 2"),
+            ("Waldorf", "Q", ">Q<"),
+            ("Waldorf", "Quantum Iridium", "Quantum"),
+            ("Waldorf", "Rocket", "rocket"),
+            ("Waldorf", "Streichfett", "streichfett"),
+            ("Waldorf", "STVC", "STVC"),
+            ("Waldorf", "Waldorf Wave", "Wave"),
+            ("Waldorf", "Zarenbourg", "Zarenbourg"),
         ] {
             assert!(
                 SynthHardwareGraphic::has_custom_device_icon(mfg, model),
