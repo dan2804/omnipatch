@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 72" width="180" height="72" shape-rendering="crispEdges">
+
+  <rect x="42" y="10" width="96" height="52" fill="#2E323A"/>
+  <!-- LCD bezel top-left -->
+  <rect x="48" y="14" width="44" height="20" fill="#1A1D22"/>
+  <text x="51.0" y="18.2" fill="#F5F7FA" font-family="sans-serif" font-size="3.2" font-weight="bold" text-anchor="start" shape-rendering="geometricPrecision">BOSS</text>
+  <text x="89.0" y="18.2" fill="#7EC8E0" font-family="sans-serif" font-size="3.0" font-weight="bold" text-anchor="end" shape-rendering="geometricPrecision">DR-550</text>
+  <rect x="51" y="20" width="38" height="11.5" fill="#C8CEBE"/>
+  <line x1="51" y1="26" x2="89" y2="26" stroke="#8C9484" stroke-width="0.6"/>
+  <!-- ONE large black dial top-right -->
+  <circle cx="116" cy="24" r="8.2" fill="#16181C" stroke="#4A505C" stroke-width="0.9" shape-rendering="geometricPrecision"/>
+  <circle cx="113" cy="21" r="2.0" fill="#323842" shape-rendering="geometricPrecision"/>
+  <!-- left 4x4 small button grid -->
+  <rect x="49.0" y="39.0" width="5.4" height="2.6" fill="#6E7580"/><rect x="56.2" y="39.0" width="5.4" height="2.6" fill="#6E7580"/><rect x="63.4" y="39.0" width="5.4" height="2.6" fill="#6E7580"/><rect x="70.6" y="39.0" width="5.4" height="2.6" fill="#6E7580"/><rect x="49.0" y="43.8" width="5.4" height="2.6" fill="#6E7580"/><rect x="56.2" y="43.8" width="5.4" height="2.6" fill="#6E7580"/><rect x="63.4" y="43.8" width="5.4" height="2.6" fill="#6E7580"/><rect x="70.6" y="43.8" width="5.4" height="2.6" fill="#6E7580"/><rect x="49.0" y="48.6" width="5.4" height="2.6" fill="#6E7580"/><rect x="56.2" y="48.6" width="5.4" height="2.6" fill="#6E7580"/><rect x="63.4" y="48.6" width="5.4" height="2.6" fill="#6E7580"/><rect x="70.6" y="48.6" width="5.4" height="2.6" fill="#6E7580"/><rect x="49.0" y="53.4" width="5.4" height="2.6" fill="#6E7580"/><rect x="56.2" y="53.4" width="5.4" height="2.6" fill="#6E7580"/><rect x="63.4" y="53.4" width="5.4" height="2.6" fill="#6E7580"/><rect x="70.6" y="53.4" width="5.4" height="2.6" fill="#6E7580"/>
+  <!-- right 12 grey rubber drum pads (3x4 grid) -->
+  <rect x="84.0" y="39.0" width="9.8" height="4.8" fill="#7C8490" stroke="#1C1F24" stroke-width="0.5"/><rect x="96.2" y="39.0" width="9.8" height="4.8" fill="#7C8490" stroke="#1C1F24" stroke-width="0.5"/><rect x="108.4" y="39.0" width="9.8" height="4.8" fill="#7C8490" stroke="#1C1F24" stroke-width="0.5"/><rect x="120.6" y="39.0" width="9.8" height="4.8" fill="#7C8490" stroke="#1C1F24" stroke-width="0.5"/><rect x="84.0" y="45.8" width="9.8" height="4.8" fill="#7C8490" stroke="#1C1F24" stroke-width="0.5"/><rect x="96.2" y="45.8" width="9.8" height="4.8" fill="#7C8490" stroke="#1C1F24" stroke-width="0.5"/><rect x="108.4" y="45.8" width="9.8" height="4.8" fill="#7C8490" stroke="#1C1F24" stroke-width="0.5"/><rect x="120.6" y="45.8" width="9.8" height="4.8" fill="#7C8490" stroke="#1C1F24" stroke-width="0.5"/><rect x="84.0" y="52.6" width="9.8" height="4.8" fill="#7C8490" stroke="#1C1F24" stroke-width="0.5"/><rect x="96.2" y="52.6" width="9.8" height="4.8" fill="#7C8490" stroke="#1C1F24" stroke-width="0.5"/><rect x="108.4" y="52.6" width="9.8" height="4.8" fill="#7C8490" stroke="#1C1F24" stroke-width="0.5"/><rect x="120.6" y="52.6" width="9.8" height="4.8" fill="#7C8490" stroke="#1C1F24" stroke-width="0.5"/>
+
+</svg>

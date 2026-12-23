@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 72" width="180" height="72" shape-rendering="crispEdges">
+
+  <rect x="34" y="10" width="112" height="52" fill="#1D5DC0"/>
+  <rect x="34" y="42.5" width="112" height="2.2" fill="#144492"/>
+  <text x="90.0" y="14.8" fill="#F5F7FA" font-family="sans-serif" font-size="3.8" font-weight="bold" text-anchor="middle" shape-rendering="geometricPrecision">BOSS  GM-800</text>
+  <!-- dark blue-white LCD top-center -->
+  <rect x="68" y="16.5" width="44" height="15" fill="#0B111C" stroke="#123878" stroke-width="0.6"/>
+  <text x="71.0" y="28.0" fill="#BFD8FF" font-family="sans-serif" font-size="8.6" font-weight="bold" text-anchor="start" shape-rendering="geometricPrecision">001</text>
+  <rect x="96" y="21.5" width="13" height="1.8" fill="#9CC4F8"/>
+  <rect x="96" y="24.5" width="10" height="1.5" fill="#7098CC"/>
+  <!-- 4 chrome knobs directly beneath LCD + OUTPUT LEVEL left + SELECT right -->
+  <circle cx="73.5" cy="36.8" r="2.6" fill="#1E2228" shape-rendering="geometricPrecision"/><circle cx="73.5" cy="36.8" r="1.9" fill="#D2D8E0" shape-rendering="geometricPrecision"/><rect x="73.2" y="34.9" width="0.7" height="1.8" fill="#1E2228"/><circle cx="84.5" cy="36.8" r="2.6" fill="#1E2228" shape-rendering="geometricPrecision"/><circle cx="84.5" cy="36.8" r="1.9" fill="#D2D8E0" shape-rendering="geometricPrecision"/><rect x="84.2" y="34.9" width="0.7" height="1.8" fill="#1E2228"/><circle cx="95.5" cy="36.8" r="2.6" fill="#1E2228" shape-rendering="geometricPrecision"/><circle cx="95.5" cy="36.8" r="1.9" fill="#D2D8E0" shape-rendering="geometricPrecision"/><rect x="95.2" y="34.9" width="0.7" height="1.8" fill="#1E2228"/><circle cx="106.5" cy="36.8" r="2.6" fill="#1E2228" shape-rendering="geometricPrecision"/><circle cx="106.5" cy="36.8" r="1.9" fill="#D2D8E0" shape-rendering="geometricPrecision"/><rect x="106.2" y="34.9" width="0.7" height="1.8" fill="#1E2228"/>
+  <circle cx="50.0" cy="19.5" r="2.8" fill="#1E2228" shape-rendering="geometricPrecision"/><circle cx="50.0" cy="19.5" r="2.0" fill="#D2D8E0" shape-rendering="geometricPrecision"/><rect x="49.6" y="17.5" width="0.7" height="2.0" fill="#1E2228"/>
+  <circle cx="130.0" cy="19.5" r="2.8" fill="#1E2228" shape-rendering="geometricPrecision"/><circle cx="130.0" cy="19.5" r="2.0" fill="#D2D8E0" shape-rendering="geometricPrecision"/><rect x="129.7" y="17.5" width="0.7" height="2.0" fill="#1E2228"/>
+  <!-- 4 glowing white part buttons left -->
+  <rect x="39.0" y="27.5" width="4.2" height="2.2" fill="#DCEBFF"/><rect x="45.5" y="27.5" width="4.2" height="2.2" fill="#DCEBFF"/><rect x="52.0" y="27.5" width="4.2" height="2.2" fill="#DCEBFF"/><rect x="58.5" y="27.5" width="4.2" height="2.2" fill="#DCEBFF"/>
+  <!-- edit buttons right -->
+  <rect x="120" y="27" width="4.6" height="2.2" fill="#16181C"/><rect x="127" y="27" width="4.6" height="2.2" fill="#16181C"/><rect x="134" y="27" width="4.6" height="2.2" fill="#16181C"/><rect x="120" y="32" width="4.6" height="2.2" fill="#16181C"/><rect x="127" y="32" width="4.6" height="2.2" fill="#16181C"/><rect x="134" y="32" width="4.6" height="2.2" fill="#16181C"/>
+  <!-- 4 footswitches bottom w/ blue, blue, GREEN, white LED bars -->
+  <rect x="41" y="48.5" width="10" height="1.5" fill="#7CE4FF"/><rect x="69" y="48.5" width="10" height="1.5" fill="#7CE4FF"/><rect x="97" y="48.5" width="10" height="1.5" fill="#38E068"/><rect x="125" y="48.5" width="10" height="1.5" fill="#F5F7FA"/>
+  <circle cx="46.0" cy="55.0" r="2.8" fill="#7D8590" shape-rendering="geometricPrecision"/><circle cx="46.0" cy="55.0" r="1.8" fill="#E4E8EE" shape-rendering="geometricPrecision"/><circle cx="74.0" cy="55.0" r="2.8" fill="#7D8590" shape-rendering="geometricPrecision"/><circle cx="74.0" cy="55.0" r="1.8" fill="#E4E8EE" shape-rendering="geometricPrecision"/><circle cx="102.0" cy="55.0" r="2.8" fill="#7D8590" shape-rendering="geometricPrecision"/><circle cx="102.0" cy="55.0" r="1.8" fill="#E4E8EE" shape-rendering="geometricPrecision"/><circle cx="130.0" cy="55.0" r="2.8" fill="#7D8590" shape-rendering="geometricPrecision"/><circle cx="130.0" cy="55.0" r="1.8" fill="#E4E8EE" shape-rendering="geometricPrecision"/>
+
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 72" width="180" height="72" shape-rendering="crispEdges">
+
+  <rect x="22" y="11" width="136" height="50" fill="#16181C"/>
+  <rect x="25" y="14" width="130" height="22" fill="#1E2228"/>
+  <text x="28.0" y="18.2" fill="#F5F7FA" font-family="sans-serif" font-size="3.6" font-weight="bold" text-anchor="start" shape-rendering="geometricPrecision">BOSS</text>
+  <text x="28.0" y="22.2" fill="#F5F7FA" font-family="sans-serif" font-size="3.8" font-weight="bold" text-anchor="start" shape-rendering="geometricPrecision">ME-5</text>
+  <!-- iconic bright cyan-blue horizontal accent lines -->
+  <rect x="27" y="23.5" width="126" height="1.2" fill="#26C6DA"/>
+  <rect x="27" y="34.2" width="126" height="1.2" fill="#26C6DA"/>
+  <!-- white-outlined effect chain boxes -->
+  <rect x="29.0" y="26" width="14" height="6.8" fill="none" stroke="#C8D0DA" stroke-width="0.6"/><rect x="45.5" y="26" width="14" height="6.8" fill="none" stroke="#C8D0DA" stroke-width="0.6"/><rect x="62.0" y="26" width="14" height="6.8" fill="none" stroke="#C8D0DA" stroke-width="0.6"/><rect x="78.5" y="26" width="14" height="6.8" fill="none" stroke="#C8D0DA" stroke-width="0.6"/><rect x="95.0" y="26" width="14" height="6.8" fill="none" stroke="#C8D0DA" stroke-width="0.6"/>
+  <!-- red 2-digit 7-seg upper-right -->
+  <rect x="115" y="18" width="14" height="6.5" fill="#240808" stroke="#68707A" stroke-width="0.5"/>
+  <rect x="117.5" y="19.5" width="3.5" height="3.6" fill="#E53935"/>
+  <rect x="123" y="19.5" width="3.5" height="3.6" fill="#E53935"/>
+  <rect x="115.0" y="27.5" width="5" height="3.5" fill="#323740"/><rect x="122.5" y="27.5" width="5" height="3.5" fill="#323740"/><rect x="130.0" y="27.5" width="5" height="3.5" fill="#323740"/><rect x="137.5" y="27.5" width="5" height="3.5" fill="#323740"/><rect x="145.0" y="27.5" width="5" height="3.5" fill="#323740"/>
+  <!-- 5 black Boss treadle pedals (1 2 3 4 B) -->
+  <rect x="27.0" y="38.5" width="21" height="20" fill="#262A32"/><rect x="30.0" y="44.5" width="15" height="12" fill="#121418"/><text x="37.5" y="43.0" fill="#F5F7FA" font-family="sans-serif" font-size="3.8" font-weight="bold" text-anchor="middle" shape-rendering="geometricPrecision">1</text><rect x="53.2" y="38.5" width="21" height="20" fill="#262A32"/><rect x="56.2" y="44.5" width="15" height="12" fill="#121418"/><text x="63.7" y="43.0" fill="#F5F7FA" font-family="sans-serif" font-size="3.8" font-weight="bold" text-anchor="middle" shape-rendering="geometricPrecision">2</text><rect x="79.4" y="38.5" width="21" height="20" fill="#262A32"/><rect x="82.4" y="44.5" width="15" height="12" fill="#121418"/><text x="89.9" y="43.0" fill="#F5F7FA" font-family="sans-serif" font-size="3.8" font-weight="bold" text-anchor="middle" shape-rendering="geometricPrecision">3</text><rect x="105.6" y="38.5" width="21" height="20" fill="#262A32"/><rect x="108.6" y="44.5" width="15" height="12" fill="#121418"/><text x="116.1" y="43.0" fill="#F5F7FA" font-family="sans-serif" font-size="3.8" font-weight="bold" text-anchor="middle" shape-rendering="geometricPrecision">4</text><rect x="131.8" y="38.5" width="21" height="20" fill="#262A32"/><rect x="134.8" y="44.5" width="15" height="12" fill="#121418"/><text x="142.3" y="43.0" fill="#F5F7FA" font-family="sans-serif" font-size="3.8" font-weight="bold" text-anchor="middle" shape-rendering="geometricPrecision">B</text>
+  <circle cx="31" cy="40.5" r="1.0" fill="#E53935" shape-rendering="geometricPrecision"/>
+
+</svg>

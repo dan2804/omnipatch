@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 72" width="180" height="72" shape-rendering="crispEdges">
+
+  <rect x="26" y="10" width="128" height="52" fill="#DC9A18"/>
+  <text x="31.0" y="16.0" fill="#16181C" font-family="sans-serif" font-size="4.2" font-weight="bold" text-anchor="start" shape-rendering="geometricPrecision">BOSS  GP-10</text>
+  <!-- orange-amber backlit LCD top-left -->
+  <rect x="33" y="19" width="38" height="11" fill="#16181C"/>
+  <rect x="35" y="21" width="34" height="7" fill="#D8641C"/>
+  <rect x="37" y="22.8" width="24" height="1.4" fill="#2A1004"/>
+  <rect x="37" y="25.2" width="18" height="1.4" fill="#2A1004"/>
+  <!-- 2 knobs + edit buttons -->
+  <circle cx="35.0" cy="35.0" r="2.8" fill="#1B1E24" shape-rendering="geometricPrecision"/><rect x="34.6" y="32.4" width="0.7" height="2.4" fill="#F5F7FA"/>
+  <circle cx="66.0" cy="35.0" r="2.8" fill="#1B1E24" shape-rendering="geometricPrecision"/><rect x="65.7" y="32.4" width="0.7" height="2.4" fill="#F5F7FA"/>
+  <rect x="78" y="18.0" width="4.6" height="2.6" fill="#16181C"/><rect x="85" y="18.0" width="4.6" height="2.6" fill="#16181C"/><rect x="92" y="18.0" width="4.6" height="2.6" fill="#16181C"/><rect x="78" y="23.5" width="4.6" height="2.6" fill="#16181C"/><rect x="85" y="23.5" width="4.6" height="2.6" fill="#16181C"/><rect x="92" y="23.5" width="4.6" height="2.6" fill="#16181C"/>
+  <!-- 2 prominent black Boss treadle pedals center -->
+  <rect x="44" y="42" width="28" height="16" fill="#16181C"/>
+  <rect x="47" y="44.5" width="22" height="11" fill="#2A2E36"/>
+  <rect x="82" y="42" width="28" height="16" fill="#16181C"/>
+  <rect x="85" y="44.5" width="22" height="11" fill="#2A2E36"/>
+  <!-- right large black expression pedal -->
+  <rect x="120" y="13" width="30" height="46" fill="#16181C"/>
+  <rect x="123" y="16" width="24" height="40" fill="#2A2E36"/>
+  <line x1="125" y1="22.0" x2="145" y2="22.0" stroke="#14161A" stroke-width="1.0"/><line x1="125" y1="27.5" x2="145" y2="27.5" stroke="#14161A" stroke-width="1.0"/><line x1="125" y1="33.0" x2="145" y2="33.0" stroke="#14161A" stroke-width="1.0"/><line x1="125" y1="38.5" x2="145" y2="38.5" stroke="#14161A" stroke-width="1.0"/><line x1="125" y1="44.0" x2="145" y2="44.0" stroke="#14161A" stroke-width="1.0"/><line x1="125" y1="49.5" x2="145" y2="49.5" stroke="#14161A" stroke-width="1.0"/>
+
+</svg>

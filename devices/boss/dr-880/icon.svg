@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 72" width="180" height="72" shape-rendering="crispEdges">
+
+  <rect x="44" y="8" width="92" height="56" fill="#8E9DB0"/>
+  <!-- black upper bezel -->
+  <rect x="47" y="10.5" width="86" height="16.5" fill="#16181C"/>
+  <text x="50.0" y="14.5" fill="#F5F7FA" font-family="sans-serif" font-size="3.0" font-weight="bold" text-anchor="start" shape-rendering="geometricPrecision">BOSS  DR-880</text>
+  <!-- 4 small knobs left inside black bezel -->
+  <circle cx="52.0" cy="21.5" r="2.0" fill="#1B1E24" shape-rendering="geometricPrecision"/><rect x="51.6" y="19.7" width="0.7" height="1.7" fill="#B8C4D4"/><circle cx="57.6" cy="21.5" r="2.0" fill="#1B1E24" shape-rendering="geometricPrecision"/><rect x="57.2" y="19.7" width="0.7" height="1.7" fill="#B8C4D4"/><circle cx="63.2" cy="21.5" r="2.0" fill="#1B1E24" shape-rendering="geometricPrecision"/><rect x="62.9" y="19.7" width="0.7" height="1.7" fill="#B8C4D4"/><circle cx="68.8" cy="21.5" r="2.0" fill="#1B1E24" shape-rendering="geometricPrecision"/><rect x="68.5" y="19.7" width="0.7" height="1.7" fill="#B8C4D4"/>
+  <!-- BRIGHT LIME-GREEN backlit LCD center -->
+  <rect x="75" y="13" width="36" height="11.5" fill="#6AD848"/>
+  <rect x="77" y="15" width="12" height="5" fill="#2A6618"/>
+  <rect x="92" y="18" width="16" height="3.5" fill="#2A6618"/>
+  <!-- large black VALUE dial right -->
+  <circle cx="122.5" cy="18.8" r="6.2" fill="#242830" stroke="#6E7888" stroke-width="0.7" shape-rendering="geometricPrecision"/>
+  <!-- coral-red illuminated buttons (EFFECT, EZ COMPOSE, TSC) -->
+  <rect x="50" y="31.5" width="8" height="3.2" fill="#F27868"/>
+  <rect x="85" y="31.5" width="9" height="3.2" fill="#F27868"/>
+  <rect x="96" y="31.5" width="9" height="3.2" fill="#F27868"/>
+  <rect x="121" y="31.5" width="8.5" height="3.2" fill="#F27868"/>
+  <!-- left nav diamond + glowing GREEN PLAY button + red REC -->
+  <polygon points="75,32 79,36 75,40 71,36" fill="#C4CEDB"/>
+  <rect x="50" y="48.5" width="10" height="3.6" fill="#B8C4D2"/>
+  <rect x="63" y="48.5" width="11" height="3.6" fill="#6AE870"/>
+  <circle cx="78" cy="50.3" r="2.0" fill="#E53935" shape-rendering="geometricPrecision"/>
+  <!-- 20 dark charcoal pads (4x5 grid) right -->
+  <rect x="85.0" y="37.5" width="6.8" height="3.2" fill="#262A32"/><rect x="93.8" y="37.5" width="6.8" height="3.2" fill="#262A32"/><rect x="102.6" y="37.5" width="6.8" height="3.2" fill="#262A32"/><rect x="111.4" y="37.5" width="6.8" height="3.2" fill="#262A32"/><rect x="120.2" y="37.5" width="6.8" height="3.2" fill="#262A32"/><rect x="85.0" y="41.9" width="6.8" height="3.2" fill="#262A32"/><rect x="93.8" y="41.9" width="6.8" height="3.2" fill="#262A32"/><rect x="102.6" y="41.9" width="6.8" height="3.2" fill="#262A32"/><rect x="111.4" y="41.9" width="6.8" height="3.2" fill="#262A32"/><rect x="120.2" y="41.9" width="6.8" height="3.2" fill="#262A32"/><rect x="85.0" y="46.3" width="6.8" height="3.2" fill="#262A32"/><rect x="93.8" y="46.3" width="6.8" height="3.2" fill="#262A32"/><rect x="102.6" y="46.3" width="6.8" height="3.2" fill="#262A32"/><rect x="111.4" y="46.3" width="6.8" height="3.2" fill="#262A32"/><rect x="120.2" y="46.3" width="6.8" height="3.2" fill="#262A32"/><rect x="85.0" y="50.7" width="6.8" height="3.2" fill="#262A32"/><rect x="93.8" y="50.7" width="6.8" height="3.2" fill="#262A32"/><rect x="102.6" y="50.7" width="6.8" height="3.2" fill="#262A32"/><rect x="111.4" y="50.7" width="6.8" height="3.2" fill="#262A32"/><rect x="120.2" y="50.7" width="6.8" height="3.2" fill="#262A32"/>
+  <!-- bottom favorite bar -->
+  <rect x="52" y="57" width="76" height="3.2" fill="#5E6C7E"/>
+
+</svg>

@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 72" width="180" height="72" shape-rendering="crispEdges">
+
+  <rect x="26" y="7" width="128" height="58" fill="#1A1C20"/>
+  <rect x="23" y="7" width="4.5" height="58" fill="#8A5632"/>
+  <rect x="152.5" y="7" width="4.5" height="58" fill="#8A5632"/>
+  <rect x="28" y="9" width="124" height="54" fill="#23262C"/>
+  <!-- header: Dave Smith + TEMPEST + Roger Linn -->
+  <text x="42.0" y="14.5" fill="#4FC3F7" font-family="sans-serif" font-size="3.0" font-weight="bold" text-anchor="start" shape-rendering="geometricPrecision">Dave Smith</text>
+  <text x="82.0" y="15.0" fill="#F4F6F8" font-family="sans-serif" font-size="5.2" font-weight="bold" text-anchor="middle" shape-rendering="geometricPrecision">TEMPEST</text>
+  <!-- 3 rows of silver-capped knobs across upper-left/center -->
+  <circle cx="38.0" cy="21.0" r="1.8" fill="#1E2228" shape-rendering="geometricPrecision"/>
+<rect x="37.6" y="19.4" width="0.8" height="1.8" fill="#C8CFD8"/>
+<circle cx="46.6" cy="21.0" r="1.8" fill="#1E2228" shape-rendering="geometricPrecision"/>
+<rect x="46.2" y="19.4" width="0.8" height="1.8" fill="#C8CFD8"/>
+<circle cx="55.2" cy="21.0" r="1.8" fill="#1E2228" shape-rendering="geometricPrecision"/>
+<rect x="54.8" y="19.4" width="0.8" height="1.8" fill="#C8CFD8"/>
+<circle cx="63.8" cy="21.0" r="1.8" fill="#1E2228" shape-rendering="geometricPrecision"/>
+<rect x="63.4" y="19.4" width="0.8" height="1.8" fill="#C8CFD8"/>
+<circle cx="72.4" cy="21.0" r="1.8" fill="#1E2228" shape-rendering="geometricPrecision"/>
+<rect x="72.0" y="19.4" width="0.8" height="1.8" fill="#C8CFD8"/>
+<circle cx="81.0" cy="21.0" r="1.8" fill="#1E2228" shape-rendering="geometricPrecision"/>
+<rect x="80.6" y="19.4" width="0.8" height="1.8" fill="#C8CFD8"/>
+<circle cx="89.6" cy="21.0" r="1.8" fill="#1E2228" shape-rendering="geometricPrecision"/>
+<rect x="89.2" y="19.4" width="0.8" height="1.8" fill="#C8CFD8"/>
+<circle cx="98.2" cy="21.0" r="1.8" fill="#1E2228" shape-rendering="geometricPrecision"/>
+<rect x="97.8" y="19.4" width="0.8" height="1.8" fill="#C8CFD8"/>
+  <circle cx="38.0" cy="28.0" r="1.8" fill="#1E2228" shape-rendering="geometricPrecision"/>
+<rect x="37.6" y="26.4" width="0.8" height="1.8" fill="#C8CFD8"/>
+<circle cx="46.6" cy="28.0" r="1.8" fill="#1E2228" shape-rendering="geometricPrecision"/>
+<rect x="46.2" y="26.4" width="0.8" height="1.8" fill="#C8CFD8"/>
+<circle cx="55.2" cy="28.0" r="1.8" fill="#1E2228" shape-rendering="geometricPrecision"/>
+<rect x="54.8" y="26.4" width="0.8" height="1.8" fill="#C8CFD8"/>
+<circle cx="63.8" cy="28.0" r="1.8" fill="#1E2228" shape-rendering="geometricPrecision"/>
+<rect x="63.4" y="26.4" width="0.8" height="1.8" fill="#C8CFD8"/>
+<circle cx="72.4" cy="28.0" r="1.8" fill="#1E2228" shape-rendering="geometricPrecision"/>
+<rect x="72.0" y="26.4" width="0.8" height="1.8" fill="#C8CFD8"/>
+<circle cx="81.0" cy="28.0" r="1.8" fill="#1E2228" shape-rendering="geometricPrecision"/>
+<rect x="80.6" y="26.4" width="0.8" height="1.8" fill="#C8CFD8"/>
+<circle cx="89.6" cy="28.0" r="1.8" fill="#1E2228" shape-rendering="geometricPrecision"/>
+<rect x="89.2" y="26.4" width="0.8" height="1.8" fill="#C8CFD8"/>
+<circle cx="98.2" cy="28.0" r="1.8" fill="#1E2228" shape-rendering="geometricPrecision"/>
+<rect x="97.8" y="26.4" width="0.8" height="1.8" fill="#C8CFD8"/>
+  <!-- blue LEDs -->
+  <rect x="32" y="20" width="1.8" height="1.8" fill="#4FC3F7"/>
+  <rect x="32" y="27" width="1.8" height="1.8" fill="#4FC3F7"/>
+  <!-- bright cyan OLED screen on right -->
+  <rect x="114" y="22" width="33" height="8" fill="#0E2E4A" stroke="#687686" stroke-width="0.6"/>
+  <rect x="116" y="24" width="29" height="1.6" fill="#4FC3F7"/>
+  <rect x="116" y="27" width="22" height="1.6" fill="#81D4FA"/>
+  <circle cx="118.0" cy="17.0" r="1.7" fill="#1E2228" shape-rendering="geometricPrecision"/>
+<rect x="117.6" y="15.5" width="0.8" height="1.7" fill="#C8CFD8"/>
+<circle cx="126.5" cy="17.0" r="1.7" fill="#1E2228" shape-rendering="geometricPrecision"/>
+<rect x="126.1" y="15.5" width="0.8" height="1.7" fill="#C8CFD8"/>
+<circle cx="135.0" cy="17.0" r="1.7" fill="#1E2228" shape-rendering="geometricPrecision"/>
+<rect x="134.6" y="15.5" width="0.8" height="1.7" fill="#C8CFD8"/>
+<circle cx="143.5" cy="17.0" r="1.7" fill="#1E2228" shape-rendering="geometricPrecision"/>
+<rect x="143.1" y="15.5" width="0.8" height="1.7" fill="#C8CFD8"/>
+  <!-- orange REC button & transport under OLED -->
+  <rect x="122" y="35.5" width="5.5" height="3.8" fill="#F4511E"/>
+  <rect x="130" y="35.5" width="5.5" height="3.8" fill="#181A1F"/>
+  <rect x="138" y="35.5" width="5.5" height="3.8" fill="#181A1F"/>
+  <!-- 2 vertical black touch-strip sliders bottom-left -->
+  <rect x="31" y="42" width="6.5" height="18" fill="#0F1115" stroke="#48505C" stroke-width="0.5"/>
+  <rect x="40" y="42" width="6.5" height="18" fill="#0F1115" stroke="#48505C" stroke-width="0.5"/>
+  <rect x="33.5" y="49" width="1.6" height="3" fill="#4FC3F7"/>
+  <!-- 16 iconic large light-grey square drum pads (2x8) -->
+  <rect x="51.0" y="42.0" width="10.2" height="8.0" fill="#DCDFE4"/><rect x="63.2" y="42.0" width="10.2" height="8.0" fill="#DCDFE4"/><rect x="75.4" y="42.0" width="10.2" height="8.0" fill="#DCDFE4"/><rect x="87.6" y="42.0" width="10.2" height="8.0" fill="#DCDFE4"/><rect x="99.8" y="42.0" width="10.2" height="8.0" fill="#DCDFE4"/><rect x="112.0" y="42.0" width="10.2" height="8.0" fill="#DCDFE4"/><rect x="124.19999999999999" y="42.0" width="10.2" height="8.0" fill="#DCDFE4"/><rect x="136.39999999999998" y="42.0" width="10.2" height="8.0" fill="#DCDFE4"/><rect x="51.0" y="51.5" width="10.2" height="8.0" fill="#DCDFE4"/><rect x="63.2" y="51.5" width="10.2" height="8.0" fill="#DCDFE4"/><rect x="75.4" y="51.5" width="10.2" height="8.0" fill="#DCDFE4"/><rect x="87.6" y="51.5" width="10.2" height="8.0" fill="#DCDFE4"/><rect x="99.8" y="51.5" width="10.2" height="8.0" fill="#DCDFE4"/><rect x="112.0" y="51.5" width="10.2" height="8.0" fill="#DCDFE4"/><rect x="124.19999999999999" y="51.5" width="10.2" height="8.0" fill="#DCDFE4"/><rect x="136.39999999999998" y="51.5" width="10.2" height="8.0" fill="#DCDFE4"/>
+
+</svg>

@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 72" width="180" height="72" shape-rendering="crispEdges">
+
+  <rect x="14" y="16" width="152" height="40" fill="#1A1C20"/>
+  <rect x="17" y="18" width="146" height="17" fill="#AEB5BE"/>
+  <rect x="18" y="19" width="144" height="15" fill="#9AA2AC"/>
+  <text x="21.0" y="25.0" fill="#1A1C20" font-family="sans-serif" font-size="4.4" font-weight="bold" text-anchor="start" shape-rendering="geometricPrecision">MAX</text>
+  <text x="159.0" y="23.0" fill="#1A1C20" font-family="sans-serif" font-size="3.2" font-weight="bold" text-anchor="end" shape-rendering="geometricPrecision">SEQUENTIAL</text>
+  <!-- left black/red/cream matrix -->
+  <rect x="38" y="21" width="38" height="11" fill="#262A30"/>
+  <rect x="40.0" y="23" width="3" height="2.4" fill="#E53935"/><rect x="44.4" y="23" width="3" height="2.4" fill="#E8E4D8"/><rect x="48.8" y="23" width="3" height="2.4" fill="#E8E4D8"/><rect x="53.2" y="23" width="3" height="2.4" fill="#E8E4D8"/><rect x="57.6" y="23" width="3" height="2.4" fill="#E53935"/><rect x="62.0" y="23" width="3" height="2.4" fill="#E8E4D8"/><rect x="66.4" y="23" width="3" height="2.4" fill="#E8E4D8"/><rect x="70.80000000000001" y="23" width="3" height="2.4" fill="#E8E4D8"/>
+  <rect x="40.0" y="27.5" width="3" height="2.4" fill="#5A626D"/><rect x="44.4" y="27.5" width="3" height="2.4" fill="#5A626D"/><rect x="48.8" y="27.5" width="3" height="2.4" fill="#5A626D"/><rect x="53.2" y="27.5" width="3" height="2.4" fill="#5A626D"/><rect x="57.6" y="27.5" width="3" height="2.4" fill="#5A626D"/><rect x="62.0" y="27.5" width="3" height="2.4" fill="#5A626D"/><rect x="66.4" y="27.5" width="3" height="2.4" fill="#5A626D"/><rect x="70.80000000000001" y="27.5" width="3" height="2.4" fill="#5A626D"/>
+  <!-- red LED + center param table -->
+  <rect x="81" y="22" width="10" height="4" fill="#180808"/>
+  <rect x="82.5" y="23" width="7" height="2" fill="#E53935"/>
+  <rect x="95" y="22" width="46" height="10" fill="#7D8590"/>
+  <rect x="97" y="24" width="42" height="1.4" fill="#D5DBE2"/>
+  <rect x="97" y="27" width="36" height="1.4" fill="#D5DBE2"/>
+  <rect x="97" y="30" width="28" height="1.4" fill="#D5DBE2"/>
+  <!-- pitch/mod & 49 keys -->
+  <rect x="19.0" y="38.0" width="2.8" height="12.0" fill="#0C0D10"/>
+<rect x="19.7" y="39.2" width="1.4" height="9.6" fill="#3C424D"/>
+<rect x="19.7" y="43.3" width="1.4" height="1.4" fill="#A0A8B2"/>
+<rect x="24.0" y="38.0" width="2.8" height="12.0" fill="#0C0D10"/>
+<rect x="24.7" y="39.2" width="1.4" height="9.6" fill="#3C424D"/>
+<rect x="24.7" y="43.3" width="1.4" height="1.4" fill="#A0A8B2"/>
+  <rect x="31.0" y="37.0" width="131.0" height="17.0" fill="#ECEEF0"/>
+<line x1="35.5" y1="37.0" x2="35.5" y2="54.0" stroke="#C5CBD2" stroke-width="0.45"/>
+<line x1="40.0" y1="37.0" x2="40.0" y2="54.0" stroke="#C5CBD2" stroke-width="0.45"/>
+<line x1="44.6" y1="37.0" x2="44.6" y2="54.0" stroke="#C5CBD2" stroke-width="0.45"/>
+<line x1="49.1" y1="37.0" x2="49.1" y2="54.0" stroke="#C5CBD2" stroke-width="0.45"/>
+<line x1="53.6" y1="37.0" x2="53.6" y2="54.0" stroke="#C5CBD2" stroke-width="0.45"/>
+<line x1="58.1" y1="37.0" x2="58.1" y2="54.0" stroke="#C5CBD2" stroke-width="0.45"/>
+<line x1="62.6" y1="37.0" x2="62.6" y2="54.0" stroke="#C5CBD2" stroke-width="0.45"/>
+<line x1="67.1" y1="37.0" x2="67.1" y2="54.0" stroke="#C5CBD2" stroke-width="0.45"/>
+<line x1="71.7" y1="37.0" x2="71.7" y2="54.0" stroke="#C5CBD2" stroke-width="0.45"/>
+<line x1="76.2" y1="37.0" x2="76.2" y2="54.0" stroke="#C5CBD2" stroke-width="0.45"/>
+<line x1="80.7" y1="37.0" x2="80.7" y2="54.0" stroke="#C5CBD2" stroke-width="0.45"/>
+<line x1="85.2" y1="37.0" x2="85.2" y2="54.0" stroke="#C5CBD2" stroke-width="0.45"/>
+<line x1="89.7" y1="37.0" x2="89.7" y2="54.0" stroke="#C5CBD2" stroke-width="0.45"/>
+<line x1="94.2" y1="37.0" x2="94.2" y2="54.0" stroke="#C5CBD2" stroke-width="0.45"/>
+<line x1="98.8" y1="37.0" x2="98.8" y2="54.0" stroke="#C5CBD2" stroke-width="0.45"/>
+<line x1="103.3" y1="37.0" x2="103.3" y2="54.0" stroke="#C5CBD2" stroke-width="0.45"/>
+<line x1="107.8" y1="37.0" x2="107.8" y2="54.0" stroke="#C5CBD2" stroke-width="0.45"/>
+<line x1="112.3" y1="37.0" x2="112.3" y2="54.0" stroke="#C5CBD2" stroke-width="0.45"/>
+<line x1="116.8" y1="37.0" x2="116.8" y2="54.0" stroke="#C5CBD2" stroke-width="0.45"/>
+<line x1="121.3" y1="37.0" x2="121.3" y2="54.0" stroke="#C5CBD2" stroke-width="0.45"/>
+<line x1="125.9" y1="37.0" x2="125.9" y2="54.0" stroke="#C5CBD2" stroke-width="0.45"/>
+<line x1="130.4" y1="37.0" x2="130.4" y2="54.0" stroke="#C5CBD2" stroke-width="0.45"/>
+<line x1="134.9" y1="37.0" x2="134.9" y2="54.0" stroke="#C5CBD2" stroke-width="0.45"/>
+<line x1="139.4" y1="37.0" x2="139.4" y2="54.0" stroke="#C5CBD2" stroke-width="0.45"/>
+<line x1="143.9" y1="37.0" x2="143.9" y2="54.0" stroke="#C5CBD2" stroke-width="0.45"/>
+<line x1="148.4" y1="37.0" x2="148.4" y2="54.0" stroke="#C5CBD2" stroke-width="0.45"/>
+<line x1="153.0" y1="37.0" x2="153.0" y2="54.0" stroke="#C5CBD2" stroke-width="0.45"/>
+<line x1="157.5" y1="37.0" x2="157.5" y2="54.0" stroke="#C5CBD2" stroke-width="0.45"/>
+<rect x="34.1" y="37.0" width="2.8" height="10.2" fill="#16181C"/>
+<rect x="38.6" y="37.0" width="2.8" height="10.2" fill="#16181C"/>
+<rect x="47.7" y="37.0" width="2.8" height="10.2" fill="#16181C"/>
+<rect x="52.2" y="37.0" width="2.8" height="10.2" fill="#16181C"/>
+<rect x="56.7" y="37.0" width="2.8" height="10.2" fill="#16181C"/>
+<rect x="65.7" y="37.0" width="2.8" height="10.2" fill="#16181C"/>
+<rect x="70.3" y="37.0" width="2.8" height="10.2" fill="#16181C"/>
+<rect x="79.3" y="37.0" width="2.8" height="10.2" fill="#16181C"/>
+<rect x="83.8" y="37.0" width="2.8" height="10.2" fill="#16181C"/>
+<rect x="88.3" y="37.0" width="2.8" height="10.2" fill="#16181C"/>
+<rect x="97.4" y="37.0" width="2.8" height="10.2" fill="#16181C"/>
+<rect x="101.9" y="37.0" width="2.8" height="10.2" fill="#16181C"/>
+<rect x="110.9" y="37.0" width="2.8" height="10.2" fill="#16181C"/>
+<rect x="115.4" y="37.0" width="2.8" height="10.2" fill="#16181C"/>
+<rect x="119.9" y="37.0" width="2.8" height="10.2" fill="#16181C"/>
+<rect x="129.0" y="37.0" width="2.8" height="10.2" fill="#16181C"/>
+<rect x="133.5" y="37.0" width="2.8" height="10.2" fill="#16181C"/>
+<rect x="142.5" y="37.0" width="2.8" height="10.2" fill="#16181C"/>
+<rect x="147.0" y="37.0" width="2.8" height="10.2" fill="#16181C"/>
+<rect x="151.6" y="37.0" width="2.8" height="10.2" fill="#16181C"/>
+
+</svg>

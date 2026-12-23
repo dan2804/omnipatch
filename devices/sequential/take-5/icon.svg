@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 72" width="180" height="72" shape-rendering="crispEdges">
+
+  <rect x="18" y="11" width="144" height="50" fill="#1A1C20"/>
+  <rect x="21" y="13" width="138" height="25" fill="#121417"/>
+  <!-- deep slate-blue-grey central synth zone -->
+  <rect x="44" y="21" width="112" height="11.5" fill="#252D3D"/>
+  <!-- pitch/mod wheels on left panel above keys -->
+  <rect x="25.0" y="21.5" width="2.6" height="10.5" fill="#0C0D10"/>
+<rect x="25.7" y="22.7" width="1.2" height="8.1" fill="#3C424D"/>
+<rect x="25.7" y="26.1" width="1.2" height="1.4" fill="#A0A8B2"/>
+<rect x="30.0" y="21.5" width="2.6" height="10.5" fill="#0C0D10"/>
+<rect x="30.7" y="22.7" width="1.2" height="8.1" fill="#3C424D"/>
+<rect x="30.7" y="26.1" width="1.2" height="1.4" fill="#A0A8B2"/>
+  <text x="24.0" y="36.2" fill="#F4F6F8" font-family="sans-serif" font-size="3.6" font-weight="bold" text-anchor="start" shape-rendering="geometricPrecision">TAKE 5</text>
+  <!-- top OLED + small red 7-seg below -->
+  <rect x="74" y="14.8" width="15" height="4.8" fill="#121822" stroke="#5A6474" stroke-width="0.5"/>
+  <rect x="75.8" y="16.4" width="11" height="1.4" fill="#DCE8F8"/>
+  <rect x="81" y="33.5" width="8" height="3" fill="#240808"/>
+  <rect x="82.2" y="34.2" width="5.5" height="1.5" fill="#F4511E"/>
+  <!-- knobs -->
+  <circle cx="26.0" cy="17.0" r="1.3" fill="#2F343C" shape-rendering="geometricPrecision"/>
+<rect x="25.6" y="15.9" width="0.8" height="1.3" fill="#D0D6DC"/>
+<circle cx="32.6" cy="17.0" r="1.3" fill="#2F343C" shape-rendering="geometricPrecision"/>
+<rect x="32.2" y="15.9" width="0.8" height="1.3" fill="#D0D6DC"/>
+<circle cx="39.2" cy="17.0" r="1.3" fill="#2F343C" shape-rendering="geometricPrecision"/>
+<rect x="38.8" y="15.9" width="0.8" height="1.3" fill="#D0D6DC"/>
+<circle cx="45.8" cy="17.0" r="1.3" fill="#2F343C" shape-rendering="geometricPrecision"/>
+<rect x="45.4" y="15.9" width="0.8" height="1.3" fill="#D0D6DC"/>
+<circle cx="52.4" cy="17.0" r="1.3" fill="#2F343C" shape-rendering="geometricPrecision"/>
+<rect x="52.0" y="15.9" width="0.8" height="1.3" fill="#D0D6DC"/>
+<circle cx="59.0" cy="17.0" r="1.3" fill="#2F343C" shape-rendering="geometricPrecision"/>
+<rect x="58.6" y="15.9" width="0.8" height="1.3" fill="#D0D6DC"/>
+<circle cx="65.6" cy="17.0" r="1.3" fill="#2F343C" shape-rendering="geometricPrecision"/>
+<rect x="65.2" y="15.9" width="0.8" height="1.3" fill="#D0D6DC"/>
+  <circle cx="96.0" cy="17.0" r="1.3" fill="#2F343C" shape-rendering="geometricPrecision"/>
+<rect x="95.6" y="15.9" width="0.8" height="1.3" fill="#D0D6DC"/>
+<circle cx="102.6" cy="17.0" r="1.3" fill="#2F343C" shape-rendering="geometricPrecision"/>
+<rect x="102.2" y="15.9" width="0.8" height="1.3" fill="#D0D6DC"/>
+<circle cx="109.2" cy="17.0" r="1.3" fill="#2F343C" shape-rendering="geometricPrecision"/>
+<rect x="108.8" y="15.9" width="0.8" height="1.3" fill="#D0D6DC"/>
+<circle cx="115.8" cy="17.0" r="1.3" fill="#2F343C" shape-rendering="geometricPrecision"/>
+<rect x="115.4" y="15.9" width="0.8" height="1.3" fill="#D0D6DC"/>
+<circle cx="122.4" cy="17.0" r="1.3" fill="#2F343C" shape-rendering="geometricPrecision"/>
+<rect x="122.0" y="15.9" width="0.8" height="1.3" fill="#D0D6DC"/>
+<circle cx="129.0" cy="17.0" r="1.3" fill="#2F343C" shape-rendering="geometricPrecision"/>
+<rect x="128.6" y="15.9" width="0.8" height="1.3" fill="#D0D6DC"/>
+<circle cx="135.6" cy="17.0" r="1.3" fill="#2F343C" shape-rendering="geometricPrecision"/>
+<rect x="135.2" y="15.9" width="0.8" height="1.3" fill="#D0D6DC"/>
+<circle cx="142.2" cy="17.0" r="1.3" fill="#2F343C" shape-rendering="geometricPrecision"/>
+<rect x="141.8" y="15.9" width="0.8" height="1.3" fill="#D0D6DC"/>
+<circle cx="148.8" cy="17.0" r="1.3" fill="#2F343C" shape-rendering="geometricPrecision"/>
+<rect x="148.4" y="15.9" width="0.8" height="1.3" fill="#D0D6DC"/>
+  <circle cx="48.0" cy="25.0" r="1.4" fill="#2F343C" shape-rendering="geometricPrecision"/>
+<rect x="47.6" y="23.8" width="0.8" height="1.4" fill="#D0D6DC"/>
+<circle cx="54.4" cy="25.0" r="1.4" fill="#2F343C" shape-rendering="geometricPrecision"/>
+<rect x="54.0" y="23.8" width="0.8" height="1.4" fill="#D0D6DC"/>
+<circle cx="60.8" cy="25.0" r="1.4" fill="#2F343C" shape-rendering="geometricPrecision"/>
+<rect x="60.4" y="23.8" width="0.8" height="1.4" fill="#D0D6DC"/>
+<circle cx="67.2" cy="25.0" r="1.4" fill="#2F343C" shape-rendering="geometricPrecision"/>
+<rect x="66.8" y="23.8" width="0.8" height="1.4" fill="#D0D6DC"/>
+<circle cx="73.6" cy="25.0" r="1.4" fill="#2F343C" shape-rendering="geometricPrecision"/>
+<rect x="73.2" y="23.8" width="0.8" height="1.4" fill="#D0D6DC"/>
+<circle cx="80.0" cy="25.0" r="1.4" fill="#2F343C" shape-rendering="geometricPrecision"/>
+<rect x="79.6" y="23.8" width="0.8" height="1.4" fill="#D0D6DC"/>
+<circle cx="86.4" cy="25.0" r="1.4" fill="#2F343C" shape-rendering="geometricPrecision"/>
+<rect x="86.0" y="23.8" width="0.8" height="1.4" fill="#D0D6DC"/>
+  <circle cx="48.0" cy="29.5" r="1.4" fill="#2F343C" shape-rendering="geometricPrecision"/>
+<rect x="47.6" y="28.3" width="0.8" height="1.4" fill="#D0D6DC"/>
+<circle cx="54.4" cy="29.5" r="1.4" fill="#2F343C" shape-rendering="geometricPrecision"/>
+<rect x="54.0" y="28.3" width="0.8" height="1.4" fill="#D0D6DC"/>
+<circle cx="60.8" cy="29.5" r="1.4" fill="#2F343C" shape-rendering="geometricPrecision"/>
+<rect x="60.4" y="28.3" width="0.8" height="1.4" fill="#D0D6DC"/>
+<circle cx="67.2" cy="29.5" r="1.4" fill="#2F343C" shape-rendering="geometricPrecision"/>
+<rect x="66.8" y="28.3" width="0.8" height="1.4" fill="#D0D6DC"/>
+<circle cx="73.6" cy="29.5" r="1.4" fill="#2F343C" shape-rendering="geometricPrecision"/>
+<rect x="73.2" y="28.3" width="0.8" height="1.4" fill="#D0D6DC"/>
+<circle cx="80.0" cy="29.5" r="1.4" fill="#2F343C" shape-rendering="geometricPrecision"/>
+<rect x="79.6" y="28.3" width="0.8" height="1.4" fill="#D0D6DC"/>
+<circle cx="86.4" cy="29.5" r="1.4" fill="#2F343C" shape-rendering="geometricPrecision"/>
+<rect x="86.0" y="28.3" width="0.8" height="1.4" fill="#D0D6DC"/>
+  <circle cx="115.0" cy="25.0" r="1.4" fill="#2F343C" shape-rendering="geometricPrecision"/>
+<rect x="114.6" y="23.8" width="0.8" height="1.4" fill="#D0D6DC"/>
+<circle cx="121.6" cy="25.0" r="1.4" fill="#2F343C" shape-rendering="geometricPrecision"/>
+<rect x="121.2" y="23.8" width="0.8" height="1.4" fill="#D0D6DC"/>
+<circle cx="128.2" cy="25.0" r="1.4" fill="#2F343C" shape-rendering="geometricPrecision"/>
+<rect x="127.8" y="23.8" width="0.8" height="1.4" fill="#D0D6DC"/>
+<circle cx="134.8" cy="25.0" r="1.4" fill="#2F343C" shape-rendering="geometricPrecision"/>
+<rect x="134.4" y="23.8" width="0.8" height="1.4" fill="#D0D6DC"/>
+<circle cx="141.4" cy="25.0" r="1.4" fill="#2F343C" shape-rendering="geometricPrecision"/>
+<rect x="141.0" y="23.8" width="0.8" height="1.4" fill="#D0D6DC"/>
+<circle cx="148.0" cy="25.0" r="1.4" fill="#2F343C" shape-rendering="geometricPrecision"/>
+<rect x="147.6" y="23.8" width="0.8" height="1.4" fill="#D0D6DC"/>
+  <circle cx="115.0" cy="29.5" r="1.4" fill="#2F343C" shape-rendering="geometricPrecision"/>
+<rect x="114.6" y="28.3" width="0.8" height="1.4" fill="#D0D6DC"/>
+<circle cx="121.6" cy="29.5" r="1.4" fill="#2F343C" shape-rendering="geometricPrecision"/>
+<rect x="121.2" y="28.3" width="0.8" height="1.4" fill="#D0D6DC"/>
+<circle cx="128.2" cy="29.5" r="1.4" fill="#2F343C" shape-rendering="geometricPrecision"/>
+<rect x="127.8" y="28.3" width="0.8" height="1.4" fill="#D0D6DC"/>
+<circle cx="134.8" cy="29.5" r="1.4" fill="#2F343C" shape-rendering="geometricPrecision"/>
+<rect x="134.4" y="28.3" width="0.8" height="1.4" fill="#D0D6DC"/>
+<circle cx="141.4" cy="29.5" r="1.4" fill="#2F343C" shape-rendering="geometricPrecision"/>
+<rect x="141.0" y="28.3" width="0.8" height="1.4" fill="#D0D6DC"/>
+<circle cx="148.0" cy="29.5" r="1.4" fill="#2F343C" shape-rendering="geometricPrecision"/>
+<rect x="147.6" y="28.3" width="0.8" height="1.4" fill="#D0D6DC"/>
+  <!-- oversized CUTOFF knob w/ amber-gold ring -->
+  <circle cx="101" cy="27" r="4.4" fill="none" stroke="#FFB300" stroke-width="1.1" shape-rendering="geometricPrecision"/>
+  <circle cx="101" cy="27" r="2.9" fill="#2A2F38" shape-rendering="geometricPrecision"/>
+  <circle cx="101" cy="27" r="1.6" fill="#D5DCE4" shape-rendering="geometricPrecision"/>
+  <!-- 44 full-width keys -->
+  <rect x="22.0" y="39.0" width="136.0" height="20.0" fill="#ECEEF0"/>
+<line x1="27.2" y1="39.0" x2="27.2" y2="59.0" stroke="#C5CBD2" stroke-width="0.45"/>
+<line x1="32.5" y1="39.0" x2="32.5" y2="59.0" stroke="#C5CBD2" stroke-width="0.45"/>
+<line x1="37.7" y1="39.0" x2="37.7" y2="59.0" stroke="#C5CBD2" stroke-width="0.45"/>
+<line x1="42.9" y1="39.0" x2="42.9" y2="59.0" stroke="#C5CBD2" stroke-width="0.45"/>
+<line x1="48.2" y1="39.0" x2="48.2" y2="59.0" stroke="#C5CBD2" stroke-width="0.45"/>
+<line x1="53.4" y1="39.0" x2="53.4" y2="59.0" stroke="#C5CBD2" stroke-width="0.45"/>
+<line x1="58.6" y1="39.0" x2="58.6" y2="59.0" stroke="#C5CBD2" stroke-width="0.45"/>
+<line x1="63.8" y1="39.0" x2="63.8" y2="59.0" stroke="#C5CBD2" stroke-width="0.45"/>
+<line x1="69.1" y1="39.0" x2="69.1" y2="59.0" stroke="#C5CBD2" stroke-width="0.45"/>
+<line x1="74.3" y1="39.0" x2="74.3" y2="59.0" stroke="#C5CBD2" stroke-width="0.45"/>
+<line x1="79.5" y1="39.0" x2="79.5" y2="59.0" stroke="#C5CBD2" stroke-width="0.45"/>
+<line x1="84.8" y1="39.0" x2="84.8" y2="59.0" stroke="#C5CBD2" stroke-width="0.45"/>
+<line x1="90.0" y1="39.0" x2="90.0" y2="59.0" stroke="#C5CBD2" stroke-width="0.45"/>
+<line x1="95.2" y1="39.0" x2="95.2" y2="59.0" stroke="#C5CBD2" stroke-width="0.45"/>
+<line x1="100.5" y1="39.0" x2="100.5" y2="59.0" stroke="#C5CBD2" stroke-width="0.45"/>
+<line x1="105.7" y1="39.0" x2="105.7" y2="59.0" stroke="#C5CBD2" stroke-width="0.45"/>
+<line x1="110.9" y1="39.0" x2="110.9" y2="59.0" stroke="#C5CBD2" stroke-width="0.45"/>
+<line x1="116.2" y1="39.0" x2="116.2" y2="59.0" stroke="#C5CBD2" stroke-width="0.45"/>
+<line x1="121.4" y1="39.0" x2="121.4" y2="59.0" stroke="#C5CBD2" stroke-width="0.45"/>
+<line x1="126.6" y1="39.0" x2="126.6" y2="59.0" stroke="#C5CBD2" stroke-width="0.45"/>
+<line x1="131.8" y1="39.0" x2="131.8" y2="59.0" stroke="#C5CBD2" stroke-width="0.45"/>
+<line x1="137.1" y1="39.0" x2="137.1" y2="59.0" stroke="#C5CBD2" stroke-width="0.45"/>
+<line x1="142.3" y1="39.0" x2="142.3" y2="59.0" stroke="#C5CBD2" stroke-width="0.45"/>
+<line x1="147.5" y1="39.0" x2="147.5" y2="59.0" stroke="#C5CBD2" stroke-width="0.45"/>
+<line x1="152.8" y1="39.0" x2="152.8" y2="59.0" stroke="#C5CBD2" stroke-width="0.45"/>
+<rect x="25.6" y="39.0" width="3.2" height="12.0" fill="#16181C"/>
+<rect x="30.8" y="39.0" width="3.2" height="12.0" fill="#16181C"/>
+<rect x="41.3" y="39.0" width="3.2" height="12.0" fill="#16181C"/>
+<rect x="46.5" y="39.0" width="3.2" height="12.0" fill="#16181C"/>
+<rect x="51.8" y="39.0" width="3.2" height="12.0" fill="#16181C"/>
+<rect x="62.2" y="39.0" width="3.2" height="12.0" fill="#16181C"/>
+<rect x="67.5" y="39.0" width="3.2" height="12.0" fill="#16181C"/>
+<rect x="77.9" y="39.0" width="3.2" height="12.0" fill="#16181C"/>
+<rect x="83.1" y="39.0" width="3.2" height="12.0" fill="#16181C"/>
+<rect x="88.4" y="39.0" width="3.2" height="12.0" fill="#16181C"/>
+<rect x="98.8" y="39.0" width="3.2" height="12.0" fill="#16181C"/>
+<rect x="104.1" y="39.0" width="3.2" height="12.0" fill="#16181C"/>
+<rect x="114.5" y="39.0" width="3.2" height="12.0" fill="#16181C"/>
+<rect x="119.8" y="39.0" width="3.2" height="12.0" fill="#16181C"/>
+<rect x="125.0" y="39.0" width="3.2" height="12.0" fill="#16181C"/>
+<rect x="135.5" y="39.0" width="3.2" height="12.0" fill="#16181C"/>
+<rect x="140.7" y="39.0" width="3.2" height="12.0" fill="#16181C"/>
+<rect x="151.1" y="39.0" width="3.2" height="12.0" fill="#16181C"/>
+
+</svg>
