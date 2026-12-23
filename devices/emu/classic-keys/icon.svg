@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 72" width="180" height="72" shape-rendering="crispEdges">
+
+  <rect x="10" y="25" width="160" height="22" fill="#23272E"/>
+  <rect x="12.5" y="29" width="3" height="2.4" fill="#16181C"/>
+  <rect x="12.5" y="40.6" width="3" height="2.4" fill="#16181C"/>
+  <rect x="164.5" y="29" width="3" height="2.4" fill="#16181C"/>
+  <rect x="164.5" y="40.6" width="3" height="2.4" fill="#16181C"/>
+  
+  <!-- phones + volume knob left -->
+  <circle cx="21" cy="36.5" r="2.0" fill="#16181C" shape-rendering="geometricPrecision"/>
+  <circle cx="29" cy="36.5" r="3.0" fill="#16181C" stroke="#58606E" stroke-width="0.5" shape-rendering="geometricPrecision"/>
+  <text x="35.0" y="36.5" fill="#68B4E8" font-family="sans-serif" font-size="3.8" font-weight="bold" text-anchor="start" shape-rendering="geometricPrecision">CLASSIC KEYS</text>
+  
+  <!-- green LCD center -->
+  <rect x="66" y="30" width="28" height="11.5" fill="#16181C"/>
+  <rect x="68.5" y="32" width="23" height="7.5" fill="#82C868"/>
+  <!-- 6 round black edit buttons -->
+  <circle cx="101.0" cy="32.5" r="2.0" fill="#16181C" shape-rendering="geometricPrecision"/><circle cx="108.2" cy="32.5" r="2.0" fill="#16181C" shape-rendering="geometricPrecision"/><circle cx="115.4" cy="32.5" r="2.0" fill="#16181C" shape-rendering="geometricPrecision"/><circle cx="101.0" cy="39.5" r="2.0" fill="#16181C" shape-rendering="geometricPrecision"/><circle cx="108.2" cy="39.5" r="2.0" fill="#16181C" shape-rendering="geometricPrecision"/><circle cx="115.4" cy="39.5" r="2.0" fill="#16181C" shape-rendering="geometricPrecision"/>
+  <!-- big black data wheel + power switch + E-MU 3 stripes right -->
+  <circle cx="131" cy="36" r="5.6" fill="#16181C" stroke="#58606E" stroke-width="0.6" shape-rendering="geometricPrecision"/>
+  <circle cx="145" cy="36" r="3.0" fill="#16181C" shape-rendering="geometricPrecision"/>
+  <rect x="153" y="33.0" width="7" height="1.3" fill="#68B4E8"/><rect x="153" y="35.6" width="7" height="1.3" fill="#68B4E8"/><rect x="153" y="38.2" width="7" height="1.3" fill="#68B4E8"/>
+
+</svg>

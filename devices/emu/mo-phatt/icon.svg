@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 72" width="180" height="72" shape-rendering="crispEdges">
+
+  <!-- black rack ears -->
+  <rect x="10" y="25" width="160" height="22" fill="#16181C"/>
+  <rect x="12.5" y="29" width="3" height="2.4" fill="#424854"/>
+  <rect x="12.5" y="40.6" width="3" height="2.4" fill="#424854"/>
+  <rect x="164.5" y="29" width="3" height="2.4" fill="#424854"/>
+  <rect x="164.5" y="40.6" width="3" height="2.4" fill="#424854"/>
+  <!-- signature colored faceplate -->
+  <rect x="19" y="25.5" width="142" height="21" fill="#A442B8"/>
+  
+  <!-- headphone jack + volume + 4 real-time control knobs on left -->
+  <circle cx="24" cy="39" r="1.8" fill="#16181C" shape-rendering="geometricPrecision"/>
+  <circle cx="31.0" cy="39" r="2.7" fill="#23272E" stroke="#14161A" stroke-width="0.5" shape-rendering="geometricPrecision"/><circle cx="38.8" cy="39" r="2.7" fill="#23272E" stroke="#14161A" stroke-width="0.5" shape-rendering="geometricPrecision"/><circle cx="46.6" cy="39" r="2.7" fill="#23272E" stroke="#14161A" stroke-width="0.5" shape-rendering="geometricPrecision"/><circle cx="54.4" cy="39" r="2.7" fill="#23272E" stroke="#14161A" stroke-width="0.5" shape-rendering="geometricPrecision"/><circle cx="62.2" cy="39" r="2.7" fill="#23272E" stroke="#14161A" stroke-width="0.5" shape-rendering="geometricPrecision"/>
+  <!-- iconic ANGLED TRAPEZOIDAL DARK LCD BEZEL -->
+  <polygon points="71,27 109,27 105,45 67,45" fill="#23272E"/>
+  <rect x="74" y="30.5" width="28" height="8" fill="#82C868"/>
+  <text x="88.0" y="43.3" fill="#F26B24" font-family="sans-serif" font-size="3.0" font-weight="bold" text-anchor="middle" shape-rendering="geometricPrecision">MO'PHATT</text>
+  <!-- 8 small round buttons + BIG DATA WHEEL right -->
+  <circle cx="114.0" cy="32.5" r="1.8" fill="#23272E" shape-rendering="geometricPrecision"/><circle cx="119.8" cy="32.5" r="1.8" fill="#23272E" shape-rendering="geometricPrecision"/><circle cx="125.6" cy="32.5" r="1.8" fill="#23272E" shape-rendering="geometricPrecision"/><circle cx="131.4" cy="32.5" r="1.8" fill="#23272E" shape-rendering="geometricPrecision"/><circle cx="114.0" cy="39.5" r="1.8" fill="#23272E" shape-rendering="geometricPrecision"/><circle cx="119.8" cy="39.5" r="1.8" fill="#23272E" shape-rendering="geometricPrecision"/><circle cx="125.6" cy="39.5" r="1.8" fill="#23272E" shape-rendering="geometricPrecision"/><circle cx="131.4" cy="39.5" r="1.8" fill="#23272E" shape-rendering="geometricPrecision"/>
+  <circle cx="144" cy="36.5" r="5.8" fill="#16181C" stroke="#1C2026" stroke-width="0.7" shape-rendering="geometricPrecision"/>
+  <circle cx="155" cy="39" r="2.1" fill="#16181C" shape-rendering="geometricPrecision"/>
+
+</svg>

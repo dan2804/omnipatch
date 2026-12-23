@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 72" width="180" height="72" shape-rendering="crispEdges">
+
+  <rect x="10" y="14" width="160" height="44" fill="#23272E"/>
+  <rect x="10" y="14" width="11" height="44" fill="#16181C"/>
+  <rect x="159" y="14" width="11" height="44" fill="#16181C"/>
+  <rect x="13" y="19" width="3" height="2.8" fill="#48505C"/>
+  <rect x="13" y="50" width="3" height="2.8" fill="#48505C"/>
+  <rect x="164" y="19" width="3" height="2.8" fill="#48505C"/>
+  <rect x="164" y="50" width="3" height="2.8" fill="#48505C"/>
+  <!-- left volume slider + cursor cross + bottom 3.5" floppy drive -->
+  <rect x="28" y="19" width="1.8" height="14" fill="#16181C"/>
+  <rect x="26.5" y="25" width="4.8" height="2.4" fill="#68707A"/>
+  <rect x="40" y="21" width="4" height="3" fill="#48505C"/>
+  <rect x="40" y="29" width="4" height="3" fill="#48505C"/>
+  <rect x="35" y="25" width="4" height="3" fill="#48505C"/>
+  <rect x="45" y="25" width="4" height="3" fill="#48505C"/>
+  <rect x="26" y="42" width="30" height="10" fill="#181B20" stroke="#48505C" stroke-width="0.6"/>
+  <rect x="29" y="46.2" width="22" height="1.8" fill="#16181C"/>
+  <!-- central square greenish-white GRAPHIC LCD framed in grey -->
+  <rect x="63" y="18" width="36" height="23" fill="#3C424C" stroke="#5A626E" stroke-width="0.6"/>
+  <rect x="70" y="20.5" width="22" height="15.5" fill="#9EC4A2"/>
+  <text x="64.0" y="46.5" fill="#B8C0CA" font-family="sans-serif" font-size="3.2" font-weight="bold" text-anchor="start" shape-rendering="geometricPrecision">CASIO</text>
+  <text x="98.0" y="46.5" fill="#B8C0CA" font-family="sans-serif" font-size="3.2" font-weight="bold" text-anchor="end" shape-rendering="geometricPrecision">FZ-10M</text>
+  <rect x="64.0" y="49" width="4.4" height="3.2" fill="#464C56"/><rect x="70.0" y="49" width="4.4" height="3.2" fill="#464C56"/><rect x="76.0" y="49" width="4.4" height="3.2" fill="#464C56"/><rect x="82.0" y="49" width="4.4" height="3.2" fill="#464C56"/><rect x="88.0" y="49" width="4.4" height="3.2" fill="#464C56"/><rect x="94.0" y="49" width="4.4" height="3.2" fill="#464C56"/>
+  <!-- right keypad + 3 audio jacks + 2 vertical VALUE/SAMPLING sliders -->
+  <rect x="107.0" y="20.0" width="4.8" height="3.0" fill="#48505C"/><rect x="113.5" y="20.0" width="4.8" height="3.0" fill="#48505C"/><rect x="120.0" y="20.0" width="4.8" height="3.0" fill="#48505C"/><rect x="107.0" y="25.5" width="4.8" height="3.0" fill="#48505C"/><rect x="113.5" y="25.5" width="4.8" height="3.0" fill="#48505C"/><rect x="120.0" y="25.5" width="4.8" height="3.0" fill="#48505C"/><rect x="107.0" y="31.0" width="4.8" height="3.0" fill="#48505C"/><rect x="113.5" y="31.0" width="4.8" height="3.0" fill="#48505C"/><rect x="120.0" y="31.0" width="4.8" height="3.0" fill="#48505C"/><rect x="107.0" y="36.5" width="4.8" height="3.0" fill="#48505C"/><rect x="113.5" y="36.5" width="4.8" height="3.0" fill="#48505C"/><rect x="120.0" y="36.5" width="4.8" height="3.0" fill="#48505C"/>
+  <circle cx="109.0" cy="48.5" r="2.2" fill="#16181C" stroke="#68707A" stroke-width="0.5" shape-rendering="geometricPrecision"/><circle cx="115.5" cy="48.5" r="2.2" fill="#16181C" stroke="#68707A" stroke-width="0.5" shape-rendering="geometricPrecision"/><circle cx="122.0" cy="48.5" r="2.2" fill="#16181C" stroke="#68707A" stroke-width="0.5" shape-rendering="geometricPrecision"/>
+  <rect x="134" y="19" width="2.0" height="18" fill="#16181C"/>
+  <rect x="132.5" y="26" width="5.0" height="2.6" fill="#68707A"/>
+  <rect x="143" y="19" width="2.0" height="18" fill="#16181C"/>
+  <rect x="141.5" y="29" width="5.0" height="2.6" fill="#68707A"/>
+  <rect x="137" y="46" width="7" height="5" fill="#14161A"/>
+
+</svg>

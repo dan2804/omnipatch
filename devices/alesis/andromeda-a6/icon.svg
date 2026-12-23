@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 72" width="180" height="72" shape-rendering="crispEdges">
+
+  <rect x="8" y="11" width="164" height="50" fill="#15171C"/>
+  <!-- iconic pearl-white main synth panel -->
+  <rect x="26" y="13" width="140" height="25" fill="#EAECEB"/>
+  <!-- burgundy-crimson swooping wave bands & ring graphics -->
+  <rect x="28" y="15" width="4" height="20" fill="#9E2440"/>
+  <circle cx="43" cy="20" r="4.8" fill="#9E2440" shape-rendering="geometricPrecision"/>
+  <circle cx="43" cy="29" r="4.8" fill="#9E2440" shape-rendering="geometricPrecision"/>
+  <rect x="53" y="15" width="3.5" height="20" fill="#9E2440"/>
+  <!-- greenish graphic LCD -->
+  <rect x="61" y="17.5" width="23" height="8" fill="#15171C"/>
+  <rect x="63" y="19" width="19" height="5" fill="#9CC096"/>
+  <circle cx="94" cy="19.5" r="4.2" fill="#9E2440" shape-rendering="geometricPrecision"/>
+  <circle cx="94" cy="29" r="4.2" fill="#9E2440" shape-rendering="geometricPrecision"/>
+  <rect x="103" y="15" width="3.5" height="20" fill="#9E2440"/>
+  <!-- right crimson horizontal env/osc ribbons -->
+  <rect x="110" y="16.5" width="42" height="2.4" fill="#9E2440"/>
+  <rect x="110" y="23" width="42" height="2.4" fill="#9E2440"/>
+  <rect x="110" y="29.5" width="32" height="2.4" fill="#9E2440"/>
+  <!-- dense dark knobs across crimson zones -->
+  <circle cx="114.0" cy="17.7" r="1.4" fill="#15171C" shape-rendering="geometricPrecision"/><circle cx="121.2" cy="17.7" r="1.4" fill="#15171C" shape-rendering="geometricPrecision"/><circle cx="128.4" cy="17.7" r="1.4" fill="#15171C" shape-rendering="geometricPrecision"/><circle cx="135.6" cy="17.7" r="1.4" fill="#15171C" shape-rendering="geometricPrecision"/><circle cx="142.8" cy="17.7" r="1.4" fill="#15171C" shape-rendering="geometricPrecision"/><circle cx="114.0" cy="24.2" r="1.4" fill="#15171C" shape-rendering="geometricPrecision"/><circle cx="121.2" cy="24.2" r="1.4" fill="#15171C" shape-rendering="geometricPrecision"/><circle cx="128.4" cy="24.2" r="1.4" fill="#15171C" shape-rendering="geometricPrecision"/><circle cx="135.6" cy="24.2" r="1.4" fill="#15171C" shape-rendering="geometricPrecision"/><circle cx="142.8" cy="24.2" r="1.4" fill="#15171C" shape-rendering="geometricPrecision"/><circle cx="114.0" cy="30.7" r="1.4" fill="#15171C" shape-rendering="geometricPrecision"/><circle cx="121.2" cy="30.7" r="1.4" fill="#15171C" shape-rendering="geometricPrecision"/><circle cx="128.4" cy="30.7" r="1.4" fill="#15171C" shape-rendering="geometricPrecision"/><circle cx="135.6" cy="30.7" r="1.4" fill="#15171C" shape-rendering="geometricPrecision"/><circle cx="142.8" cy="30.7" r="1.4" fill="#15171C" shape-rendering="geometricPrecision"/>
+  <!-- iconic long horizontal RIBBON CONTROLLER above 61 keys -->
+  <rect x="30" y="35.2" width="108" height="2.2" fill="#2A2E36"/>
+  <text x="163.0" y="36.2" fill="#9E2440" font-family="sans-serif" font-size="6.0" font-weight="bold" text-anchor="end" shape-rendering="geometricPrecision">A6</text>
+  <text x="11.0" y="35.5" fill="#F5F7FA" font-family="sans-serif" font-size="2.8" font-weight="bold" text-anchor="start" shape-rendering="geometricPrecision">ALESIS</text>
+  <!-- wheels + 61 keys -->
+  <rect x="13.0" y="41.0" width="2.6" height="12.0" fill="#0C0D10"/>
+<rect x="13.6" y="42.4" width="1.4" height="9.2" fill="#4C5462"/>
+<rect x="17.4" y="41.0" width="2.6" height="12.0" fill="#0C0D10"/>
+<rect x="18.0" y="42.4" width="1.4" height="9.2" fill="#4C5462"/>
+  <rect x="26.0" y="39.0" width="139.0" height="19.5" fill="#ECEEF0"/>
+<line x1="29.9" y1="39.0" x2="29.9" y2="58.5" stroke="#C5CBD2" stroke-width="0.4"/>
+<line x1="33.7" y1="39.0" x2="33.7" y2="58.5" stroke="#C5CBD2" stroke-width="0.4"/>
+<line x1="37.6" y1="39.0" x2="37.6" y2="58.5" stroke="#C5CBD2" stroke-width="0.4"/>
+<line x1="41.4" y1="39.0" x2="41.4" y2="58.5" stroke="#C5CBD2" stroke-width="0.4"/>
+<line x1="45.3" y1="39.0" x2="45.3" y2="58.5" stroke="#C5CBD2" stroke-width="0.4"/>
+<line x1="49.2" y1="39.0" x2="49.2" y2="58.5" stroke="#C5CBD2" stroke-width="0.4"/>
+<line x1="53.0" y1="39.0" x2="53.0" y2="58.5" stroke="#C5CBD2" stroke-width="0.4"/>
+<line x1="56.9" y1="39.0" x2="56.9" y2="58.5" stroke="#C5CBD2" stroke-width="0.4"/>
+<line x1="60.8" y1="39.0" x2="60.8" y2="58.5" stroke="#C5CBD2" stroke-width="0.4"/>
+<line x1="64.6" y1="39.0" x2="64.6" y2="58.5" stroke="#C5CBD2" stroke-width="0.4"/>
+<line x1="68.5" y1="39.0" x2="68.5" y2="58.5" stroke="#C5CBD2" stroke-width="0.4"/>
+<line x1="72.3" y1="39.0" x2="72.3" y2="58.5" stroke="#C5CBD2" stroke-width="0.4"/>
+<line x1="76.2" y1="39.0" x2="76.2" y2="58.5" stroke="#C5CBD2" stroke-width="0.4"/>
+<line x1="80.1" y1="39.0" x2="80.1" y2="58.5" stroke="#C5CBD2" stroke-width="0.4"/>
+<line x1="83.9" y1="39.0" x2="83.9" y2="58.5" stroke="#C5CBD2" stroke-width="0.4"/>
+<line x1="87.8" y1="39.0" x2="87.8" y2="58.5" stroke="#C5CBD2" stroke-width="0.4"/>
+<line x1="91.6" y1="39.0" x2="91.6" y2="58.5" stroke="#C5CBD2" stroke-width="0.4"/>
+<line x1="95.5" y1="39.0" x2="95.5" y2="58.5" stroke="#C5CBD2" stroke-width="0.4"/>
+<line x1="99.4" y1="39.0" x2="99.4" y2="58.5" stroke="#C5CBD2" stroke-width="0.4"/>
+<line x1="103.2" y1="39.0" x2="103.2" y2="58.5" stroke="#C5CBD2" stroke-width="0.4"/>
+<line x1="107.1" y1="39.0" x2="107.1" y2="58.5" stroke="#C5CBD2" stroke-width="0.4"/>
+<line x1="110.9" y1="39.0" x2="110.9" y2="58.5" stroke="#C5CBD2" stroke-width="0.4"/>
+<line x1="114.8" y1="39.0" x2="114.8" y2="58.5" stroke="#C5CBD2" stroke-width="0.4"/>
+<line x1="118.7" y1="39.0" x2="118.7" y2="58.5" stroke="#C5CBD2" stroke-width="0.4"/>
+<line x1="122.5" y1="39.0" x2="122.5" y2="58.5" stroke="#C5CBD2" stroke-width="0.4"/>
+<line x1="126.4" y1="39.0" x2="126.4" y2="58.5" stroke="#C5CBD2" stroke-width="0.4"/>
+<line x1="130.2" y1="39.0" x2="130.2" y2="58.5" stroke="#C5CBD2" stroke-width="0.4"/>
+<line x1="134.1" y1="39.0" x2="134.1" y2="58.5" stroke="#C5CBD2" stroke-width="0.4"/>
+<line x1="138.0" y1="39.0" x2="138.0" y2="58.5" stroke="#C5CBD2" stroke-width="0.4"/>
+<line x1="141.8" y1="39.0" x2="141.8" y2="58.5" stroke="#C5CBD2" stroke-width="0.4"/>
+<line x1="145.7" y1="39.0" x2="145.7" y2="58.5" stroke="#C5CBD2" stroke-width="0.4"/>
+<line x1="149.6" y1="39.0" x2="149.6" y2="58.5" stroke="#C5CBD2" stroke-width="0.4"/>
+<line x1="153.4" y1="39.0" x2="153.4" y2="58.5" stroke="#C5CBD2" stroke-width="0.4"/>
+<line x1="157.3" y1="39.0" x2="157.3" y2="58.5" stroke="#C5CBD2" stroke-width="0.4"/>
+<line x1="161.1" y1="39.0" x2="161.1" y2="58.5" stroke="#C5CBD2" stroke-width="0.4"/>
+<rect x="28.7" y="39.0" width="2.4" height="11.7" fill="#16181C"/>
+<rect x="32.5" y="39.0" width="2.4" height="11.7" fill="#16181C"/>
+<rect x="40.2" y="39.0" width="2.4" height="11.7" fill="#16181C"/>
+<rect x="44.1" y="39.0" width="2.4" height="11.7" fill="#16181C"/>
+<rect x="48.0" y="39.0" width="2.4" height="11.7" fill="#16181C"/>
+<rect x="55.7" y="39.0" width="2.4" height="11.7" fill="#16181C"/>
+<rect x="59.6" y="39.0" width="2.4" height="11.7" fill="#16181C"/>
+<rect x="67.3" y="39.0" width="2.4" height="11.7" fill="#16181C"/>
+<rect x="71.1" y="39.0" width="2.4" height="11.7" fill="#16181C"/>
+<rect x="75.0" y="39.0" width="2.4" height="11.7" fill="#16181C"/>
+<rect x="82.7" y="39.0" width="2.4" height="11.7" fill="#16181C"/>
+<rect x="86.6" y="39.0" width="2.4" height="11.7" fill="#16181C"/>
+<rect x="94.3" y="39.0" width="2.4" height="11.7" fill="#16181C"/>
+<rect x="98.2" y="39.0" width="2.4" height="11.7" fill="#16181C"/>
+<rect x="102.0" y="39.0" width="2.4" height="11.7" fill="#16181C"/>
+<rect x="109.7" y="39.0" width="2.4" height="11.7" fill="#16181C"/>
+<rect x="113.6" y="39.0" width="2.4" height="11.7" fill="#16181C"/>
+<rect x="121.3" y="39.0" width="2.4" height="11.7" fill="#16181C"/>
+<rect x="125.2" y="39.0" width="2.4" height="11.7" fill="#16181C"/>
+<rect x="129.1" y="39.0" width="2.4" height="11.7" fill="#16181C"/>
+<rect x="136.8" y="39.0" width="2.4" height="11.7" fill="#16181C"/>
+<rect x="140.6" y="39.0" width="2.4" height="11.7" fill="#16181C"/>
+<rect x="148.4" y="39.0" width="2.4" height="11.7" fill="#16181C"/>
+<rect x="152.2" y="39.0" width="2.4" height="11.7" fill="#16181C"/>
+<rect x="156.1" y="39.0" width="2.4" height="11.7" fill="#16181C"/>
+
+</svg>

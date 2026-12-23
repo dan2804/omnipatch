@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 72" width="180" height="72" shape-rendering="crispEdges">
+
+  <rect x="10" y="25" width="160" height="22" fill="#15171C"/>
+  <rect x="12.5" y="29" width="3" height="2.4" fill="#424854"/>
+  <rect x="12.5" y="40.6" width="3" height="2.4" fill="#424854"/>
+  <rect x="164.5" y="29" width="3" height="2.4" fill="#424854"/>
+  <rect x="164.5" y="40.6" width="3" height="2.4" fill="#424854"/>
+  <rect x="20.0" y="30.0" width="4.5" height="3.6" fill="#323740"/><rect x="26.2" y="30.0" width="4.5" height="3.6" fill="#323740"/><rect x="32.4" y="30.0" width="4.5" height="3.6" fill="#323740"/><rect x="38.6" y="30.0" width="4.5" height="3.6" fill="#323740"/><rect x="20.0" y="36.5" width="4.5" height="3.6" fill="#323740"/><rect x="26.2" y="36.5" width="4.5" height="3.6" fill="#323740"/><rect x="32.4" y="36.5" width="4.5" height="3.6" fill="#323740"/><rect x="38.6" y="36.5" width="4.5" height="3.6" fill="#323740"/>
+  <!-- WIDE pale green-grey LCD -->
+  <rect x="49" y="28.5" width="44" height="15" fill="#2A2F36"/>
+  <rect x="51.5" y="30.5" width="39" height="11" fill="#9CC096"/>
+  <!-- 4 assignable control knobs right-center -->
+  <circle cx="105.0" cy="35.5" r="2.6" fill="#2A2F36" stroke="#68707A" stroke-width="0.5" shape-rendering="geometricPrecision"/><circle cx="112.2" cy="35.5" r="2.6" fill="#2A2F36" stroke="#68707A" stroke-width="0.5" shape-rendering="geometricPrecision"/><circle cx="119.4" cy="35.5" r="2.6" fill="#2A2F36" stroke="#68707A" stroke-width="0.5" shape-rendering="geometricPrecision"/><circle cx="126.6" cy="35.5" r="2.6" fill="#2A2F36" stroke="#68707A" stroke-width="0.5" shape-rendering="geometricPrecision"/>
+  <!-- bright CYAN S4 logo + PCMCIA slot right -->
+  <text x="147.0" y="34.0" fill="#34B8E8" font-family="sans-serif" font-size="4.6" font-weight="bold" text-anchor="middle" shape-rendering="geometricPrecision">S4</text>
+  <rect x="135" y="39" width="22" height="3.2" fill="#1C2026" stroke="#48505C" stroke-width="0.4"/>
+
+</svg>

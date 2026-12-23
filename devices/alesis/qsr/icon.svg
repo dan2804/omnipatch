@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 72" width="180" height="72" shape-rendering="crispEdges">
+
+  <rect x="10" y="25" width="160" height="22" fill="#15171C"/>
+  <rect x="12.5" y="29" width="3" height="2.4" fill="#424854"/>
+  <rect x="12.5" y="40.6" width="3" height="2.4" fill="#424854"/>
+  <rect x="164.5" y="29" width="3" height="2.4" fill="#424854"/>
+  <rect x="164.5" y="40.6" width="3" height="2.4" fill="#424854"/>
+  <text x="20.0" y="31.0" fill="#F5F7FA" font-family="sans-serif" font-size="2.8" font-weight="bold" text-anchor="start" shape-rendering="geometricPrecision">ALESIS</text>
+  <circle cx="24" cy="39" r="2.2" fill="#2A2E36" shape-rendering="geometricPrecision"/>
+  <circle cx="32" cy="39" r="2.2" fill="#2A2E36" shape-rendering="geometricPrecision"/>
+  <!-- BRIGHT LIME-GREEN LCD -->
+  <rect x="39" y="28.5" width="36" height="15" fill="#262A32"/>
+  <rect x="41.5" y="30.5" width="31" height="11" fill="#7CE068"/>
+  <rect x="44" y="33" width="10" height="5" fill="#245C1C"/>
+  <!-- big black jog dial center -->
+  <circle cx="86" cy="36" r="6.4" fill="#262A32" stroke="#646C78" stroke-width="0.7" shape-rendering="geometricPrecision"/>
+  <!-- 8 edit buttons -->
+  <rect x="97.0" y="30.5" width="5.4" height="3.8" fill="#464C56"/><rect x="104.2" y="30.5" width="5.4" height="3.8" fill="#464C56"/><rect x="111.4" y="30.5" width="5.4" height="3.8" fill="#464C56"/><rect x="118.6" y="30.5" width="5.4" height="3.8" fill="#464C56"/><rect x="97.0" y="37.5" width="5.4" height="3.8" fill="#464C56"/><rect x="104.2" y="37.5" width="5.4" height="3.8" fill="#464C56"/><rect x="111.4" y="37.5" width="5.4" height="3.8" fill="#464C56"/><rect x="118.6" y="37.5" width="5.4" height="3.8" fill="#464C56"/>
+  <!-- silver QSR + dual PCMCIA card slot right -->
+  <text x="143.0" y="33.5" fill="#D4D9DF" font-family="sans-serif" font-size="4.4" font-weight="bold" text-anchor="middle" shape-rendering="geometricPrecision">QSR</text>
+  <rect x="129" y="37" width="28" height="4.8" fill="#1E2228" stroke="#58606E" stroke-width="0.5"/>
+
+</svg>

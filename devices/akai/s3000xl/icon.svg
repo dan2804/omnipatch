@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 72" width="180" height="72" shape-rendering="crispEdges">
+
+  <rect x="10" y="14" width="160" height="44" fill="#D8D6C8"/>
+  <rect x="12.5" y="19" width="3" height="2.8" fill="#6E6C62"/>
+  <rect x="12.5" y="50" width="3" height="2.8" fill="#6E6C62"/>
+  <rect x="164.5" y="19" width="3" height="2.8" fill="#6E6C62"/>
+  <rect x="164.5" y="50" width="3" height="2.8" fill="#6E6C62"/>
+  <text x="20.0" y="19.2" fill="#E5242A" font-family="sans-serif" font-size="3.6" font-weight="bold" text-anchor="start" shape-rendering="geometricPrecision">AKAI</text>
+  <text x="74.0" y="19.2" fill="#16181C" font-family="sans-serif" font-size="3.8" font-weight="bold" text-anchor="start" shape-rendering="geometricPrecision">S3000XL</text>
+  <!-- vertical black 3.5" floppy slot left -->
+  <rect x="33" y="21" width="9" height="33" fill="#16181C"/>
+  <rect x="36.8" y="24" width="1.6" height="24" fill="#3A404A"/>
+  <rect x="20" y="45" width="7" height="7" fill="#16181C"/>
+  <!-- BRIGHT COBALT-BLUE LCD -->
+  <rect x="48" y="21" width="52" height="14" fill="#16181C"/>
+  <rect x="51" y="23" width="46" height="10" fill="#2458A8"/>
+  <rect x="54" y="25.5" width="34" height="1.5" fill="#B8DCFF"/>
+  <rect x="54" y="28.5" width="26" height="1.3" fill="#82B8F0"/>
+  <!-- 1 big jog wheel + 2 small knobs upper-right -->
+  <circle cx="111.0" cy="28.0" r="5.8" fill="#5A606A" shape-rendering="geometricPrecision"/><rect x="110.7" y="22.4" width="0.6" height="5.2" fill="#F5F7FA"/>
+  <circle cx="125.0" cy="28.0" r="3.2" fill="#464C56" shape-rendering="geometricPrecision"/><rect x="124.7" y="25.0" width="0.6" height="2.9" fill="#F5F7FA"/>
+  <circle cx="136.0" cy="28.0" r="3.2" fill="#464C56" shape-rendering="geometricPrecision"/><rect x="135.7" y="25.0" width="0.6" height="2.9" fill="#F5F7FA"/>
+  <!-- 2x8 soft keys + cursor block + 3x4 keypad -->
+  <rect x="49.0" y="39.5" width="4.4" height="3.8" fill="#F5F7FA" stroke="#7A8088" stroke-width="0.4"/><rect x="55.0" y="39.5" width="4.4" height="3.8" fill="#F5F7FA" stroke="#7A8088" stroke-width="0.4"/><rect x="61.0" y="39.5" width="4.4" height="3.8" fill="#F5F7FA" stroke="#7A8088" stroke-width="0.4"/><rect x="67.0" y="39.5" width="4.4" height="3.8" fill="#F5F7FA" stroke="#7A8088" stroke-width="0.4"/><rect x="73.0" y="39.5" width="4.4" height="3.8" fill="#F5F7FA" stroke="#7A8088" stroke-width="0.4"/><rect x="79.0" y="39.5" width="4.4" height="3.8" fill="#F5F7FA" stroke="#7A8088" stroke-width="0.4"/><rect x="85.0" y="39.5" width="4.4" height="3.8" fill="#F5F7FA" stroke="#7A8088" stroke-width="0.4"/><rect x="91.0" y="39.5" width="4.4" height="3.8" fill="#F5F7FA" stroke="#7A8088" stroke-width="0.4"/><rect x="49.0" y="46.0" width="4.4" height="3.8" fill="#F5F7FA" stroke="#7A8088" stroke-width="0.4"/><rect x="55.0" y="46.0" width="4.4" height="3.8" fill="#F5F7FA" stroke="#7A8088" stroke-width="0.4"/><rect x="61.0" y="46.0" width="4.4" height="3.8" fill="#F5F7FA" stroke="#7A8088" stroke-width="0.4"/><rect x="67.0" y="46.0" width="4.4" height="3.8" fill="#F5F7FA" stroke="#7A8088" stroke-width="0.4"/><rect x="73.0" y="46.0" width="4.4" height="3.8" fill="#F5F7FA" stroke="#7A8088" stroke-width="0.4"/><rect x="79.0" y="46.0" width="4.4" height="3.8" fill="#F5F7FA" stroke="#7A8088" stroke-width="0.4"/><rect x="85.0" y="46.0" width="4.4" height="3.8" fill="#F5F7FA" stroke="#7A8088" stroke-width="0.4"/><rect x="91.0" y="46.0" width="4.4" height="3.8" fill="#F5F7FA" stroke="#7A8088" stroke-width="0.4"/>
+  <rect x="102" y="40" width="13" height="11" fill="#C2C0B6" stroke="#7A8088" stroke-width="0.5"/>
+  <rect x="120.0" y="39.5" width="4.6" height="2.4" fill="#F5F7FA" stroke="#7A8088" stroke-width="0.4"/><rect x="126.5" y="39.5" width="4.6" height="2.4" fill="#F5F7FA" stroke="#7A8088" stroke-width="0.4"/><rect x="133.0" y="39.5" width="4.6" height="2.4" fill="#F5F7FA" stroke="#7A8088" stroke-width="0.4"/><rect x="120.0" y="43.1" width="4.6" height="2.4" fill="#F5F7FA" stroke="#7A8088" stroke-width="0.4"/><rect x="126.5" y="43.1" width="4.6" height="2.4" fill="#F5F7FA" stroke="#7A8088" stroke-width="0.4"/><rect x="133.0" y="43.1" width="4.6" height="2.4" fill="#F5F7FA" stroke="#7A8088" stroke-width="0.4"/><rect x="120.0" y="46.7" width="4.6" height="2.4" fill="#F5F7FA" stroke="#7A8088" stroke-width="0.4"/><rect x="126.5" y="46.7" width="4.6" height="2.4" fill="#F5F7FA" stroke="#7A8088" stroke-width="0.4"/><rect x="133.0" y="46.7" width="4.6" height="2.4" fill="#F5F7FA" stroke="#7A8088" stroke-width="0.4"/><rect x="120.0" y="50.3" width="4.6" height="2.4" fill="#F5F7FA" stroke="#7A8088" stroke-width="0.4"/><rect x="126.5" y="50.3" width="4.6" height="2.4" fill="#F5F7FA" stroke="#7A8088" stroke-width="0.4"/><rect x="133.0" y="50.3" width="4.6" height="2.4" fill="#F5F7FA" stroke="#7A8088" stroke-width="0.4"/>
+  <circle cx="151" cy="40" r="2.6" fill="#16181C" shape-rendering="geometricPrecision"/>
+  <circle cx="151" cy="49" r="2.6" fill="#16181C" shape-rendering="geometricPrecision"/>
+
+</svg>

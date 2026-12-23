@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 72" width="180" height="72" shape-rendering="crispEdges">
+
+  <rect x="10" y="20" width="160" height="32" fill="#23272E"/>
+  <rect x="12.5" y="24" width="3" height="2.5" fill="#0C0E12"/>
+  <rect x="12.5" y="45.5" width="3" height="2.5" fill="#0C0E12"/>
+  <rect x="164.5" y="24" width="3" height="2.5" fill="#0C0E12"/>
+  <rect x="164.5" y="45.5" width="3" height="2.5" fill="#0C0E12"/>
+  <text x="20.0" y="25.0" fill="#E5242A" font-family="sans-serif" font-size="3.5" font-weight="bold" text-anchor="start" shape-rendering="geometricPrecision">AKAI</text>
+  <text x="38.0" y="25.0" fill="#F5F7FA" font-family="sans-serif" font-size="3.8" font-weight="bold" text-anchor="start" shape-rendering="geometricPrecision">S950</text>
+  <!-- left 3.5" floppy drive + power/gain -->
+  <rect x="20" y="28" width="28" height="8" fill="#14161A" stroke="#48505C" stroke-width="0.5"/>
+  <rect x="23" y="31.2" width="20" height="1.5" fill="#3A404A"/>
+  <circle cx="26.0" cy="43.0" r="2.8" fill="#5A626E" shape-rendering="geometricPrecision"/><rect x="25.7" y="40.4" width="0.6" height="2.5" fill="#F5F7FA"/>
+  <circle cx="38.0" cy="43.0" r="2.8" fill="#5A626E" shape-rendering="geometricPrecision"/><rect x="37.7" y="40.4" width="0.6" height="2.5" fill="#F5F7FA"/>
+  <!-- green-cyan 2x40 EL LCD center -->
+  <rect x="55" y="26.5" width="46" height="10" fill="#16181C" stroke="#525A66" stroke-width="0.6"/>
+  <rect x="57.5" y="28.3" width="41" height="6.4" fill="#2A7A68"/>
+  <rect x="60" y="30" width="30" height="1.2" fill="#9AF4D8"/>
+  <rect x="60" y="32.2" width="22" height="1.0" fill="#70D4B8"/>
+  <!-- soft keys under LCD -->
+  <rect x="56.0" y="40.5" width="5.6" height="3.2" fill="#8C949E"/><rect x="63.4" y="40.5" width="5.6" height="3.2" fill="#8C949E"/><rect x="70.8" y="40.5" width="5.6" height="3.2" fill="#8C949E"/><rect x="78.2" y="40.5" width="5.6" height="3.2" fill="#8C949E"/><rect x="85.6" y="40.5" width="5.6" height="3.2" fill="#8C949E"/><rect x="93.0" y="40.5" width="5.6" height="3.2" fill="#8C949E"/>
+  <!-- numeric keypad + big chunky grey data wheel right -->
+  <rect x="107.0" y="27.0" width="4.8" height="3.2" fill="#8C949E"/><rect x="113.5" y="27.0" width="4.8" height="3.2" fill="#8C949E"/><rect x="120.0" y="27.0" width="4.8" height="3.2" fill="#8C949E"/><rect x="107.0" y="32.2" width="4.8" height="3.2" fill="#8C949E"/><rect x="113.5" y="32.2" width="4.8" height="3.2" fill="#8C949E"/><rect x="120.0" y="32.2" width="4.8" height="3.2" fill="#8C949E"/><rect x="107.0" y="37.4" width="4.8" height="3.2" fill="#8C949E"/><rect x="113.5" y="37.4" width="4.8" height="3.2" fill="#8C949E"/><rect x="120.0" y="37.4" width="4.8" height="3.2" fill="#8C949E"/><rect x="107.0" y="42.6" width="4.8" height="3.2" fill="#8C949E"/><rect x="113.5" y="42.6" width="4.8" height="3.2" fill="#8C949E"/><rect x="120.0" y="42.6" width="4.8" height="3.2" fill="#8C949E"/>
+  <circle cx="144.0" cy="36.0" r="6.2" fill="#7C8490" shape-rendering="geometricPrecision"/><rect x="143.7" y="30.0" width="0.6" height="5.6" fill="#16181C"/>
+
+</svg>

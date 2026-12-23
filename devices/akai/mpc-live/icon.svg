@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 72" width="180" height="72" shape-rendering="crispEdges">
+
+  <rect x="32" y="8" width="116" height="56" fill="#16181C"/>
+  <rect x="34" y="10" width="112" height="44" fill="#23272E"/>
+  <rect x="38.0" y="13.5" width="9.4" height="7.8" fill="#262A32" stroke="#1CA8E8" stroke-width="0.9"/><rect x="49.2" y="13.5" width="9.4" height="7.8" fill="#262A32" stroke="#1CA8E8" stroke-width="0.9"/><rect x="60.4" y="13.5" width="9.4" height="7.8" fill="#262A32" stroke="#F26B24" stroke-width="0.9"/><rect x="71.6" y="13.5" width="9.4" height="7.8" fill="#262A32" stroke="#F26B24" stroke-width="0.9"/><rect x="38.0" y="23.0" width="9.4" height="7.8" fill="#262A32" stroke="#E040A8" stroke-width="0.9"/><rect x="49.2" y="23.0" width="9.4" height="7.8" fill="#262A32" stroke="#E040A8" stroke-width="0.9"/><rect x="60.4" y="23.0" width="9.4" height="7.8" fill="#262A32" stroke="#44D872" stroke-width="0.9"/><rect x="71.6" y="23.0" width="9.4" height="7.8" fill="#262A32" stroke="#44D872" stroke-width="0.9"/><rect x="38.0" y="32.5" width="9.4" height="7.8" fill="#262A32" stroke="#E5242A" stroke-width="0.9"/><rect x="49.2" y="32.5" width="9.4" height="7.8" fill="#262A32" stroke="#E5242A" stroke-width="0.9"/><rect x="60.4" y="32.5" width="9.4" height="7.8" fill="#262A32" stroke="#FFCA28" stroke-width="0.9"/><rect x="71.6" y="32.5" width="9.4" height="7.8" fill="#262A32" stroke="#FFCA28" stroke-width="0.9"/><rect x="38.0" y="42.0" width="9.4" height="7.8" fill="#262A32" stroke="#1CA8E8" stroke-width="0.9"/><rect x="49.2" y="42.0" width="9.4" height="7.8" fill="#262A32" stroke="#44D872" stroke-width="0.9"/><rect x="60.4" y="42.0" width="9.4" height="7.8" fill="#262A32" stroke="#F26B24" stroke-width="0.9"/><rect x="71.6" y="42.0" width="9.4" height="7.8" fill="#262A32" stroke="#E040A8" stroke-width="0.9"/>
+  <!-- 7" full-color touchscreen upper-right -->
+  <rect x="86" y="13.5" width="46" height="25" fill="#0D1118" stroke="#48505C" stroke-width="0.6"/>
+  <rect x="88" y="15.5" width="18" height="9" fill="#1F64C4"/>
+  <rect x="108" y="15.5" width="22" height="9" fill="#C43038"/>
+  <rect x="88" y="26.5" width="42" height="10" fill="#1E2836"/>
+  <rect x="90" y="28.5" width="14" height="6" fill="#2CB868"/>
+  <rect x="106" y="28.5" width="22" height="6" fill="#E68A20"/>
+  <!-- 4 Q-Link knobs far-right + transport below screen -->
+  <circle cx="139.0" cy="17.0" r="2.3" fill="#14161A" shape-rendering="geometricPrecision"/><rect x="138.7" y="14.9" width="0.6" height="2.1" fill="#F5F7FA"/><circle cx="139.0" cy="24.5" r="2.3" fill="#14161A" shape-rendering="geometricPrecision"/><rect x="138.7" y="22.4" width="0.6" height="2.1" fill="#F5F7FA"/><circle cx="139.0" cy="32.0" r="2.3" fill="#14161A" shape-rendering="geometricPrecision"/><rect x="138.7" y="29.9" width="0.6" height="2.1" fill="#F5F7FA"/><circle cx="139.0" cy="39.5" r="2.3" fill="#14161A" shape-rendering="geometricPrecision"/><rect x="138.7" y="37.4" width="0.6" height="2.1" fill="#F5F7FA"/>
+  <circle cx="94" cy="46.5" r="4.0" fill="#181B20" stroke="#58606E" stroke-width="0.6" shape-rendering="geometricPrecision"/>
+  <rect x="103" y="45" width="6" height="3.2" fill="#E5242A"/>
+  <rect x="111" y="45" width="6" height="3.2" fill="#F26B24"/>
+  <rect x="119" y="45" width="12" height="3.2" fill="#444A54"/>
+  <!-- built-in MPC Live II front speaker grille bar along bottom -->
+  <rect x="34" y="55" width="112" height="7" fill="#1B1E24"/>
+  <line x1="38" y1="57.0" x2="142" y2="57.0" stroke="#343A44" stroke-width="0.6"/><line x1="38" y1="58.6" x2="142" y2="58.6" stroke="#343A44" stroke-width="0.6"/><line x1="38" y1="60.2" x2="142" y2="60.2" stroke="#343A44" stroke-width="0.6"/>
+  <text x="143.0" y="60.5" fill="#E5242A" font-family="sans-serif" font-size="3.0" font-weight="bold" text-anchor="end" shape-rendering="geometricPrecision">MPC LIVE</text>
+
+</svg>

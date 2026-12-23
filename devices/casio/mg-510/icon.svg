@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 72" width="180" height="72" shape-rendering="crispEdges">
+
+  <!-- red double-cutaway Superstrat body -->
+  <polygon points="18,22 36,12 68,14 82,25 82,47 68,58 34,58 18,48 14,35" fill="#CC2936"/>
+  <!-- black pickguard + pickups + hex MIDI pickup -->
+  <polygon points="34,21 72,22 72,49 40,50 32,38" fill="#16181C"/>
+  <rect x="58" y="29" width="4.2" height="14" fill="#F5F7FA"/>
+  <rect x="48" y="29" width="4.2" height="14" fill="#F5F7FA"/>
+  <rect x="37" y="28" width="6.5" height="16" fill="#2E333C" stroke="#B8C0CA" stroke-width="0.5"/>
+  <!-- slim black hexaphonic MIDI pickup next to tremolo bridge -->
+  <rect x="33" y="28.5" width="2.2" height="15" fill="#2CC4E8"/>
+  <rect x="23" y="29" width="8" height="14" fill="#B8C0CA"/>
+  <!-- maple/rosewood neck + headstock -->
+  <rect x="78" y="31" width="74" height="10" fill="#4A3222"/>
+  <polygon points="152,29 170,27 168,41 152,41" fill="#CC2936"/>
+  <line x1="26" y1="32.5" x2="152" y2="32.5" stroke="#D5DCE4" stroke-width="0.35"/><line x1="26" y1="33.9" x2="152" y2="33.9" stroke="#D5DCE4" stroke-width="0.35"/><line x1="26" y1="35.3" x2="152" y2="35.3" stroke="#D5DCE4" stroke-width="0.35"/><line x1="26" y1="36.7" x2="152" y2="36.7" stroke="#D5DCE4" stroke-width="0.35"/><line x1="26" y1="38.1" x2="152" y2="38.1" stroke="#D5DCE4" stroke-width="0.35"/><line x1="26" y1="39.5" x2="152" y2="39.5" stroke="#D5DCE4" stroke-width="0.35"/>
+  <!-- MIDI control toggle switches & knobs lower-body -->
+  <circle cx="48" cy="48" r="2.2" fill="#B8C0CA" shape-rendering="geometricPrecision"/>
+  <circle cx="56" cy="48" r="2.2" fill="#B8C0CA" shape-rendering="geometricPrecision"/>
+  <rect x="61" y="46" width="9" height="4" fill="#323740"/>
+  <text x="114.0" y="18.0" fill="#F5F7FA" font-family="sans-serif" font-size="3.8" font-weight="bold" text-anchor="start" shape-rendering="geometricPrecision">CASIO MG-510</text>
+
+</svg>

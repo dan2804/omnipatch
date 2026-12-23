@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 72" width="180" height="72" shape-rendering="crispEdges">
+
+  <rect x="10" y="25" width="160" height="22" fill="#2C2F3E"/>
+  <rect x="12.5" y="29" width="3" height="2.4" fill="#15171C"/>
+  <rect x="12.5" y="40.6" width="3" height="2.4" fill="#15171C"/>
+  <rect x="164.5" y="29" width="3" height="2.4" fill="#15171C"/>
+  <rect x="164.5" y="40.6" width="3" height="2.4" fill="#15171C"/>
+  <text x="20.0" y="30.5" fill="#F5F7FA" font-family="sans-serif" font-size="2.8" font-weight="bold" text-anchor="start" shape-rendering="geometricPrecision">ALESIS</text>
+  <text x="20.0" y="34.8" fill="#348CE0" font-family="sans-serif" font-size="4.2" font-weight="bold" text-anchor="start" shape-rendering="geometricPrecision">DM5</text>
+  <circle cx="33" cy="40" r="2.6" fill="#15171C" shape-rendering="geometricPrecision"/>
+  <!-- WIDE BRIGHT LIME-GREEN BACKLIT LCD -->
+  <rect x="42" y="28.5" width="38" height="15" fill="#15171C"/>
+  <rect x="44.5" y="30.5" width="33" height="11" fill="#7CE068"/>
+  <rect x="47" y="32.5" width="12" height="5" fill="#245C1C"/>
+  <!-- big black VALUE jog wheel + PREVIEW button -->
+  <circle cx="91" cy="36" r="6.2" fill="#15171C" stroke="#586072" stroke-width="0.7" shape-rendering="geometricPrecision"/>
+  <rect x="101" y="32.5" width="7" height="7" fill="#15171C" stroke="#485060" stroke-width="0.5"/>
+  <!-- 12 BRIGHT WHITE rectangular buttons (2x6) -->
+  <rect x="112.0" y="30.5" width="5.4" height="4.0" fill="#F5F7FA"/><rect x="119.2" y="30.5" width="5.4" height="4.0" fill="#F5F7FA"/><rect x="126.4" y="30.5" width="5.4" height="4.0" fill="#F5F7FA"/><rect x="133.6" y="30.5" width="5.4" height="4.0" fill="#F5F7FA"/><rect x="140.8" y="30.5" width="5.4" height="4.0" fill="#F5F7FA"/><rect x="148.0" y="30.5" width="5.4" height="4.0" fill="#F5F7FA"/><rect x="112.0" y="37.5" width="5.4" height="4.0" fill="#F5F7FA"/><rect x="119.2" y="37.5" width="5.4" height="4.0" fill="#F5F7FA"/><rect x="126.4" y="37.5" width="5.4" height="4.0" fill="#F5F7FA"/><rect x="133.6" y="37.5" width="5.4" height="4.0" fill="#F5F7FA"/><rect x="140.8" y="37.5" width="5.4" height="4.0" fill="#F5F7FA"/><rect x="148.0" y="37.5" width="5.4" height="4.0" fill="#F5F7FA"/>
+
+</svg>

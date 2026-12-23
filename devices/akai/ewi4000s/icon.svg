@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 72" width="180" height="72" shape-rendering="crispEdges">
+
+  <!-- horizontal sleek tubular body -->
+  <rect x="20" y="27" width="144" height="18" fill="#68707C"/>
+  <rect x="20" y="27" width="144" height="4.5" fill="#8C95A2"/>
+  <rect x="20" y="41.5" width="144" height="3.5" fill="#464C56"/>
+  <!-- mouthpiece left & black lower end cap -->
+  <polygon points="10,33 20,29.5 20,42.5 10,39" fill="#F5F7FA"/>
+  <rect x="148" y="27" width="16" height="18" fill="#16181C"/>
+  <!-- chrome touch key plates along shaft -->
+  <circle cx="42.0" cy="36" r="3.4" fill="#D8DFE8" stroke="#2A2F36" stroke-width="0.7" shape-rendering="geometricPrecision"/><circle cx="52.2" cy="36" r="3.4" fill="#D8DFE8" stroke="#2A2F36" stroke-width="0.7" shape-rendering="geometricPrecision"/><circle cx="62.4" cy="36" r="3.4" fill="#D8DFE8" stroke="#2A2F36" stroke-width="0.7" shape-rendering="geometricPrecision"/><circle cx="72.6" cy="36" r="3.4" fill="#D8DFE8" stroke="#2A2F36" stroke-width="0.7" shape-rendering="geometricPrecision"/><circle cx="82.8" cy="36" r="3.4" fill="#D8DFE8" stroke="#2A2F36" stroke-width="0.7" shape-rendering="geometricPrecision"/><circle cx="93.0" cy="36" r="3.4" fill="#D8DFE8" stroke="#2A2F36" stroke-width="0.7" shape-rendering="geometricPrecision"/><circle cx="103.19999999999999" cy="36" r="3.4" fill="#D8DFE8" stroke="#2A2F36" stroke-width="0.7" shape-rendering="geometricPrecision"/><circle cx="113.39999999999999" cy="36" r="3.4" fill="#D8DFE8" stroke="#2A2F36" stroke-width="0.7" shape-rendering="geometricPrecision"/><circle cx="123.6" cy="36" r="3.4" fill="#D8DFE8" stroke="#2A2F36" stroke-width="0.7" shape-rendering="geometricPrecision"/>
+  <!-- red 2-digit LED + EWI4000s branding -->
+  <rect x="133" y="32.5" width="11" height="7" fill="#16181C"/>
+  <rect x="135" y="34.5" width="7" height="3" fill="#E5242A"/>
+  <text x="25.0" y="24.5" fill="#E5242A" font-family="sans-serif" font-size="3.8" font-weight="bold" text-anchor="start" shape-rendering="geometricPrecision">AKAI</text>
+  <text x="44.0" y="24.5" fill="#F5F7FA" font-family="sans-serif" font-size="4.0" font-weight="bold" text-anchor="start" shape-rendering="geometricPrecision">EWI4000s</text>
+
+</svg>

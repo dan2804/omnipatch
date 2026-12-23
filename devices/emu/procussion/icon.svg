@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 72" width="180" height="72" shape-rendering="crispEdges">
+
+  <rect x="10" y="25" width="160" height="22" fill="#3F454F"/>
+  <rect x="12.5" y="29" width="3" height="2.4" fill="#16181C"/>
+  <rect x="12.5" y="40.6" width="3" height="2.4" fill="#16181C"/>
+  <rect x="164.5" y="29" width="3" height="2.4" fill="#16181C"/>
+  <rect x="164.5" y="40.6" width="3" height="2.4" fill="#16181C"/>
+  <!-- recessed horizontal center groove -->
+  <rect x="20" y="33" width="140" height="8" fill="#2A2F38"/>
+  <text x="22.0" y="30.5" fill="#7CE048" font-family="sans-serif" font-size="3.6" font-weight="bold" text-anchor="start" shape-rendering="geometricPrecision">PROCUSSION</text>
+  
+  <rect x="22" y="31.5" width="18" height="0.9" fill="#7CE048"/>
+  <!-- 3 round left buttons + small centered LCD + right button + 2 rotary knobs -->
+  <circle cx="42" cy="37" r="2.2" fill="#16181C" stroke="#68707A" stroke-width="0.4" shape-rendering="geometricPrecision"/><circle cx="52" cy="37" r="2.2" fill="#16181C" stroke="#68707A" stroke-width="0.4" shape-rendering="geometricPrecision"/><circle cx="62" cy="37" r="2.2" fill="#16181C" stroke="#68707A" stroke-width="0.4" shape-rendering="geometricPrecision"/>
+  <rect x="74" y="33.5" width="26" height="7" fill="#16181C"/>
+  <rect x="76" y="35" width="22" height="4" fill="#82C868"/>
+  <circle cx="109" cy="37" r="2.2" fill="#16181C" stroke="#68707A" stroke-width="0.4" shape-rendering="geometricPrecision"/>
+  <circle cx="122" cy="37" r="3.8" fill="#16181C" stroke="#68707A" stroke-width="0.5" shape-rendering="geometricPrecision"/>
+  <circle cx="146" cy="37" r="3.4" fill="#16181C" stroke="#68707A" stroke-width="0.5" shape-rendering="geometricPrecision"/>
+
+</svg>

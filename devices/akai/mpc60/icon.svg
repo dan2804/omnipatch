@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 72" width="180" height="72" shape-rendering="crispEdges">
+
+  <rect x="44" y="6" width="92" height="60" fill="#DDDAD0"/>
+  <!-- dark grey side rails & black front wrist rest -->
+  <rect x="44" y="6" width="5" height="60" fill="#6E737A"/>
+  <rect x="131" y="6" width="5" height="60" fill="#6E737A"/>
+  <rect x="49" y="59" width="82" height="7" fill="#2A2E34"/>
+  <rect x="49" y="6" width="82" height="8" fill="#C4C2BA"/>
+  <!-- red AKAI + tilted black LCD bezel top-right -->
+  <text x="53.0" y="19.5" fill="#E5242A" font-family="sans-serif" font-size="4.0" font-weight="bold" text-anchor="start" shape-rendering="geometricPrecision">AKAI</text>
+  <rect x="88" y="15.5" width="40" height="11.5" fill="#16181C"/>
+  <rect x="91" y="18" width="34" height="6.8" fill="#2A3E24"/>
+  <text x="126.0" y="17.6" fill="#B8C0CA" font-family="sans-serif" font-size="2.3" font-weight="bold" text-anchor="end" shape-rendering="geometricPrecision">MPC60</text>
+  <circle cx="57.0" cy="24.0" r="2.8" fill="#5A606A" shape-rendering="geometricPrecision"/><rect x="56.7" y="21.4" width="0.6" height="2.5" fill="#F5F7FA"/>
+  <!-- left fader + 16 iconic grey pads (4x4) on LEFT -->
+  <rect x="52" y="42" width="1.6" height="13" fill="#16181C"/>
+  <rect x="50.8" y="48" width="4.0" height="2.2" fill="#F5F7FA"/>
+  <rect x="59" y="31" width="30" height="25" fill="#B8B6AE"/>
+  <rect x="60.8" y="32.5" width="5.4" height="4.6" fill="#7D828A" stroke="#363A42" stroke-width="0.4"/><rect x="67.6" y="32.5" width="5.4" height="4.6" fill="#7D828A" stroke="#363A42" stroke-width="0.4"/><rect x="74.39999999999999" y="32.5" width="5.4" height="4.6" fill="#7D828A" stroke="#363A42" stroke-width="0.4"/><rect x="81.19999999999999" y="32.5" width="5.4" height="4.6" fill="#7D828A" stroke="#363A42" stroke-width="0.4"/><rect x="60.8" y="38.3" width="5.4" height="4.6" fill="#7D828A" stroke="#363A42" stroke-width="0.4"/><rect x="67.6" y="38.3" width="5.4" height="4.6" fill="#7D828A" stroke="#363A42" stroke-width="0.4"/><rect x="74.39999999999999" y="38.3" width="5.4" height="4.6" fill="#7D828A" stroke="#363A42" stroke-width="0.4"/><rect x="81.19999999999999" y="38.3" width="5.4" height="4.6" fill="#7D828A" stroke="#363A42" stroke-width="0.4"/><rect x="60.8" y="44.1" width="5.4" height="4.6" fill="#7D828A" stroke="#363A42" stroke-width="0.4"/><rect x="67.6" y="44.1" width="5.4" height="4.6" fill="#7D828A" stroke="#363A42" stroke-width="0.4"/><rect x="74.39999999999999" y="44.1" width="5.4" height="4.6" fill="#7D828A" stroke="#363A42" stroke-width="0.4"/><rect x="81.19999999999999" y="44.1" width="5.4" height="4.6" fill="#7D828A" stroke="#363A42" stroke-width="0.4"/><rect x="60.8" y="49.9" width="5.4" height="4.6" fill="#7D828A" stroke="#363A42" stroke-width="0.4"/><rect x="67.6" y="49.9" width="5.4" height="4.6" fill="#7D828A" stroke="#363A42" stroke-width="0.4"/><rect x="74.39999999999999" y="49.9" width="5.4" height="4.6" fill="#7D828A" stroke="#363A42" stroke-width="0.4"/><rect x="81.19999999999999" y="49.9" width="5.4" height="4.6" fill="#7D828A" stroke="#363A42" stroke-width="0.4"/>
+  <!-- iconic BRIGHT STEEL-BLUE numeric keypad block center -->
+  <rect x="91" y="31" width="14" height="14" fill="#4078B0"/>
+  <rect x="92.5" y="32.5" width="2.8" height="2.0" fill="#F5F7FA"/><rect x="96.7" y="32.5" width="2.8" height="2.0" fill="#F5F7FA"/><rect x="100.9" y="32.5" width="2.8" height="2.0" fill="#F5F7FA"/><rect x="92.5" y="35.7" width="2.8" height="2.0" fill="#F5F7FA"/><rect x="96.7" y="35.7" width="2.8" height="2.0" fill="#F5F7FA"/><rect x="100.9" y="35.7" width="2.8" height="2.0" fill="#F5F7FA"/><rect x="92.5" y="38.9" width="2.8" height="2.0" fill="#F5F7FA"/><rect x="96.7" y="38.9" width="2.8" height="2.0" fill="#F5F7FA"/><rect x="100.9" y="38.9" width="2.8" height="2.0" fill="#F5F7FA"/><rect x="92.5" y="42.1" width="2.8" height="2.0" fill="#F5F7FA"/><rect x="96.7" y="42.1" width="2.8" height="2.0" fill="#F5F7FA"/><rect x="100.9" y="42.1" width="2.8" height="2.0" fill="#F5F7FA"/>
+  <circle cx="98.0" cy="50.5" r="3.0" fill="#383D46" shape-rendering="geometricPrecision"/><rect x="97.7" y="47.7" width="0.6" height="2.7" fill="#F5F7FA"/>
+  <!-- right transport & red REC / OVERDUB -->
+  <rect x="108.0" y="31.5" width="3.8" height="2.4" fill="#F5F7FA" stroke="#787E88" stroke-width="0.3"/><rect x="113.0" y="31.5" width="3.8" height="2.4" fill="#F5F7FA" stroke="#787E88" stroke-width="0.3"/><rect x="118.0" y="31.5" width="3.8" height="2.4" fill="#F5F7FA" stroke="#787E88" stroke-width="0.3"/><rect x="123.0" y="31.5" width="3.8" height="2.4" fill="#F5F7FA" stroke="#787E88" stroke-width="0.3"/><rect x="108.0" y="35.3" width="3.8" height="2.4" fill="#F5F7FA" stroke="#787E88" stroke-width="0.3"/><rect x="113.0" y="35.3" width="3.8" height="2.4" fill="#F5F7FA" stroke="#787E88" stroke-width="0.3"/><rect x="118.0" y="35.3" width="3.8" height="2.4" fill="#F5F7FA" stroke="#787E88" stroke-width="0.3"/><rect x="123.0" y="35.3" width="3.8" height="2.4" fill="#F5F7FA" stroke="#787E88" stroke-width="0.3"/><rect x="108.0" y="39.1" width="3.8" height="2.4" fill="#F5F7FA" stroke="#787E88" stroke-width="0.3"/><rect x="113.0" y="39.1" width="3.8" height="2.4" fill="#F5F7FA" stroke="#787E88" stroke-width="0.3"/><rect x="118.0" y="39.1" width="3.8" height="2.4" fill="#F5F7FA" stroke="#787E88" stroke-width="0.3"/><rect x="123.0" y="39.1" width="3.8" height="2.4" fill="#F5F7FA" stroke="#787E88" stroke-width="0.3"/><rect x="108.0" y="42.9" width="3.8" height="2.4" fill="#F5F7FA" stroke="#787E88" stroke-width="0.3"/><rect x="113.0" y="42.9" width="3.8" height="2.4" fill="#F5F7FA" stroke="#787E88" stroke-width="0.3"/><rect x="118.0" y="42.9" width="3.8" height="2.4" fill="#F5F7FA" stroke="#787E88" stroke-width="0.3"/><rect x="123.0" y="42.9" width="3.8" height="2.4" fill="#F5F7FA" stroke="#787E88" stroke-width="0.3"/>
+  <rect x="108" y="52.5" width="5.5" height="3.2" fill="#E5242A"/>
+  <rect x="114.5" y="52.5" width="5.5" height="3.2" fill="#E5242A"/>
+  <rect x="121" y="52.5" width="7" height="3.2" fill="#F5F7FA" stroke="#787E88" stroke-width="0.3"/>
+
+</svg>

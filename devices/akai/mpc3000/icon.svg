@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 72" width="180" height="72" shape-rendering="crispEdges">
+
+  <rect x="44" y="6" width="92" height="60" fill="#DDDAD0"/>
+  <rect x="44" y="6" width="4.5" height="60" fill="#B8B6AE"/>
+  <rect x="131.5" y="6" width="4.5" height="60" fill="#B8B6AE"/>
+  <rect x="48.5" y="58.5" width="83" height="7.5" fill="#BEBDB5"/>
+  <text x="52.0" y="12.2" fill="#E5242A" font-family="sans-serif" font-size="3.8" font-weight="bold" text-anchor="start" shape-rendering="geometricPrecision">AKAI</text>
+  <text x="93.0" y="12.2" fill="#68707A" font-family="sans-serif" font-size="3.0" font-weight="bold" text-anchor="end" shape-rendering="geometricPrecision">MPC3000</text>
+  <!-- BRIGHT ROYAL BLUE backlit LCD top-left -->
+  <rect x="57" y="14.5" width="37" height="10.5" fill="#16181C"/>
+  <rect x="60" y="16.2" width="31" height="7" fill="#2C78D4"/>
+  <!-- left fader + 16 grey pads (4x4) bottom-left -->
+  <rect x="51.5" y="42" width="1.6" height="13" fill="#16181C"/>
+  <rect x="50.3" y="48" width="4.0" height="2.2" fill="#F5F7FA"/>
+  <rect x="57" y="30" width="34" height="26" fill="#C2C4C8"/>
+  <rect x="59.0" y="31.8" width="6.2" height="4.8" fill="#7D828A" stroke="#363A42" stroke-width="0.4"/><rect x="66.8" y="31.8" width="6.2" height="4.8" fill="#7D828A" stroke="#363A42" stroke-width="0.4"/><rect x="74.6" y="31.8" width="6.2" height="4.8" fill="#7D828A" stroke="#363A42" stroke-width="0.4"/><rect x="82.4" y="31.8" width="6.2" height="4.8" fill="#7D828A" stroke="#363A42" stroke-width="0.4"/><rect x="59.0" y="37.8" width="6.2" height="4.8" fill="#7D828A" stroke="#363A42" stroke-width="0.4"/><rect x="66.8" y="37.8" width="6.2" height="4.8" fill="#7D828A" stroke="#363A42" stroke-width="0.4"/><rect x="74.6" y="37.8" width="6.2" height="4.8" fill="#7D828A" stroke="#363A42" stroke-width="0.4"/><rect x="82.4" y="37.8" width="6.2" height="4.8" fill="#7D828A" stroke="#363A42" stroke-width="0.4"/><rect x="59.0" y="43.8" width="6.2" height="4.8" fill="#7D828A" stroke="#363A42" stroke-width="0.4"/><rect x="66.8" y="43.8" width="6.2" height="4.8" fill="#7D828A" stroke="#363A42" stroke-width="0.4"/><rect x="74.6" y="43.8" width="6.2" height="4.8" fill="#7D828A" stroke="#363A42" stroke-width="0.4"/><rect x="82.4" y="43.8" width="6.2" height="4.8" fill="#7D828A" stroke="#363A42" stroke-width="0.4"/><rect x="59.0" y="49.8" width="6.2" height="4.8" fill="#7D828A" stroke="#363A42" stroke-width="0.4"/><rect x="66.8" y="49.8" width="6.2" height="4.8" fill="#7D828A" stroke="#363A42" stroke-width="0.4"/><rect x="74.6" y="49.8" width="6.2" height="4.8" fill="#7D828A" stroke="#363A42" stroke-width="0.4"/><rect x="82.4" y="49.8" width="6.2" height="4.8" fill="#7D828A" stroke="#363A42" stroke-width="0.4"/>
+  <!-- right sky-blue keypad, white data wheel, cursor arrows & red REC/OVERDUB -->
+  <rect x="97.0" y="16.0" width="3.4" height="2.2" fill="#82B6E8"/><rect x="101.8" y="16.0" width="3.4" height="2.2" fill="#82B6E8"/><rect x="106.6" y="16.0" width="3.4" height="2.2" fill="#82B6E8"/><rect x="97.0" y="19.8" width="3.4" height="2.2" fill="#82B6E8"/><rect x="101.8" y="19.8" width="3.4" height="2.2" fill="#82B6E8"/><rect x="106.6" y="19.8" width="3.4" height="2.2" fill="#82B6E8"/><rect x="97.0" y="23.6" width="3.4" height="2.2" fill="#82B6E8"/><rect x="101.8" y="23.6" width="3.4" height="2.2" fill="#82B6E8"/><rect x="106.6" y="23.6" width="3.4" height="2.2" fill="#82B6E8"/><rect x="97.0" y="27.4" width="3.4" height="2.2" fill="#82B6E8"/><rect x="101.8" y="27.4" width="3.4" height="2.2" fill="#82B6E8"/><rect x="106.6" y="27.4" width="3.4" height="2.2" fill="#82B6E8"/>
+  <circle cx="102" cy="38" r="4.8" fill="#F5F7FA" stroke="#8C949E" stroke-width="0.7" shape-rendering="geometricPrecision"/>
+  <rect x="116" y="36.5" width="8" height="2.4" fill="#323740"/>
+  <rect x="118.8" y="34" width="2.4" height="7.5" fill="#323740"/>
+  <rect x="97" y="51.5" width="6.2" height="3.4" fill="#E5242A"/>
+  <rect x="104.5" y="51.5" width="6.2" height="3.4" fill="#E5242A"/>
+  <rect x="112" y="51.5" width="14" height="3.4" fill="#F5F7FA" stroke="#787E88" stroke-width="0.3"/>
+
+</svg>

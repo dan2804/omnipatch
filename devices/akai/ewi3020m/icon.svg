@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 72" width="180" height="72" shape-rendering="crispEdges">
+
+  <rect x="10" y="20" width="160" height="32" fill="#E6E8EC"/>
+  <rect x="12.5" y="24" width="3" height="2.5" fill="#5C6370"/>
+  <rect x="12.5" y="45.5" width="3" height="2.5" fill="#5C6370"/>
+  <rect x="164.5" y="24" width="3" height="2.5" fill="#5C6370"/>
+  <rect x="164.5" y="45.5" width="3" height="2.5" fill="#5C6370"/>
+  <text x="20.0" y="26.0" fill="#E5242A" font-family="sans-serif" font-size="3.6" font-weight="bold" text-anchor="start" shape-rendering="geometricPrecision">AKAI</text>
+  <text x="20.0" y="32.0" fill="#16181C" font-family="sans-serif" font-size="4.0" font-weight="bold" text-anchor="start" shape-rendering="geometricPrecision">EWI3020m</text>
+  <!-- power + EWI multipin port left -->
+  <rect x="20" y="39" width="7" height="7" fill="#323740"/>
+  <circle cx="38" cy="41" r="4.2" fill="#2A2E36" stroke="#7A828E" stroke-width="0.7" shape-rendering="geometricPrecision"/>
+  <!-- dark green-blue LCD center -->
+  <rect x="50" y="27" width="44" height="13" fill="#16181C"/>
+  <rect x="52.5" y="29" width="39" height="9" fill="#286E62"/>
+  <rect x="55" y="31.2" width="28" height="1.5" fill="#9AF4D8"/>
+  <rect x="55" y="34.2" width="20" height="1.2" fill="#70D4B8"/>
+  <!-- menu/cursor buttons + data dial right -->
+  <rect x="101.0" y="28.0" width="5.5" height="3.8" fill="#525864"/><rect x="108.5" y="28.0" width="5.5" height="3.8" fill="#525864"/><rect x="116.0" y="28.0" width="5.5" height="3.8" fill="#525864"/><rect x="101.0" y="34.5" width="5.5" height="3.8" fill="#525864"/><rect x="108.5" y="34.5" width="5.5" height="3.8" fill="#525864"/><rect x="116.0" y="34.5" width="5.5" height="3.8" fill="#525864"/><rect x="101.0" y="41.0" width="5.5" height="3.8" fill="#525864"/><rect x="108.5" y="41.0" width="5.5" height="3.8" fill="#525864"/><rect x="116.0" y="41.0" width="5.5" height="3.8" fill="#525864"/>
+  <circle cx="137.0" cy="36.0" r="5.5" fill="#323740" shape-rendering="geometricPrecision"/><rect x="136.7" y="30.7" width="0.6" height="5.0" fill="#F5F7FA"/>
+  <circle cx="152.0" cy="36.0" r="3.2" fill="#323740" shape-rendering="geometricPrecision"/><rect x="151.7" y="33.0" width="0.6" height="2.9" fill="#E5242A"/>
+
+</svg>

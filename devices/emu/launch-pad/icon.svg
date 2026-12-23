@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 72" width="180" height="72" shape-rendering="crispEdges">
+
+  <rect x="34" y="12" width="112" height="48" rx="4" fill="#23272E" shape-rendering="geometricPrecision"/>
+  <rect x="38" y="15" width="104" height="42" fill="#2F3540"/>
+  <text x="42.0" y="20.5" fill="#34B8E8" font-family="sans-serif" font-size="3.8" font-weight="bold" text-anchor="start" shape-rendering="geometricPrecision">E-MU  LAUNCH PAD</text>
+  <rect x="122" y="17" width="16" height="5" fill="#16181C"/>
+  <rect x="124" y="18.5" width="12" height="2" fill="#E53935"/>
+  <!-- 5 vertical MIDI sliders across upper-left -->
+  <rect x="46" y="24" width="2.0" height="13" fill="#16181C"/><rect x="43.5" y="27.0" width="7.0" height="2.8" fill="#D4D9DF"/><rect x="59" y="24" width="2.0" height="13" fill="#16181C"/><rect x="56.5" y="29.5" width="7.0" height="2.8" fill="#D4D9DF"/><rect x="72" y="24" width="2.0" height="13" fill="#16181C"/><rect x="69.5" y="32.0" width="7.0" height="2.8" fill="#D4D9DF"/><rect x="85" y="24" width="2.0" height="13" fill="#16181C"/><rect x="82.5" y="27.0" width="7.0" height="2.8" fill="#D4D9DF"/><rect x="98" y="24" width="2.0" height="13" fill="#16181C"/><rect x="95.5" y="29.5" width="7.0" height="2.8" fill="#D4D9DF"/>
+  <!-- 5 black velocity trigger pads along bottom -->
+  <rect x="42.0" y="42" width="12" height="11" fill="#16181C" stroke="#58606E" stroke-width="0.5"/><rect x="56.5" y="42" width="12" height="11" fill="#16181C" stroke="#58606E" stroke-width="0.5"/><rect x="71.0" y="42" width="12" height="11" fill="#16181C" stroke="#58606E" stroke-width="0.5"/><rect x="85.5" y="42" width="12" height="11" fill="#16181C" stroke="#58606E" stroke-width="0.5"/><rect x="100.0" y="42" width="12" height="11" fill="#16181C" stroke="#58606E" stroke-width="0.5"/>
+  <!-- right transport & pitch wheel -->
+  <rect x="118" y="28" width="18" height="25" fill="#1C2026"/>
+  <rect x="121" y="31" width="12" height="4.5" fill="#E53935"/>
+  <rect x="121" y="38" width="12" height="4.5" fill="#7CE048"/>
+  <rect x="121" y="45" width="12" height="4.5" fill="#68B4E8"/>
+
+</svg>
