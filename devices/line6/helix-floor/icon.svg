@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 72">
+  <!-- Line 6 Helix Floor (2015) — 1:1 Reference-First Metro Redesign -->
+  <!-- Flagship Matte-Black Aluminum Floorboard Chassis -->
+  <rect x="10" y="9" width="160" height="54" fill="#14171c" stroke="#000000" stroke-width="1.4"/>
+  <!-- Upper-Left 6.2" Color LCD (Signal Chain UI) + 6 Encoders Below -->
+  <rect x="39.5" y="12.5" width="45.0" height="13.5" fill="#090a0d" stroke="#475569" stroke-width="0.55"/>
+  <rect x="41.0" y="13.8" width="42.0" height="10.9" fill="#111827"/>
+  <line x1="43.5" y1="19.2" x2="80.5" y2="19.2" stroke="#64748b" stroke-width="0.6"/>
+  <rect x="45.5" y="17.4" width="4.2" height="3.6" fill="#f59e0b"/>
+  <rect x="52.5" y="17.4" width="4.2" height="3.6" fill="#a855f7"/>
+  <rect x="59.5" y="17.4" width="4.2" height="3.6" fill="#ef4444"/>
+  <rect x="66.5" y="17.4" width="4.2" height="3.6" fill="#38bdf8"/>
+  <rect x="73.5" y="17.4" width="4.2" height="3.6" fill="#22c55e"/>
+  <circle cx="43.0" cy="29.5" r="1.8" fill="#14171c" stroke="#94a3b8" stroke-width="0.45"/><circle cx="50.6" cy="29.5" r="1.8" fill="#14171c" stroke="#94a3b8" stroke-width="0.45"/><circle cx="58.2" cy="29.5" r="1.8" fill="#14171c" stroke="#94a3b8" stroke-width="0.45"/><circle cx="65.8" cy="29.5" r="1.8" fill="#14171c" stroke="#94a3b8" stroke-width="0.45"/><circle cx="73.4" cy="29.5" r="1.8" fill="#14171c" stroke="#94a3b8" stroke-width="0.45"/><circle cx="81.0" cy="29.5" r="1.8" fill="#14171c" stroke="#94a3b8" stroke-width="0.45"/>
+  <!-- Left Presets Encoder + Right Joystick & Large Volume Knob -->
+  <circle cx="26.0" cy="18.0" r="3.0" fill="#181b22" stroke="#94a3b8" stroke-width="0.5"/>
+  <circle cx="96.5" cy="19.5" r="2.8" fill="#181b22" stroke="#94a3b8" stroke-width="0.5"/>
+  <circle cx="111.5" cy="19.5" r="4.0" fill="#181b22" stroke="#cbd5e1" stroke-width="0.6"/>
+  <!-- 12 Capacitive Footswitches w/ Glowing OLED Scribble Strips & Multicolor LED Rings -->
+  <rect x="19.5" y="35.5" width="11.0" height="2.4" fill="#e2e8f0" opacity="0.88"/>  <circle cx="25.0" cy="42.0" r="3.4" fill="#181b22" stroke="#94a3b8" stroke-width="1.2"/>  <circle cx="25.0" cy="42.0" r="1.4" fill="#cbd5e1"/>  <rect x="19.5" y="49.5" width="11.0" height="2.4" fill="#cbd5e1" opacity="0.88"/>  <circle cx="25.0" cy="56.0" r="3.4" fill="#181b22" stroke="#94a3b8" stroke-width="1.2"/>  <circle cx="25.0" cy="56.0" r="1.4" fill="#cbd5e1"/>  <rect x="38.7" y="35.5" width="11.0" height="2.4" fill="#e2e8f0" opacity="0.88"/>  <circle cx="44.2" cy="42.0" r="3.4" fill="#181b22" stroke="#f59e0b" stroke-width="1.2"/>  <circle cx="44.2" cy="42.0" r="1.4" fill="#cbd5e1"/>  <rect x="38.7" y="49.5" width="11.0" height="2.4" fill="#cbd5e1" opacity="0.88"/>  <circle cx="44.2" cy="56.0" r="3.4" fill="#181b22" stroke="#e2e8f0" stroke-width="1.2"/>  <circle cx="44.2" cy="56.0" r="1.4" fill="#cbd5e1"/>  <rect x="57.9" y="35.5" width="11.0" height="2.4" fill="#e2e8f0" opacity="0.88"/>  <circle cx="63.4" cy="42.0" r="3.4" fill="#181b22" stroke="#a855f7" stroke-width="1.2"/>  <circle cx="63.4" cy="42.0" r="1.4" fill="#cbd5e1"/>  <rect x="57.9" y="49.5" width="11.0" height="2.4" fill="#f8fafc" opacity="0.88"/>  <circle cx="63.4" cy="56.0" r="3.4" fill="#181b22" stroke="#ef4444" stroke-width="1.2"/>  <circle cx="63.4" cy="56.0" r="1.4" fill="#cbd5e1"/>  <rect x="77.1" y="35.5" width="11.0" height="2.4" fill="#e2e8f0" opacity="0.88"/>  <circle cx="82.6" cy="42.0" r="3.4" fill="#181b22" stroke="#38bdf8" stroke-width="1.2"/>  <circle cx="82.6" cy="42.0" r="1.4" fill="#cbd5e1"/>  <rect x="77.1" y="49.5" width="11.0" height="2.4" fill="#cbd5e1" opacity="0.88"/>  <circle cx="82.6" cy="56.0" r="3.4" fill="#181b22" stroke="#e2e8f0" stroke-width="1.2"/>  <circle cx="82.6" cy="56.0" r="1.4" fill="#cbd5e1"/>  <rect x="96.3" y="35.5" width="11.0" height="2.4" fill="#e2e8f0" opacity="0.88"/>  <circle cx="101.8" cy="42.0" r="3.4" fill="#181b22" stroke="#22c55e" stroke-width="1.2"/>  <circle cx="101.8" cy="42.0" r="1.4" fill="#cbd5e1"/>  <rect x="96.3" y="49.5" width="11.0" height="2.4" fill="#cbd5e1" opacity="0.88"/>  <circle cx="101.8" cy="56.0" r="3.4" fill="#181b22" stroke="#e2e8f0" stroke-width="1.2"/>  <circle cx="101.8" cy="56.0" r="1.4" fill="#cbd5e1"/>  <rect x="115.5" y="35.5" width="11.0" height="2.4" fill="#e2e8f0" opacity="0.88"/>  <circle cx="121.0" cy="42.0" r="3.4" fill="#181b22" stroke="#e2e8f0" stroke-width="1.2"/>  <circle cx="121.0" cy="42.0" r="1.4" fill="#cbd5e1"/>  <rect x="115.5" y="49.5" width="11.0" height="2.4" fill="#cbd5e1" opacity="0.88"/>  <circle cx="121.0" cy="56.0" r="3.4" fill="#181b22" stroke="#ef4444" stroke-width="1.2"/>  <circle cx="121.0" cy="56.0" r="1.4" fill="#cbd5e1"/>
+  <!-- Integrated Right Textured Expression Pedal -->
+  <rect x="139.0" y="12.0" width="25.0" height="48.0" fill="#272c35" stroke="#475569" stroke-width="0.8"/>
+  <rect x="142.0" y="15.0" width="19.0" height="42.0" fill="#3b414d"/>
+  <text x="143.5" y="14.2" fill="#cbd5e1" font-size="2.4" font-family="sans-serif" font-weight="bold">EXP 1/2</text>
+</svg>

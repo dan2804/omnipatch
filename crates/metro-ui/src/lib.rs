@@ -635,7 +635,7 @@ mod tests {
 
     #[test]
     fn test_per_device_icon_autodiscovery() {
-        assert!(SynthHardwareGraphic::custom_device_icon_count() >= 97);
+        assert!(SynthHardwareGraphic::custom_device_icon_count() >= 110);
         for (mfg, model, needle) in [
             ("Roland", "VG-99", "V-GUITAR"),
             ("Roland", "VB-99", "V-BASS"),
@@ -735,6 +735,19 @@ mod tests {
             ("Moog", "Sub 37", "SUB 37"),
             ("Moog", "Subsequent 37", "SUBSEQUENT 37"),
             ("Moog", "Theremini", "Theremini"),
+            ("Line 6", "Bass POD Pro", "BASS POD"),
+            ("Line 6", "Echo Pro", "ECHO"),
+            ("Line 6", "Filter Pro", "FILTER"),
+            ("Line 6", "Floor POD Plus", "FLOOR"),
+            ("Line 6", "Guitar POD (V.1)", "POD"),
+            ("Line 6", "Guitar POD (V.2)", "2.0"),
+            ("Line 6", "Helix Floor", "EXP 1/2"),
+            ("Line 6", "HX Stomp", "HX STOMP"),
+            ("Line 6", "Mod Pro", "MOD"),
+            ("Line 6", "Pocket POD", "pocket POD"),
+            ("Line 6", "POD Pro", "POD PRO"),
+            ("Line 6", "POD (V.2)", "V 2.0"),
+            ("Line 6", "POD XT Pro", "PODxt"),
         ] {
             assert!(
                 SynthHardwareGraphic::has_custom_device_icon(mfg, model),

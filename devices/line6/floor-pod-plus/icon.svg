@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 72">
+  <!-- Line 6 Floor POD Plus (2007) — 1:1 Reference-First Metro Redesign -->
+  <!-- Glossy Jet-Black Floorboard Chassis -->
+  <rect x="16" y="8" width="148" height="56" rx="5" fill="#14171c" stroke="#000000" stroke-width="1.4"/>
+  <!-- Top-Left Dark Oval 3-Char Red LED Window (6A) -->
+  <rect x="22.0" y="12.5" width="26.0" height="9.8" rx="4.5" fill="#090a0d" stroke="#334155" stroke-width="0.55"/>
+  <text x="30.5" y="19.5" fill="#ef4444" font-size="6.0" font-family="monospace" font-weight="bold">6A</text>
+  <!-- Top Row of 5 Chrome-Skirted Tone Knobs -->
+  <circle cx="59.0" cy="15.5" r="2.5" fill="#181b20" stroke="#e2e8f0" stroke-width="0.65"/><circle cx="70.5" cy="15.5" r="2.5" fill="#181b20" stroke="#e2e8f0" stroke-width="0.65"/><circle cx="82.0" cy="15.5" r="2.5" fill="#181b20" stroke="#e2e8f0" stroke-width="0.65"/><circle cx="93.5" cy="15.5" r="2.5" fill="#181b20" stroke="#e2e8f0" stroke-width="0.65"/><circle cx="105.0" cy="15.5" r="2.5" fill="#181b20" stroke="#e2e8f0" stroke-width="0.65"/>
+  <text x="115.5" y="14.5" fill="#f8fafc" font-size="3.1" font-family="sans-serif" font-weight="900">FLOOR</text>
+  <text x="115.5" y="18.2" fill="#cbd5e1" font-size="3.1" font-family="sans-serif" font-weight="900">POD+</text>
+  <!-- Center Oval 3-Selector Bezel + Horizontal Chrome Guard Bar -->
+  <rect x="52.5" y="26.5" width="60.5" height="13.5" rx="6.0" fill="#1e222a" stroke="#64748b" stroke-width="0.55"/>
+  <circle cx="62.0" cy="33.5" r="3.0" fill="#111318" stroke="#94a3b8" stroke-width="0.55"/><circle cx="82.0" cy="33.5" r="3.0" fill="#111318" stroke="#94a3b8" stroke-width="0.55"/><circle cx="102.0" cy="33.5" r="3.0" fill="#111318" stroke="#94a3b8" stroke-width="0.55"/>
+  <rect x="54.0" y="42.5" width="56.0" height="2.0" rx="1.0" fill="#cbd5e1"/>
+  <!-- Left 2 Bank Footswitches + Bottom 5 Channel/Tap Footswitches -->
+  <rect x="22.5" y="29.0" width="9.5" height="12.5" fill="#232730" stroke="#475569" stroke-width="0.55"/>
+  <rect x="37.5" y="29.0" width="9.5" height="12.5" fill="#232730" stroke="#475569" stroke-width="0.55"/>
+  <rect x="25.0" y="51.0" width="9.5" height="9.2" fill="#232730" stroke="#475569" stroke-width="0.55"/><rect x="46.5" y="51.0" width="9.5" height="9.2" fill="#232730" stroke="#475569" stroke-width="0.55"/><rect x="68.0" y="51.0" width="9.5" height="9.2" fill="#232730" stroke="#475569" stroke-width="0.55"/><rect x="89.5" y="51.0" width="9.5" height="9.2" fill="#232730" stroke="#475569" stroke-width="0.55"/><rect x="111.0" y="51.0" width="9.5" height="9.2" fill="#232730" stroke="#475569" stroke-width="0.55"/>
+  <circle cx="122.0" cy="52.5" r="1.1" fill="#ef4444"/>
+  <!-- Integrated Right Silver/Black Ribbed Expression Pedal -->
+  <rect x="134.5" y="19.0" width="23.0" height="42.5" rx="4" fill="#cbd5e1" stroke="#475569" stroke-width="0.8"/>
+  <rect x="137.5" y="21.5" width="17.0" height="15.0" fill="#334155"/>
+  <rect x="137.5" y="44.5" width="17.0" height="14.5" fill="#334155"/>
+  <rect x="136.5" y="38.2" width="19.0" height="4.8" fill="#14171c"/>
+  <text x="138.2" y="41.8" fill="#f8fafc" font-size="3.2" font-family="sans-serif" font-style="italic" font-weight="900">LINE 6</text>
+</svg>

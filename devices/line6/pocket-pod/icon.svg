@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 72">
+  <!-- Line 6 Pocket POD (2007) — 1:1 Reference-First Metro Redesign -->
+  <!-- Compact Palm-Sized Glossy Red Kidney-Bean Chassis -->
+  <path d="M90,11 C116,11 128,26 125,46 C122,58 111,62 101,58 C95,56 93,53 90,53 C87,53 85,56 79,58 C69,62 58,58 55,46 C52,26 64,11 90,11 Z" fill="#b42025" stroke="#5c0f14" stroke-width="1.5"/>
+  <!-- Top-Center LINE 6 Badge -->
+  <rect x="78.5" y="14.5" width="23.0" height="4.8" fill="#14171c" stroke="#f8fafc" stroke-width="0.45"/>
+  <text x="81.0" y="18.2" fill="#f8fafc" font-size="3.6" font-family="sans-serif" font-style="italic" font-weight="900">LINE 6</text>
+  <!-- Dark Center Bezel: Silver 4-Way Nav Pad + Glowing Amber-Yellow LCD + pocket POD -->
+  <path d="M62,23 C75,20 105,20 118,23 L115,34 C103,36 77,36 65,34 Z" fill="#14171c"/>
+  <circle cx="71.5" cy="27.2" r="3.6" fill="#cbd5e1" stroke="#475569" stroke-width="0.6"/>
+  <rect x="79.5" y="23.8" width="29.0" height="5.6" fill="#facc15" stroke="#854d0e" stroke-width="0.5"/>
+  <text x="80.5" y="34.2" fill="#f8fafc" font-size="3.4" font-family="sans-serif" font-weight="900">pocket POD</text>
+  <!-- 4 Chrome Knobs in Arc + 2 Bottom Chrome Buttons + Red Tap LED -->
+  <circle cx="68.0" cy="42.5" r="3.4" fill="#cbd5e1" stroke="#334155" stroke-width="0.7"/><circle cx="82.5" cy="40.5" r="3.4" fill="#cbd5e1" stroke="#334155" stroke-width="0.7"/><circle cx="97.5" cy="40.5" r="3.4" fill="#cbd5e1" stroke="#334155" stroke-width="0.7"/><circle cx="112.0" cy="42.5" r="3.4" fill="#cbd5e1" stroke="#334155" stroke-width="0.7"/>
+  <circle cx="69.5" cy="52.0" r="2.4" fill="#cbd5e1" stroke="#334155" stroke-width="0.55"/>
+  <circle cx="107.0" cy="52.0" r="2.4" fill="#cbd5e1" stroke="#334155" stroke-width="0.55"/>
+  <circle cx="114.0" cy="49.5" r="1.2" fill="#ef4444"/>
+</svg>

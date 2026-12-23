@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 72">
+  <!-- Line 6 ECHO PRO (2001) — 1:1 Reference-First Metro Redesign -->
+  <!-- 1U Metallic Sculpted Studio Processor Rackmount -->
+  <rect x="6" y="26" width="168" height="20" fill="#2f7d32" stroke="#14532d" stroke-width="1.3"/>
+  <circle cx="10.5" cy="30.0" r="1.3" fill="#090a0d" stroke="#e2e8f0" stroke-width="0.4"/>
+  <circle cx="10.5" cy="42.0" r="1.3" fill="#090a0d" stroke="#e2e8f0" stroke-width="0.4"/>
+  <circle cx="169.5" cy="30.0" r="1.3" fill="#090a0d" stroke="#e2e8f0" stroke-width="0.4"/>
+  <circle cx="169.5" cy="42.0" r="1.3" fill="#090a0d" stroke="#e2e8f0" stroke-width="0.4"/>
+  <!-- Left LINE 6 Logo + Input/Output + Round Red 2-Digit Patch LED + Model Selector -->
+  <text x="14.0" y="37.5" fill="#f8fafc" font-size="3.2" font-family="sans-serif" font-style="italic" font-weight="900">LINE 6</text>
+  <circle cx="29.0" cy="36.0" r="2.2" fill="#14171c" stroke="#cbd5e1" stroke-width="0.45"/>
+  <circle cx="42.5" cy="36.0" r="4.8" fill="#14171c" stroke="#e2e8f0" stroke-width="0.55"/>
+  <text x="39.5" y="38.2" fill="#ef4444" font-size="4.6" font-family="monospace" font-weight="bold">18</text>
+  <circle cx="53.5" cy="36.0" r="3.4" fill="#14171c" stroke="#cbd5e1" stroke-width="0.55"/>
+  <circle cx="65.5" cy="36.0" r="3.6" fill="#14171c" stroke="#f8fafc" stroke-width="0.6" stroke-dasharray="1.4 1.2"/>
+  <!-- Centered Oval 4-Digit Red 7-Segment LED Display -->
+  <rect x="75.0" y="29.0" width="22.0" height="9.2" rx="4.2" fill="#14171c" stroke="#e2e8f0" stroke-width="0.5"/>
+  <text x="78.2" y="35.6" fill="#ef4444" font-size="5.2" font-family="monospace" font-weight="bold">0600</text>
+  <rect x="78.5" y="40.2" width="4.0" height="2.2" fill="#e2e8f0"/>
+  <rect x="84.2" y="40.2" width="4.0" height="2.2" fill="#e2e8f0"/>
+  <rect x="89.9" y="40.2" width="4.0" height="2.2" fill="#e2e8f0"/>
+  <!-- 5 Right Parameter Knobs + Model Badge -->
+  <circle cx="105.0" cy="36.0" r="3.4" fill="#14171c" stroke="#cbd5e1" stroke-width="0.55"/><circle cx="116.2" cy="36.0" r="3.4" fill="#14171c" stroke="#cbd5e1" stroke-width="0.55"/><circle cx="127.4" cy="36.0" r="3.4" fill="#14171c" stroke="#cbd5e1" stroke-width="0.55"/><circle cx="138.6" cy="36.0" r="3.4" fill="#14171c" stroke="#cbd5e1" stroke-width="0.55"/><circle cx="149.8" cy="36.0" r="3.4" fill="#14171c" stroke="#cbd5e1" stroke-width="0.55"/>
+  <text x="155.5" y="35.5" fill="#f8fafc" font-size="2.9" font-family="sans-serif" font-weight="900">ECHO</text>
+  <text x="156.5" y="39.2" fill="#e2e8f0" font-size="2.5" font-family="sans-serif" font-weight="bold">PRO</text>
+</svg>

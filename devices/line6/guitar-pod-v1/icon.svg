@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 72">
+  <!-- Line 6 POD v1 — 1:1 Reference-First Metro Redesign -->
+  <!-- Iconic Kidney-Bean Desktop Chassis Silhouette -->
+  <path d="M90,7 C124,7 141,25 137,48 C134,63 120,67 107,63 C99,60 95,55 90,55 C85,55 81,60 73,63 C60,67 46,63 43,48 C39,25 56,7 90,7 Z" fill="#c92a2a" stroke="#7f1d1d" stroke-width="1.5"/>
+  <!-- POD Title + Optional Version 2.0 Badge -->
+  <text x="82.0" y="25.5" fill="#f8fafc" font-size="5.6" font-family="sans-serif" font-weight="900">POD</text>
+  
+  <!-- Dark Oval Center Display & Control Bezel -->
+  <rect x="67.5" y="30.5" width="45.0" height="10.8" rx="4.5" fill="#14171c" stroke="#090a0d" stroke-width="0.7"/>
+  <text x="73.0" y="38.2" fill="#ef4444" font-size="6.4" font-family="monospace" font-weight="bold">6</text>
+  <polygon points="84.5,32.6 86.8,35.0 82.2,35.0" fill="#cbd5e1"/>
+  <polygon points="84.5,39.2 86.8,36.8 82.2,36.8" fill="#cbd5e1"/>
+  <rect x="89.5" y="32.5" width="4.6" height="2.4" fill="#334155" stroke="#94a3b8" stroke-width="0.35"/><rect x="96.0" y="32.5" width="4.6" height="2.4" fill="#334155" stroke="#94a3b8" stroke-width="0.35"/><rect x="102.5" y="32.5" width="4.6" height="2.4" fill="#334155" stroke="#94a3b8" stroke-width="0.35"/><rect x="89.5" y="36.7" width="4.6" height="2.4" fill="#334155" stroke="#94a3b8" stroke-width="0.35"/><rect x="96.0" y="36.7" width="4.6" height="2.4" fill="#334155" stroke="#94a3b8" stroke-width="0.35"/><rect x="102.5" y="36.7" width="4.6" height="2.4" fill="#334155" stroke="#94a3b8" stroke-width="0.35"/>
+  <text x="80.5" y="47.0" fill="#f8fafc" font-size="4.4" font-family="sans-serif" font-style="italic" font-weight="900">LINE 6</text>
+  <!-- 8 Tone/Level Knobs + 2 Lower-Lobe Amp/FX Selectors -->
+  <circle cx="56.5" cy="31.0" r="3.4" fill="#14171c" stroke="#eab308" stroke-width="0.9"/>  <circle cx="66.5" cy="20.5" r="3.4" fill="#14171c" stroke="#eab308" stroke-width="0.9"/>  <circle cx="81.5" cy="16.0" r="3.4" fill="#14171c" stroke="#eab308" stroke-width="0.9"/>  <circle cx="98.5" cy="16.0" r="3.4" fill="#14171c" stroke="#eab308" stroke-width="0.9"/>  <circle cx="113.5" cy="20.5" r="3.4" fill="#14171c" stroke="#eab308" stroke-width="0.9"/>  <circle cx="123.5" cy="31.0" r="3.4" fill="#14171c" stroke="#eab308" stroke-width="0.9"/>  <circle cx="53.0" cy="44.5" r="3.4" fill="#14171c" stroke="#eab308" stroke-width="0.9"/>  <circle cx="127.0" cy="44.5" r="3.4" fill="#14171c" stroke="#eab308" stroke-width="0.9"/>  <circle cx="71.0" cy="54.0" r="4.0" fill="#14171c" stroke="#eab308" stroke-width="0.95"/>  <circle cx="109.0" cy="54.0" r="4.0" fill="#14171c" stroke="#eab308" stroke-width="0.95"/>
+</svg>
