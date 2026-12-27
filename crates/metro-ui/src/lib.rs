@@ -635,7 +635,7 @@ mod tests {
 
     #[test]
     fn test_per_device_icon_autodiscovery() {
-        assert!(SynthHardwareGraphic::custom_device_icon_count() >= 384);
+        assert!(SynthHardwareGraphic::custom_device_icon_count() >= 408);
         for (mfg, model, needle) in [
             ("Roland", "VG-99", "V-GUITAR"),
             ("Roland", "VB-99", "V-BASS"),
@@ -1031,6 +1031,31 @@ mod tests {
             ("Korg", "X5D", "#46B86C"),
             ("Korg", "Korg Z1", "#88C9A2"),
             ("Korg", "Z3", "#F03E3E"),
+            // Mega-Batch 12D — Korg Modern Analog/Digital, Electribes, Kaoss & Volcas (24/24 -> 96/96!)
+            ("Korg", "EA-1", "#3A64B8"),
+            ("Korg", "Korg Electribe 2 / Electribe 2 Sampler", "#3258A6"),
+            ("Korg", "Korg ElecTribe M (EM-1)", "#353B44"),
+            ("Korg", "Korg ElecTribe MX (EMX-1)", "#1D5AA8"),
+            ("Korg", "ER-1", "#D93848"),
+            ("Korg", "Korg ElecTribe SX (ESX-1)", "#A61826"),
+            ("Korg", "KAOSILLATOR Pro", "#4AE868"),
+            ("Korg", "Kaoss Pad KP3+", "#E83E44"),
+            ("Korg", "Kaossilator Pro", "#F0D438"),
+            ("Korg", "Korg Minilogue", "#C4C9CE"),
+            ("Korg", "Korg minilogue xd", "#DCE8F8"),
+            ("Korg", "Korg modwave", "#C94A4E"),
+            ("Korg", "Korg Monologue", "#9C562C"),
+            ("Korg", "Korg opsix", "#26424C"),
+            ("Korg", "Korg prologue 8 / 16", "#784426"),
+            ("Korg", "Volca Bass", "#C6CCD2"),
+            ("Korg", "Volca Beats", "#F0DE98"),
+            ("Korg", "Korg Volca Drum", "#CCB38A"),
+            ("Korg", "Korg Volca FM / FM2", "#3B2E2B"),
+            ("Korg", "Volca Keys", "#C9B694"),
+            ("Korg", "Volca Kick", "#F0866E"),
+            ("Korg", "Volca Nubass", "#1F4EA3"),
+            ("Korg", "Korg Volca Sample / Sample 2", "#F05032"),
+            ("Korg", "Korg wavestate", "#A6C8F8"),
         ] {
             assert!(
                 SynthHardwareGraphic::has_custom_device_icon(mfg, model),
