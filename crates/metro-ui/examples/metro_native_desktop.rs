@@ -12,8 +12,8 @@ use metro_ui::{
         metro_theme_dropdown, render_native_hub, render_native_patchbay, render_native_studio,
         MetroDeviceDropdownState, MetroDeviceOption, MetroThemeDropdownState, StudioUiAction,
     },
-    DeviceClass, DeviceConnectionStatus, HardwarePaletteResolver, MetroHub, MetroTheme,
-    ParameterStore, StudioFilter, StudioWorkspace, VibrancyMode,
+    DeviceClass, DeviceConnectionStatus, EditorMidiEngine, HardwarePaletteResolver, MetroHub,
+    MetroTheme, MidiDirection, ParameterStore, StudioFilter, StudioWorkspace, VibrancyMode,
 };
 use omnipatch_midi::MidiRouter;
 
@@ -129,6 +129,8 @@ struct MetroDesktopApp {
     hub: MetroHub,
     theme: MetroTheme,
     store: ParameterStore,
+    midi_engine: EditorMidiEngine,
+    show_midi_monitor: bool,
     current_model: String,
     status_line: String,
     device_dropdown: MetroDeviceDropdownState,
@@ -170,6 +172,8 @@ impl Default for MetroDesktopApp {
         };
         let store = ParameterStore::new();
         store.reset_from_hub(&hub);
+        store.clear_pending_tx();
+        let midi_engine = EditorMidiEngine::new_default();
         let studio = StudioWorkspace::pro_rig_studio();
         let router = MidiRouter::demo_studio_patchbay();
         let selected_route_id = router.routes.first().map(|r| r.id.clone());
@@ -185,6 +189,8 @@ impl Default for MetroDesktopApp {
             hub,
             theme,
             store,
+            midi_engine,
+            show_midi_monitor: false,
             current_model: "Roland Juno-106".to_string(),
             status_line: format!(
                 "READY · {profile_count} REAL DEVICE PROFILES · 16 STUDIO DEVICES · 7 PATCHBAY ROUTES"
@@ -212,6 +218,7 @@ impl MetroDesktopApp {
             new_theme.mode = prev_mode;
             self.theme = new_theme;
             self.store.reset_from_hub(&new_hub);
+            self.store.clear_pending_tx();
             let col_count = new_hub.columns.len();
             let param_count = profile.parameters.len();
             self.hub = new_hub;
@@ -453,25 +460,65 @@ impl eframe::App for MetroDesktopApp {
                 });
             });
 
-        // Bottom Windows 8 App Bar
+        // Bottom Windows 8 App Bar — live hardware MIDI actions & TX/RX status
         egui::TopBottomPanel::bottom("metro_app_bar")
             .frame(
                 egui::Frame::none()
-                    .fill(egui::Color32::from_black_alpha(200))
+                    .fill(egui::Color32::from_black_alpha(215))
                     .inner_margin(egui::Margin::symmetric(16.0, 8.0)),
             )
             .show(ctx, |ui| {
                 ui.horizontal(|ui| {
-                    let actions = ["▶ audition", "💾 save", "⤓ export .syx", "⇄ compare a/b"];
-                    for act in actions {
-                        let btn = egui::Button::new(
-                            egui::RichText::new(act).size(12.0).strong().color(egui::Color32::WHITE),
+                    let mk_btn = |lbl: &str, fill: egui::Color32| {
+                        egui::Button::new(
+                            egui::RichText::new(lbl).monospace().size(11.0).strong().color(egui::Color32::WHITE),
                         )
-                        .fill(egui::Color32::from_black_alpha(100))
-                        .stroke(egui::Stroke::new(1.5f32, egui::Color32::from_gray(120)))
-                        .rounding(egui::Rounding::ZERO);
-                        ui.add(btn);
-                        ui.add_space(6.0);
+                        .fill(fill)
+                        .stroke(egui::Stroke::new(1.0f32, egui::Color32::from_gray(120)))
+                        .rounding(egui::Rounding::ZERO)
+                    };
+
+                    if ui.add(mk_btn("⤒ SEND DUMP", egui::Color32::from_black_alpha(120))).clicked() {
+                        match self.midi_engine.send_full_patch_dump(&self.hub, &self.store) {
+                            Ok(n) => {
+                                self.status_line = format!(
+                                    "TX PATCH DUMP · {n} PACKETS → {} (CH {:02})",
+                                    self.midi_engine.active_output_name(),
+                                    self.midi_engine.config.channel + 1
+                                );
+                            }
+                            Err(e) => self.status_line = format!("MIDI TX ERROR · {e}"),
+                        }
+                    }
+                    if ui.add(mk_btn("🔍 IDENTIFY", egui::Color32::from_black_alpha(120))).clicked() {
+                        match self.midi_engine.send_device_inquiry() {
+                            Ok(()) => {
+                                self.status_line = format!(
+                                    "TX DEVICE INQUIRY (F0 7E 7F 06 01 F7) → {}",
+                                    self.midi_engine.active_output_name()
+                                );
+                            }
+                            Err(e) => self.status_line = format!("MIDI TX ERROR · {e}"),
+                        }
+                    }
+                    if ui.add(mk_btn("■ PANIC", egui::Color32::from_rgb(153, 27, 27))).clicked() {
+                        let _ = self.midi_engine.send_panic();
+                        self.status_line = format!(
+                            "TX PANIC · ALL NOTES OFF (CC 123 / 120) ON CH {:02}",
+                            self.midi_engine.config.channel + 1
+                        );
+                    }
+                    let mon_lbl = format!(
+                        "📟 MONITOR ({} TX / {} RX)",
+                        self.midi_engine.tx_count, self.midi_engine.rx_count
+                    );
+                    let mon_fill = if self.show_midi_monitor {
+                        hex_to_color32(&self.theme.palette.accent_primary)
+                    } else {
+                        egui::Color32::from_black_alpha(120)
+                    };
+                    if ui.add(mk_btn(&mon_lbl, mon_fill)).clicked() {
+                        self.show_midi_monitor = !self.show_midi_monitor;
                     }
 
                     ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
@@ -479,11 +526,83 @@ impl eframe::App for MetroDesktopApp {
                             egui::RichText::new(&self.status_line)
                                 .monospace()
                                 .size(11.0)
-                                .color(egui::Color32::from_gray(175)),
+                                .color(egui::Color32::from_gray(185)),
                         );
                     });
                 });
             });
+
+        // Poll incoming hardware MIDI/SysEx every frame (zero feedback loop via set_from_midi)
+        let rx_applied = self.midi_engine.poll_incoming(&self.hub, &self.store);
+        if rx_applied > 0 {
+            if let Some(last) = self.midi_engine.activity_log.back() {
+                self.status_line = format!("RX · {} [{}]", last.summary, last.hex_bytes);
+            }
+        }
+
+        // Collapsible Live MIDI TX/RX Hex Monitor Drawer
+        if self.show_midi_monitor {
+            egui::TopBottomPanel::bottom("metro_midi_monitor")
+                .resizable(true)
+                .default_height(140.0)
+                .frame(
+                    egui::Frame::none()
+                        .fill(egui::Color32::from_rgb(10, 12, 18))
+                        .inner_margin(egui::Margin::symmetric(16.0, 8.0)),
+                )
+                .show(ctx, |ui| {
+                    ui.horizontal(|ui| {
+                        ui.label(
+                            egui::RichText::new("LIVE MIDI TX / RX HEX MONITOR")
+                                .monospace()
+                                .strong()
+                                .size(11.0)
+                                .color(egui::Color32::WHITE),
+                        );
+                        if ui.button("CLEAR").clicked() {
+                            self.midi_engine.activity_log.clear();
+                        }
+                        if let Some(ref id) = self.midi_engine.last_identity {
+                            ui.label(
+                                egui::RichText::new(id)
+                                    .monospace()
+                                    .size(10.0)
+                                    .color(egui::Color32::from_rgb(56, 189, 248)),
+                            );
+                        }
+                    });
+                    ui.separator();
+                    egui::ScrollArea::vertical().stick_to_bottom(true).show(ui, |ui| {
+                        for entry in &self.midi_engine.activity_log {
+                            let dir_col = match entry.direction {
+                                MidiDirection::Tx => egui::Color32::from_rgb(56, 189, 248),
+                                MidiDirection::Rx => egui::Color32::from_rgb(74, 222, 128),
+                            };
+                            ui.horizontal(|ui| {
+                                ui.label(
+                                    egui::RichText::new(entry.direction.label())
+                                        .monospace()
+                                        .strong()
+                                        .size(10.5)
+                                        .color(dir_col),
+                                );
+                                ui.label(
+                                    egui::RichText::new(&entry.hex_bytes)
+                                        .monospace()
+                                        .size(10.5)
+                                        .color(egui::Color32::from_gray(230)),
+                                );
+                                ui.label(
+                                    egui::RichText::new(format!("— {}", entry.summary))
+                                        .monospace()
+                                        .size(10.5)
+                                        .color(egui::Color32::from_gray(165)),
+                                );
+                            });
+                        }
+                    });
+                });
+        }
 
         // Central Canvas: Scalable My Studio Workspace or Model Parameter Hub
         egui::CentralPanel::default().show(ctx, |ui| match self.view {
@@ -493,6 +612,7 @@ impl eframe::App for MetroDesktopApp {
                         if let Some(dev) = self.studio.get_device(&dev_id).cloned() {
                             self.studio.selected_device_id = Some(dev.id);
                             self.select_device(&dev.manufacturer, &dev.model);
+                            self.midi_engine.config.channel = dev.midi_channel.saturating_sub(1).min(15);
                             self.hub.active_patch_name = dev.active_patch_name;
                             self.view = ActiveView::ParameterHub;
                         }
@@ -512,10 +632,11 @@ impl eframe::App for MetroDesktopApp {
                         }
                     }
                     StudioUiAction::RescanMidi => {
+                        self.midi_engine.rescan_ports();
                         self.status_line = format!(
-                            "MIDI BUS RESCANNED · {} PORTS · {} DEVICES ONLINE",
-                            self.studio.port_count(),
-                            self.studio.online_count()
+                            "MIDI BUS RESCANNED · {} OUT / {} IN PORTS",
+                            self.midi_engine.output_ports.len(),
+                            self.midi_engine.input_ports.len()
                         );
                     }
                     StudioUiAction::None => {}
@@ -533,7 +654,81 @@ impl eframe::App for MetroDesktopApp {
                 }
             }
             ActiveView::ParameterHub => {
+                // Live MIDI I/O Port & Channel Strip at top of the hardware editor
+                egui::Frame::none()
+                    .fill(egui::Color32::from_black_alpha(150))
+                    .inner_margin(egui::Margin::symmetric(12.0, 6.0))
+                    .show(ui, |ui| {
+                        ui.horizontal_wrapped(|ui| {
+                            ui.label(
+                                egui::RichText::new("MIDI OUT")
+                                    .monospace()
+                                    .strong()
+                                    .size(10.0)
+                                    .color(egui::Color32::from_rgb(56, 189, 248)),
+                            );
+                            let out_lbl = self.midi_engine.active_output_name();
+                            egui::ComboBox::from_id_salt("midi_out_port")
+                                .selected_text(out_lbl)
+                                .width(220.0)
+                                .show_ui(ui, |ui| {
+                                    let ports = self.midi_engine.output_ports.clone();
+                                    for p in ports {
+                                        let is_sel = self.midi_engine.config.output_port_id.as_deref() == Some(p.id.as_str());
+                                        if ui.selectable_label(is_sel, &p.name).clicked() {
+                                            self.midi_engine.select_output_port(Some(p.id));
+                                        }
+                                    }
+                                });
+
+                            ui.add_space(8.0);
+                            ui.label(
+                                egui::RichText::new("MIDI IN")
+                                    .monospace()
+                                    .strong()
+                                    .size(10.0)
+                                    .color(egui::Color32::from_rgb(74, 222, 128)),
+                            );
+                            let in_lbl = self.midi_engine.active_input_name();
+                            egui::ComboBox::from_id_salt("midi_in_port")
+                                .selected_text(in_lbl)
+                                .width(220.0)
+                                .show_ui(ui, |ui| {
+                                    let ports = self.midi_engine.input_ports.clone();
+                                    for p in ports {
+                                        let is_sel = self.midi_engine.config.input_port_id.as_deref() == Some(p.id.as_str());
+                                        if ui.selectable_label(is_sel, &p.name).clicked() {
+                                            let _ = self.midi_engine.select_input_port(Some(p.id));
+                                        }
+                                    }
+                                });
+
+                            if ui.button("⟳").on_hover_text("Rescan MIDI Ports").clicked() {
+                                self.midi_engine.rescan_ports();
+                            }
+
+                            ui.add_space(8.0);
+                            ui.label(egui::RichText::new("CH").monospace().strong().size(10.0));
+                            let mut ch_disp = self.midi_engine.config.channel + 1;
+                            if ui.add(egui::DragValue::new(&mut ch_disp).range(1..=16)).changed() {
+                                self.midi_engine.config.channel = ch_disp.saturating_sub(1).min(15);
+                            }
+
+                            ui.checkbox(&mut self.midi_engine.config.live_tx, "LIVE TX");
+                            ui.checkbox(&mut self.midi_engine.config.live_rx, "LIVE RX");
+                        });
+                    });
+                ui.add_space(6.0);
+
                 render_native_hub(ui, &mut self.hub, &self.theme, &self.store);
+
+                // Flush all UI-originated parameter changes immediately out to hardware!
+                let tx_sent = self.midi_engine.flush_store_changes(&self.hub, &self.store);
+                if tx_sent > 0 {
+                    if let Some(last) = self.midi_engine.activity_log.back() {
+                        self.status_line = format!("TX · {} [{}]", last.summary, last.hex_bytes);
+                    }
+                }
             }
         });
     }

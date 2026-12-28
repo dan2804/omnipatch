@@ -175,6 +175,17 @@ pub trait MidiTransport: Send + Sync {
     fn list_outputs(&self) -> Result<Vec<MidiPortDescriptor>, MidiError>;
     fn send(&self, port_id: &str, data: &[u8]) -> Result<(), MidiError>;
 
+    /// Opens a persistent listener on the specified input port so incoming hardware MIDI/SysEx
+    /// messages are buffered for lock-free UI polling via [`Self::drain_incoming`].
+    fn open_input(&self, _port_id: &str) -> Result<(), MidiError> {
+        Ok(())
+    }
+
+    /// Drains all buffered incoming raw MIDI/SysEx packets received from `port_id` since the last poll.
+    fn drain_incoming(&self, _port_id: &str) -> Vec<Vec<u8>> {
+        Vec::new()
+    }
+
     /// Sends a MIDI/SysEx payload respecting per-device pacing constraints.
     fn send_paced(&self, port_id: &str, data: &[u8], pacing: &PacingConfig) -> Result<(), MidiError> {
         let is_sysex = data.first() == Some(&0xF0);
@@ -210,11 +221,22 @@ pub struct VirtualTransport {
     inputs: Arc<Mutex<Vec<MidiPortDescriptor>>>,
     outputs: Arc<Mutex<Vec<MidiPortDescriptor>>>,
     sent_log: Arc<Mutex<HashMap<String, Vec<Vec<u8>>>>>,
+    rx_queues: Arc<Mutex<HashMap<String, Vec<Vec<u8>>>>>,
 }
 
 impl VirtualTransport {
     pub fn new() -> Self {
         Self::default()
+    }
+
+    /// Enqueues a simulated incoming MIDI/SysEx packet onto a virtual input port (for loopback / tests).
+    pub fn inject_incoming(&self, port_id: &str, data: &[u8]) {
+        self.rx_queues
+            .lock()
+            .expect("VirtualTransport rx_queues poisoned")
+            .entry(port_id.to_string())
+            .or_default()
+            .push(data.to_vec());
     }
 
     pub fn add_input(&self, id: &str, name: &str, transport: TransportKind) -> MidiPortDescriptor {
@@ -302,16 +324,26 @@ impl MidiTransport for VirtualTransport {
             .push(data.to_vec());
         Ok(())
     }
+
+    fn drain_incoming(&self, port_id: &str) -> Vec<Vec<u8>> {
+        self.rx_queues
+            .lock()
+            .expect("VirtualTransport rx_queues poisoned")
+            .remove(port_id)
+            .unwrap_or_default()
+    }
 }
 
 /// Persistent native OS MIDI transport backed by `midir` (ALSA / CoreMIDI / WinMM).
 ///
-/// Keeps output connections open in a cache so real-time MIDI notes, CC sweeps, and SysEx
+/// Keeps output & input connections open in a cache so real-time MIDI notes, CC sweeps, and SysEx
 /// packets never incur per-message port open/close latency.
 #[cfg(feature = "native-midi")]
 pub struct OsMidiTransport {
     client_name: String,
     open_outputs: Mutex<HashMap<String, midir::MidiOutputConnection>>,
+    open_inputs: Mutex<HashMap<String, midir::MidiInputConnection<()>>>,
+    rx_queues: Arc<Mutex<HashMap<String, Vec<Vec<u8>>>>>,
 }
 
 #[cfg(feature = "native-midi")]
@@ -320,12 +352,17 @@ impl OsMidiTransport {
         Self {
             client_name: client_name.into(),
             open_outputs: Mutex::new(HashMap::new()),
+            open_inputs: Mutex::new(HashMap::new()),
+            rx_queues: Arc::new(Mutex::new(HashMap::new())),
         }
     }
 
-    /// Drops cached port handles so hot-plugged USB hubs are re-bound cleanly on next send.
+    /// Drops cached port handles so hot-plugged USB hubs are re-bound cleanly on next send/open.
     pub fn rescan(&self) {
         if let Ok(mut guard) = self.open_outputs.lock() {
+            guard.clear();
+        }
+        if let Ok(mut guard) = self.open_inputs.lock() {
             guard.clear();
         }
     }
@@ -402,5 +439,56 @@ impl MidiTransport for OsMidiTransport {
         conn.send(data).map_err(|e| MidiError::SendError(e.to_string()))?;
         cache.insert(port_id.to_string(), conn);
         Ok(())
+    }
+
+    fn open_input(&self, port_id: &str) -> Result<(), MidiError> {
+        let mut cache = self
+            .open_inputs
+            .lock()
+            .map_err(|_| MidiError::ConnectionError("Input cache lock poisoned".into()))?;
+        if cache.contains_key(port_id) {
+            return Ok(());
+        }
+
+        let midi_in = midir::MidiInput::new(&self.client_name)
+            .map_err(|e| MidiError::InitError(e.to_string()))?;
+        let ports = midi_in.ports();
+        let target = ports
+            .iter()
+            .enumerate()
+            .find(|(i, p)| {
+                let name = midi_in.port_name(p).unwrap_or_else(|_| format!("MIDI Input {}", i));
+                Self::make_port_id(PortDirection::Input, *i, &name) == port_id
+            })
+            .map(|(_, p)| p)
+            .ok_or_else(|| MidiError::PortNotFound(port_id.to_string()))?;
+
+        let rx_queues = Arc::clone(&self.rx_queues);
+        let key = port_id.to_string();
+        let conn = midi_in
+            .connect(
+                target,
+                &self.client_name,
+                move |_stamp, message, _| {
+                    if let Ok(mut map) = rx_queues.lock() {
+                        let q = map.entry(key.clone()).or_default();
+                        if q.len() < 1024 {
+                            q.push(message.to_vec());
+                        }
+                    }
+                },
+                (),
+            )
+            .map_err(|e| MidiError::ConnectionError(e.to_string()))?;
+        cache.insert(port_id.to_string(), conn);
+        Ok(())
+    }
+
+    fn drain_incoming(&self, port_id: &str) -> Vec<Vec<u8>> {
+        self.rx_queues
+            .lock()
+            .ok()
+            .and_then(|mut map| map.remove(port_id))
+            .unwrap_or_default()
     }
 }

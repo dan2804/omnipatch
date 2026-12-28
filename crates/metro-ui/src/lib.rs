@@ -9,6 +9,7 @@
 pub mod fm_algorithms;
 pub mod icon;
 pub mod layout;
+pub mod midi_bridge;
 pub mod profile_hub;
 pub mod registry;
 pub mod renderer;
@@ -25,6 +26,7 @@ pub use layout::{
     AppBarAction, DeviceCapabilities, DeviceClass, MetroColumn, MetroHub, MetroPivotItem,
     MetroTile, SynthCapabilities, TileSize,
 };
+pub use midi_bridge::{EditorMidiEngine, MidiConnectionConfig, MidiDirection, MidiLogEntry};
 pub use registry::{HardwareRegistry, HardwareRule, ResolvedHardware};
 pub use renderer::MetroHtmlRenderer;
 pub use showcase::*;
@@ -1783,5 +1785,89 @@ mod tests {
             let (hub, _theme) = MetroHub::from_profile(prof);
             assert!(!hub.columns.is_empty(), "Profile '{}' built 0 columns", prof.name);
         }
+    }
+
+    #[test]
+    fn test_bidirectional_midi_cc_nrpn_sysex_communication() {
+        use std::path::Path;
+        use std::sync::Arc;
+        use omnipatch_midi::VirtualTransport;
+
+        let vt = Arc::new(VirtualTransport::demo_multi_hub_studio());
+        let mut engine = EditorMidiEngine::with_transport(vt.clone());
+        let out_id = engine.config.output_port_id.clone().expect("default output port");
+        let in_id = engine.config.input_port_id.clone().expect("default input port");
+
+        // Load real Moog Subsequent 37 (MIDI CC) & Prophet VS (NRPN) profiles
+        let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../devices");
+        let mut loader = omnipatch_profile::loader::ProfileRegistry::new();
+        loader.load_file(root.join("moog/subsequent-37/profile.yaml")).expect("load sub37");
+        loader.load_file(root.join("sequential/prophet-vs/profile.yaml")).expect("load prophet-vs");
+
+        let sub37 = loader.find_by_name("Moog Subsequent 37 / Subsequent 25").expect("sub37 profile");
+        let (sub_hub, _) = MetroHub::from_profile(sub37);
+        let store = ParameterStore::new();
+        store.reset_from_hub(&sub_hub);
+        store.clear_pending_tx();
+
+        // 1. UI slider edit -> ParameterStore pending_tx -> real CC 19 wire packet on Ch 1!
+        store.set_i64("filter_cutoff", 105);
+        let sent = engine.flush_store_changes(&sub_hub, &store);
+        assert_eq!(sent, 1);
+        let packets = vt.sent_packets(&out_id);
+        assert_eq!(packets.last(), Some(&vec![0xB0, 19, 105]));
+
+        // 2. Incoming hardware CC 19 = 44 -> updates ParameterStore WITHOUT re-transmitting (zero echo!)
+        vt.inject_incoming(&in_id, &[0xB0, 19, 44]);
+        let applied = engine.poll_incoming(&sub_hub, &store);
+        assert_eq!(applied, 1);
+        assert_eq!(store.get_i64("filter_cutoff"), Some(44));
+        assert!(store.drain_pending_tx().is_empty(), "MIDI RX must never cause TX feedback loop");
+
+        // 3. 14-bit NRPN TX & RX roundtrip on Prophet VS (Osc A Waveform = NRPN 1)
+        let pvs = loader.find_by_name("Sequential Circuits Prophet VS").expect("pvs profile");
+        let (pvs_hub, _) = MetroHub::from_profile(pvs);
+        let pvs_store = ParameterStore::new();
+        pvs_store.reset_from_hub(&pvs_hub);
+        pvs_store.clear_pending_tx();
+        vt.clear_sent();
+
+        pvs_store.set_i64("osc_a_wave", 77);
+        let nrpn_sent = engine.flush_store_changes(&pvs_hub, &pvs_store);
+        assert_eq!(nrpn_sent, 4, "NRPN must emit CC99, CC98, CC6, CC38");
+        let nrpn_pkts = vt.sent_packets(&out_id);
+        assert_eq!(nrpn_pkts[0], vec![0xB0, 99, 0]);
+        assert_eq!(nrpn_pkts[1], vec![0xB0, 98, 1]);
+        assert_eq!(nrpn_pkts[2], vec![0xB0, 6, 77]);
+        assert_eq!(nrpn_pkts[3], vec![0xB0, 38, 0]);
+
+        // Simulate hardware sending NRPN 1 = 91 back to OmniPatch
+        vt.inject_incoming(&in_id, &[0xB0, 99, 0]);
+        vt.inject_incoming(&in_id, &[0xB0, 98, 1]);
+        vt.inject_incoming(&in_id, &[0xB0, 6, 91]);
+        vt.inject_incoming(&in_id, &[0xB0, 38, 0]);
+        assert_eq!(engine.poll_incoming(&pvs_hub, &pvs_store), 1);
+        assert_eq!(pvs_store.get_i64("osc_a_wave"), Some(91));
+
+        // 4. Universal Device Inquiry TX & Identity Reply RX + Roland SysEx checksum encoding
+        vt.clear_sent();
+        engine.send_device_inquiry().expect("send inquiry");
+        assert_eq!(vt.sent_packets(&out_id).last(), Some(&vec![0xF0, 0x7E, 0x7F, 0x06, 0x01, 0xF7]));
+        vt.inject_incoming(&in_id, &[0xF0, 0x7E, 0x10, 0x06, 0x02, 0x41, 0x01, 0x00, 0x02, 0x00, 0x01, 0x00, 0xF7]);
+        assert_eq!(engine.poll_incoming(&sub_hub, &store), 1);
+        assert!(engine.last_identity.as_deref().unwrap_or("").contains("MFG 0x41"));
+
+        let roland_param = ParameterDef::new_slider("dt1_cut", "Cutoff", 0, 127, 64, None).with_sysex_addr("01 00 10");
+        let sysex = EditorMidiEngine::encode_parameter_messages(&roland_param, &ParamValue::Integer(80), 0, 0x10, &[0xF0, 0x41, 0x10, 0x00, 0x12]);
+        assert_eq!(sysex.len(), 1);
+        assert_eq!(sysex[0].first(), Some(&0xF0));
+        assert_eq!(sysex[0].last(), Some(&0xF7));
+        assert_eq!(sysex[0].len(), 11); // F0 41 10 00 12 | 01 00 10 50 | CS | F7
+
+        // 5. Full Patch Dump TX + Panic CC 123/120
+        let dumped = engine.send_full_patch_dump(&sub_hub, &store).expect("full dump");
+        assert!(dumped >= 25, "Expected full Subsequent 37 CC dump, sent {dumped}");
+        engine.send_panic().expect("panic");
+        assert!(engine.tx_count > 30);
     }
 }

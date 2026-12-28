@@ -9,6 +9,7 @@ description = "Universal, cross-platform Windows 8 Metro / Modern UI engine with
 [features]
 default = ["native"]
 native = ["dep:egui"]
+native-midi = ["omnipatch-midi/native-midi"]
 
 [dependencies]
 omnipatch-core = { path = "../omnipatch-core" }

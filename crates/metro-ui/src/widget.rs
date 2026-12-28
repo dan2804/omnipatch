@@ -396,4 +396,31 @@ impl ParameterDef {
             _ => None,
         }
     }
+
+    pub fn midi_cc(&self) -> Option<u8> {
+        let b = self.midi_binding.as_ref()?;
+        if b.get("type").and_then(|v| v.as_str()) == Some("cc") {
+            b.get("cc").and_then(|v| v.as_u64()).map(|v| v as u8)
+        } else {
+            None
+        }
+    }
+
+    pub fn midi_nrpn(&self) -> Option<u16> {
+        let b = self.midi_binding.as_ref()?;
+        if b.get("type").and_then(|v| v.as_str()) == Some("nrpn") {
+            b.get("nrpn").and_then(|v| v.as_u64()).map(|v| v as u16)
+        } else {
+            None
+        }
+    }
+
+    pub fn sysex_addr(&self) -> Option<&str> {
+        let b = self.midi_binding.as_ref()?;
+        if b.get("type").and_then(|v| v.as_str()) == Some("sysex") {
+            b.get("addr").and_then(|v| v.as_str())
+        } else {
+            None
+        }
+    }
 }

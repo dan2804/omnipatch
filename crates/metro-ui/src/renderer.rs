@@ -389,11 +389,11 @@ impl MetroHtmlRenderer {
     html, body {{ margin: 0; padding: 0; min-height: 100vh; }}
     .ed-ribbon {{ height: 6px; width: 100%; display: flex; }}
     .ed-topbar {{
-      padding: 10px 28px; background: rgba(0,0,0,0.48); border-bottom: 1px solid rgba(255,255,255,0.12);
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+      padding: 9px 24px; background: rgba(0,0,0,0.48); border-bottom: 1px solid rgba(255,255,255,0.12);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
       position: relative; z-index: 40;
     }}
-    .ed-topbar-left, .ed-topbar-right {{ display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }}
+    .ed-topbar-left, .ed-topbar-right {{ display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }}
     .ed-badge {{ font-size: 11px; font-weight: 900; letter-spacing: 0.12em; text-transform: uppercase; padding: 4px 10px; color: #000000; font-family: 'JetBrains Mono', monospace; }}
     .ed-brand {{ font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; font-family: 'JetBrains Mono', monospace; color: rgba(255,255,255,0.82); }}
     .ed-btn-group {{ display: inline-flex; align-items: center; border: 1px solid rgba(255,255,255,0.22); background: rgba(0,0,0,0.34); padding: 2px; gap: 2px; }}
@@ -447,6 +447,21 @@ impl MetroHtmlRenderer {
     .ed-midi-pill {{
       padding: 4px 10px; font-size: 10px; font-family: 'JetBrains Mono', monospace; font-weight: 700;
       background: #0c0e14; color: #38bdf8; border: 1px solid rgba(56,189,248,0.45);
+    }}
+    .ed-midi-io {{
+      display: inline-flex; align-items: center; gap: 5px;
+      border: 1px solid rgba(255,255,255,0.22); background: rgba(0,0,0,0.42); padding: 3px 6px;
+    }}
+    .ed-midi-btn {{
+      padding: 4px 9px; font-size: 10px; font-family: 'JetBrains Mono', monospace; font-weight: 800;
+      text-transform: uppercase; letter-spacing: 0.06em; cursor: pointer;
+      background: #1e293b; color: #38bdf8; border: 1px solid rgba(56,189,248,0.5);
+    }}
+    .ed-midi-btn:hover {{ background: #38bdf8; color: #000000; }}
+    .ed-midi-btn.is-live {{ background: #15803d; color: #ffffff; border-color: #22c55e; }}
+    .ed-midi-sel {{
+      background: #11131a; color: #ffffff; border: 1px solid rgba(255,255,255,0.22);
+      padding: 3px 5px; font-size: 10px; font-family: 'JetBrains Mono', monospace; max-width: 112px;
     }}
     .ed-pivot-bar {{
       display: flex; align-items: center; gap: 26px; border-bottom: 1px solid rgba(255,255,255,0.14);
@@ -575,6 +590,23 @@ impl MetroHtmlRenderer {
           <div id="metro-theme-list" class="metro-dd-list"></div>
         </div>
       </div>
+
+      <!-- Live Bidirectional Web MIDI I/O Strip -->
+      <div class="ed-midi-io" id="ed-midi-io">
+        <button type="button" id="ed-midi-connect" class="ed-midi-btn" onclick="connectWebMidi()">MIDI CONNECT</button>
+        <select id="ed-midi-out" class="ed-midi-sel" aria-label="MIDI Output" onchange="selectWebMidiOut(this.value)">
+          <option value="">OUT: Offline Sim</option>
+        </select>
+        <select id="ed-midi-in" class="ed-midi-sel" aria-label="MIDI Input" onchange="selectWebMidiIn(this.value)">
+          <option value="">IN: None</option>
+        </select>
+        <select id="ed-midi-ch" class="ed-midi-sel" aria-label="MIDI Channel" style="max-width:68px;" onchange="midiChannel = parseInt(this.value, 10) || 0">
+          <option value="0">CH 01</option><option value="1">CH 02</option><option value="2">CH 03</option><option value="3">CH 04</option>
+          <option value="4">CH 05</option><option value="5">CH 06</option><option value="6">CH 07</option><option value="7">CH 08</option>
+          <option value="8">CH 09</option><option value="9">CH 10</option><option value="10">CH 11</option><option value="11">CH 12</option>
+          <option value="12">CH 13</option><option value="13">CH 14</option><option value="14">CH 15</option><option value="15">CH 16</option>
+        </select>
+      </div>
     </div>
 
     <!-- Mode & View Switchers -->
@@ -623,6 +655,8 @@ impl MetroHtmlRenderer {
             <button type="button" class="ed-action-btn" onclick="initPatch()">↺ Init</button>
             <button type="button" class="ed-action-btn" onclick="randomizePatch()">⚄ Random</button>
             <button type="button" class="ed-action-btn" onclick="sendDump()">⤒ Send Dump</button>
+            <button type="button" class="ed-action-btn" onclick="sendIdentify()">🔍 ID</button>
+            <button type="button" class="ed-action-btn" onclick="sendPanic()" style="border-color:#ef4444;color:#fca5a5;">■ Panic</button>
             <span class="ed-midi-pill" id="ed-midi-tx">TX READY · {sysex_banner}</span>
           </div>
         </div>
@@ -661,13 +695,186 @@ impl MetroHtmlRenderer {
     let compareState = 'A';
     let bufferA = null;
     let bufferB = null;
+    let midiAccess = null;
+    let activeMidiOut = null;
+    let activeMidiIn = null;
+    let midiChannel = 0;
+    const nrpnRx = {{ msb: null, lsb: null }};
     const initialPivot = "{initial_pivot}";
+
+    function toHexBytes(arr) {{
+      return Array.from(arr).map(b => (b & 0xFF).toString(16).toUpperCase().padStart(2, '0')).join(' ');
+    }}
+
+    function parseBindingAndSend(val, binding) {{
+      if (!activeMidiOut || !binding) return null;
+      const ch = midiChannel & 0x0F;
+      const numVal = Math.max(0, Math.min(127, parseInt(val, 10) || 0));
+      const b = String(binding).trim().toUpperCase();
+      const ccMatch = b.match(/^CC\s+(\d+)/);
+      if (ccMatch) {{
+        const cc = parseInt(ccMatch[1], 10) & 0x7F;
+        const bytes = [0xB0 | ch, cc, numVal];
+        activeMidiOut.send(bytes);
+        return bytes;
+      }}
+      const nrpnMatch = b.match(/^NRPN\s+(\d+)/);
+      if (nrpnMatch) {{
+        const nrpn = parseInt(nrpnMatch[1], 10);
+        const msb = (nrpn >> 7) & 0x7F;
+        const lsb = nrpn & 0x7F;
+        activeMidiOut.send([0xB0 | ch, 99, msb]);
+        activeMidiOut.send([0xB0 | ch, 98, lsb]);
+        activeMidiOut.send([0xB0 | ch, 6, numVal]);
+        activeMidiOut.send([0xB0 | ch, 38, 0]);
+        return [0xB0 | ch, 99, msb, 0xB0 | ch, 98, lsb, 0xB0 | ch, 6, numVal];
+      }}
+      if (b === 'PC') {{
+        const bytes = [0xC0 | ch, numVal];
+        activeMidiOut.send(bytes);
+        return bytes;
+      }}
+      return null;
+    }}
 
     function logMidiTx(label, val, binding) {{
       const el = document.getElementById('ed-midi-tx');
+      const sent = parseBindingAndSend(val, binding);
       if (!el) return;
       const hexVal = (Math.max(0, Math.min(127, parseInt(val, 10) || 0))).toString(16).toUpperCase().padStart(2, '0');
-      el.textContent = binding ? `TX ${{binding}} · ${{label}} = ${{val}} (0x${{hexVal}})` : `TX · ${{label}} = ${{val}} (0x${{hexVal}})`;
+      const liveTag = sent ? `LIVE [${{toHexBytes(sent)}}]` : (binding ? `TX ${{binding}}` : 'TX');
+      el.textContent = `${{liveTag}} · ${{label}} = ${{val}} (0x${{hexVal}})`;
+    }}
+
+    async function connectWebMidi() {{
+      const btn = document.getElementById('ed-midi-connect');
+      const status = document.getElementById('ed-midi-tx');
+      if (!navigator.requestMIDIAccess) {{
+        if (status) status.textContent = 'WEB MIDI UNAVAILABLE IN THIS BROWSER · OFFLINE SIM ACTIVE';
+        return;
+      }}
+      try {{
+        midiAccess = await navigator.requestMIDIAccess({{ sysex: true }});
+        populateWebMidiPorts();
+        midiAccess.onstatechange = populateWebMidiPorts;
+        if (btn) {{ btn.textContent = 'MIDI LIVE'; btn.classList.add('is-live'); }}
+        if (status) status.textContent = `WEB MIDI CONNECTED · ${{midiAccess.outputs.size}} OUT / ${{midiAccess.inputs.size}} IN`;
+      }} catch (err) {{
+        try {{
+          midiAccess = await navigator.requestMIDIAccess({{ sysex: false }});
+          populateWebMidiPorts();
+          if (btn) {{ btn.textContent = 'MIDI CC LIVE'; btn.classList.add('is-live'); }}
+          if (status) status.textContent = `WEB MIDI CONNECTED (CC MODE) · ${{midiAccess.outputs.size}} OUT`;
+        }} catch (e2) {{
+          if (status) status.textContent = 'MIDI PERMISSION DENIED · OFFLINE SIM ACTIVE';
+        }}
+      }}
+    }}
+
+    function populateWebMidiPorts() {{
+      if (!midiAccess) return;
+      const outSel = document.getElementById('ed-midi-out');
+      const inSel = document.getElementById('ed-midi-in');
+      if (outSel) {{
+        const prev = outSel.value;
+        outSel.innerHTML = '<option value="">OUT: Offline Sim</option>';
+        midiAccess.outputs.forEach(p => {{
+          const opt = document.createElement('option');
+          opt.value = p.id; opt.textContent = 'OUT: ' + (p.name || p.id);
+          outSel.appendChild(opt);
+        }});
+        if (prev && midiAccess.outputs.has(prev)) outSel.value = prev;
+        else if (midiAccess.outputs.size > 0) {{
+          const first = midiAccess.outputs.values().next().value;
+          outSel.value = first.id; selectWebMidiOut(first.id);
+        }}
+      }}
+      if (inSel) {{
+        const prevIn = inSel.value;
+        inSel.innerHTML = '<option value="">IN: None</option>';
+        midiAccess.inputs.forEach(p => {{
+          const opt = document.createElement('option');
+          opt.value = p.id; opt.textContent = 'IN: ' + (p.name || p.id);
+          inSel.appendChild(opt);
+        }});
+        if (prevIn && midiAccess.inputs.has(prevIn)) inSel.value = prevIn;
+        else if (midiAccess.inputs.size > 0) {{
+          const firstIn = midiAccess.inputs.values().next().value;
+          inSel.value = firstIn.id; selectWebMidiIn(firstIn.id);
+        }}
+      }}
+    }}
+
+    function selectWebMidiOut(id) {{
+      activeMidiOut = (midiAccess && id) ? (midiAccess.outputs.get(id) || null) : null;
+    }}
+
+    function selectWebMidiIn(id) {{
+      if (activeMidiIn) activeMidiIn.onmidimessage = null;
+      activeMidiIn = (midiAccess && id) ? (midiAccess.inputs.get(id) || null) : null;
+      if (activeMidiIn) activeMidiIn.onmidimessage = onIncomingWebMidi;
+    }}
+
+    function applyIncomingBindingValue(bindingKey, midiVal) {{
+      let matched = false;
+      document.querySelectorAll('[data-slider-binding]').forEach(bar => {{
+        if ((bar.getAttribute('data-slider-binding') || '').toUpperCase() === bindingKey) {{
+          const id = bar.getAttribute('data-slider-id');
+          const min = Number(bar.getAttribute('data-slider-min'));
+          const max = Number(bar.getAttribute('data-slider-max'));
+          const unit = bar.getAttribute('data-slider-unit') || '';
+          const scaled = (min >= 0 && max <= 127)
+            ? Math.max(min, Math.min(max, midiVal))
+            : Math.round(min + (midiVal / 127) * (max - min));
+          updateSliderVisual(id, min, max, scaled, unit);
+          matched = true;
+        }}
+      }});
+      if (matched) refreshVisualizers();
+      return matched;
+    }}
+
+    function onIncomingWebMidi(ev) {{
+      const d = ev.data;
+      if (!d || !d.length) return;
+      const statusEl = document.getElementById('ed-midi-tx');
+      if (d[0] === 0xF0) {{
+        if (statusEl) statusEl.textContent = `RX SYSEX (${{d.length}}B) · ${{toHexBytes(d.slice(0, 12))}}`;
+        return;
+      }}
+      const st = d[0] & 0xF0;
+      const ch = d[0] & 0x0F;
+      if (st === 0xB0 && d.length >= 3 && ch === midiChannel) {{
+        const cc = d[1] & 0x7F;
+        const val = d[2] & 0x7F;
+        if (cc === 99) {{ nrpnRx.msb = val; return; }}
+        if (cc === 98) {{ nrpnRx.lsb = val; return; }}
+        if (cc === 6 && nrpnRx.msb !== null && nrpnRx.lsb !== null) {{
+          const nrpn = (nrpnRx.msb << 7) | nrpnRx.lsb;
+          applyIncomingBindingValue(`NRPN ${{nrpn}}`, val);
+          if (statusEl) statusEl.textContent = `RX NRPN ${{nrpn}} = ${{val}} [${{toHexBytes(d)}}]`;
+          return;
+        }}
+        applyIncomingBindingValue(`CC ${{cc}}`, val);
+        if (statusEl) statusEl.textContent = `RX CC ${{cc}} = ${{val}} [${{toHexBytes(d)}}]`;
+      }}
+    }}
+
+    function sendIdentify() {{
+      const req = [0xF0, 0x7E, 0x7F, 0x06, 0x01, 0xF7];
+      if (activeMidiOut) activeMidiOut.send(req);
+      const el = document.getElementById('ed-midi-tx');
+      if (el) el.textContent = activeMidiOut ? 'LIVE SYSEX · DEVICE INQUIRY [F0 7E 7F 06 01 F7]' : 'TX SIM · DEVICE INQUIRY [F0 7E 7F 06 01 F7]';
+    }}
+
+    function sendPanic() {{
+      const ch = midiChannel & 0x0F;
+      if (activeMidiOut) {{
+        activeMidiOut.send([0xB0 | ch, 123, 0]);
+        activeMidiOut.send([0xB0 | ch, 120, 0]);
+      }}
+      const el = document.getElementById('ed-midi-tx');
+      if (el) el.textContent = `PANIC · ALL NOTES OFF (CC 123 / 120) CH ${{ch + 1}}`;
     }}
 
     function stepPreset(delta) {{
@@ -764,7 +971,23 @@ impl MetroHtmlRenderer {
     }}
 
     function sendDump() {{
-      logMidiTx('BULK DUMP TX', 127, '{sysex_banner}');
+      let count = 0;
+      document.querySelectorAll('[data-slider-binding]').forEach(bar => {{
+        const binding = bar.getAttribute('data-slider-binding') || '';
+        if (!binding) return;
+        const id = bar.getAttribute('data-slider-id');
+        const min = Number(bar.getAttribute('data-slider-min'));
+        const max = Number(bar.getAttribute('data-slider-max'));
+        const raw = (id in PARAM_VALUES) ? PARAM_VALUES[id] : Number(bar.getAttribute('data-slider-default'));
+        const v7 = (min >= 0 && max <= 127) ? raw : Math.round(((raw - min) / Math.max(1, max - min)) * 127);
+        if (parseBindingAndSend(v7, binding)) count++;
+      }});
+      const el = document.getElementById('ed-midi-tx');
+      if (el) {{
+        el.textContent = activeMidiOut
+          ? `LIVE PATCH DUMP TX · ${{count}} PARAMS SENT (CH ${{midiChannel + 1}})`
+          : `BULK DUMP SIM · {sysex_banner} (CONNECT MIDI FOR LIVE TX)`;
+      }}
     }}
 
     function getParamNorm(id, fallback) {{

@@ -1,6 +1,6 @@
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
-use std::sync::{Arc, RwLock};
+use std::sync::{Arc, Mutex, RwLock};
 
 /// Dynamic value types supported by the Metro UI parameter store
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -39,22 +39,65 @@ impl ParamValue {
     }
 }
 
-/// Reactive parameter store that can be shared across UI renderers and audio/MIDI engines
+/// Reactive parameter store that can be shared across UI renderers and audio/MIDI engines.
+///
+/// Tracks UI-originated edits in a separate `pending_tx` queue while [`Self::set_from_midi`]
+/// applies incoming hardware updates silently to prevent MIDI echo / feedback loops.
 #[derive(Debug, Clone, Default)]
 pub struct ParameterStore {
     state: Arc<RwLock<HashMap<String, ParamValue>>>,
+    pending_tx: Arc<Mutex<Vec<(String, ParamValue)>>>,
 }
 
 impl ParameterStore {
     pub fn new() -> Self {
         Self {
             state: Arc::new(RwLock::new(HashMap::new())),
+            pending_tx: Arc::new(Mutex::new(Vec::new())),
         }
     }
 
+    /// Sets a parameter from the UI and enqueues an outgoing MIDI transmission if the value changed.
     pub fn set(&self, param_id: &str, value: ParamValue) {
+        let changed = if let Ok(mut map) = self.state.write() {
+            let prev = map.get(param_id);
+            let is_diff = prev != Some(&value);
+            map.insert(param_id.to_string(), value.clone());
+            is_diff
+        } else {
+            false
+        };
+        if changed {
+            if let Ok(mut q) = self.pending_tx.lock() {
+                // Coalesce repeated drags of the same parameter within one frame
+                if let Some(existing) = q.iter_mut().rev().find(|(id, _)| id == param_id) {
+                    existing.1 = value;
+                } else {
+                    q.push((param_id.to_string(), value));
+                }
+            }
+        }
+    }
+
+    /// Applies an incoming hardware MIDI/SysEx parameter update without re-triggering MIDI TX.
+    pub fn set_from_midi(&self, param_id: &str, value: ParamValue) {
         if let Ok(mut map) = self.state.write() {
             map.insert(param_id.to_string(), value);
+        }
+    }
+
+    /// Drains all UI-initiated parameter edits waiting to be transmitted to connected MIDI hardware.
+    pub fn drain_pending_tx(&self) -> Vec<(String, ParamValue)> {
+        self.pending_tx
+            .lock()
+            .map(|mut q| std::mem::take(&mut *q))
+            .unwrap_or_default()
+    }
+
+    /// Clears any queued outgoing parameter edits (e.g. after loading a new device profile).
+    pub fn clear_pending_tx(&self) {
+        if let Ok(mut q) = self.pending_tx.lock() {
+            q.clear();
         }
     }
 
