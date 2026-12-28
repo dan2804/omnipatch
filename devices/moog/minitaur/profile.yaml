@@ -26,3 +26,184 @@ banks:
 - Bank 6
 - Bank 7
 - Bank 8
+parameters:
+- id: vco1_wave
+  name: VCO 1 Wave
+  section: Oscillators
+  type: enum
+  options:
+  - Sawtooth
+  - Square
+  default: Sawtooth
+  cc: 70
+- id: vco2_wave
+  name: VCO 2 Wave
+  section: Oscillators
+  type: enum
+  options:
+  - Sawtooth
+  - Square
+  default: Sawtooth
+  cc: 71
+- id: vco2_freq
+  name: VCO 2 Frequency
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 64
+  cc: 17
+- id: vco2_beat
+  name: VCO 2 Beat Detune
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 64
+  cc: 18
+- id: vco1_level
+  name: VCO 1 Level
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 116
+  cc: 15
+- id: vco2_level
+  name: VCO 2 Level
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 102
+  cc: 16
+- id: vco2_hard_sync
+  name: VCO 2 Hard Sync
+  section: Oscillators
+  type: boolean
+  default: false
+  cc: 80
+- id: filter_cutoff
+  name: 24dB Ladder Cutoff
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 74
+  cc: 19
+- id: filter_resonance
+  name: Ladder Resonance
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 40
+  cc: 21
+- id: filter_eg_amt
+  name: Filter EG Amount
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 86
+  cc: 22
+- id: filter_kb_track
+  name: Filter KB Track
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 64
+  cc: 20
+- id: filter_attack
+  name: Filter Attack
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 4
+  cc: 23
+- id: filter_decay
+  name: Filter Decay
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 48
+  cc: 24
+- id: filter_sustain
+  name: Filter Sustain
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 36
+  cc: 25
+- id: amp_attack
+  name: Amp Attack
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 2
+  cc: 28
+- id: amp_decay
+  name: Amp Decay
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 56
+  cc: 29
+- id: amp_sustain
+  name: Amp Sustain
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 112
+  cc: 30
+- id: release_on
+  name: Release Switch
+  section: Envelopes
+  type: boolean
+  default: true
+  cc: 72
+- id: lfo_rate
+  name: LFO Rate
+  section: LFO & Modulation
+  type: range
+  min: 0
+  max: 127
+  default: 40
+  cc: 3
+- id: lfo_vco_amt
+  name: LFO VCO Amount
+  section: LFO & Modulation
+  type: range
+  min: 0
+  max: 127
+  default: 0
+  cc: 13
+- id: lfo_vcf_amt
+  name: LFO Filter Amount
+  section: LFO & Modulation
+  type: range
+  min: 0
+  max: 127
+  default: 24
+  cc: 12
+- id: glide_rate
+  name: Glide Rate
+  section: LFO & Modulation
+  type: range
+  min: 0
+  max: 127
+  default: 10
+  cc: 5
+- id: glide_on
+  name: Glide Switch
+  section: LFO & Modulation
+  type: boolean
+  default: false
+  cc: 65

@@ -174,73 +174,6 @@ impl MetroHtmlRenderer {
             hub.sysex_summary.clone()
         };
 
-        // Context-aware bottom Audition Dock: 2-Octave Metro Keyboard for Synths/Drums, Scene/Stomp Strip for Mixers/Pedals/FX
-        let audition_dock_html = match hub.device_class {
-            DeviceClass::DigitalMixer | DeviceClass::GuitarPedal | DeviceClass::RackEffects => {
-                r#"
-                <footer class="ed-audition-dock">
-                  <div class="ed-aud-left">
-                    <span class="ed-aud-tag">STUDIO AUDITION</span>
-                    <button type="button" class="ed-action-btn" onclick="logMidiTx('TEST IMPULSE', 100, 'AUDITION')">▶ Test Impulse</button>
-                    <button type="button" class="ed-action-btn" onclick="logMidiTx('SCENE 01', 1, 'PC')">Scene 01</button>
-                    <button type="button" class="ed-action-btn" onclick="logMidiTx('SCENE 02', 2, 'PC')">Scene 02</button>
-                    <button type="button" class="ed-action-btn" onclick="logMidiTx('SCENE 03', 3, 'PC')">Scene 03</button>
-                    <button type="button" class="ed-action-btn" onclick="logMidiTx('BYPASS TOGGLE', 0, 'CC 102')">Bypass All</button>
-                  </div>
-                  <div class="ed-aud-right">
-                    <button type="button" class="ed-panic-btn" onclick="logMidiTx('ALL NOTES OFF', 0, 'CC 123')">PANIC · CC 123</button>
-                  </div>
-                </footer>
-                "#.to_string()
-            }
-            _ => {
-                // Build crisp 2-octave playable Windows 8 Metro keyboard (C3..B4)
-                let note_names = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
-                let mut white_keys = String::new();
-                let mut black_keys = String::new();
-                let mut w_idx = 0usize;
-                for oct in 0..2 {
-                    for (semi, n) in note_names.iter().enumerate() {
-                        let midi_off = oct * 12 + semi;
-                        let is_black = n.contains('#');
-                        if !is_black {
-                            let label = if semi == 0 { format!("C{}", 3 + oct) } else { String::new() };
-                            white_keys.push_str(&format!(
-                                r#"<button type="button" class="ed-wkey" data-midi-off="{midi_off}" onpointerdown="audNoteOn(this,{midi_off},'{n}')" onpointerup="audNoteOff(this,{midi_off})" onpointerleave="audNoteOff(this,{midi_off})">{label}</button>"#
-                            ));
-                            w_idx += 1;
-                        } else {
-                            // Position black key centered over the right edge of the previous white key
-                            let left_pct = (w_idx as f64 / 14.0) * 100.0;
-                            black_keys.push_str(&format!(
-                                r#"<button type="button" class="ed-bkey" style="left:calc({left_pct:.3}% - 2.3%);" data-midi-off="{midi_off}" onpointerdown="audNoteOn(this,{midi_off},'{n}')" onpointerup="audNoteOff(this,{midi_off})" onpointerleave="audNoteOff(this,{midi_off})"></button>"#
-                            ));
-                        }
-                    }
-                }
-                format!(
-                    r#"
-                    <footer class="ed-audition-dock">
-                      <div class="ed-aud-left">
-                        <span class="ed-aud-tag">AUDITION</span>
-                        <button type="button" class="ed-step-btn" onclick="shiftOctave(-1)">OCT -</button>
-                        <span class="ed-spec-pill" id="ed-oct-lbl">C3–B4</span>
-                        <button type="button" class="ed-step-btn" onclick="shiftOctave(1)">OCT +</button>
-                      </div>
-                      <div class="ed-kbd-wrap">
-                        <div class="ed-kbd-whites">{white_keys}</div>
-                        <div class="ed-kbd-blacks">{black_keys}</div>
-                      </div>
-                      <div class="ed-aud-right">
-                        <span class="ed-spec-pill">VEL 104</span>
-                        <button type="button" class="ed-panic-btn" onclick="logMidiTx('ALL NOTES OFF', 0, 'CC 123')">PANIC · CC 123</button>
-                      </div>
-                    </footer>
-                    "#
-                )
-            }
-        };
-
         format!(
             r##"<!DOCTYPE html>
 <html lang="en">
@@ -575,34 +508,6 @@ impl MetroHtmlRenderer {
     .ed-seq-grid {{ display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; }}
     .ed-seq-pad {{ padding: 6px 2px; border: 1px solid currentColor; text-align: center; cursor: pointer; font-size: 10px; font-family: 'JetBrains Mono', monospace; }}
     .ed-tiles-grid {{ display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 14px; }}
-    .ed-audition-dock {{
-      position: sticky; bottom: 0; z-index: 40;
-      background: rgba(8,10,15,0.94); border-top: 2px solid rgba(255,255,255,0.18);
-      padding: 8px 28px; display: flex; align-items: center; justify-content: space-between; gap: 16px;
-    }}
-    .ed-aud-left, .ed-aud-right {{ display: flex; align-items: center; gap: 8px; flex-shrink: 0; }}
-    .ed-aud-tag {{ font-size: 10px; font-family: 'JetBrains Mono', monospace; font-weight: 900; letter-spacing: 0.12em; color: var(--accent); }}
-    .ed-kbd-wrap {{ position: relative; flex: 1; max-width: 560px; height: 42px; }}
-    .ed-kbd-whites {{ display: grid; grid-template-columns: repeat(14, 1fr); gap: 2px; height: 100%; }}
-    .ed-wkey {{
-      background: #f1f5f9; color: #334155; border: none; height: 100%; cursor: pointer;
-      display: flex; align-items: flex-end; justify-content: center; padding-bottom: 3px;
-      font-size: 9px; font-family: 'JetBrains Mono', monospace; font-weight: 700;
-    }}
-    .ed-wkey:hover {{ background: #ffffff; }}
-    .ed-wkey.is-down {{ background: var(--accent); color: #000000; }}
-    .ed-kbd-blacks {{ position: absolute; inset: 0; pointer-events: none; }}
-    .ed-bkey {{
-      position: absolute; top: 0; width: 4.6%; height: 60%; background: #14171f; border: 1px solid #000000;
-      cursor: pointer; pointer-events: auto;
-    }}
-    .ed-bkey:hover {{ background: #2d3342; }}
-    .ed-bkey.is-down {{ background: var(--accent); }}
-    .ed-panic-btn {{
-      padding: 5px 10px; font-size: 10px; font-family: 'JetBrains Mono', monospace; font-weight: 900;
-      background: #991b1b; color: #ffffff; border: 1px solid #ef4444; cursor: pointer;
-    }}
-    .ed-panic-btn:hover {{ background: #dc2626; }}
     .is-hidden {{ display: none !important; }}
   </style>
 </head>
@@ -735,8 +640,6 @@ impl MetroHtmlRenderer {
     </div>
   </main>
 
-  {audition_dock_html}
-
   <script>
     const PRESET_LIST = {presets_json};
     const DX7_ALGS = {dx7_algs_json};
@@ -745,7 +648,6 @@ impl MetroHtmlRenderer {
     let compareState = 'A';
     let bufferA = null;
     let bufferB = null;
-    let baseOctave = 3;
     const initialPivot = "{initial_pivot}";
 
     function logMidiTx(label, val, binding) {{
@@ -753,27 +655,6 @@ impl MetroHtmlRenderer {
       if (!el) return;
       const hexVal = (Math.max(0, Math.min(127, parseInt(val, 10) || 0))).toString(16).toUpperCase().padStart(2, '0');
       el.textContent = binding ? `TX ${{binding}} · ${{label}} = ${{val}} (0x${{hexVal}})` : `TX · ${{label}} = ${{val}} (0x${{hexVal}})`;
-    }}
-
-    function shiftOctave(delta) {{
-      baseOctave = Math.max(0, Math.min(6, baseOctave + delta));
-      const lbl = document.getElementById('ed-oct-lbl');
-      if (lbl) lbl.textContent = `C${{baseOctave}}–B${{baseOctave + 1}}`;
-    }}
-
-    function audNoteOn(btn, offset, name) {{
-      btn.classList.add('is-down');
-      const note = Math.max(0, Math.min(127, (baseOctave + 1) * 12 + offset));
-      const nHex = note.toString(16).toUpperCase().padStart(2, '0');
-      logMidiTx(`${{name}}${{baseOctave + Math.floor(offset / 12)}}`, 104, `90 ${{nHex}} 68`);
-    }}
-
-    function audNoteOff(btn, offset) {{
-      if (!btn.classList.contains('is-down')) return;
-      btn.classList.remove('is-down');
-      const note = Math.max(0, Math.min(127, (baseOctave + 1) * 12 + offset));
-      const nHex = note.toString(16).toUpperCase().padStart(2, '0');
-      logMidiTx('NOTE OFF', 0, `80 ${{nHex}} 00`);
     }}
 
     function stepPreset(delta) {{
@@ -1300,7 +1181,6 @@ impl MetroHtmlRenderer {
             banks_options_html = banks_options_html,
             presets_json = presets_json,
             dx7_algs_json = dx7_algs_json,
-            audition_dock_html = audition_dock_html,
             sysex_banner = sysex_banner,
             initial_pivot = initial_pivot,
         )

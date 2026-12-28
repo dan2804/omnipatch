@@ -22,3 +22,128 @@ banks:
 - name: Factory Analog Patterns Bank B
   count: 32
   description: Modular Glides, Step Sequences & Resonant Leads
+parameters:
+- id: vco_wave
+  name: VCO Waveform
+  section: Oscillators
+  type: enum
+  options:
+  - Sawtooth
+  - Pulse
+  default: Sawtooth
+- id: vco_freq
+  name: VCO Frequency
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 64
+- id: vco_pw
+  name: Pulse Width
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 64
+- id: mix_vco_noise
+  name: VCO / Noise Mix
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 16
+- id: glide
+  name: Glide
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 10
+  cc: 5
+- id: filter_cutoff
+  name: Ladder Filter Cutoff
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 82
+  cc: 74
+- id: filter_resonance
+  name: Ladder Resonance
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 38
+  cc: 71
+- id: filter_mode
+  name: Filter Mode
+  section: Filter
+  type: enum
+  options:
+  - Lowpass
+  - Highpass
+  default: Lowpass
+- id: vcf_mod_amt
+  name: VCF Mod Amount
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 72
+- id: env_attack
+  name: EG Attack
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 8
+- id: env_decay
+  name: EG Decay
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 48
+- id: env_sustain
+  name: EG Sustain Switch
+  section: Envelopes
+  type: boolean
+  default: true
+- id: lfo_rate
+  name: LFO Rate
+  section: LFO & Modulation
+  type: range
+  min: 0
+  max: 127
+  default: 44
+- id: lfo_wave
+  name: LFO Wave
+  section: LFO & Modulation
+  type: enum
+  options:
+  - Triangle
+  - Square
+  default: Triangle
+- id: vc_mix
+  name: VC Mix
+  section: LFO & Modulation
+  type: range
+  min: 0
+  max: 127
+  default: 64
+- id: seq_tempo
+  name: 32-Step Seq Tempo
+  section: Sequencer
+  type: range
+  min: 20
+  max: 260
+  default: 120
+  unit: ' BPM'
+- id: seq_swing
+  name: Sequencer Swing
+  section: Sequencer
+  type: range
+  min: 0
+  max: 127
+  default: 64

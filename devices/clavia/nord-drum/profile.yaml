@@ -18,3 +18,150 @@ banks:
 - name: Factory Drum Bank
   type: RAM
   size: 99
+parameters:
+- id: tone_wave
+  name: Tone Waveform
+  section: Oscillators
+  type: enum
+  options:
+  - Sine
+  - Triangle
+  - Saw
+  - Pulse
+  - FM
+  - Bell
+  default: Sine
+  cc: 30
+- id: tone_pitch
+  name: Tone Pitch
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 54
+  cc: 31
+- id: tone_spectra
+  name: Tone Spectra / Timbre
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 42
+  cc: 32
+- id: tone_bend
+  name: Pitch Bend Amount
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 78
+  cc: 33
+- id: click_level
+  name: Transient Click Level
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 48
+  cc: 14
+- id: tone_noise_mix
+  name: Tone / Noise Balance
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 44
+  cc: 15
+- id: filter_cutoff
+  name: Noise Filter Cutoff
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 86
+  cc: 20
+- id: filter_resonance
+  name: Noise Filter Resonance
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 34
+  cc: 21
+- id: filter_type
+  name: Noise Filter Type
+  section: Filter
+  type: enum
+  options:
+  - LP12
+  - LP24
+  - BP
+  - HP12
+  - HP24
+  default: BP
+  cc: 22
+- id: amp_attack
+  name: Tone Attack
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 2
+  cc: 40
+- id: amp_decay
+  name: Tone Decay
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 46
+  cc: 41
+- id: amp_sustain
+  name: Tone Punch
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 30
+  cc: 42
+- id: amp_release
+  name: Noise Decay
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 36
+  cc: 43
+- id: drive_amt
+  name: Distortion / Crush
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 26
+  cc: 52
+- id: eq_gain
+  name: Channel EQ Gain
+  section: EQ & Dynamics
+  type: range
+  min: -15
+  max: 15
+  default: 2
+  cc: 54
+  unit: ' dB'
+- id: delay_send
+  name: Delay Send
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 22
+  cc: 94
+- id: reverb_send
+  name: Reverb Send
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 34
+  cc: 91

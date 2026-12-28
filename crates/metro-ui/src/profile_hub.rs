@@ -279,6 +279,20 @@ fn convert_profile_param(p: &ProfileParam) -> ParameterDef {
     let max = p.effective_max();
     let labels = p.option_labels();
 
+    // Explicit YAML `type: boolean` / `bool` -> crisp WinRT ToggleSwitch
+    if p.param_type
+        .as_deref()
+        .is_some_and(|t| t.eq_ignore_ascii_case("boolean") || t.eq_ignore_ascii_case("bool"))
+    {
+        let is_on = p
+            .default
+            .as_ref()
+            .and_then(|v| v.as_bool())
+            .or_else(|| p.default_i32().map(|v| v != 0))
+            .unwrap_or(false);
+        return apply_midi_binding(ParameterDef::new_toggle(&p.id, &p.name, is_on), p);
+    }
+
     // 2-option Off/On enums -> crisp WinRT ToggleSwitch
     if labels.len() == 2
         && labels[0].eq_ignore_ascii_case("off")
@@ -959,8 +973,24 @@ fn build_synth_columns(
         || lower_name.contains("kaoss")
         || lower_name.contains("wsa1");
 
-    // Special flagship Organ Drawbars column if organ instrument
-    if is_organ {
+    let has_drawbar_params = profile
+        .parameters
+        .iter()
+        .filter(|p| p.id.to_lowercase().starts_with("drawbar_"))
+        .count()
+        >= 5;
+
+    let has_xy_params = profile
+        .parameters
+        .iter()
+        .any(|p| matches!(p.id.as_str(), "vector_x" | "touch_x" | "xy_x"))
+        && profile
+            .parameters
+            .iter()
+            .any(|p| matches!(p.id.as_str(), "vector_y" | "touch_y" | "xy_y"));
+
+    // Special flagship Organ Drawbars column only if organ instrument doesn't already provide explicit drawbar_* params
+    if is_organ && !has_drawbar_params {
         let drawbar_ids: Vec<String> = (1..=9).map(|i| format!("drawbar_{i}")).collect();
         let drawbar_col = MetroColumn::new(
             "organ_drawbars",
@@ -978,8 +1008,8 @@ fn build_synth_columns(
         hub.add_column(drawbar_col);
     }
 
-    // Special XY Vector / Morph Pad column for vector synths & Kaoss controllers
-    if is_xy_vector {
+    // Special XY Vector / Morph Pad column only if vector synth doesn't already provide explicit XY params
+    if is_xy_vector && !has_xy_params {
         let xy_col = MetroColumn::new(
             "vector_xy",
             "vector / xy morph",
@@ -1130,6 +1160,35 @@ fn build_synth_columns(
                 .with_subtitle(&profile.name.to_uppercase());
 
             // Auto-attach specialized Metro visualizers to the matching bucket!
+            let is_drawbar_bucket = bucket_name.contains("drawbar")
+                || chunk.iter().filter(|p| p.id.to_lowercase().starts_with("drawbar_")).count() >= 5;
+
+            if is_drawbar_bucket && chunk_i == 0 {
+                let ids: Vec<String> = chunk
+                    .iter()
+                    .filter(|p| p.id.to_lowercase().starts_with("drawbar_"))
+                    .take(9)
+                    .map(|p| p.id.clone())
+                    .collect();
+                col = col
+                    .with_width(430)
+                    .with_subtitle("9-BAR TONEWHEEL")
+                    .add_param(ParameterDef::new_drawbar_bank(
+                        &format!("drawbars_bank_{col_idx}"),
+                        "Harmonic Drawbars",
+                        ids,
+                    ));
+                for p in chunk {
+                    if !p.id.to_lowercase().starts_with("drawbar_") {
+                        col = col.add_param(p.clone());
+                    }
+                }
+                col = col.with_footer(hw_footer, sysex_footer);
+                hub.add_column(col);
+                col_idx += 1;
+                continue;
+            }
+
             if chunk_i == 0 {
                 if is_fm && bucket_name.contains("algorithm") {
                     let alg_id = chunk
@@ -1154,6 +1213,23 @@ fn build_synth_columns(
                         alg_id,
                         fb_id,
                         op_count,
+                    ));
+                } else if let (Some(xp), Some(yp)) = (
+                    chunk.iter().find(|p| matches!(p.id.as_str(), "vector_x" | "touch_x" | "xy_x")),
+                    chunk.iter().find(|p| matches!(p.id.as_str(), "vector_y" | "touch_y" | "xy_y")),
+                ) {
+                    let (title, xl, yl) = if xp.id == "vector_x" {
+                        ("Vector Mix A/B/C/D", "OSC A ↔ C", "OSC B ↔ D")
+                    } else {
+                        ("2D Touch / X-Y Pad", "X AXIS", "Y AXIS")
+                    };
+                    col = col.add_param(ParameterDef::new_xy_pad(
+                        &format!("xy_pad_{col_idx}"),
+                        title,
+                        &xp.id,
+                        &yp.id,
+                        xl,
+                        yl,
                     ));
                 } else if bucket_name.contains("filter") {
                     if let Some((cut_id, res_id)) = find_filter_ids(chunk) {

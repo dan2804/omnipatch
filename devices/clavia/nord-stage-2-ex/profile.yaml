@@ -27,3 +27,213 @@ banks:
 - name: Bank D
   type: RAM
   size: 100
+parameters:
+- id: drawbar_16
+  name: Drawbar 16'
+  section: Drawbars
+  type: range
+  min: 0
+  max: 8
+  default: 8
+  cc: 16
+- id: drawbar_513
+  name: Drawbar 5⅓'
+  section: Drawbars
+  type: range
+  min: 0
+  max: 8
+  default: 8
+  cc: 17
+- id: drawbar_8
+  name: Drawbar 8'
+  section: Drawbars
+  type: range
+  min: 0
+  max: 8
+  default: 8
+  cc: 18
+- id: drawbar_4
+  name: Drawbar 4'
+  section: Drawbars
+  type: range
+  min: 0
+  max: 8
+  default: 4
+  cc: 19
+- id: drawbar_223
+  name: Drawbar 2⅔'
+  section: Drawbars
+  type: range
+  min: 0
+  max: 8
+  default: 0
+  cc: 20
+- id: drawbar_2
+  name: Drawbar 2'
+  section: Drawbars
+  type: range
+  min: 0
+  max: 8
+  default: 4
+  cc: 21
+- id: drawbar_135
+  name: Drawbar 1⅗'
+  section: Drawbars
+  type: range
+  min: 0
+  max: 8
+  default: 0
+  cc: 22
+- id: drawbar_113
+  name: Drawbar 1⅓'
+  section: Drawbars
+  type: range
+  min: 0
+  max: 8
+  default: 0
+  cc: 23
+- id: drawbar_1
+  name: Drawbar 1'
+  section: Drawbars
+  type: range
+  min: 0
+  max: 8
+  default: 5
+  cc: 24
+- id: piano_cat
+  name: Piano Section
+  section: Piano & Organ
+  type: enum
+  options:
+  - Grand
+  - Upright
+  - Electric
+  - Clavinet
+  - Digital
+  default: Grand
+  cc: 34
+- id: piano_level
+  name: Piano Level
+  section: Piano & Organ
+  type: range
+  min: 0
+  max: 127
+  default: 112
+  cc: 36
+- id: organ_level
+  name: Organ Level
+  section: Piano & Organ
+  type: range
+  min: 0
+  max: 127
+  default: 92
+  cc: 37
+- id: synth_level
+  name: Synth Level
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 96
+  cc: 38
+- id: synth_osc
+  name: Synth Osc Mode
+  section: Oscillators
+  type: enum
+  options:
+  - Classic VA
+  - Wavetable
+  - FM
+  - Sample
+  default: Classic VA
+  cc: 40
+- id: filter_cutoff
+  name: Synth Filter Cutoff
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 86
+  cc: 74
+- id: filter_resonance
+  name: Synth Filter Res
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 30
+  cc: 71
+- id: amp_attack
+  name: Synth Amp Attack
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 6
+  cc: 73
+- id: amp_decay
+  name: Synth Amp Decay
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 56
+  cc: 75
+- id: amp_sustain
+  name: Synth Amp Sustain
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 102
+  cc: 76
+- id: amp_release
+  name: Synth Amp Release
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 46
+  cc: 72
+- id: rotary_speed
+  name: Rotary Speaker
+  section: Effects
+  type: enum
+  options:
+  - Stop
+  - Slow
+  - Fast
+  default: Slow
+  cc: 82
+- id: amp_drive
+  name: Amp Sim / Drive
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 34
+  cc: 84
+- id: delay_mix
+  name: Delay Mix
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 28
+  cc: 94
+- id: reverb_amt
+  name: Master Reverb
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 40
+  cc: 91
+- id: comp_amt
+  name: Master Compressor
+  section: EQ & Dynamics
+  type: range
+  min: 0
+  max: 127
+  default: 24
+  cc: 95

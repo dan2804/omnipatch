@@ -31,6 +31,9 @@ fn main() -> anyhow::Result<()> {
         ("hammond/xb-2/profile.yaml", "editor_hammond_xb2.html"),
         ("roland/vg-99/profile.yaml", "editor_roland_vg99.html"),
         ("yamaha/dm2000vcm/profile.yaml", "editor_yamaha_dm2000.html"),
+        ("moog/subsequent-37/profile.yaml", "editor_moog_subsequent37.html"),
+        ("sequential/prophet-vs/profile.yaml", "editor_sequential_prophet_vs.html"),
+        ("clavia/nord-stage-4/profile.yaml", "editor_clavia_nord_stage4.html"),
     ];
     for (rel, out_name) in flagship_profiles {
         let full = dev_root.join(rel);

@@ -24,3 +24,157 @@ banks:
 - name: Sample Synth Bank
   type: RAM
   size: 60
+parameters:
+- id: piano_cat
+  name: Piano Category
+  section: Piano Engine
+  type: enum
+  options:
+  - Grand
+  - Upright
+  - EP Tine
+  - EP Reed
+  - Clavinet
+  - Harpsichord
+  default: Grand
+  cc: 34
+- id: piano_timbre
+  name: Piano Timbre Filter
+  section: Piano Engine
+  type: enum
+  options:
+  - Normal
+  - Soft
+  - Mid
+  - Bright
+  - Dyno 1
+  - Dyno 2
+  default: Normal
+  cc: 35
+- id: string_res
+  name: Advanced String Resonance
+  section: Piano Engine
+  type: boolean
+  default: true
+  cc: 36
+- id: soft_release
+  name: Soft Release
+  section: Piano Engine
+  type: boolean
+  default: false
+  cc: 37
+- id: piano_level
+  name: Piano Layer Level
+  section: Piano Engine
+  type: range
+  min: 0
+  max: 127
+  default: 118
+  cc: 38
+- id: synth_level
+  name: Sample Synth Level
+  section: Sample Synth
+  type: range
+  min: 0
+  max: 127
+  default: 74
+  cc: 39
+- id: filter_cutoff
+  name: Sample Synth Filter
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 88
+  cc: 74
+- id: filter_resonance
+  name: Sample Filter Res
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 18
+  cc: 71
+- id: amp_attack
+  name: Sample Attack
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 16
+  cc: 73
+- id: amp_decay
+  name: Sample Decay
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 64
+  cc: 75
+- id: amp_sustain
+  name: Sample Sustain
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 98
+  cc: 76
+- id: amp_release
+  name: Sample Release
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 52
+  cc: 72
+- id: eq_bass
+  name: EQ Bass
+  section: EQ & Dynamics
+  type: range
+  min: -15
+  max: 15
+  default: 1
+  cc: 113
+  unit: ' dB'
+- id: eq_mid
+  name: EQ Mid
+  section: EQ & Dynamics
+  type: range
+  min: -15
+  max: 15
+  default: 0
+  cc: 114
+  unit: ' dB'
+- id: eq_treble
+  name: EQ Treble
+  section: EQ & Dynamics
+  type: range
+  min: -15
+  max: 15
+  default: 2
+  cc: 115
+  unit: ' dB'
+- id: mod_fx_amt
+  name: Chorus / Phaser / Tremolo
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 24
+  cc: 93
+- id: delay_mix
+  name: Stereo Delay Mix
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 20
+  cc: 94
+- id: reverb_amt
+  name: Stage / Hall / Cathedral Reverb
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 42
+  cc: 91

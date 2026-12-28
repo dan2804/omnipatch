@@ -16,3 +16,194 @@ sysex:
     dump_prog: F0 04 06 01 [prog] F7
 banks:
 - Factory Programs
+parameters:
+- id: osc1_range
+  name: Osc 1 Range
+  section: Oscillators
+  type: enum
+  options:
+  - 32'
+  - 16'
+  - 8'
+  - 4'
+  - 2'
+  default: 8'
+- id: osc1_wave
+  name: Osc 1 Wave
+  section: Oscillators
+  type: enum
+  options:
+  - Triangle
+  - Sawtooth
+  - Square
+  - Wide Pulse
+  - Narrow Pulse
+  default: Sawtooth
+- id: osc2_range
+  name: Osc 2 Range
+  section: Oscillators
+  type: enum
+  options:
+  - 32'
+  - 16'
+  - 8'
+  - 4'
+  - 2'
+  default: 8'
+- id: osc2_wave
+  name: Osc 2 Wave
+  section: Oscillators
+  type: enum
+  options:
+  - Triangle
+  - Sawtooth
+  - Square
+  - Wide Pulse
+  - Narrow Pulse
+  default: Sawtooth
+- id: osc2_detune
+  name: Osc 2 Detune
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 68
+- id: osc3_range
+  name: Osc 3 Range
+  section: Oscillators
+  type: enum
+  options:
+  - LO
+  - 32'
+  - 16'
+  - 8'
+  - 4'
+  default: 16'
+- id: mix_osc3
+  name: Mixer Osc 3
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 72
+- id: mix_osc1
+  name: Mixer Osc 1
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 112
+- id: mix_osc2
+  name: Mixer Osc 2
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 98
+- id: mix_noise
+  name: Mixer Noise
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 0
+- id: filter_cutoff
+  name: 24dB Ladder Cutoff
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 78
+  cc: 74
+- id: filter_resonance
+  name: Ladder Emphasis
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 36
+  cc: 71
+- id: filter_contour
+  name: Contour Amount
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 84
+- id: filter_attack
+  name: Filter Attack
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 6
+- id: filter_decay
+  name: Filter Decay
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 50
+- id: filter_sustain
+  name: Filter Sustain
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 44
+- id: amp_attack
+  name: Loudness Attack
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 4
+- id: amp_decay
+  name: Loudness Decay
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 58
+- id: amp_sustain
+  name: Loudness Sustain
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 108
+- id: amp_release
+  name: Loudness Release
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 34
+- id: glide_rate
+  name: Glide
+  section: LFO & Modulation
+  type: range
+  min: 0
+  max: 127
+  default: 14
+  cc: 5
+- id: mod_mix
+  name: Modulation Mix
+  section: LFO & Modulation
+  type: range
+  min: 0
+  max: 127
+  default: 28
+  cc: 1
+- id: voice_unison
+  name: 6-Voice Unison Mono
+  section: LFO & Modulation
+  type: boolean
+  default: false
+- id: lfo_rate
+  name: Mod LFO Rate
+  section: LFO & Modulation
+  type: range
+  min: 0
+  max: 127
+  default: 44

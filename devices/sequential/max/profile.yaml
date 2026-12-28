@@ -17,3 +17,219 @@ banks:
 - name: Preset Memories
   type: ROM
   size: 80
+parameters:
+- id: osc_a_freq
+  name: Osc A Frequency
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 64
+  cc: 20
+- id: osc_a_wave
+  name: Osc A Waveform
+  section: Oscillators
+  type: enum
+  options:
+  - Saw
+  - Pulse
+  - Saw + Pulse
+  default: Saw
+  cc: 21
+- id: osc_a_pw
+  name: Osc A Pulse Width
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 64
+  cc: 22
+- id: osc_b_freq
+  name: Osc B Frequency
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 64
+  cc: 24
+- id: osc_b_fine
+  name: Osc B Fine Detune
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 68
+  cc: 25
+- id: osc_b_wave
+  name: Osc B Waveform
+  section: Oscillators
+  type: enum
+  options:
+  - Saw
+  - Triangle
+  - Pulse
+  - Saw + Tri
+  default: Saw
+  cc: 26
+- id: osc_sync
+  name: Osc A Hard Sync
+  section: Oscillators
+  type: boolean
+  default: false
+  cc: 27
+- id: mix_osc_a
+  name: Mixer Osc A
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 104
+  cc: 28
+- id: mix_osc_b
+  name: Mixer Osc B
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 96
+  cc: 29
+- id: mix_noise
+  name: Mixer Noise
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 0
+  cc: 30
+- id: filter_cutoff
+  name: 24dB Lowpass Cutoff
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 82
+  cc: 74
+- id: filter_resonance
+  name: Filter Resonance
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 32
+  cc: 71
+- id: filter_env_amt
+  name: Filter Env Amount
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 84
+  cc: 75
+- id: filter_kb_track
+  name: Filter Keyboard Track
+  section: Filter
+  type: boolean
+  default: true
+  cc: 76
+- id: filter_attack
+  name: Filter Attack
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 8
+  cc: 50
+- id: filter_decay
+  name: Filter Decay
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 54
+  cc: 51
+- id: filter_sustain
+  name: Filter Sustain
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 52
+  cc: 52
+- id: filter_release
+  name: Filter Release
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 42
+  cc: 53
+- id: amp_attack
+  name: Amp Attack
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 4
+  cc: 73
+- id: amp_decay
+  name: Amp Decay
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 62
+  cc: 44
+- id: amp_sustain
+  name: Amp Sustain
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 108
+  cc: 45
+- id: amp_release
+  name: Amp Release
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 44
+  cc: 72
+- id: polymod_fenv
+  name: Poly-Mod Filter Env
+  section: LFO & Modulation
+  type: range
+  min: 0
+  max: 127
+  default: 64
+  cc: 112
+- id: polymod_oscb
+  name: Poly-Mod Osc B
+  section: LFO & Modulation
+  type: range
+  min: 0
+  max: 127
+  default: 64
+  cc: 113
+- id: lfo_freq
+  name: LFO Frequency
+  section: LFO & Modulation
+  type: range
+  min: 0
+  max: 127
+  default: 42
+  cc: 3
+- id: glide_rate
+  name: Glide Rate
+  section: LFO & Modulation
+  type: range
+  min: 0
+  max: 127
+  default: 12
+  cc: 5
+- id: unison
+  name: Unison Mode
+  section: LFO & Modulation
+  type: boolean
+  default: false
+  cc: 65

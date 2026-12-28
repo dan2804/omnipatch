@@ -17,3 +17,219 @@ sysex:
     dump_patch: F0 04 08 01 [prog] F7
 banks:
 - Factory Patches
+parameters:
+- id: osc1_oct
+  name: Osc 1 Octave
+  section: Oscillators
+  type: enum
+  options:
+  - 32'
+  - 16'
+  - 8'
+  - 4'
+  default: 8'
+- id: osc1_wave
+  name: Osc 1 Wave
+  section: Oscillators
+  type: enum
+  options:
+  - Triangle
+  - Sawtooth
+  - Square
+  - Narrow Pulse
+  default: Sawtooth
+- id: osc2_oct
+  name: Osc 2 Octave
+  section: Oscillators
+  type: enum
+  options:
+  - 16'
+  - 8'
+  - 4'
+  - 2'
+  default: 8'
+- id: osc2_wave
+  name: Osc 2 Wave
+  section: Oscillators
+  type: enum
+  options:
+  - Triangle
+  - Sawtooth
+  - Square
+  - Narrow Pulse
+  default: Square
+- id: osc2_freq
+  name: Osc 2 Frequency
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 64
+- id: osc_sync
+  name: Hard Sync
+  section: Oscillators
+  type: boolean
+  default: false
+- id: paraphony
+  name: Paraphonic Voices
+  section: Oscillators
+  type: enum
+  options:
+  - Mono
+  - Duo
+  - 4-Voice
+  default: 4-Voice
+  cc: 94
+- id: mix_osc1
+  name: CP3 Mixer Osc 1
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 96
+- id: mix_osc2
+  name: CP3 Mixer Osc 2
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 88
+- id: mix_noise
+  name: CP3 Mixer Noise
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 0
+- id: filter_cutoff
+  name: 904A Ladder Cutoff
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 82
+  cc: 74
+- id: filter_resonance
+  name: 904A Resonance
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 36
+  cc: 71
+- id: filter_env_amt
+  name: Filter Env Amount
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 84
+- id: filter_spacing
+  name: Stereo Filter Spacing
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 64
+  cc: 16
+- id: filter_kb_track
+  name: Filter KB Track
+  section: Filter
+  type: enum
+  options:
+  - 'Off'
+  - '1:2'
+  - '1:1'
+  default: '1:2'
+- id: env_attack
+  name: Envelope Attack
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 8
+- id: env_decay
+  name: Envelope Decay
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 52
+- id: env_sustain
+  name: Envelope Sustain
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 68
+- id: env_release
+  name: Envelope Release
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 38
+- id: mod_rate
+  name: Modulation Rate
+  section: LFO & Modulation
+  type: range
+  min: 0
+  max: 127
+  default: 44
+- id: glide_time
+  name: Glide Time
+  section: LFO & Modulation
+  type: range
+  min: 0
+  max: 127
+  default: 16
+  cc: 5
+- id: arp_mode
+  name: Arp / Seq Mode
+  section: Arpeggiator
+  type: enum
+  options:
+  - Arp Order
+  - Arp Fwd/Bwd
+  - Arp Random
+  - Sequencer
+  default: Arp Order
+- id: arp_rate
+  name: Arp / Seq Rate
+  section: Arpeggiator
+  type: range
+  min: 0
+  max: 127
+  default: 64
+- id: delay_time
+  name: Analog BBD Delay Time
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 52
+  cc: 12
+- id: delay_spacing
+  name: Stereo Delay Spacing
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 64
+  cc: 13
+- id: delay_feedback
+  name: Analog Delay Feedback
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 44
+  cc: 14
+- id: delay_mix
+  name: Analog Delay Mix
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 36
+  cc: 91

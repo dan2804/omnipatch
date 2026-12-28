@@ -27,3 +27,183 @@ banks:
 - name: Bank 4
   type: RAM
   size: 100
+parameters:
+- id: organ_model
+  name: Organ Model
+  section: Organ Engine
+  type: enum
+  options:
+  - B3 Tonewheel
+  - Vox Continental
+  - Farfisa Compact
+  - Baroque Pipe
+  default: B3 Tonewheel
+  cc: 12
+- id: drawbar_16
+  name: Drawbar 16'
+  section: Drawbars
+  type: range
+  min: 0
+  max: 8
+  default: 8
+  cc: 16
+- id: drawbar_513
+  name: Drawbar 5⅓'
+  section: Drawbars
+  type: range
+  min: 0
+  max: 8
+  default: 8
+  cc: 17
+- id: drawbar_8
+  name: Drawbar 8'
+  section: Drawbars
+  type: range
+  min: 0
+  max: 8
+  default: 8
+  cc: 18
+- id: drawbar_4
+  name: Drawbar 4'
+  section: Drawbars
+  type: range
+  min: 0
+  max: 8
+  default: 6
+  cc: 19
+- id: drawbar_223
+  name: Drawbar 2⅔'
+  section: Drawbars
+  type: range
+  min: 0
+  max: 8
+  default: 0
+  cc: 20
+- id: drawbar_2
+  name: Drawbar 2'
+  section: Drawbars
+  type: range
+  min: 0
+  max: 8
+  default: 4
+  cc: 21
+- id: drawbar_135
+  name: Drawbar 1⅗'
+  section: Drawbars
+  type: range
+  min: 0
+  max: 8
+  default: 0
+  cc: 22
+- id: drawbar_113
+  name: Drawbar 1⅓'
+  section: Drawbars
+  type: range
+  min: 0
+  max: 8
+  default: 0
+  cc: 23
+- id: drawbar_1
+  name: Drawbar 1'
+  section: Drawbars
+  type: range
+  min: 0
+  max: 8
+  default: 5
+  cc: 24
+- id: perc_on
+  name: B3 Percussion On
+  section: Organ Engine
+  type: boolean
+  default: true
+  cc: 87
+- id: perc_harmonic
+  name: Percussion Harmonic
+  section: Organ Engine
+  type: enum
+  options:
+  - 2nd
+  - 3rd
+  default: 3rd
+  cc: 95
+- id: perc_decay
+  name: Percussion Decay
+  section: Organ Engine
+  type: enum
+  options:
+  - Fast
+  - Slow
+  default: Fast
+  cc: 88
+- id: vibrato_type
+  name: Vibrato / Chorus
+  section: Organ Engine
+  type: enum
+  options:
+  - V1
+  - C1
+  - V2
+  - C2
+  - V3
+  - C3
+  default: C3
+  cc: 85
+- id: vibrato_on
+  name: Vibrato / Chorus Enable
+  section: Organ Engine
+  type: boolean
+  default: true
+  cc: 86
+- id: rotary_speed
+  name: 122 Rotary Speaker
+  section: Effects
+  type: enum
+  options:
+  - Stop
+  - Slow
+  - Fast
+  default: Slow
+  cc: 82
+- id: drive_amt
+  name: Tube Overdrive
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 46
+  cc: 84
+- id: eq_bass
+  name: EQ Bass
+  section: EQ & Dynamics
+  type: range
+  min: -15
+  max: 15
+  default: 2
+  cc: 113
+  unit: ' dB'
+- id: eq_mid
+  name: EQ Mid
+  section: EQ & Dynamics
+  type: range
+  min: -15
+  max: 15
+  default: 0
+  cc: 114
+  unit: ' dB'
+- id: eq_treble
+  name: EQ Treble
+  section: EQ & Dynamics
+  type: range
+  min: -15
+  max: 15
+  default: 3
+  cc: 115
+  unit: ' dB'
+- id: reverb_amt
+  name: Spring / Hall Reverb
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 36
+  cc: 91

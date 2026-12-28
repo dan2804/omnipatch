@@ -23,3 +23,243 @@ banks:
 - Factory Bank 2
 - Factory Bank 3
 - Factory Bank 4
+parameters:
+- id: osc1_freq
+  name: VCO 1 Frequency
+  section: Oscillators
+  type: range
+  min: 0
+  max: 60
+  default: 24
+  cc: 67
+- id: osc1_shape
+  name: VCO 1 Shape Morph
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 48
+  cc: 70
+- id: osc1_pw
+  name: VCO 1 Pulse Width
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 64
+  cc: 71
+- id: osc2_freq
+  name: VCO 2 Frequency
+  section: Oscillators
+  type: range
+  min: 0
+  max: 60
+  default: 24
+  cc: 75
+- id: osc2_fine
+  name: VCO 2 Fine Detune
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 68
+  cc: 76
+- id: osc2_shape
+  name: VCO 2 Shape Morph
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 72
+  cc: 78
+- id: osc_sync
+  name: VCO 1 Hard Sync
+  section: Oscillators
+  type: boolean
+  default: false
+  cc: 81
+- id: sub_level
+  name: Sub Oscillator Level
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 36
+  cc: 69
+- id: noise_level
+  name: White Noise Level
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 0
+  cc: 83
+- id: slop
+  name: Analog VCO Slop
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 28
+  cc: 84
+- id: filter_cutoff
+  name: 3-Pole/4-Pole Ladder Cutoff
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 84
+  cc: 102
+- id: filter_resonance
+  name: 3-Pole/4-Pole Ladder Resonance
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 32
+  cc: 103
+- id: osc3_level
+  name: VCO 3 Level
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 82
+  cc: 82
+- id: filter_poles
+  name: Ladder Pole Mode
+  section: Filter
+  type: enum
+  options:
+  - 2-Pole (12dB)
+  - 4-Pole (24dB)
+  default: 4-Pole (24dB)
+  cc: 106
+- id: filter_env_amt
+  name: Filter Env Amount
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 86
+  cc: 104
+- id: filter_attack
+  name: Filter Attack
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 8
+  cc: 50
+- id: filter_decay
+  name: Filter Decay
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 56
+  cc: 51
+- id: filter_sustain
+  name: Filter Sustain
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 52
+  cc: 52
+- id: filter_release
+  name: Filter Release
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 42
+  cc: 53
+- id: amp_attack
+  name: Amp Attack
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 4
+  cc: 43
+- id: amp_decay
+  name: Amp Decay
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 62
+  cc: 44
+- id: amp_sustain
+  name: Amp Sustain
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 108
+  cc: 45
+- id: amp_release
+  name: Amp Release
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 46
+  cc: 46
+- id: lfo_freq
+  name: LFO Frequency
+  section: LFO & Modulation
+  type: range
+  min: 0
+  max: 127
+  default: 42
+  cc: 3
+- id: lfo_amt
+  name: LFO Initial Amount
+  section: LFO & Modulation
+  type: range
+  min: 0
+  max: 127
+  default: 18
+  cc: 88
+- id: polymod_fenv
+  name: Poly-Mod Filter Env
+  section: LFO & Modulation
+  type: range
+  min: 0
+  max: 127
+  default: 64
+  cc: 112
+- id: polymod_osc2
+  name: Poly-Mod Osc 2
+  section: LFO & Modulation
+  type: range
+  min: 0
+  max: 127
+  default: 64
+  cc: 113
+- id: fx_a_mix
+  name: FX A Mix (BBD/Chorus/Phaser)
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 34
+  cc: 25
+- id: fx_b_mix
+  name: FX B Mix (Reverb/Delay)
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 40
+  cc: 29
+- id: analog_dist
+  name: Analog Distortion / Feedback
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 18
+  cc: 9

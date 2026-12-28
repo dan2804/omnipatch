@@ -18,3 +18,219 @@ sysex:
 banks:
 - Factory Bank 1
 - Factory Bank 2
+parameters:
+- id: osc1_freq
+  name: Osc 1 Frequency
+  section: Oscillators
+  type: range
+  min: 0
+  max: 120
+  default: 48
+  cc: 20
+- id: osc1_shape
+  name: Osc 1 Shape
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 40
+  cc: 22
+- id: osc2_freq
+  name: Osc 2 Frequency
+  section: Oscillators
+  type: range
+  min: 0
+  max: 120
+  default: 48
+  cc: 24
+- id: osc2_fine
+  name: Osc 2 Fine Tune
+  section: Oscillators
+  type: range
+  min: 0
+  max: 100
+  default: 54
+  cc: 25
+- id: osc2_shape
+  name: Osc 2 Shape
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 68
+  cc: 26
+- id: osc_mix
+  name: Osc 1/2 Mix
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 64
+  cc: 28
+- id: sub_osc
+  name: Sub Oscillator
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 42
+  cc: 30
+- id: noise_level
+  name: Noise Level
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 0
+  cc: 29
+- id: osc_slop
+  name: Oscillator Slop
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 24
+  cc: 31
+- id: filter_cutoff
+  name: Curtis LP Cutoff
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 82
+  cc: 102
+- id: filter_resonance
+  name: Curtis Resonance
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 34
+  cc: 103
+- id: filter_env_amt
+  name: Filter Env Amount
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 88
+  cc: 105
+- id: filter_audio_mod
+  name: Filter Audio Mod
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 0
+  cc: 104
+- id: filter_poles
+  name: Filter Slope
+  section: Filter
+  type: enum
+  options:
+  - 2-Pole (12dB)
+  - 4-Pole (24dB)
+  default: 4-Pole (24dB)
+  cc: 106
+- id: filter_attack
+  name: Filter Attack
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 8
+  cc: 107
+- id: filter_decay
+  name: Filter Decay
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 54
+  cc: 108
+- id: filter_sustain
+  name: Filter Sustain
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 48
+  cc: 109
+- id: filter_release
+  name: Filter Release
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 40
+  cc: 110
+- id: amp_attack
+  name: VCA Attack
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 4
+  cc: 115
+- id: amp_decay
+  name: VCA Decay
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 60
+  cc: 116
+- id: amp_sustain
+  name: VCA Sustain
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 108
+  cc: 117
+- id: amp_release
+  name: VCA Release
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 44
+  cc: 118
+- id: lfo1_freq
+  name: LFO 1 Frequency
+  section: LFO & Modulation
+  type: range
+  min: 0
+  max: 127
+  default: 40
+  cc: 52
+- id: lfo2_freq
+  name: LFO 2 Frequency
+  section: LFO & Modulation
+  type: range
+  min: 0
+  max: 127
+  default: 28
+  cc: 53
+- id: glide_rate
+  name: Glide Rate
+  section: LFO & Modulation
+  type: range
+  min: 0
+  max: 127
+  default: 10
+  cc: 5
+- id: fx_mix
+  name: FX / Analog Drive
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 32
+  cc: 91
+- id: arp_on
+  name: Arpeggiator / Seq
+  section: Arpeggiator
+  type: boolean
+  default: false
+  cc: 62

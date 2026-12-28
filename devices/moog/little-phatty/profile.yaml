@@ -18,3 +18,200 @@ sysex:
     request_preset: F0 04 02 04 [prog] F7
 banks:
 - Preset Bank
+parameters:
+- id: osc1_oct
+  name: Osc 1 Octave
+  section: Oscillators
+  type: enum
+  options:
+  - 16'
+  - 8'
+  - 4'
+  - 2'
+  default: 8'
+  cc: 74
+- id: osc1_wave
+  name: Osc 1 Waveform
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 48
+  cc: 9
+- id: osc2_oct
+  name: Osc 2 Octave
+  section: Oscillators
+  type: enum
+  options:
+  - 16'
+  - 8'
+  - 4'
+  - 2'
+  default: 8'
+  cc: 75
+- id: osc2_freq
+  name: Osc 2 Frequency
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 64
+  cc: 10
+- id: osc2_wave
+  name: Osc 2 Waveform
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 80
+  cc: 11
+- id: osc_sync
+  name: Osc 2 Sync
+  section: Oscillators
+  type: boolean
+  default: false
+  cc: 77
+- id: osc1_level
+  name: Osc 1 Level
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 108
+  cc: 15
+- id: osc2_level
+  name: Osc 2 Level
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 94
+  cc: 16
+- id: filter_cutoff
+  name: Ladder Filter Cutoff
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 80
+  cc: 19
+- id: filter_resonance
+  name: Ladder Resonance
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 34
+  cc: 21
+- id: filter_overload
+  name: Multidrive / Overload
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 28
+  cc: 18
+- id: filter_eg_amt
+  name: Filter EGR Amount
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 82
+  cc: 22
+- id: filter_kb_amt
+  name: Filter KB Control
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 64
+  cc: 27
+- id: filter_attack
+  name: Filter Attack
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 8
+  cc: 23
+- id: filter_decay
+  name: Filter Decay
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 56
+  cc: 24
+- id: filter_sustain
+  name: Filter Sustain
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 48
+  cc: 25
+- id: filter_release
+  name: Filter Release
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 36
+  cc: 26
+- id: amp_attack
+  name: Volume Attack
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 4
+  cc: 28
+- id: amp_decay
+  name: Volume Decay
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 62
+  cc: 29
+- id: amp_sustain
+  name: Volume Sustain
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 110
+  cc: 30
+- id: amp_release
+  name: Volume Release
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 38
+  cc: 31
+- id: lfo_rate
+  name: LFO Rate
+  section: LFO & Modulation
+  type: range
+  min: 0
+  max: 127
+  default: 44
+  cc: 3
+- id: mod_amount
+  name: Mod Wheel Amount
+  section: LFO & Modulation
+  type: range
+  min: 0
+  max: 127
+  default: 24
+  cc: 1
+- id: glide_rate
+  name: Glide Rate
+  section: LFO & Modulation
+  type: range
+  min: 0
+  max: 127
+  default: 12
+  cc: 5

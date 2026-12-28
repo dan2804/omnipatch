@@ -21,3 +21,147 @@ banks:
 - name: Subharmonic Rhythms Bank
   count: 32
   description: Nested Polyrhythms, 4-Sub-Oscillator Chords & Drone Arps
+parameters:
+- id: vco1_freq
+  name: VCO 1 Frequency
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 64
+- id: sub1a_div
+  name: Sub 1A Harmonic Divisor
+  section: Oscillators
+  type: range
+  min: 1
+  max: 16
+  default: 2
+- id: sub1b_div
+  name: Sub 1B Harmonic Divisor
+  section: Oscillators
+  type: range
+  min: 1
+  max: 16
+  default: 3
+- id: vco2_freq
+  name: VCO 2 Frequency
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 64
+- id: sub2a_div
+  name: Sub 2A Harmonic Divisor
+  section: Oscillators
+  type: range
+  min: 1
+  max: 16
+  default: 4
+- id: sub2b_div
+  name: Sub 2B Harmonic Divisor
+  section: Oscillators
+  type: range
+  min: 1
+  max: 16
+  default: 5
+- id: vco1_level
+  name: VCO 1 Level
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 100
+- id: vco2_level
+  name: VCO 2 Level
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 92
+- id: filter_cutoff
+  name: 24dB Ladder Cutoff
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 78
+  cc: 74
+- id: filter_resonance
+  name: Ladder Resonance
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 34
+  cc: 71
+- id: filter_eg_amt
+  name: Filter EG Amount
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 76
+- id: filter_attack
+  name: Filter Attack
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 10
+- id: filter_decay
+  name: Filter Decay
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 52
+- id: vca_attack
+  name: VCA Attack
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 6
+- id: vca_decay
+  name: VCA Decay
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 64
+- id: rhythm1_div
+  name: Rhythm 1 Polyrhythm Div
+  section: Sequencer
+  type: range
+  min: 1
+  max: 16
+  default: 4
+- id: rhythm2_div
+  name: Rhythm 2 Polyrhythm Div
+  section: Sequencer
+  type: range
+  min: 1
+  max: 16
+  default: 3
+- id: rhythm3_div
+  name: Rhythm 3 Polyrhythm Div
+  section: Sequencer
+  type: range
+  min: 1
+  max: 16
+  default: 5
+- id: rhythm4_div
+  name: Rhythm 4 Polyrhythm Div
+  section: Sequencer
+  type: range
+  min: 1
+  max: 16
+  default: 7
+- id: tempo
+  name: Polyrhythm Tempo
+  section: Sequencer
+  type: range
+  min: 20
+  max: 260
+  default: 118
+  unit: ' BPM'

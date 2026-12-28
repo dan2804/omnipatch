@@ -30,3 +30,260 @@ banks:
 - Bank E
 - Bank F
 - Bank G
+parameters:
+- id: osc1_oct
+  name: Osc 1 Octave
+  section: Oscillators
+  type: enum
+  options:
+  - 32'
+  - 16'
+  - 8'
+  - 4'
+  - 2'
+  - 1'
+  default: 8'
+  cc: 74
+- id: osc1_wave
+  name: Osc 1 Wave Morph
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 56
+  cc: 9
+- id: osc2_oct
+  name: Osc 2 Octave
+  section: Oscillators
+  type: enum
+  options:
+  - 32'
+  - 16'
+  - 8'
+  - 4'
+  - 2'
+  - 1'
+  default: 8'
+  cc: 75
+- id: osc2_freq
+  name: Osc 2 Frequency
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 64
+  cc: 10
+- id: osc2_wave
+  name: Osc 2 Wave Morph
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 64
+  cc: 11
+- id: osc3_oct
+  name: Osc 3 Octave
+  section: Oscillators
+  type: enum
+  options:
+  - 32'
+  - 16'
+  - 8'
+  - 4'
+  - 2'
+  - 1'
+  default: 16'
+  cc: 76
+- id: osc3_freq
+  name: Osc 3 Frequency
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 64
+  cc: 12
+- id: osc3_wave
+  name: Osc 3 Wave Morph
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 40
+  cc: 13
+- id: mix_osc1
+  name: Mixer Osc 1
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 100
+  cc: 14
+- id: mix_osc2
+  name: Mixer Osc 2
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 90
+  cc: 15
+- id: mix_osc3
+  name: Mixer Osc 3
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 72
+  cc: 16
+- id: mix_noise
+  name: Mixer Noise
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 0
+  cc: 17
+- id: filter_cutoff
+  name: Dual Ladder Cutoff
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 78
+  cc: 19
+- id: filter_spacing
+  name: Dual Filter Spacing
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 64
+  cc: 20
+- id: filter_resonance
+  name: Ladder Resonance
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 38
+  cc: 21
+- id: filter_kb_amt
+  name: Filter KB Control
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 64
+  cc: 22
+- id: filter_mode
+  name: Filter Mode
+  section: Filter
+  type: enum
+  options:
+  - Dual LP
+  - HP / LP
+  default: Dual LP
+  cc: 85
+- id: filter_attack
+  name: Filter Attack
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 6
+  cc: 23
+- id: filter_decay
+  name: Filter Decay
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 52
+  cc: 24
+- id: filter_sustain
+  name: Filter Sustain
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 48
+  cc: 25
+- id: filter_release
+  name: Filter Release
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 36
+  cc: 26
+- id: amp_attack
+  name: Volume Attack
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 4
+  cc: 28
+- id: amp_decay
+  name: Volume Decay
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 60
+  cc: 29
+- id: amp_sustain
+  name: Volume Sustain
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 112
+  cc: 30
+- id: amp_release
+  name: Volume Release
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 40
+  cc: 31
+- id: lfo_rate
+  name: LFO Rate
+  section: LFO & Modulation
+  type: range
+  min: 0
+  max: 127
+  default: 44
+  cc: 3
+- id: glide_rate
+  name: Glide Rate
+  section: LFO & Modulation
+  type: range
+  min: 0
+  max: 127
+  default: 14
+  cc: 5
+- id: touch_x
+  name: Touch Surface X
+  section: Performance
+  type: range
+  min: 0
+  max: 127
+  default: 64
+  cc: 1
+- id: touch_y
+  name: Touch Surface Y
+  section: Performance
+  type: range
+  min: 0
+  max: 127
+  default: 64
+  cc: 2
+- id: touch_a
+  name: Touch Surface Area
+  section: Performance
+  type: range
+  min: 0
+  max: 127
+  default: 0
+  cc: 4

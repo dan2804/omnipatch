@@ -22,3 +22,141 @@ banks:
 - name: Factory Sound Library Disk 2
   count: 32
   description: Curtis Filtered Analog Synths, Slap Bass & Percussion
+parameters:
+- id: voice_tune
+  name: Voice / Pad Tuning
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 64
+  cc: 16
+- id: osc1_pitch
+  name: Osc 1 / Sample Pitch
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 64
+  cc: 20
+- id: osc2_pitch
+  name: Osc 2 / Layer Pitch
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 64
+  cc: 21
+- id: osc_mix
+  name: Analog / Digital Mix
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 64
+  cc: 22
+- id: filter_cutoff
+  name: Curtis LP Filter Cutoff
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 92
+  cc: 74
+- id: filter_resonance
+  name: Filter Resonance
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 24
+  cc: 71
+- id: hpf_cutoff
+  name: High-Pass Cutoff
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 12
+  cc: 75
+- id: amp_attack
+  name: Amp Attack
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 2
+  cc: 73
+- id: amp_decay
+  name: Amp Decay
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 48
+  cc: 76
+- id: amp_sustain
+  name: Amp Sustain
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 20
+  cc: 77
+- id: amp_release
+  name: Amp Release
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 28
+  cc: 72
+- id: pitch_env_amt
+  name: Pitch Env Punch
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 44
+  cc: 78
+- id: swing
+  name: Groove Swing
+  section: Sequencer
+  type: range
+  min: 50
+  max: 75
+  default: 54
+  cc: 14
+  unit: '%'
+- id: tempo
+  name: Pattern Tempo
+  section: Sequencer
+  type: range
+  min: 30
+  max: 250
+  default: 120
+  unit: ' BPM'
+- id: dist_drive
+  name: Master Analog Distortion
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 22
+  cc: 92
+- id: comp_amt
+  name: Master Bus Compression
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 36
+  cc: 93
+- id: master_vol
+  name: Master Volume
+  section: Global
+  type: range
+  min: 0
+  max: 127
+  default: 108
+  cc: 7

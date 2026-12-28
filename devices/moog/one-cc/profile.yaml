@@ -21,3 +21,229 @@ banks:
 - name: Performance Mappings
   type: RAM
   size: 64
+parameters:
+- id: osc1_wave
+  name: Osc 1 Wave Angle
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 50
+  cc: 14
+- id: osc2_wave
+  name: Osc 2 Wave Angle
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 74
+  cc: 15
+- id: osc3_wave
+  name: Osc 3 Wave Angle
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 36
+  cc: 16
+- id: osc1_level
+  name: Osc 1 Mix
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 108
+  cc: 20
+- id: osc2_level
+  name: Osc 2 Mix
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 96
+  cc: 21
+- id: osc3_level
+  name: Osc 3 Mix
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 78
+  cc: 22
+- id: ring_mod_level
+  name: Ring Mod Level
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 0
+  cc: 23
+- id: noise_level
+  name: Dual Noise Level
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 12
+  cc: 24
+- id: filter_cutoff
+  name: Ladder Filter Cutoff
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 84
+  cc: 74
+- id: filter_resonance
+  name: Ladder Resonance
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 36
+  cc: 71
+- id: svf_cutoff
+  name: SVF Cutoff
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 92
+  cc: 75
+- id: svf_resonance
+  name: SVF Resonance
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 24
+  cc: 76
+- id: filter_routing
+  name: Dual Filter Routing
+  section: Filter
+  type: enum
+  options:
+  - Series
+  - Parallel
+  default: Series
+  cc: 77
+- id: filter_attack
+  name: Filter Attack
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 10
+  cc: 80
+- id: filter_decay
+  name: Filter Decay
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 56
+  cc: 81
+- id: filter_sustain
+  name: Filter Sustain
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 64
+  cc: 82
+- id: filter_release
+  name: Filter Release
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 46
+  cc: 83
+- id: amp_attack
+  name: Amp Attack
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 6
+  cc: 73
+- id: amp_decay
+  name: Amp Decay
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 64
+  cc: 85
+- id: amp_sustain
+  name: Amp Sustain
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 106
+  cc: 86
+- id: amp_release
+  name: Amp Release
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 52
+  cc: 72
+- id: lfo1_rate
+  name: LFO 1 Rate
+  section: LFO & Modulation
+  type: range
+  min: 0
+  max: 127
+  default: 42
+  cc: 3
+- id: lfo2_rate
+  name: LFO 2 Rate
+  section: LFO & Modulation
+  type: range
+  min: 0
+  max: 127
+  default: 28
+  cc: 9
+- id: glide_time
+  name: Glide Time
+  section: LFO & Modulation
+  type: range
+  min: 0
+  max: 127
+  default: 12
+  cc: 5
+- id: xy_x
+  name: X-Y Pad X
+  section: Performance
+  type: range
+  min: 0
+  max: 127
+  default: 64
+  cc: 12
+- id: xy_y
+  name: X-Y Pad Y
+  section: Performance
+  type: range
+  min: 0
+  max: 127
+  default: 64
+  cc: 13
+- id: synth_fx_mix
+  name: Eventide Synth FX Mix
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 36
+  cc: 93
+- id: master_reverb
+  name: Eventide Master Reverb
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 44
+  cc: 91

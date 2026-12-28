@@ -20,3 +20,212 @@ banks:
 - name: Factory Presets
   type: ROM
   size: 128
+parameters:
+- id: osc1_shape
+  name: Osc 1 Wave / Sample A
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 42
+  cc: 20
+- id: osc2_shape
+  name: Osc 2 Wave / Sample B
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 68
+  cc: 22
+- id: osc3_shape
+  name: Osc 3 Digital Wave
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 54
+  cc: 24
+- id: osc4_shape
+  name: Osc 4 Digital Wave
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 30
+  cc: 26
+- id: osc_fm
+  name: Linear FM / Shape Mod
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 16
+  cc: 28
+- id: char_girth
+  name: Character Girth
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 24
+  cc: 40
+- id: char_hack
+  name: Character Hack / Decimate
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 0
+  cc: 41
+- id: char_drive
+  name: Analog Drive
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 30
+  cc: 42
+- id: filter_cutoff
+  name: LP Filter Cutoff
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 82
+  cc: 102
+- id: filter_resonance
+  name: LP Resonance
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 34
+  cc: 103
+- id: hpf_cutoff
+  name: HP / SVF Filter Cutoff
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 18
+  cc: 106
+- id: filter_env_amt
+  name: Filter Env Amount
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 84
+  cc: 105
+- id: filter_attack
+  name: Filter Attack
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 8
+  cc: 107
+- id: filter_decay
+  name: Filter Decay
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 52
+  cc: 108
+- id: filter_sustain
+  name: Filter Sustain
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 56
+  cc: 109
+- id: filter_release
+  name: Filter Release
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 42
+  cc: 110
+- id: amp_attack
+  name: Amp Attack
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 4
+  cc: 115
+- id: amp_decay
+  name: Amp Decay
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 58
+  cc: 116
+- id: amp_sustain
+  name: Amp Sustain
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 108
+  cc: 117
+- id: amp_release
+  name: Amp Release
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 44
+  cc: 118
+- id: lfo1_rate
+  name: LFO 1 Rate
+  section: LFO & Modulation
+  type: range
+  min: 0
+  max: 127
+  default: 44
+  cc: 52
+- id: lfo2_rate
+  name: LFO 2 Rate
+  section: LFO & Modulation
+  type: range
+  min: 0
+  max: 127
+  default: 30
+  cc: 53
+- id: tuned_fb
+  name: Tuned Feedback Amt
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 22
+  cc: 85
+- id: delay_time
+  name: Multi-Tap Delay Time
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 54
+  cc: 86
+- id: delay_fb
+  name: Multi-Tap Delay Feedback
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 42
+  cc: 87
+- id: delay_mix
+  name: Delay / FX Mix
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 36
+  cc: 91

@@ -39,3 +39,289 @@ banks:
 - Bank 14
 - Bank 15
 - Bank 16
+parameters:
+- id: osc1_octave
+  name: Osc 1 Octave
+  section: Oscillators
+  type: enum
+  options:
+  - 16'
+  - 8'
+  - 4'
+  - 2'
+  default: 8'
+  cc: 74
+- id: osc1_wave
+  name: Osc 1 Wave (Tri→Saw→Sq→Pulse)
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 42
+  cc: 9
+- id: osc2_octave
+  name: Osc 2 Octave
+  section: Oscillators
+  type: enum
+  options:
+  - 16'
+  - 8'
+  - 4'
+  - 2'
+  default: 8'
+  cc: 75
+- id: osc2_wave
+  name: Osc 2 Wave
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 84
+  cc: 14
+- id: osc2_freq
+  name: Osc 2 Frequency
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 64
+  cc: 12
+- id: osc2_beat
+  name: Osc 2 Beat Freq
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 64
+  cc: 13
+- id: osc_hard_sync
+  name: Osc 2 Hard Sync
+  section: Oscillators
+  type: boolean
+  default: false
+  cc: 77
+- id: duo_mode
+  name: Duo Paraphonic Mode
+  section: Oscillators
+  type: boolean
+  default: false
+  cc: 94
+- id: mix_osc1
+  name: Mixer Osc 1 Level
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 100
+  cc: 114
+- id: mix_sub
+  name: Mixer Sub Osc Level
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 48
+  cc: 115
+- id: mix_osc2
+  name: Mixer Osc 2 Level
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 92
+  cc: 116
+- id: mix_noise
+  name: Mixer Noise Level
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 0
+  cc: 117
+- id: mix_feedback
+  name: Mixer Feedback / Ext
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 24
+  cc: 118
+- id: filter_cutoff
+  name: Ladder Filter Cutoff
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 82
+  cc: 19
+- id: filter_resonance
+  name: Ladder Resonance
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 36
+  cc: 21
+- id: filter_multidrive
+  name: Multidrive
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 32
+  cc: 18
+- id: filter_slope
+  name: Filter Slope
+  section: Filter
+  type: enum
+  options:
+  - 6 dB
+  - 12 dB
+  - 18 dB
+  - 24 dB
+  default: 24 dB
+  cc: 109
+- id: filter_eg_amt
+  name: Filter EG Amount
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 88
+  cc: 22
+- id: filter_kb_track
+  name: Filter KB Track
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 64
+  cc: 27
+- id: filter_attack
+  name: Filter Attack
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 8
+  cc: 23
+- id: filter_decay
+  name: Filter Decay
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 54
+  cc: 24
+- id: filter_sustain
+  name: Filter Sustain
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 46
+  cc: 25
+- id: filter_release
+  name: Filter Release
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 38
+  cc: 26
+- id: amp_attack
+  name: Amp Attack
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 4
+  cc: 28
+- id: amp_decay
+  name: Amp Decay
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 64
+  cc: 29
+- id: amp_sustain
+  name: Amp Sustain
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 108
+  cc: 30
+- id: amp_release
+  name: Amp Release
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 42
+  cc: 31
+- id: lfo1_rate
+  name: Mod 1 LFO Rate
+  section: LFO & Modulation
+  type: range
+  min: 0
+  max: 127
+  default: 46
+  cc: 3
+- id: lfo1_pitch_amt
+  name: Mod 1 Pitch Amt
+  section: LFO & Modulation
+  type: range
+  min: 0
+  max: 127
+  default: 12
+  cc: 4
+- id: lfo1_filter_amt
+  name: Mod 1 Filter Amt
+  section: LFO & Modulation
+  type: range
+  min: 0
+  max: 127
+  default: 28
+  cc: 11
+- id: lfo2_rate
+  name: Mod 2 LFO Rate
+  section: LFO & Modulation
+  type: range
+  min: 0
+  max: 127
+  default: 34
+  cc: 8
+- id: glide_rate
+  name: Glide Rate
+  section: LFO & Modulation
+  type: range
+  min: 0
+  max: 127
+  default: 16
+  cc: 5
+- id: glide_on
+  name: Glide Enable
+  section: LFO & Modulation
+  type: boolean
+  default: false
+  cc: 65
+- id: arp_on
+  name: Arpeggiator / Seq On
+  section: Arpeggiator
+  type: boolean
+  default: false
+  cc: 69
+- id: arp_mode
+  name: Arp Pattern
+  section: Arpeggiator
+  type: enum
+  options:
+  - Up
+  - Down
+  - Order
+  - Random
+  - Seq
+  default: Up
+  cc: 70

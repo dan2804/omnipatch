@@ -19,3 +19,196 @@ sysex:
     request_program: F0 01 0A 01 [prog] F7
 banks:
 - Preset Bank
+parameters:
+- id: osc_a_wave
+  name: Osc A Waveform (0–127)
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 32
+  nrpn: 1
+- id: osc_b_wave
+  name: Osc B Waveform (0–127)
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 64
+  nrpn: 2
+- id: osc_c_wave
+  name: Osc C Waveform (0–127)
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 96
+  nrpn: 3
+- id: osc_d_wave
+  name: Osc D Waveform (0–127)
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 12
+  nrpn: 4
+- id: osc_b_coarse
+  name: Osc B Coarse Tune
+  section: Oscillators
+  type: range
+  min: 0
+  max: 48
+  default: 24
+  nrpn: 6
+- id: osc_c_coarse
+  name: Osc C Coarse Tune
+  section: Oscillators
+  type: range
+  min: 0
+  max: 48
+  default: 24
+  nrpn: 7
+- id: osc_d_coarse
+  name: Osc D Coarse Tune
+  section: Oscillators
+  type: range
+  min: 0
+  max: 48
+  default: 36
+  nrpn: 8
+- id: vector_x
+  name: Vector Joystick X (A↔C)
+  section: Performance
+  type: range
+  min: 0
+  max: 127
+  default: 64
+  cc: 16
+- id: vector_y
+  name: Vector Joystick Y (B↔D)
+  section: Performance
+  type: range
+  min: 0
+  max: 127
+  default: 64
+  cc: 17
+- id: filter_cutoff
+  name: Curtis 24dB LP Cutoff
+  section: Filter
+  type: range
+  min: 0
+  max: 99
+  default: 72
+  cc: 74
+- id: filter_resonance
+  name: Curtis Resonance
+  section: Filter
+  type: range
+  min: 0
+  max: 99
+  default: 28
+  cc: 71
+- id: filter_env_amt
+  name: Filter Env Amount
+  section: Filter
+  type: range
+  min: 0
+  max: 99
+  default: 64
+  nrpn: 22
+- id: filter_attack
+  name: Filter Env Rate 1
+  section: Envelopes
+  type: range
+  min: 0
+  max: 99
+  default: 12
+  nrpn: 30
+- id: filter_decay
+  name: Filter Env Rate 2
+  section: Envelopes
+  type: range
+  min: 0
+  max: 99
+  default: 48
+  nrpn: 31
+- id: filter_sustain
+  name: Filter Env Level 3
+  section: Envelopes
+  type: range
+  min: 0
+  max: 99
+  default: 54
+  nrpn: 32
+- id: filter_release
+  name: Filter Env Rate 4
+  section: Envelopes
+  type: range
+  min: 0
+  max: 99
+  default: 40
+  nrpn: 33
+- id: amp_attack
+  name: Amp Env Rate 1
+  section: Envelopes
+  type: range
+  min: 0
+  max: 99
+  default: 8
+  nrpn: 40
+- id: amp_decay
+  name: Amp Env Rate 2
+  section: Envelopes
+  type: range
+  min: 0
+  max: 99
+  default: 52
+  nrpn: 41
+- id: amp_sustain
+  name: Amp Env Level 3
+  section: Envelopes
+  type: range
+  min: 0
+  max: 99
+  default: 86
+  nrpn: 42
+- id: amp_release
+  name: Amp Env Rate 4
+  section: Envelopes
+  type: range
+  min: 0
+  max: 99
+  default: 44
+  nrpn: 43
+- id: lfo1_rate
+  name: LFO 1 Rate
+  section: LFO & Modulation
+  type: range
+  min: 0
+  max: 99
+  default: 36
+  nrpn: 50
+- id: lfo2_rate
+  name: LFO 2 Rate
+  section: LFO & Modulation
+  type: range
+  min: 0
+  max: 99
+  default: 24
+  nrpn: 51
+- id: chorus_depth
+  name: Stereo Analog Chorus Depth
+  section: Effects
+  type: range
+  min: 0
+  max: 99
+  default: 52
+  cc: 93
+- id: chorus_rate
+  name: Stereo Analog Chorus Rate
+  section: Effects
+  type: range
+  min: 0
+  max: 99
+  default: 28
+  nrpn: 60
