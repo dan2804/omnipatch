@@ -24,3 +24,150 @@ banks:
 - name: Preset Bank 2
   type: ROM
   size: 128
+parameters:
+- id: osc1_type
+  name: Osc 1 Engine
+  section: Oscillators
+  type: enum
+  options:
+  - PCM VariPhrase
+  - Analog
+  - External In
+  default: PCM VariPhrase
+  cc: 14
+- id: osc1_time
+  name: VariPhrase Time
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 64
+  cc: 15
+- id: osc1_formant
+  name: VariPhrase Formant
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 64
+  cc: 16
+- id: osc2_type
+  name: Osc 2 Engine
+  section: Oscillators
+  type: enum
+  options:
+  - Analog Saw
+  - SuperSaw
+  - X-Mod
+  - FM
+  - PCM
+  default: SuperSaw
+  cc: 17
+- id: xy_x
+  name: Time-Trip Pad X
+  section: Performance
+  type: range
+  min: 0
+  max: 127
+  default: 64
+  cc: 12
+- id: xy_y
+  name: Time-Trip Pad Y
+  section: Performance
+  type: range
+  min: 0
+  max: 127
+  default: 64
+  cc: 13
+- id: dbeam_assign
+  name: Twin D-Beam Control
+  section: Performance
+  type: range
+  min: 0
+  max: 127
+  default: 0
+  cc: 19
+- id: cosm1_type
+  name: COSM 1 Processor
+  section: Filter
+  type: enum
+  options:
+  - TVF 24dB
+  - Side Band Filter
+  - TB Filter
+  - Overdrive
+  - SBF
+  default: TVF 24dB
+  cc: 20
+- id: filter_cutoff
+  name: COSM 1 Cutoff
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 84
+  cc: 74
+- id: filter_resonance
+  name: COSM 1 Resonance
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 34
+  cc: 71
+- id: cosm2_cutoff
+  name: COSM 2 Filter / Amp
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 92
+  cc: 21
+- id: env_attack
+  name: TVA Attack
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 8
+  cc: 73
+- id: env_decay
+  name: TVA Decay
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 54
+  cc: 75
+- id: env_sustain
+  name: TVA Sustain
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 98
+  cc: 28
+- id: env_release
+  name: TVA Release
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 46
+  cc: 72
+- id: mfx_level
+  name: MFX Level
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 44
+  cc: 93
+- id: reverb_level
+  name: Reverb Level
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 38
+  cc: 91

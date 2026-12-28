@@ -18,3 +18,147 @@ banks:
 - name: LA Sound Bank
   type: ROM
   size: 128
+parameters:
+- id: structure
+  name: LA Partial Structure
+  section: LA Structure
+  type: enum
+  options:
+  - S+S
+  - S+S (Ring)
+  - P+S
+  - P+S (Ring)
+  - S+P (Ring)
+  - P+P
+  - P+P (Ring)
+  default: P+S
+  cc: 14
+- id: pcm_wave
+  name: PCM Attack Transient Wave
+  section: Oscillators
+  type: range
+  min: 1
+  max: 100
+  default: 14
+  cc: 15
+- id: wg_wave
+  name: Synth WG Waveform
+  section: Oscillators
+  type: enum
+  options:
+  - Square
+  - Sawtooth
+  default: Sawtooth
+  cc: 16
+- id: wg_pw
+  name: WG Pulse Width
+  section: Oscillators
+  type: range
+  min: 0
+  max: 100
+  default: 50
+  cc: 17
+- id: partial_bal
+  name: Upper / Lower Partial Balance
+  section: Oscillators
+  type: range
+  min: 0
+  max: 100
+  default: 50
+  cc: 18
+- id: filter_cutoff
+  name: TVF Cutoff Frequency
+  section: Filter
+  type: range
+  min: 0
+  max: 100
+  default: 72
+  cc: 74
+- id: filter_resonance
+  name: TVF Resonance
+  section: Filter
+  type: range
+  min: 0
+  max: 30
+  default: 8
+  cc: 71
+- id: tvf_env_depth
+  name: TVF Env Depth
+  section: Filter
+  type: range
+  min: 0
+  max: 100
+  default: 64
+  cc: 24
+- id: env_attack
+  name: TVA / TVF Attack Time
+  section: Envelopes
+  type: range
+  min: 0
+  max: 100
+  default: 10
+  cc: 73
+- id: env_decay
+  name: TVA / TVF Decay Time
+  section: Envelopes
+  type: range
+  min: 0
+  max: 100
+  default: 52
+  cc: 75
+- id: env_sustain
+  name: TVA Sustain Level
+  section: Envelopes
+  type: range
+  min: 0
+  max: 100
+  default: 84
+  cc: 28
+- id: env_release
+  name: TVA Release Time
+  section: Envelopes
+  type: range
+  min: 0
+  max: 100
+  default: 44
+  cc: 72
+- id: lfo1_rate
+  name: LFO 1 Rate
+  section: LFO & Modulation
+  type: range
+  min: 0
+  max: 100
+  default: 42
+  cc: 3
+- id: lfo1_depth
+  name: LFO 1 Depth
+  section: LFO & Modulation
+  type: range
+  min: 0
+  max: 100
+  default: 18
+  cc: 1
+- id: chorus_depth
+  name: Digital Chorus Depth
+  section: Effects
+  type: range
+  min: 0
+  max: 100
+  default: 48
+  cc: 93
+- id: reverb_level
+  name: Reverb Level
+  section: Effects
+  type: range
+  min: 0
+  max: 100
+  default: 42
+  cc: 91
+- id: chase_level
+  name: Chase Play Level
+  section: Effects
+  type: range
+  min: 0
+  max: 100
+  default: 0
+  cc: 94

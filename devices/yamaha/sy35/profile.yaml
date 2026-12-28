@@ -19,3 +19,100 @@ banks:
 - name: Internal Voices
   type: ROM
   size: 128
+parameters:
+- id: awm_a_wave
+  name: AWM Wave A
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 14
+  cc: 14
+- id: fm_b_wave
+  name: 2-Op FM Wave B
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 28
+  cc: 15
+- id: awm_c_wave
+  name: AWM Wave C
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 46
+  cc: 18
+- id: fm_d_wave
+  name: 2-Op FM Wave D
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 62
+  cc: 19
+- id: vector_x
+  name: Vector Stick X (AWM A↔C)
+  section: Performance
+  type: range
+  min: 0
+  max: 127
+  default: 64
+  cc: 16
+- id: vector_y
+  name: Vector Stick Y (FM B↔D)
+  section: Performance
+  type: range
+  min: 0
+  max: 127
+  default: 64
+  cc: 17
+- id: env_attack
+  name: Element Attack
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 12
+  cc: 73
+- id: env_decay
+  name: Element Decay
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 56
+  cc: 75
+- id: env_sustain
+  name: Element Sustain
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 92
+  cc: 79
+- id: env_release
+  name: Element Release
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 48
+  cc: 72
+- id: lfo_speed
+  name: LFO Speed
+  section: LFO & Modulation
+  type: range
+  min: 0
+  max: 127
+  default: 38
+  cc: 3
+- id: reverb_depth
+  name: Digital Reverb Depth
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 42
+  cc: 91

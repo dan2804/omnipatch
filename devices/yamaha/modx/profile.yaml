@@ -28,3 +28,212 @@ banks:
 - name: Motion Sequence Beats & Pads
   count: 128
   description: Rhythmic Gated Sweeps, Groove Arps & Complex Layers
+parameters:
+- id: algorithm
+  name: FM Algorithm
+  section: FM Algorithm
+  type: range
+  min: 1
+  max: 32
+  default: 1
+  cc: 14
+- id: feedback
+  name: Operator Feedback
+  section: FM Algorithm
+  type: range
+  min: 0
+  max: 7
+  default: 4
+  cc: 15
+- id: super_knob
+  name: Motion Control Super Knob
+  section: FM Algorithm
+  type: range
+  min: 0
+  max: 127
+  default: 64
+  cc: 95
+- id: op1_ratio
+  name: Op 1 Coarse Ratio
+  section: Operators 1–3
+  type: range
+  min: 0
+  max: 31
+  default: 1
+  cc: 20
+- id: op1_level
+  name: Op 1 Output Level
+  section: Operators 1–3
+  type: range
+  min: 0
+  max: 99
+  default: 99
+  cc: 21
+- id: op2_ratio
+  name: Op 2 Coarse Ratio
+  section: Operators 1–3
+  type: range
+  min: 0
+  max: 31
+  default: 1
+  cc: 22
+- id: op2_level
+  name: Op 2 Output Level
+  section: Operators 1–3
+  type: range
+  min: 0
+  max: 99
+  default: 82
+  cc: 23
+- id: op3_ratio
+  name: Op 3 Coarse Ratio
+  section: Operators 1–3
+  type: range
+  min: 0
+  max: 31
+  default: 2
+  cc: 24
+- id: op3_level
+  name: Op 3 Output Level
+  section: Operators 1–3
+  type: range
+  min: 0
+  max: 99
+  default: 76
+  cc: 25
+- id: op4_ratio
+  name: Op 4 Coarse Ratio
+  section: Operators 4–6
+  type: range
+  min: 0
+  max: 31
+  default: 1
+  cc: 26
+- id: op4_level
+  name: Op 4 Output Level
+  section: Operators 4–6
+  type: range
+  min: 0
+  max: 99
+  default: 70
+  cc: 27
+- id: op5_ratio
+  name: Op 5 Coarse Ratio
+  section: Operators 4–6
+  type: range
+  min: 0
+  max: 31
+  default: 3
+  cc: 28
+- id: op5_level
+  name: Op 5 Output Level
+  section: Operators 4–6
+  type: range
+  min: 0
+  max: 99
+  default: 64
+  cc: 29
+- id: op6_ratio
+  name: Op 6 Coarse Ratio
+  section: Operators 4–6
+  type: range
+  min: 0
+  max: 31
+  default: 1
+  cc: 30
+- id: op6_level
+  name: Op 6 Output Level
+  section: Operators 4–6
+  type: range
+  min: 0
+  max: 99
+  default: 68
+  cc: 31
+- id: lfo_speed
+  name: LFO Speed
+  section: LFO & Modulation
+  type: range
+  min: 0
+  max: 99
+  default: 35
+  cc: 3
+- id: lfo_pmd
+  name: LFO Pitch Mod Depth
+  section: LFO & Modulation
+  type: range
+  min: 0
+  max: 99
+  default: 12
+  cc: 1
+- id: lfo_amd
+  name: LFO Amp Mod Depth
+  section: LFO & Modulation
+  type: range
+  min: 0
+  max: 99
+  default: 10
+  cc: 9
+- id: eg_attack
+  name: Master EG Attack
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 10
+  cc: 73
+- id: eg_decay
+  name: Master EG Decay
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 54
+  cc: 75
+- id: eg_sustain
+  name: Master EG Sustain
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 88
+  cc: 79
+- id: eg_release
+  name: Master EG Release
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 46
+  cc: 72
+- id: filter_cutoff
+  name: Dynamic Filter Cutoff
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 92
+  cc: 74
+- id: filter_resonance
+  name: Dynamic Filter Res
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 26
+  cc: 71
+- id: reverb_send
+  name: System Reverb Send
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 40
+  cc: 91
+- id: chorus_send
+  name: System Chorus / Var FX
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 34
+  cc: 93

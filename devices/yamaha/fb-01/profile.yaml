@@ -30,3 +30,140 @@ banks:
 - name: ROM Bank 5
   type: ROM
   size: 48
+parameters:
+- id: algorithm
+  name: 4-Op FM Algorithm
+  section: FM Algorithm
+  type: range
+  min: 1
+  max: 8
+  default: 1
+  cc: 80
+- id: feedback
+  name: Operator 4 Feedback
+  section: FM Algorithm
+  type: range
+  min: 0
+  max: 7
+  default: 4
+  cc: 81
+- id: op1_ratio
+  name: Op 1 Frequency Ratio
+  section: Operators 1–4
+  type: range
+  min: 0
+  max: 31
+  default: 1
+  cc: 86
+- id: op1_level
+  name: Op 1 Output Level
+  section: Operators 1–4
+  type: range
+  min: 0
+  max: 99
+  default: 99
+  cc: 82
+- id: op2_ratio
+  name: Op 2 Frequency Ratio
+  section: Operators 1–4
+  type: range
+  min: 0
+  max: 31
+  default: 1
+  cc: 87
+- id: op2_level
+  name: Op 2 Output Level
+  section: Operators 1–4
+  type: range
+  min: 0
+  max: 99
+  default: 78
+  cc: 83
+- id: op3_ratio
+  name: Op 3 Frequency Ratio
+  section: Operators 1–4
+  type: range
+  min: 0
+  max: 31
+  default: 2
+  cc: 88
+- id: op3_level
+  name: Op 3 Output Level
+  section: Operators 1–4
+  type: range
+  min: 0
+  max: 99
+  default: 72
+  cc: 84
+- id: op4_ratio
+  name: Op 4 Frequency Ratio
+  section: Operators 1–4
+  type: range
+  min: 0
+  max: 31
+  default: 3
+  cc: 89
+- id: op4_level
+  name: Op 4 Output Level
+  section: Operators 1–4
+  type: range
+  min: 0
+  max: 99
+  default: 66
+  cc: 85
+- id: eg_attack
+  name: EG Attack Rate
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 8
+  cc: 73
+- id: eg_decay
+  name: EG Decay Rate
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 52
+  cc: 75
+- id: eg_sustain
+  name: EG Sustain Level
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 86
+  cc: 79
+- id: eg_release
+  name: EG Release Rate
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 42
+  cc: 72
+- id: lfo_speed
+  name: LFO Speed
+  section: LFO & Modulation
+  type: range
+  min: 0
+  max: 99
+  default: 36
+  cc: 3
+- id: lfo_pmd
+  name: LFO Pitch Mod Depth
+  section: LFO & Modulation
+  type: range
+  min: 0
+  max: 99
+  default: 14
+  cc: 1
+- id: fx_mix
+  name: Chorus / Delay FX
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 30
+  cc: 93

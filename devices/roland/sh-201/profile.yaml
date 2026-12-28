@@ -21,3 +21,177 @@ banks:
 - name: User Bank
   type: RAM
   size: 32
+parameters:
+- id: osc1_range
+  name: Osc 1 Range
+  section: Oscillators
+  type: enum
+  options:
+  - 16'
+  - 8'
+  - 4'
+  default: 8'
+  cc: 14
+- id: osc1_wave
+  name: Osc 1 Wave
+  section: Oscillators
+  type: enum
+  options:
+  - Saw
+  - Pulse
+  - Saw + Pulse
+  - SuperSaw
+  default: Saw
+  cc: 15
+- id: osc_pw
+  name: Pulse Width
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 64
+  cc: 16
+- id: osc2_tune
+  name: Osc 2 Detune / Sync
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 68
+  cc: 17
+- id: osc_cross_mod
+  name: Cross Mod / X-Mod
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 12
+  cc: 18
+- id: sub_level
+  name: Sub Oscillator
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 52
+  cc: 19
+- id: noise_level
+  name: Noise Level
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 0
+  cc: 20
+- id: hpf_cutoff
+  name: HPF Cutoff
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 16
+  cc: 21
+- id: filter_cutoff
+  name: VCF Cutoff Frequency
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 82
+  cc: 74
+- id: filter_resonance
+  name: VCF Resonance
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 34
+  cc: 71
+- id: filter_env_amt
+  name: VCF Env Mod
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 72
+  cc: 24
+- id: filter_kb_track
+  name: VCF Keyboard Follow
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 64
+  cc: 26
+- id: env_attack
+  name: Env Attack
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 8
+  cc: 73
+- id: env_decay
+  name: Env Decay
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 54
+  cc: 75
+- id: env_sustain
+  name: Env Sustain
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 86
+  cc: 28
+- id: env_release
+  name: Env Release
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 42
+  cc: 72
+- id: lfo_rate
+  name: LFO Rate
+  section: LFO & Modulation
+  type: range
+  min: 0
+  max: 127
+  default: 44
+  cc: 3
+- id: lfo_delay
+  name: LFO Delay
+  section: LFO & Modulation
+  type: range
+  min: 0
+  max: 127
+  default: 12
+  cc: 9
+- id: portamento
+  name: Portamento Time
+  section: LFO & Modulation
+  type: range
+  min: 0
+  max: 127
+  default: 10
+  cc: 5
+- id: delay_mix
+  name: Stereo Delay Mix
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 26
+  cc: 94
+- id: reverb_mix
+  name: Reverb Mix
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 34
+  cc: 91

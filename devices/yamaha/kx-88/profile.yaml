@@ -20,3 +20,50 @@ banks:
 - name: Master Setups
   type: RAM
   size: 32
+parameters:
+- id: slider_1
+  name: Assignable Slider CS1
+  section: Performance
+  type: range
+  min: 0
+  max: 127
+  default: 100
+  cc: 7
+- id: slider_2
+  name: Assignable Slider CS2
+  section: Performance
+  type: range
+  min: 0
+  max: 127
+  default: 64
+  cc: 11
+- id: mod_wheel
+  name: Modulation Wheel
+  section: Performance
+  type: range
+  min: 0
+  max: 127
+  default: 0
+  cc: 1
+- id: breath_ctrl
+  name: BC1 Breath Controller
+  section: Performance
+  type: range
+  min: 0
+  max: 127
+  default: 0
+  cc: 2
+- id: foot_ctrl
+  name: FC7 Foot Controller
+  section: Performance
+  type: range
+  min: 0
+  max: 127
+  default: 127
+  cc: 4
+- id: sustain
+  name: Sustain Pedal
+  section: Performance
+  type: boolean
+  default: false
+  cc: 64

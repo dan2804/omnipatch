@@ -20,3 +20,65 @@ banks:
 - name: Preset Voices
   type: ROM
   size: 32
+parameters:
+- id: ep_type
+  name: Keyboard Model
+  section: Piano Engine
+  type: enum
+  options:
+  - RdI (70s Tine)
+  - RdII (80s Tine)
+  - Wr (Reed)
+  - Clv (Clavinet)
+  - Toy
+  - CP-80
+  default: RdI (70s Tine)
+  cc: 80
+- id: drive
+  name: Preamp Drive
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 32
+  cc: 81
+- id: trem_depth
+  name: Tremolo / Auto-Pan Depth
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 44
+  cc: 83
+- id: trem_rate
+  name: Tremolo Rate
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 52
+  cc: 84
+- id: chorus_depth
+  name: Chorus / Phaser Depth
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 28
+  cc: 86
+- id: delay_depth
+  name: Analog / Digital Delay
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 24
+  cc: 89
+- id: reverb_depth
+  name: Reverb Depth
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 38
+  cc: 91

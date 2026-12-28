@@ -45,3 +45,157 @@ banks:
 - name: User Bank
   type: RAM
   size: 128
+parameters:
+- id: tone_struct
+  name: Tone Structure
+  section: Oscillators
+  type: enum
+  options:
+  - 4-Tone PCM
+  - SuperNATURAL
+  - ZEN-Core VA
+  - Ring / Sync
+  default: 4-Tone PCM
+  cc: 14
+- id: wg_coarse
+  name: WG Coarse Tune
+  section: Oscillators
+  type: range
+  min: -48
+  max: 48
+  default: 0
+  cc: 15
+  unit: ' st'
+- id: wg_fine
+  name: WG Fine Detune
+  section: Oscillators
+  type: range
+  min: -50
+  max: 50
+  default: 0
+  cc: 16
+  unit: ' ct'
+- id: tone_level
+  name: Tone Mix Level
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 108
+  cc: 7
+- id: tvf_type
+  name: TVF Filter Type
+  section: Filter
+  type: enum
+  options:
+  - LPF 24dB
+  - LPF 12dB
+  - BPF
+  - HPF
+  - PKG
+  default: LPF 24dB
+  cc: 17
+- id: filter_cutoff
+  name: TVF Cutoff Frequency
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 86
+  cc: 74
+- id: filter_resonance
+  name: TVF Resonance
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 28
+  cc: 71
+- id: tvf_env_depth
+  name: TVF Env Depth
+  section: Filter
+  type: range
+  min: -63
+  max: 63
+  default: 24
+  cc: 18
+- id: env_attack
+  name: TVA Attack Time
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 8
+  cc: 73
+- id: env_decay
+  name: TVA Decay Time
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 56
+  cc: 75
+- id: env_sustain
+  name: TVA Sustain Level
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 102
+  cc: 28
+- id: env_release
+  name: TVA Release Time
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 46
+  cc: 72
+- id: lfo1_rate
+  name: LFO 1 Rate
+  section: LFO & Modulation
+  type: range
+  min: 0
+  max: 127
+  default: 42
+  cc: 76
+- id: lfo1_depth
+  name: LFO 1 Vibrato Depth
+  section: LFO & Modulation
+  type: range
+  min: 0
+  max: 127
+  default: 20
+  cc: 77
+- id: portamento
+  name: Portamento Time
+  section: LFO & Modulation
+  type: range
+  min: 0
+  max: 127
+  default: 0
+  cc: 5
+- id: mfx_send
+  name: MFX Depth
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 44
+  cc: 92
+- id: chorus_send
+  name: Chorus Send
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 36
+  cc: 93
+- id: reverb_send
+  name: Reverb Send
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 42
+  cc: 91

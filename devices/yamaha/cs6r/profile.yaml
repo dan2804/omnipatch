@@ -23,3 +23,142 @@ banks:
 - name: Preset Bank 2
   type: ROM
   size: 128
+parameters:
+- id: elem_coarse
+  name: AWM2 Coarse Pitch
+  section: Oscillators
+  type: range
+  min: -24
+  max: 24
+  default: 0
+  cc: 14
+  unit: ' st'
+- id: elem_fine
+  name: AWM2 Fine Detune
+  section: Oscillators
+  type: range
+  min: -50
+  max: 50
+  default: 0
+  cc: 15
+  unit: ' ct'
+- id: part_vol
+  name: Part Volume
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 108
+  cc: 7
+- id: part_pan
+  name: Part Pan
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 64
+  cc: 10
+- id: filter_cutoff
+  name: AWM2 Filter Cutoff
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 86
+  cc: 74
+- id: filter_resonance
+  name: AWM2 Filter Resonance
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 28
+  cc: 71
+- id: feg_depth
+  name: Filter EG Depth
+  section: Filter
+  type: range
+  min: -64
+  max: 63
+  default: 22
+  cc: 18
+- id: env_attack
+  name: AEG Attack Time
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 8
+  cc: 73
+- id: env_decay
+  name: AEG Decay Time
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 56
+  cc: 75
+- id: env_sustain
+  name: AEG Sustain Level
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 100
+  cc: 79
+- id: env_release
+  name: AEG Release Time
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 44
+  cc: 72
+- id: lfo_rate
+  name: Vibrato Rate
+  section: LFO & Modulation
+  type: range
+  min: 0
+  max: 127
+  default: 44
+  cc: 76
+- id: lfo_depth
+  name: Vibrato Depth
+  section: LFO & Modulation
+  type: range
+  min: 0
+  max: 127
+  default: 20
+  cc: 77
+- id: portamento
+  name: Portamento Time
+  section: LFO & Modulation
+  type: range
+  min: 0
+  max: 127
+  default: 0
+  cc: 5
+- id: reverb_send
+  name: System Reverb Send
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 40
+  cc: 91
+- id: chorus_send
+  name: System Chorus Send
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 32
+  cc: 93
+- id: var_fx_send
+  name: Variation DSP Send
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 28
+  cc: 94

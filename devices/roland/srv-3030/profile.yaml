@@ -20,3 +20,92 @@ banks:
 - name: Preset Bank
   type: ROM
   size: 100
+parameters:
+- id: fx_algo
+  name: Reverb / FX Algorithm
+  section: Effects
+  type: enum
+  options:
+  - Hall
+  - Room
+  - Plate
+  - Non-Linear
+  - Chorus + Rev
+  - Delay + Rev
+  default: Hall
+  cc: 12
+- id: rev_time
+  name: Reverb Decay Time
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 68
+  cc: 13
+- id: pre_delay
+  name: Pre-Delay
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 26
+  cc: 14
+- id: hf_damp
+  name: HF Damping
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 54
+  cc: 15
+- id: density
+  name: Diffusion / Density
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 82
+  cc: 16
+- id: eq_low
+  name: EQ Low Gain
+  section: EQ & Dynamics
+  type: range
+  min: -12
+  max: 12
+  default: 0
+  cc: 20
+  unit: ' dB'
+- id: eq_mid
+  name: EQ Mid Gain
+  section: EQ & Dynamics
+  type: range
+  min: -12
+  max: 12
+  default: 1
+  cc: 21
+  unit: ' dB'
+- id: eq_high
+  name: EQ High Gain
+  section: EQ & Dynamics
+  type: range
+  min: -12
+  max: 12
+  default: -1
+  cc: 22
+  unit: ' dB'
+- id: wet_dry
+  name: Wet / Dry Mix
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 46
+  cc: 91
+- id: output_level
+  name: Master Output Level
+  section: Global
+  type: range
+  min: 0
+  max: 127
+  default: 108
+  cc: 7

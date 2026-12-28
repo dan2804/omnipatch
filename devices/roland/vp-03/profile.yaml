@@ -20,3 +20,90 @@ banks:
 - name: Factory Presets
   type: ROM
   size: 16
+parameters:
+- id: vocoder_level
+  name: Vocoder Ensemble Level
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 100
+  cc: 14
+- id: human_male
+  name: Human Voice Male 8'
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 72
+  cc: 15
+- id: human_female
+  name: Human Voice Female 4'
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 64
+  cc: 16
+- id: strings_level
+  name: Strings Ensemble Level
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 84
+  cc: 17
+- id: filter_cutoff
+  name: Vocoder Tone / Brilliance
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 80
+  cc: 74
+- id: direct_mic
+  name: Direct Mic Balance
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 24
+  cc: 18
+- id: env_attack
+  name: Strings Attack
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 28
+  cc: 73
+- id: env_release
+  name: Voice / Strings Release
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 54
+  cc: 72
+- id: vibrato_rate
+  name: Vibrato Rate
+  section: LFO & Modulation
+  type: range
+  min: 0
+  max: 127
+  default: 48
+  cc: 3
+- id: vibrato_depth
+  name: Vibrato Depth
+  section: LFO & Modulation
+  type: range
+  min: 0
+  max: 127
+  default: 24
+  cc: 1
+- id: ensemble_on
+  name: BBD Ensemble Chorus
+  section: Effects
+  type: boolean
+  default: true
+  cc: 93

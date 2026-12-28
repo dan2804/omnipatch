@@ -22,3 +22,108 @@ banks:
 - name: Pattern Memory
   type: ROM
   size: 16
+parameters:
+- id: part_pitch
+  name: Part Pitch / Oscillator
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 64
+  cc: 14
+- id: part_edit
+  name: Part Wave / Resonator Edit
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 52
+  cc: 15
+- id: part_level
+  name: Part Level
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 110
+  cc: 7
+- id: filter_cutoff
+  name: Filter Cutoff
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 88
+  cc: 74
+- id: filter_resonance
+  name: Filter Resonance
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 32
+  cc: 71
+- id: env_attack
+  name: Amp Attack
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 4
+  cc: 73
+- id: env_decay
+  name: Amp Decay
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 50
+  cc: 75
+- id: env_sustain
+  name: Amp Sustain
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 44
+  cc: 79
+- id: env_release
+  name: Amp Release
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 34
+  cc: 72
+- id: tube_drive
+  name: Valve Force / Drive
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 28
+  cc: 92
+- id: mfx_edit
+  name: Master FX Edit
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 38
+  cc: 93
+- id: swing
+  name: Step Seq Swing
+  section: Sequencer
+  type: range
+  min: 50
+  max: 75
+  default: 54
+  unit: '%'
+- id: tempo
+  name: Pattern Tempo
+  section: Sequencer
+  type: range
+  min: 40
+  max: 260
+  default: 126
+  unit: ' BPM'

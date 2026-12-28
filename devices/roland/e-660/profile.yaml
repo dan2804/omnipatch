@@ -20,3 +20,84 @@ banks:
 - name: Factory Presets
   type: ROM
   size: 99
+parameters:
+- id: eq_low_gain
+  name: Band 1 Low Gain
+  section: EQ & Dynamics
+  type: range
+  min: -15
+  max: 15
+  default: 2
+  cc: 20
+  unit: ' dB'
+- id: eq_low_mid_gain
+  name: Band 2 Low-Mid Gain
+  section: EQ & Dynamics
+  type: range
+  min: -15
+  max: 15
+  default: -2
+  cc: 21
+  unit: ' dB'
+- id: eq_high_mid_gain
+  name: Band 3 High-Mid Gain
+  section: EQ & Dynamics
+  type: range
+  min: -15
+  max: 15
+  default: 3
+  cc: 22
+  unit: ' dB'
+- id: eq_high_gain
+  name: Band 4 High Gain
+  section: EQ & Dynamics
+  type: range
+  min: -15
+  max: 15
+  default: 2
+  cc: 23
+  unit: ' dB'
+- id: eq_low_freq
+  name: Low Frequency
+  section: EQ & Dynamics
+  type: range
+  min: 20
+  max: 500
+  default: 100
+  cc: 24
+  unit: ' Hz'
+- id: eq_mid1_freq
+  name: Low-Mid Frequency
+  section: EQ & Dynamics
+  type: range
+  min: 100
+  max: 4000
+  default: 500
+  cc: 25
+  unit: ' Hz'
+- id: eq_mid2_freq
+  name: High-Mid Frequency
+  section: EQ & Dynamics
+  type: range
+  min: 500
+  max: 12000
+  default: 2500
+  cc: 26
+  unit: ' Hz'
+- id: eq_high_freq
+  name: High Frequency
+  section: EQ & Dynamics
+  type: range
+  min: 2000
+  max: 20000
+  default: 8000
+  cc: 27
+  unit: ' Hz'
+- id: output_level
+  name: Output Level
+  section: Global
+  type: range
+  min: 0
+  max: 127
+  default: 108
+  cc: 7

@@ -20,3 +20,70 @@ banks:
 - name: Master Performances
   type: RAM
   size: 64
+parameters:
+- id: zone1_vol
+  name: Zone 1 Volume
+  section: Zones & Routing
+  type: range
+  min: 0
+  max: 127
+  default: 108
+  cc: 7
+- id: zone2_vol
+  name: Zone 2 Volume
+  section: Zones & Routing
+  type: range
+  min: 0
+  max: 127
+  default: 96
+  cc: 11
+- id: zone1_pan
+  name: Zone 1 Pan
+  section: Zones & Routing
+  type: range
+  min: 0
+  max: 127
+  default: 64
+  cc: 10
+- id: mod_wheel
+  name: Modulation Wheel
+  section: Performance
+  type: range
+  min: 0
+  max: 127
+  default: 0
+  cc: 1
+- id: breath_ctrl
+  name: Breath / Slider C1
+  section: Performance
+  type: range
+  min: 0
+  max: 127
+  default: 64
+  cc: 2
+- id: foot_ctrl
+  name: Foot Controller / Exp
+  section: Performance
+  type: range
+  min: 0
+  max: 127
+  default: 127
+  cc: 4
+- id: vel_curve
+  name: Velocity Curve
+  section: Global
+  type: enum
+  options:
+  - Soft
+  - Linear
+  - Medium
+  - Hard
+  - Fixed
+  default: Linear
+  cc: 14
+- id: sustain_hold
+  name: Damper Sustain
+  section: Performance
+  type: boolean
+  default: false
+  cc: 64

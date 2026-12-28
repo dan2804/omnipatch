@@ -20,3 +20,84 @@ banks:
 - name: Preset Patterns
   type: ROM
   size: 100
+parameters:
+- id: bd_pitch
+  name: Kick Pitch
+  section: Drum Voices
+  type: range
+  min: -24
+  max: 24
+  default: 0
+  cc: 20
+- id: bd_level
+  name: Kick Level
+  section: Drum Voices
+  type: range
+  min: 0
+  max: 127
+  default: 114
+  cc: 21
+- id: sd_pitch
+  name: Snare Pitch
+  section: Drum Voices
+  type: range
+  min: -24
+  max: 24
+  default: 0
+  cc: 22
+- id: sd_level
+  name: Snare Level
+  section: Drum Voices
+  type: range
+  min: 0
+  max: 127
+  default: 108
+  cc: 23
+- id: hh_decay
+  name: Hi-Hat Decay
+  section: Drum Voices
+  type: range
+  min: 0
+  max: 127
+  default: 42
+  cc: 24
+- id: filter_cutoff
+  name: Voice Filter Cutoff
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 94
+  cc: 74
+- id: filter_resonance
+  name: Voice Resonance
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 22
+  cc: 71
+- id: swing
+  name: Pattern Swing
+  section: Sequencer
+  type: range
+  min: 50
+  max: 75
+  default: 52
+  unit: '%'
+- id: tempo
+  name: Tempo
+  section: Sequencer
+  type: range
+  min: 40
+  max: 260
+  default: 120
+  unit: ' BPM'
+- id: reverb_send
+  name: Ambience Reverb
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 28
+  cc: 91

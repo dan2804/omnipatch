@@ -16,3 +16,100 @@ sysex:
     request_voice: F0 43 00 3C 01 [prog] F7
 banks:
 - Factory Voices
+parameters:
+- id: pressure
+  name: Breath Pressure
+  section: Acoustic Driver
+  type: range
+  min: 0
+  max: 127
+  default: 84
+  cc: 2
+- id: embouchure
+  name: Embouchure / Lip Tension
+  section: Acoustic Driver
+  type: range
+  min: 0
+  max: 127
+  default: 64
+  cc: 16
+- id: tonguing
+  name: Tonguing / Attack Noise
+  section: Acoustic Driver
+  type: range
+  min: 0
+  max: 127
+  default: 42
+  cc: 17
+- id: growl
+  name: Growl Modulation
+  section: Acoustic Driver
+  type: range
+  min: 0
+  max: 127
+  default: 18
+  cc: 18
+- id: scream
+  name: Scream / Overblow
+  section: Acoustic Driver
+  type: range
+  min: 0
+  max: 127
+  default: 24
+  cc: 19
+- id: throat_formant
+  name: Throat Formant
+  section: Resonator Pipe
+  type: range
+  min: 0
+  max: 127
+  default: 64
+  cc: 20
+- id: absorption
+  name: Pipe HF Absorption
+  section: Resonator Pipe
+  type: range
+  min: 0
+  max: 127
+  default: 48
+  cc: 21
+- id: filter_cutoff
+  name: Body Filter Cutoff
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 88
+  cc: 74
+- id: filter_resonance
+  name: Body Resonance
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 28
+  cc: 71
+- id: vibrato_depth
+  name: Vibrato Depth
+  section: LFO & Modulation
+  type: range
+  min: 0
+  max: 127
+  default: 26
+  cc: 1
+- id: reverb_send
+  name: Acoustic Hall Reverb
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 44
+  cc: 91
+- id: delay_send
+  name: Stereo Delay Send
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 20
+  cc: 94

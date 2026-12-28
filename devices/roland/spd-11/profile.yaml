@@ -18,3 +18,140 @@ banks:
 - name: Preset Patches
   type: ROM
   size: 64
+parameters:
+- id: bd_tune
+  name: Bass Drum Tune
+  section: Drum Voices
+  type: range
+  min: 0
+  max: 127
+  default: 56
+  cc: 20
+- id: bd_decay
+  name: Bass Drum Decay
+  section: Drum Voices
+  type: range
+  min: 0
+  max: 127
+  default: 74
+  cc: 23
+- id: bd_level
+  name: Bass Drum Level
+  section: Drum Voices
+  type: range
+  min: 0
+  max: 127
+  default: 114
+  cc: 24
+- id: sd_tune
+  name: Snare Drum Tune
+  section: Drum Voices
+  type: range
+  min: 0
+  max: 127
+  default: 64
+  cc: 25
+- id: sd_snappy
+  name: Snare Snappy / Tone
+  section: Drum Voices
+  type: range
+  min: 0
+  max: 127
+  default: 78
+  cc: 26
+- id: sd_level
+  name: Snare Drum Level
+  section: Drum Voices
+  type: range
+  min: 0
+  max: 127
+  default: 108
+  cc: 29
+- id: lt_tune
+  name: Low Tom Tune
+  section: Drum Voices
+  type: range
+  min: 0
+  max: 127
+  default: 54
+  cc: 46
+- id: ht_tune
+  name: High Tom Tune
+  section: Drum Voices
+  type: range
+  min: 0
+  max: 127
+  default: 72
+  cc: 52
+- id: ch_decay
+  name: Closed Hat Decay
+  section: Cymbals & Perc
+  type: range
+  min: 0
+  max: 127
+  default: 36
+  cc: 62
+- id: oh_decay
+  name: Open Hat Decay
+  section: Cymbals & Perc
+  type: range
+  min: 0
+  max: 127
+  default: 68
+  cc: 81
+- id: clap_level
+  name: Hand Clap / Rim Level
+  section: Cymbals & Perc
+  type: range
+  min: 0
+  max: 127
+  default: 92
+  cc: 84
+- id: cymbal_tune
+  name: Crash / Ride Tune
+  section: Cymbals & Perc
+  type: range
+  min: 0
+  max: 127
+  default: 64
+  cc: 86
+- id: accent_level
+  name: Master Accent
+  section: Sequencer
+  type: range
+  min: 0
+  max: 127
+  default: 84
+  cc: 71
+- id: shuffle
+  name: Shuffle / Swing
+  section: Sequencer
+  type: range
+  min: 0
+  max: 127
+  default: 52
+  cc: 14
+- id: tempo
+  name: Pattern Tempo
+  section: Sequencer
+  type: range
+  min: 40
+  max: 260
+  default: 124
+  unit: ' BPM'
+- id: master_comp
+  name: Master Compressor / Drive
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 32
+  cc: 92
+- id: reverb_level
+  name: Room / Ambience Reverb
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 28
+  cc: 91

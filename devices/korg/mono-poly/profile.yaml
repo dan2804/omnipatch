@@ -19,3 +19,179 @@ sysex:
     dump_patch: F0 42 00 00 01 [prog] F7
 banks:
 - Factory Patches
+parameters:
+- id: vco1_oct
+  name: VCO 1 Octave
+  section: Oscillators
+  type: enum
+  options:
+  - 16'
+  - 8'
+  - 4'
+  - 2'
+  default: 8'
+  cc: 48
+- id: vco1_wave
+  name: VCO 1 Wave
+  section: Oscillators
+  type: enum
+  options:
+  - Sawtooth
+  - Triangle
+  - Square
+  default: Sawtooth
+  cc: 50
+- id: vco1_shape
+  name: VCO 1 Shape
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 52
+  cc: 36
+- id: vco2_wave
+  name: VCO 2 Wave
+  section: Oscillators
+  type: enum
+  options:
+  - Sawtooth
+  - Triangle
+  - Square
+  default: Sawtooth
+  cc: 51
+- id: vco2_pitch
+  name: VCO 2 Pitch / Detune
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 68
+  cc: 35
+- id: vco2_shape
+  name: VCO 2 Shape
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 64
+  cc: 37
+- id: cross_mod
+  name: Cross Mod Depth
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 12
+  cc: 41
+- id: vco1_level
+  name: Mixer VCO 1
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 108
+  cc: 39
+- id: vco2_level
+  name: Mixer VCO 2
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 94
+  cc: 40
+- id: filter_cutoff
+  name: Analog LP Filter Cutoff
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 82
+  cc: 43
+- id: filter_resonance
+  name: Filter Resonance
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 36
+  cc: 44
+- id: filter_drive
+  name: Filter Drive
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 28
+  cc: 84
+- id: filter_eg_int
+  name: Filter EG Intensity
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 84
+  cc: 45
+- id: amp_attack
+  name: Amp Attack
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 6
+  cc: 16
+- id: amp_decay
+  name: Amp Decay
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 56
+  cc: 17
+- id: amp_sustain
+  name: Amp Sustain
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 104
+  cc: 18
+- id: amp_release
+  name: Amp Release
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 42
+  cc: 19
+- id: lfo_rate
+  name: LFO Rate
+  section: LFO & Modulation
+  type: range
+  min: 0
+  max: 127
+  default: 44
+  cc: 24
+- id: lfo_int
+  name: LFO Intensity
+  section: LFO & Modulation
+  type: range
+  min: 0
+  max: 127
+  default: 22
+  cc: 26
+- id: delay_time
+  name: Delay / Mod FX Time
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 48
+  cc: 30
+- id: delay_fb
+  name: Delay / FX Depth
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 34
+  cc: 31

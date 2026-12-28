@@ -19,3 +19,74 @@ banks:
 - name: Factory Presets
   type: ROM
   size: 100
+parameters:
+- id: fx_algo
+  name: SPX DSP Algorithm
+  section: Effects
+  type: enum
+  options:
+  - Rev Hall
+  - Rev Room
+  - Rev Plate
+  - Early Ref
+  - Symphonic
+  - Pitch Change
+  - Delay L/R
+  default: Rev Hall
+  cc: 12
+- id: rev_time
+  name: Reverb / Delay Time
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 66
+  cc: 13
+- id: pre_delay
+  name: Initial Delay
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 24
+  cc: 14
+- id: hf_ratio
+  name: High Ratio / Damping
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 58
+  cc: 15
+- id: lpf_cutoff
+  name: Output LPF
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 108
+  cc: 74
+- id: hpf_cutoff
+  name: Output HPF
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 12
+  cc: 75
+- id: fx_balance
+  name: Effect Balance (Wet/Dry)
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 48
+  cc: 91
+- id: output_level
+  name: Master Output Level
+  section: Global
+  type: range
+  min: 0
+  max: 127
+  default: 108
+  cc: 7

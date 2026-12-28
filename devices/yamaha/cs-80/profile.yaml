@@ -18,3 +18,162 @@ sysex:
 banks:
 - Preset Panel
 - Sub-Panel Presets
+parameters:
+- id: vco1_feet
+  name: Channel I Footage
+  section: Oscillators
+  type: enum
+  options:
+  - 16'
+  - 8'
+  - 5⅓'
+  - 4'
+  - 2⅔'
+  - 2'
+  default: 8'
+- id: vco1_pw
+  name: Channel I Pulse Width
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 64
+  cc: 14
+- id: vco1_saw
+  name: Channel I Sawtooth
+  section: Oscillators
+  type: boolean
+  default: true
+- id: vco1_sq
+  name: Channel I Square
+  section: Oscillators
+  type: boolean
+  default: true
+- id: vco1_sine
+  name: Channel I Post-VCF Sine
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 32
+  cc: 15
+- id: ch_mix
+  name: Channel I / II Mix
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 64
+  cc: 16
+- id: hpf_cutoff
+  name: 12dB Resonant HPF
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 24
+  cc: 75
+- id: filter_cutoff
+  name: 12dB Resonant LPF
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 84
+  cc: 74
+- id: filter_resonance
+  name: LPF Resonance
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 34
+  cc: 71
+- id: brilliance
+  name: Master Brilliance
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 76
+  cc: 76
+- id: vcf_attack
+  name: VCF Attack
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 16
+  cc: 20
+- id: vcf_decay
+  name: VCF Decay
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 56
+  cc: 21
+- id: amp_attack
+  name: VCA Attack
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 10
+  cc: 73
+- id: amp_decay
+  name: VCA Decay
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 62
+  cc: 22
+- id: amp_sustain
+  name: VCA Sustain
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 104
+  cc: 23
+- id: amp_release
+  name: VCA Release
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 54
+  cc: 72
+- id: sub_osc_speed
+  name: Sub-Oscillator Speed
+  section: LFO & Modulation
+  type: range
+  min: 0
+  max: 127
+  default: 42
+  cc: 3
+- id: ring_mod_depth
+  name: Ring Modulator Depth
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 0
+  cc: 18
+- id: ring_mod_speed
+  name: Ring Modulator Speed
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 48
+  cc: 19
+- id: chorus_depth
+  name: Chorus / Tremolo Depth
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 46
+  cc: 93

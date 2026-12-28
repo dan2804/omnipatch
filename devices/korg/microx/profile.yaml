@@ -23,3 +23,158 @@ banks:
 - name: MicroX Combinations
   type: ROM
   size: 128
+parameters:
+- id: osc1_mode
+  name: Osc 1 Engine / DWGS
+  section: Oscillators
+  type: enum
+  options:
+  - HD-1 / PCM
+  - DWGS / Wave
+  - Analog Saw
+  - Pulse
+  - Formant / Noise
+  default: HD-1 / PCM
+  cc: 14
+- id: osc1_pitch
+  name: Osc 1 Pitch / Octave
+  section: Oscillators
+  type: range
+  min: -24
+  max: 24
+  default: 0
+  cc: 15
+  unit: ' st'
+- id: osc2_detune
+  name: Osc 2 Detune
+  section: Oscillators
+  type: range
+  min: -50
+  max: 50
+  default: 6
+  cc: 16
+  unit: ' ct'
+- id: osc_mix
+  name: Osc 1 / 2 Balance
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 64
+  cc: 17
+- id: filter_type
+  name: Filter Mode
+  section: Filter
+  type: enum
+  options:
+  - LPF 24dB
+  - LPF 12dB
+  - BPF
+  - HPF
+  - Dual Series
+  default: LPF 24dB
+  cc: 18
+- id: filter_cutoff
+  name: Filter Cutoff
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 86
+  cc: 74
+- id: filter_resonance
+  name: Filter Resonance
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 30
+  cc: 71
+- id: filter_eg_int
+  name: Filter EG Intensity
+  section: Filter
+  type: range
+  min: -64
+  max: 63
+  default: 28
+  cc: 79
+- id: env_attack
+  name: Amp EG Attack
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 8
+  cc: 73
+- id: env_decay
+  name: Amp EG Decay
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 56
+  cc: 75
+- id: env_sustain
+  name: Amp EG Sustain
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 102
+  cc: 28
+- id: env_release
+  name: Amp EG Release
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 46
+  cc: 72
+- id: lfo1_freq
+  name: LFO 1 Frequency
+  section: LFO & Modulation
+  type: range
+  min: 0
+  max: 127
+  default: 42
+  cc: 76
+- id: lfo1_depth
+  name: LFO 1 Intensity
+  section: LFO & Modulation
+  type: range
+  min: 0
+  max: 127
+  default: 22
+  cc: 77
+- id: portamento
+  name: Portamento Time
+  section: LFO & Modulation
+  type: range
+  min: 0
+  max: 127
+  default: 0
+  cc: 5
+- id: ifx_depth
+  name: Insert FX (IFX) Depth
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 44
+  cc: 92
+- id: mfx1_send
+  name: Master Chorus / Delay
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 34
+  cc: 93
+- id: mfx2_send
+  name: Master Reverb Send
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 40
+  cc: 91

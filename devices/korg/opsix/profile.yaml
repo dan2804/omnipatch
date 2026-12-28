@@ -24,3 +24,156 @@ banks:
 - Opsix Bank 3
 - Opsix Bank 4
 - Opsix Bank 5
+parameters:
+- id: algorithm
+  name: FM Algorithm
+  section: FM Algorithm
+  type: range
+  min: 1
+  max: 32
+  default: 1
+  cc: 48
+- id: feedback
+  name: Operator Feedback
+  section: FM Algorithm
+  type: range
+  min: 0
+  max: 127
+  default: 36
+  cc: 49
+- id: op1_ratio
+  name: Op 1 Ratio
+  section: Operators 1–3
+  type: range
+  min: 0
+  max: 31
+  default: 1
+  cc: 20
+- id: op1_level
+  name: Op 1 Level
+  section: Operators 1–3
+  type: range
+  min: 0
+  max: 127
+  default: 114
+  cc: 21
+- id: op2_ratio
+  name: Op 2 Ratio
+  section: Operators 1–3
+  type: range
+  min: 0
+  max: 31
+  default: 1
+  cc: 22
+- id: op2_level
+  name: Op 2 Level
+  section: Operators 1–3
+  type: range
+  min: 0
+  max: 127
+  default: 86
+  cc: 23
+- id: op3_ratio
+  name: Op 3 Ratio
+  section: Operators 1–3
+  type: range
+  min: 0
+  max: 31
+  default: 2
+  cc: 24
+- id: op3_level
+  name: Op 3 Level
+  section: Operators 1–3
+  type: range
+  min: 0
+  max: 127
+  default: 74
+  cc: 25
+- id: op4_ratio
+  name: Op 4 Ratio
+  section: Operators 4–6
+  type: range
+  min: 0
+  max: 31
+  default: 1
+  cc: 26
+- id: op4_level
+  name: Op 4 Level
+  section: Operators 4–6
+  type: range
+  min: 0
+  max: 127
+  default: 68
+  cc: 27
+- id: op5_level
+  name: Op 5 Level
+  section: Operators 4–6
+  type: range
+  min: 0
+  max: 127
+  default: 62
+  cc: 28
+- id: op6_level
+  name: Op 6 Level
+  section: Operators 4–6
+  type: range
+  min: 0
+  max: 127
+  default: 66
+  cc: 29
+- id: filter_cutoff
+  name: Post-FM Filter Cutoff
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 94
+  cc: 74
+- id: filter_resonance
+  name: Filter Resonance
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 24
+  cc: 71
+- id: env_attack
+  name: Modulator Attack
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 8
+  cc: 42
+- id: env_decay
+  name: Modulator Decay
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 56
+  cc: 43
+- id: env_sustain
+  name: Carrier Sustain
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 96
+  cc: 44
+- id: env_release
+  name: Carrier Release
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 46
+  cc: 45
+- id: fx_chorus
+  name: Stereo Chorus / FX
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 36
+  cc: 93

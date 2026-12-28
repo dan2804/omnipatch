@@ -20,3 +20,131 @@ banks:
 - name: Organ Tones
   type: ROM
   size: 64
+parameters:
+- id: drawbar_16
+  name: Drawbar 16'
+  section: Drawbars
+  type: range
+  min: 0
+  max: 8
+  default: 8
+  cc: 16
+- id: drawbar_513
+  name: Drawbar 5⅓'
+  section: Drawbars
+  type: range
+  min: 0
+  max: 8
+  default: 8
+  cc: 17
+- id: drawbar_8
+  name: Drawbar 8'
+  section: Drawbars
+  type: range
+  min: 0
+  max: 8
+  default: 8
+  cc: 18
+- id: drawbar_4
+  name: Drawbar 4'
+  section: Drawbars
+  type: range
+  min: 0
+  max: 8
+  default: 5
+  cc: 19
+- id: drawbar_223
+  name: Drawbar 2⅔'
+  section: Drawbars
+  type: range
+  min: 0
+  max: 8
+  default: 0
+  cc: 20
+- id: drawbar_2
+  name: Drawbar 2'
+  section: Drawbars
+  type: range
+  min: 0
+  max: 8
+  default: 4
+  cc: 21
+- id: drawbar_135
+  name: Drawbar 1⅗'
+  section: Drawbars
+  type: range
+  min: 0
+  max: 8
+  default: 0
+  cc: 22
+- id: drawbar_113
+  name: Drawbar 1⅓'
+  section: Drawbars
+  type: range
+  min: 0
+  max: 8
+  default: 0
+  cc: 23
+- id: drawbar_1
+  name: Drawbar 1'
+  section: Drawbars
+  type: range
+  min: 0
+  max: 8
+  default: 6
+  cc: 24
+- id: organ_wave
+  name: Combo Organ Model
+  section: Organ Engine
+  type: enum
+  options:
+  - H (Tonewheel)
+  - V (Vox)
+  - F (Farfisa)
+  - A (Acetone)
+  - Y (YC-45D)
+  default: H (Tonewheel)
+  cc: 80
+- id: rotary_speed
+  name: Rotary Speaker
+  section: Effects
+  type: enum
+  options:
+  - 'Off'
+  - Stop
+  - Slow
+  - Fast
+  default: Slow
+  cc: 1
+- id: vibrato_depth
+  name: Vibrato / Chorus Depth
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 36
+  cc: 77
+- id: perc_length
+  name: Percussion Length
+  section: Organ Engine
+  type: range
+  min: 0
+  max: 127
+  default: 48
+  cc: 78
+- id: distortion
+  name: Tube Distortion
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 34
+  cc: 84
+- id: reverb
+  name: Spring Reverb
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 38
+  cc: 91

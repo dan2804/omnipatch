@@ -23,3 +23,127 @@ banks:
 - name: Multitimbral Instruments
   count: 64
   description: Sampled Acoustic Instruments, Synth Basses & Orchestral Stabs
+parameters:
+- id: sample_pitch
+  name: Sample / Tone Pitch
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 64
+  cc: 14
+- id: sample_start
+  name: Sample Start / Loop
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 0
+  cc: 15
+- id: filter_cutoff
+  name: TVF Filter Cutoff
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 86
+  cc: 74
+- id: filter_resonance
+  name: TVF Resonance
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 32
+  cc: 71
+- id: filter_type
+  name: Filter Type
+  section: Filter
+  type: enum
+  options:
+  - LPF
+  - BPF
+  - HPF
+  - PKG
+  default: LPF
+  cc: 16
+- id: env_attack
+  name: Amp Attack
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 4
+  cc: 73
+- id: env_decay
+  name: Amp Decay
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 54
+  cc: 75
+- id: env_sustain
+  name: Amp Sustain
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 96
+  cc: 28
+- id: env_release
+  name: Amp Release
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 38
+  cc: 72
+- id: lfo_rate
+  name: LFO Rate
+  section: LFO & Modulation
+  type: range
+  min: 0
+  max: 127
+  default: 44
+  cc: 3
+- id: mfx_ctrl1
+  name: MFX / DJFX Looper Ctrl
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 36
+  cc: 12
+- id: delay_send
+  name: Delay Send
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 28
+  cc: 94
+- id: reverb_send
+  name: Reverb Send
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 32
+  cc: 91
+- id: swing
+  name: Sequencer Shuffle
+  section: Sequencer
+  type: range
+  min: 0
+  max: 127
+  default: 52
+  cc: 17
+- id: track_level
+  name: Track Level
+  section: Global
+  type: range
+  min: 0
+  max: 127
+  default: 108
+  cc: 7

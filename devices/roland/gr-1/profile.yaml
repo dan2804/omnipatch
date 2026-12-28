@@ -17,3 +17,100 @@ banks:
 - name: Preset Tone Bank
   type: ROM
   size: 64
+parameters:
+- id: gk_sens
+  name: GK Pickup Sensitivity
+  section: GK & Input
+  type: range
+  min: 0
+  max: 127
+  default: 76
+  cc: 14
+- id: guitar_mix
+  name: Direct Guitar / Synth Mix
+  section: GK & Input
+  type: range
+  min: 0
+  max: 127
+  default: 64
+  cc: 15
+- id: filter_cutoff
+  name: Synth / COSM Cutoff
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 84
+  cc: 74
+- id: filter_resonance
+  name: Filter Resonance
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 28
+  cc: 71
+- id: amp_gain
+  name: Preamp / Overdrive Gain
+  section: Amp & Drive
+  type: range
+  min: 0
+  max: 127
+  default: 58
+  cc: 18
+- id: env_attack
+  name: Tone Attack
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 6
+  cc: 73
+- id: env_release
+  name: Tone Release
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 44
+  cc: 72
+- id: chorus_level
+  name: Stereo Chorus Level
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 36
+  cc: 93
+- id: delay_level
+  name: Digital Delay Mix
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 32
+  cc: 94
+- id: reverb_level
+  name: Reverb Level
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 40
+  cc: 91
+- id: exp_pedal
+  name: Expression Pedal
+  section: Performance
+  type: range
+  min: 0
+  max: 127
+  default: 100
+  cc: 11
+- id: master_level
+  name: Output Patch Level
+  section: Global
+  type: range
+  min: 0
+  max: 127
+  default: 104
+  cc: 7

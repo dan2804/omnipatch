@@ -23,3 +23,90 @@ banks:
 - name: Preset Bank 2
   type: ROM
   size: 30
+parameters:
+- id: fx_chain
+  name: DSP Chain Mode
+  section: Effects
+  type: enum
+  options:
+  - Comp + Drive + Delay + Rev
+  - Triple Tap Delay
+  - Chorus + Pitch + Rev
+  - Vocoder / Formant
+  default: Comp + Drive + Delay + Rev
+  cc: 12
+- id: drive_gain
+  name: Preamp / Drive Gain
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 48
+  cc: 14
+- id: delay_time
+  name: Delay Time
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 54
+  cc: 15
+- id: delay_fb
+  name: Delay Feedback
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 40
+  cc: 16
+- id: mod_depth
+  name: Chorus / Mod Depth
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 32
+  cc: 93
+- id: reverb_mix
+  name: Reverb Mix
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 38
+  cc: 91
+- id: eq_low
+  name: EQ Low
+  section: EQ & Dynamics
+  type: range
+  min: -12
+  max: 12
+  default: 1
+  cc: 20
+  unit: ' dB'
+- id: eq_mid
+  name: EQ Mid
+  section: EQ & Dynamics
+  type: range
+  min: -12
+  max: 12
+  default: 0
+  cc: 21
+  unit: ' dB'
+- id: eq_high
+  name: EQ High
+  section: EQ & Dynamics
+  type: range
+  min: -12
+  max: 12
+  default: 2
+  cc: 22
+  unit: ' dB'
+- id: output_level
+  name: Output Level
+  section: Global
+  type: range
+  min: 0
+  max: 127
+  default: 108
+  cc: 7

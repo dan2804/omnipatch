@@ -22,3 +22,93 @@ banks:
 - name: Pattern Bank
   type: RAM
   size: 64
+parameters:
+- id: vco_wave
+  name: VCO Waveform
+  section: Oscillators
+  type: enum
+  options:
+  - Sawtooth
+  - Square
+  default: Sawtooth
+  cc: 70
+- id: tuning
+  name: Tuning
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 64
+  cc: 104
+- id: filter_cutoff
+  name: Diode Ladder Cutoff
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 62
+  cc: 74
+- id: filter_resonance
+  name: Resonance
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 84
+  cc: 71
+- id: env_mod
+  name: Env Mod
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 78
+  cc: 12
+- id: decay
+  name: Envelope Decay
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 54
+  cc: 75
+- id: accent
+  name: Accent Level
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 72
+  cc: 16
+- id: overdrive
+  name: Overdrive
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 28
+  cc: 17
+- id: delay_time
+  name: Delay Time
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 48
+  cc: 18
+- id: delay_fb
+  name: Delay Feedback
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 34
+  cc: 19
+- id: tempo
+  name: Step Seq Tempo
+  section: Sequencer
+  type: range
+  min: 40
+  max: 260
+  default: 130
+  unit: ' BPM'

@@ -21,3 +21,132 @@ banks:
 - name: Analog Modeling Presets
   type: ROM
   size: 64
+parameters:
+- id: osc_type
+  name: AN Oscillator Type
+  section: Oscillators
+  type: enum
+  options:
+  - Multi-Saw
+  - Pulse
+  - Osc Sync
+  - Ring Mod
+  - FM
+  default: Multi-Saw
+  cc: 80
+- id: osc_texture
+  name: Texture / PW
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 48
+  cc: 81
+- id: osc_mod
+  name: Mod / FM Depth
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 24
+  cc: 82
+- id: filter_cutoff
+  name: LPF Cutoff
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 84
+  cc: 74
+- id: filter_resonance
+  name: LPF Resonance
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 34
+  cc: 71
+- id: eg_fe_ae_bal
+  name: FEG / AEG Balance
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 64
+  cc: 83
+- id: env_attack
+  name: EG Attack
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 8
+  cc: 73
+- id: env_decay
+  name: EG Decay
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 54
+  cc: 75
+- id: env_sustain
+  name: EG Sustain
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 94
+  cc: 79
+- id: env_release
+  name: EG Release
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 42
+  cc: 72
+- id: lfo_speed
+  name: LFO Speed
+  section: LFO & Modulation
+  type: range
+  min: 0
+  max: 127
+  default: 44
+  cc: 76
+- id: lfo_depth
+  name: LFO Depth
+  section: LFO & Modulation
+  type: range
+  min: 0
+  max: 127
+  default: 22
+  cc: 77
+- id: portamento
+  name: Portamento
+  section: LFO & Modulation
+  type: range
+  min: 0
+  max: 127
+  default: 0
+  cc: 20
+- id: fx_type
+  name: Effect Type
+  section: Effects
+  type: enum
+  options:
+  - Distortion
+  - Chorus / Flanger
+  - Phaser
+  - Delay
+  - 'Off'
+  default: Chorus / Flanger
+  cc: 86
+- id: fx_depth
+  name: Effect Depth
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 36
+  cc: 87
