@@ -6,6 +6,7 @@
 //! modular navigation backed by a declarative hardware registry and standalone
 //! `.svg` + `.json` assets.
 
+pub mod fm_algorithms;
 pub mod icon;
 pub mod layout;
 pub mod profile_hub;
@@ -1768,7 +1769,16 @@ mod tests {
         store.restore_snapshot(&init_snap);
         assert_eq!(store.get_i64("vcf_cutoff"), Some(80));
 
-        // 7. Smoke-test EVERY loaded profile builds a non-empty MetroHub cleanly
+        // 7. Authentic 32-Algorithm DX7 FM topology table sanity check
+        assert_eq!(crate::fm_algorithms::DX7_ALGORITHMS.len(), 32);
+        for id in 1u8..=32 {
+            let spec = crate::fm_algorithms::dx7_algorithm(id);
+            assert_eq!(spec.id, id);
+            assert!(!spec.carriers.is_empty());
+            assert!((1..=6).contains(&spec.feedback_op));
+        }
+
+        // 8. Smoke-test EVERY loaded profile builds a non-empty MetroHub cleanly
         for prof in loader.all() {
             let (hub, _theme) = MetroHub::from_profile(prof);
             assert!(!hub.columns.is_empty(), "Profile '{}' built 0 columns", prof.name);

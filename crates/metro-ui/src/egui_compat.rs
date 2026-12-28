@@ -738,10 +738,10 @@ pub mod native_ui {
                 });
             });
 
-            ui.add_space(3.0);
+            ui.add_space(7.0);
 
             // Slider Track Geometry
-            let desired_size = vec2(ui.available_width(), 16.0);
+            let desired_size = vec2(ui.available_width(), 22.0);
             let (rect, mut response) = ui.allocate_exact_size(desired_size, Sense::click_and_drag());
 
             let painter = ui.painter();
@@ -776,10 +776,10 @@ pub mod native_ui {
             let fill_rect = Rect::from_min_size(pos2(rect.min.x, track_y), vec2(fill_width, track_height));
             painter.rect_filled(fill_rect, Rounding::ZERO, Color32::WHITE);
 
-            // Rectangular Metro Thumb (12x22px)
+            // Rectangular Metro Thumb (12x22px), flush-clamped inside track bounds
             let thumb_width = 12.0;
             let thumb_height = 22.0;
-            let thumb_x = rect.min.x + fill_width - (thumb_width / 2.0);
+            let thumb_x = rect.min.x + pct * (rect.width() - thumb_width).max(0.0);
             let thumb_y = rect.center().y - (thumb_height / 2.0);
             let thumb_rect = Rect::from_min_size(pos2(thumb_x, thumb_y), vec2(thumb_width, thumb_height));
 
@@ -791,7 +791,7 @@ pub mod native_ui {
             painter.rect_filled(thumb_rect, Rounding::ZERO, thumb_fill);
             painter.rect_stroke(thumb_rect, Rounding::ZERO, Stroke::new(2.0f32, Color32::BLACK));
 
-            ui.add_space(6.0);
+            ui.add_space(8.0);
             response
         })
         .inner
@@ -1677,57 +1677,104 @@ pub mod native_ui {
         op_count: u8,
         accent: Color32,
     ) {
+        let spec = crate::fm_algorithms::dx7_algorithm(alg.clamp(1, 32) as u8);
         ui.horizontal(|ui| {
             ui.label(egui::RichText::new(label).strong().size(11.0).color(Color32::WHITE));
             ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                 ui.label(
-                    egui::RichText::new(format!("{op_count}-OP · ALG {alg:02} · FB {feedback}"))
+                    egui::RichText::new(format!("{op_count}-OP · ALG {:02} · FB {feedback}", spec.id))
                         .monospace()
                         .size(10.0)
                         .color(Color32::from_gray(210)),
                 );
             });
         });
-        let (rect, _) = ui.allocate_exact_size(vec2(ui.available_width(), 86.0), Sense::hover());
+        let (rect, _) = ui.allocate_exact_size(vec2(ui.available_width(), 108.0), Sense::hover());
         let p = ui.painter();
-        p.rect_filled(rect, Rounding::ZERO, Color32::from_black_alpha(130));
+        p.rect_filled(rect, Rounding::ZERO, Color32::from_black_alpha(135));
         p.rect_stroke(rect, Rounding::ZERO, Stroke::new(1.0f32, Color32::from_white_alpha(60)));
-        let carriers: usize = match alg % 4 {
-            1 => 2,
-            2 => 3,
-            3 => 4,
-            _ => 2,
+
+        let max_col = spec.coords.iter().map(|&(c, _)| c).max().unwrap_or(5).max(3) as f32;
+        let pad_x = 24.0;
+        let pad_y = 18.0;
+        let usable_w = (rect.width() - pad_x * 2.0).max(40.0);
+        let usable_h = (rect.height() - pad_y * 2.0 - 12.0).max(40.0);
+        let box_w = 32.0;
+        let box_h = 16.0;
+
+        let op_center = |op_idx: u8| -> egui::Pos2 {
+            let (c, r) = spec.coords[(op_idx.clamp(1, 6) - 1) as usize];
+            let x = rect.min.x + pad_x + (c as f32 / max_col) * usable_w;
+            let y = rect.min.y + pad_y + (r as f32 / 3.0) * usable_h;
+            pos2(x, y)
         };
-        let box_w = 36.0;
-        let box_h = 18.0;
-        let top_y = rect.min.y + 16.0;
-        let bot_y = rect.max.y - 26.0;
-        let ops = op_count.clamp(4, 6) as usize;
-        for i in 0..ops {
-            let is_carrier = i < carriers;
-            let col = if is_carrier { i } else { i - carriers };
-            let denom = if is_carrier { carriers.max(1) } else { (ops - carriers).max(1) };
-            let cx = rect.min.x + (col as f32 + 0.5) * (rect.width() / denom as f32);
-            let cy = if is_carrier { bot_y } else { top_y };
-            let r = Rect::from_center_size(pos2(cx, cy), vec2(box_w, box_h));
-            let fill = if is_carrier { Color32::WHITE } else { Color32::from_rgb(30, 41, 59) };
+
+        // Draw directed modulator -> target edges
+        for &(src, dst) in spec.edges {
+            let a = op_center(src);
+            let b = op_center(dst);
+            p.line_segment(
+                [pos2(a.x, a.y + box_h * 0.5), pos2(b.x, b.y - box_h * 0.5)],
+                Stroke::new(1.6f32, Color32::from_white_alpha(200)),
+            );
+        }
+
+        // Draw amber feedback loop around feedback_op
+        let fb_c = op_center(spec.feedback_op);
+        let fb_pts = vec![
+            pos2(fb_c.x + box_w * 0.5, fb_c.y),
+            pos2(fb_c.x + box_w * 0.5 + 10.0, fb_c.y),
+            pos2(fb_c.x + box_w * 0.5 + 10.0, fb_c.y - box_h * 0.5 - 6.0),
+            pos2(fb_c.x, fb_c.y - box_h * 0.5 - 6.0),
+            pos2(fb_c.x, fb_c.y - box_h * 0.5),
+        ];
+        p.add(egui::Shape::line(fb_pts, Stroke::new(1.5f32, Color32::from_rgb(245, 158, 11))));
+
+        // Draw output bus bar along bottom
+        let bus_y = rect.max.y - 8.0;
+        p.line_segment(
+            [pos2(rect.min.x + 12.0, bus_y), pos2(rect.max.x - 12.0, bus_y)],
+            Stroke::new(2.0f32, accent),
+        );
+
+        // Draw operator boxes (carriers white, modulators dark slate, feedback amber border)
+        for op in 1u8..=6 {
+            let center = op_center(op);
+            let is_carrier = spec.carriers.contains(&op);
+            if is_carrier {
+                p.line_segment(
+                    [pos2(center.x, center.y + box_h * 0.5), pos2(center.x, bus_y)],
+                    Stroke::new(1.5f32, accent),
+                );
+            }
+            let r = Rect::from_center_size(center, vec2(box_w, box_h));
+            let fill = if is_carrier { Color32::WHITE } else { Color32::from_rgb(28, 38, 54) };
             let fg = if is_carrier { Color32::BLACK } else { Color32::WHITE };
+            let border = if op == spec.feedback_op {
+                Color32::from_rgb(245, 158, 11)
+            } else if is_carrier {
+                Color32::WHITE
+            } else {
+                Color32::from_gray(145)
+            };
             p.rect_filled(r, Rounding::ZERO, fill);
-            p.rect_stroke(r, Rounding::ZERO, Stroke::new(1.2f32, if i + 1 == ops { Color32::from_rgb(245, 158, 11) } else { accent }));
+            p.rect_stroke(r, Rounding::ZERO, Stroke::new(1.3f32, border));
             p.text(
                 r.center(),
                 egui::Align2::CENTER_CENTER,
-                format!("OP {}", i + 1),
-                egui::FontId::monospace(10.0),
+                format!("OP{op}"),
+                egui::FontId::monospace(9.5),
                 fg,
             );
-            if !is_carrier {
-                p.line_segment([pos2(cx, r.max.y), pos2(cx, bot_y - box_h * 0.5)], Stroke::new(1.5f32, Color32::from_white_alpha(180)));
-            }
         }
-        p.line_segment(
-            [pos2(rect.min.x + 12.0, rect.max.y - 7.0), pos2(rect.max.x - 12.0, rect.max.y - 7.0)],
-            Stroke::new(2.0f32, accent),
+
+        // Algorithm name caption top-left inside box
+        p.text(
+            pos2(rect.min.x + 6.0, rect.min.y + 4.0),
+            egui::Align2::LEFT_TOP,
+            spec.name,
+            egui::FontId::monospace(9.0),
+            Color32::from_gray(190),
         );
     }
 
@@ -1882,6 +1929,32 @@ pub mod native_ui {
                     .clicked()
                 {
                     store.reset_from_hub(hub);
+                }
+                // Compare A/B live buffer toggle stored in egui persistent memory per device title
+                let ab_state_id = egui::Id::new(("omnipatch_compare_ab_flag", hub.title.clone()));
+                let ab_buf_id = egui::Id::new(("omnipatch_compare_ab_buf", hub.title.clone()));
+                let is_b = ui.data(|d| d.get_temp::<bool>(ab_state_id).unwrap_or(false));
+                let ab_label = if is_b { " ⇄ COMPARE [B] " } else { " ⇄ COMPARE [A] " };
+                let ab_fill = if is_b { accent } else { Color32::from_black_alpha(150) };
+                let ab_fg = if is_b { contrast_text_for(accent) } else { Color32::WHITE };
+                if ui
+                    .add(
+                        egui::Button::new(egui::RichText::new(ab_label).monospace().strong().size(11.0).color(ab_fg))
+                            .fill(ab_fill)
+                            .rounding(Rounding::ZERO),
+                    )
+                    .clicked()
+                {
+                    let current_snap = store.snapshot();
+                    let other_snap: Option<std::collections::HashMap<String, crate::store::ParamValue>> =
+                        ui.data(|d| d.get_temp(ab_buf_id));
+                    ui.data_mut(|d| {
+                        d.insert_temp(ab_buf_id, current_snap);
+                        d.insert_temp(ab_state_id, !is_b);
+                    });
+                    if let Some(prev) = other_snap {
+                        store.restore_snapshot(&prev);
+                    }
                 }
                 ui.add_space(8.0);
                 ui.label(

@@ -167,23 +167,88 @@ impl MetroHtmlRenderer {
         };
 
         let presets_json = serde_json::to_string(&hub.preset_names).unwrap_or_else(|_| "[]".to_string());
+        let dx7_algs_json = crate::fm_algorithms::dx7_algorithms_json();
         let sysex_banner = if hub.sysex_summary.is_empty() {
             "MIDI CC / SYSEX".to_string()
         } else {
             hub.sysex_summary.clone()
         };
 
+        // Context-aware bottom Audition Dock: 2-Octave Metro Keyboard for Synths/Drums, Scene/Stomp Strip for Mixers/Pedals/FX
+        let audition_dock_html = match hub.device_class {
+            DeviceClass::DigitalMixer | DeviceClass::GuitarPedal | DeviceClass::RackEffects => {
+                r#"
+                <footer class="ed-audition-dock">
+                  <div class="ed-aud-left">
+                    <span class="ed-aud-tag">STUDIO AUDITION</span>
+                    <button type="button" class="ed-action-btn" onclick="logMidiTx('TEST IMPULSE', 100, 'AUDITION')">▶ Test Impulse</button>
+                    <button type="button" class="ed-action-btn" onclick="logMidiTx('SCENE 01', 1, 'PC')">Scene 01</button>
+                    <button type="button" class="ed-action-btn" onclick="logMidiTx('SCENE 02', 2, 'PC')">Scene 02</button>
+                    <button type="button" class="ed-action-btn" onclick="logMidiTx('SCENE 03', 3, 'PC')">Scene 03</button>
+                    <button type="button" class="ed-action-btn" onclick="logMidiTx('BYPASS TOGGLE', 0, 'CC 102')">Bypass All</button>
+                  </div>
+                  <div class="ed-aud-right">
+                    <button type="button" class="ed-panic-btn" onclick="logMidiTx('ALL NOTES OFF', 0, 'CC 123')">PANIC · CC 123</button>
+                  </div>
+                </footer>
+                "#.to_string()
+            }
+            _ => {
+                // Build crisp 2-octave playable Windows 8 Metro keyboard (C3..B4)
+                let note_names = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
+                let mut white_keys = String::new();
+                let mut black_keys = String::new();
+                let mut w_idx = 0usize;
+                for oct in 0..2 {
+                    for (semi, n) in note_names.iter().enumerate() {
+                        let midi_off = oct * 12 + semi;
+                        let is_black = n.contains('#');
+                        if !is_black {
+                            let label = if semi == 0 { format!("C{}", 3 + oct) } else { String::new() };
+                            white_keys.push_str(&format!(
+                                r#"<button type="button" class="ed-wkey" data-midi-off="{midi_off}" onpointerdown="audNoteOn(this,{midi_off},'{n}')" onpointerup="audNoteOff(this,{midi_off})" onpointerleave="audNoteOff(this,{midi_off})">{label}</button>"#
+                            ));
+                            w_idx += 1;
+                        } else {
+                            // Position black key centered over the right edge of the previous white key
+                            let left_pct = (w_idx as f64 / 14.0) * 100.0;
+                            black_keys.push_str(&format!(
+                                r#"<button type="button" class="ed-bkey" style="left:calc({left_pct:.3}% - 2.3%);" data-midi-off="{midi_off}" onpointerdown="audNoteOn(this,{midi_off},'{n}')" onpointerup="audNoteOff(this,{midi_off})" onpointerleave="audNoteOff(this,{midi_off})"></button>"#
+                            ));
+                        }
+                    }
+                }
+                format!(
+                    r#"
+                    <footer class="ed-audition-dock">
+                      <div class="ed-aud-left">
+                        <span class="ed-aud-tag">AUDITION</span>
+                        <button type="button" class="ed-step-btn" onclick="shiftOctave(-1)">OCT -</button>
+                        <span class="ed-spec-pill" id="ed-oct-lbl">C3–B4</span>
+                        <button type="button" class="ed-step-btn" onclick="shiftOctave(1)">OCT +</button>
+                      </div>
+                      <div class="ed-kbd-wrap">
+                        <div class="ed-kbd-whites">{white_keys}</div>
+                        <div class="ed-kbd-blacks">{black_keys}</div>
+                      </div>
+                      <div class="ed-aud-right">
+                        <span class="ed-spec-pill">VEL 104</span>
+                        <button type="button" class="ed-panic-btn" onclick="logMidiTx('ALL NOTES OFF', 0, 'CC 123')">PANIC · CC 123</button>
+                      </div>
+                    </footer>
+                    "#
+                )
+            }
+        };
+
         format!(
-            r#"<!DOCTYPE html>
+            r##"<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{title} — Metro UI Engine</title>
-  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <title>{title} — OmniPatch Metro Editor</title>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Segoe+UI:wght@200;300;400;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap');
-
     * {{
       border-radius: 0px !important;
       box-sizing: border-box;
@@ -253,11 +318,12 @@ impl MetroHtmlRenderer {
 
     /* Sliders */
     .metro-slider-bar {{
-      height: 10px;
-      background: rgba(0, 0, 0, 0.35);
+      height: 8px;
+      margin: 11px 0 8px 0;
+      background: rgba(0, 0, 0, 0.38);
       position: relative;
       cursor: pointer;
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.22);
     }}
     .metro-slider-fill {{
       height: 100%;
@@ -265,13 +331,13 @@ impl MetroHtmlRenderer {
       transition: width 0.05s ease;
     }}
     .metro-slider-thumb {{
-      width: 14px;
-      height: 26px;
+      width: 12px;
+      height: 22px;
       background: #ffffff;
       border: 2px solid #000000;
       position: absolute;
-      top: -9px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+      top: -8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.42);
       pointer-events: none;
     }}
 
@@ -455,12 +521,12 @@ impl MetroHtmlRenderer {
     }}
     .ed-col-title {{ font-size: 23px; font-weight: 300; letter-spacing: -0.02em; text-transform: lowercase; margin: 0; }}
     .ed-col-sub {{ font-size: 10px; font-family: 'JetBrains Mono', monospace; font-weight: 700; text-transform: uppercase; opacity: 0.8; }}
-    .ed-col-body {{ display: flex; flex-direction: column; gap: 13px; }}
+    .ed-col-body {{ display: flex; flex-direction: column; gap: 14px; }}
     .ed-col-foot {{
       margin-top: 16px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.22);
       display: flex; justify-content: space-between; font-size: 10.5px; font-family: 'JetBrains Mono', monospace; opacity: 0.85;
     }}
-    .ed-param-head {{ display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; margin-bottom: 5px; }}
+    .ed-param-head {{ display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; margin-bottom: 4px; }}
     .ed-param-meta {{ display: inline-flex; align-items: center; gap: 6px; }}
     .ed-cc-tag {{
       font-size: 9px; font-family: 'JetBrains Mono', monospace; font-weight: 700; padding: 1px 5px;
@@ -472,10 +538,12 @@ impl MetroHtmlRenderer {
     .ed-seg-btn {{
       padding: 7px 6px; font-size: 11px; font-weight: 700; cursor: pointer; font-family: inherit;
       border: 1px solid currentColor; background: rgba(0,0,0,0.22); color: inherit;
+      min-width: 0; overflow: hidden; text-overflow: ellipsis;
     }}
     .ed-seg-btn.is-active {{ border: 2px solid #ffffff; background: #ffffff; color: #000000; font-weight: 900; }}
     .ed-viz-box {{ padding: 10px 12px; color: #ffffff; background: rgba(0,0,0,0.34) !important; }}
-    .ed-viz-head {{ display: flex; justify-content: space-between; align-items: center; font-size: 10.5px; font-family: 'JetBrains Mono', monospace; font-weight: 700; text-transform: uppercase; margin-bottom: 8px; color: rgba(255,255,255,0.92); }}
+    .ed-viz-head {{ display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 10.5px; font-family: 'JetBrains Mono', monospace; font-weight: 700; text-transform: uppercase; margin-bottom: 8px; color: rgba(255,255,255,0.92); }}
+    .ed-viz-head span:last-child {{ white-space: nowrap; flex-shrink: 0; }}
     .ed-fader-bank {{ display: grid; grid-template-columns: repeat(8, 1fr); gap: 8px; align-items: stretch; }}
     .ed-fader-strip {{
       background: rgba(0,0,0,0.36); border: 1px solid rgba(255,255,255,0.22); padding: 8px 6px;
@@ -507,6 +575,34 @@ impl MetroHtmlRenderer {
     .ed-seq-grid {{ display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; }}
     .ed-seq-pad {{ padding: 6px 2px; border: 1px solid currentColor; text-align: center; cursor: pointer; font-size: 10px; font-family: 'JetBrains Mono', monospace; }}
     .ed-tiles-grid {{ display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 14px; }}
+    .ed-audition-dock {{
+      position: sticky; bottom: 0; z-index: 40;
+      background: rgba(8,10,15,0.94); border-top: 2px solid rgba(255,255,255,0.18);
+      padding: 8px 28px; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }}
+    .ed-aud-left, .ed-aud-right {{ display: flex; align-items: center; gap: 8px; flex-shrink: 0; }}
+    .ed-aud-tag {{ font-size: 10px; font-family: 'JetBrains Mono', monospace; font-weight: 900; letter-spacing: 0.12em; color: var(--accent); }}
+    .ed-kbd-wrap {{ position: relative; flex: 1; max-width: 560px; height: 42px; }}
+    .ed-kbd-whites {{ display: grid; grid-template-columns: repeat(14, 1fr); gap: 2px; height: 100%; }}
+    .ed-wkey {{
+      background: #f1f5f9; color: #334155; border: none; height: 100%; cursor: pointer;
+      display: flex; align-items: flex-end; justify-content: center; padding-bottom: 3px;
+      font-size: 9px; font-family: 'JetBrains Mono', monospace; font-weight: 700;
+    }}
+    .ed-wkey:hover {{ background: #ffffff; }}
+    .ed-wkey.is-down {{ background: var(--accent); color: #000000; }}
+    .ed-kbd-blacks {{ position: absolute; inset: 0; pointer-events: none; }}
+    .ed-bkey {{
+      position: absolute; top: 0; width: 4.6%; height: 60%; background: #14171f; border: 1px solid #000000;
+      cursor: pointer; pointer-events: auto;
+    }}
+    .ed-bkey:hover {{ background: #2d3342; }}
+    .ed-bkey.is-down {{ background: var(--accent); }}
+    .ed-panic-btn {{
+      padding: 5px 10px; font-size: 10px; font-family: 'JetBrains Mono', monospace; font-weight: 900;
+      background: #991b1b; color: #ffffff; border: 1px solid #ef4444; cursor: pointer;
+    }}
+    .ed-panic-btn:hover {{ background: #dc2626; }}
     .is-hidden {{ display: none !important; }}
   </style>
 </head>
@@ -639,10 +735,17 @@ impl MetroHtmlRenderer {
     </div>
   </main>
 
+  {audition_dock_html}
+
   <script>
     const PRESET_LIST = {presets_json};
+    const DX7_ALGS = {dx7_algs_json};
+    const PARAM_VALUES = {{}};
     let presetIndex = 0;
     let compareState = 'A';
+    let bufferA = null;
+    let bufferB = null;
+    let baseOctave = 3;
     const initialPivot = "{initial_pivot}";
 
     function logMidiTx(label, val, binding) {{
@@ -650,6 +753,27 @@ impl MetroHtmlRenderer {
       if (!el) return;
       const hexVal = (Math.max(0, Math.min(127, parseInt(val, 10) || 0))).toString(16).toUpperCase().padStart(2, '0');
       el.textContent = binding ? `TX ${{binding}} · ${{label}} = ${{val}} (0x${{hexVal}})` : `TX · ${{label}} = ${{val}} (0x${{hexVal}})`;
+    }}
+
+    function shiftOctave(delta) {{
+      baseOctave = Math.max(0, Math.min(6, baseOctave + delta));
+      const lbl = document.getElementById('ed-oct-lbl');
+      if (lbl) lbl.textContent = `C${{baseOctave}}–B${{baseOctave + 1}}`;
+    }}
+
+    function audNoteOn(btn, offset, name) {{
+      btn.classList.add('is-down');
+      const note = Math.max(0, Math.min(127, (baseOctave + 1) * 12 + offset));
+      const nHex = note.toString(16).toUpperCase().padStart(2, '0');
+      logMidiTx(`${{name}}${{baseOctave + Math.floor(offset / 12)}}`, 104, `90 ${{nHex}} 68`);
+    }}
+
+    function audNoteOff(btn, offset) {{
+      if (!btn.classList.contains('is-down')) return;
+      btn.classList.remove('is-down');
+      const note = Math.max(0, Math.min(127, (baseOctave + 1) * 12 + offset));
+      const nHex = note.toString(16).toUpperCase().padStart(2, '0');
+      logMidiTx('NOTE OFF', 0, `80 ${{nHex}} 00`);
     }}
 
     function stepPreset(delta) {{
@@ -660,11 +784,64 @@ impl MetroHtmlRenderer {
       logMidiTx('PROGRAM', presetIndex, 'PC');
     }}
 
+    function capturePatchState() {{
+      const snap = {{ sliders: {{}}, toggles: {{}}, segments: {{}} }};
+      document.querySelectorAll('[data-slider-id]').forEach(bar => {{
+        const id = bar.getAttribute('data-slider-id');
+        snap.sliders[id] = PARAM_VALUES[id] ?? Number(bar.getAttribute('data-slider-default'));
+      }});
+      document.querySelectorAll('.metro-toggle-box[data-toggle-id]').forEach(box => {{
+        snap.toggles[box.getAttribute('data-toggle-id')] = box.classList.contains('is-on');
+      }});
+      document.querySelectorAll('.ed-seg-grid[data-seg-id]').forEach(grid => {{
+        const btns = Array.from(grid.querySelectorAll('button'));
+        snap.segments[grid.getAttribute('data-seg-id')] = Math.max(0, btns.findIndex(b => b.classList.contains('is-active')));
+      }});
+      return snap;
+    }}
+
+    function applyPatchState(snap) {{
+      if (!snap) return;
+      document.querySelectorAll('[data-slider-id]').forEach(bar => {{
+        const id = bar.getAttribute('data-slider-id');
+        if (id in snap.sliders) {{
+          updateSliderVisual(
+            id,
+            Number(bar.getAttribute('data-slider-min')),
+            Number(bar.getAttribute('data-slider-max')),
+            snap.sliders[id],
+            bar.getAttribute('data-slider-unit') || ''
+          );
+        }}
+      }});
+      document.querySelectorAll('.metro-toggle-box[data-toggle-id]').forEach(box => {{
+        const id = box.getAttribute('data-toggle-id');
+        if (id in snap.toggles) box.classList.toggle('is-on', !!snap.toggles[id]);
+      }});
+      document.querySelectorAll('.ed-seg-grid[data-seg-id]').forEach(grid => {{
+        const id = grid.getAttribute('data-seg-id');
+        if (id in snap.segments) {{
+          const btns = Array.from(grid.querySelectorAll('button'));
+          btns.forEach((b, i) => b.classList.toggle('is-active', i === snap.segments[id]));
+        }}
+      }});
+      refreshVisualizers();
+    }}
+
     function compareAB(btn) {{
-      compareState = compareState === 'A' ? 'B' : 'A';
+      if (compareState === 'A') {{
+        bufferA = capturePatchState();
+        if (!bufferB) bufferB = capturePatchState();
+        compareState = 'B';
+        applyPatchState(bufferB);
+      }} else {{
+        bufferB = capturePatchState();
+        compareState = 'A';
+        applyPatchState(bufferA);
+      }}
       btn.classList.toggle('is-active', compareState === 'B');
       btn.textContent = compareState === 'A' ? '⇄ Compare A/B' : '⇄ Buffer B (Live)';
-      logMidiTx('COMPARE BUFFER', compareState === 'A' ? 0 : 1, 'BUF');
+      logMidiTx('COMPARE BUFFER', compareState === 'A' ? 0 : 1, 'BUF ' + compareState);
     }}
 
     function initPatch() {{
@@ -675,6 +852,7 @@ impl MetroHtmlRenderer {
         const def = Number(bar.getAttribute('data-slider-default'));
         updateSliderVisual(id, min, max, def, bar.getAttribute('data-slider-unit') || '');
       }});
+      refreshVisualizers();
       logMidiTx('INIT PATCH', 0, 'SYSEX');
     }}
 
@@ -687,11 +865,122 @@ impl MetroHtmlRenderer {
         const rnd = Math.round(min + Math.random() * (max - min));
         updateSliderVisual(id, min, max, rnd, bar.getAttribute('data-slider-unit') || '');
       }});
+      refreshVisualizers();
       logMidiTx('RANDOMIZE PATCH', 127, 'GEN');
     }}
 
     function sendDump() {{
       logMidiTx('BULK DUMP TX', 127, '{sysex_banner}');
+    }}
+
+    function getParamNorm(id, fallback) {{
+      const bar = document.querySelector(`[data-slider-id="${{id}}"]`);
+      if (!bar) return fallback;
+      const min = Number(bar.getAttribute('data-slider-min'));
+      const max = Number(bar.getAttribute('data-slider-max'));
+      const val = (id in PARAM_VALUES) ? PARAM_VALUES[id] : Number(bar.getAttribute('data-slider-default'));
+      return max > min ? Math.max(0, Math.min(1, (val - min) / (max - min))) : fallback;
+    }}
+
+    function getParamRaw(id, fallback) {{
+      if (id in PARAM_VALUES) return PARAM_VALUES[id];
+      const bar = document.querySelector(`[data-slider-id="${{id}}"]`);
+      return bar ? Number(bar.getAttribute('data-slider-default')) : fallback;
+    }}
+
+    function renderFmSvg(svgEl, algId, fbVal, headerEl) {{
+      if (!svgEl || !DX7_ALGS.length) return;
+      const spec = DX7_ALGS[Math.max(0, Math.min(31, (parseInt(algId, 10) || 1) - 1))];
+      if (headerEl) headerEl.textContent = `6-OP · ALG ${{String(spec.id).padStart(2,'0')}} · FB ${{fbVal}}`;
+      const maxCol = Math.max(3, ...spec.coords.map(c => c[0]));
+      const pos = (op) => {{
+        const [c, r] = spec.coords[op - 1];
+        return [28 + (c / maxCol) * 204, 18 + (r / 3) * 58];
+      }};
+      const out = [];
+      out.push(`<text x="8" y="11" fill="rgba(255,255,255,0.68)" font-size="8.5" font-family="monospace">${{spec.name.toUpperCase()}}</text>`);
+      for (const [src, dst] of spec.edges) {{
+        const [x1, y1] = pos(src);
+        const [x2, y2] = pos(dst);
+        out.push(`<line x1="${{x1}}" y1="${{y1 + 8}}" x2="${{x2}}" y2="${{y2 - 8}}" stroke="#ffffff" stroke-width="1.6" />`);
+      }}
+      const [fx, fy] = pos(spec.feedback_op);
+      out.push(`<polyline points="${{fx + 16}},${{fy}} ${{fx + 25}},${{fy}} ${{fx + 25}},${{fy - 13}} ${{fx}},${{fy - 13}} ${{fx}},${{fy - 8}}" fill="none" stroke="#f59e0b" stroke-width="1.6" />`);
+      out.push(`<line x1="16" y1="90" x2="244" y2="90" stroke="#38bdf8" stroke-width="2" />`);
+      for (let op = 1; op <= 6; op++) {{
+        const [x, y] = pos(op);
+        const isCar = spec.carriers.includes(op);
+        const isFb = op === spec.feedback_op;
+        if (isCar) out.push(`<line x1="${{x}}" y1="${{y + 8}}" x2="${{x}}" y2="90" stroke="#38bdf8" stroke-width="1.5" />`);
+        const fill = isCar ? '#ffffff' : '#1e293b';
+        const fg = isCar ? '#000000' : '#f8fafc';
+        const stroke = isFb ? '#f59e0b' : (isCar ? '#ffffff' : '#94a3b8');
+        out.push(`<rect x="${{x - 16}}" y="${{y - 8}}" width="32" height="16" fill="${{fill}}" stroke="${{stroke}}" stroke-width="1.4" />`);
+        out.push(`<text x="${{x}}" y="${{y + 3.5}}" text-anchor="middle" fill="${{fg}}" font-size="9.5" font-family="monospace" font-weight="800">OP${{op}}</text>`);
+      }}
+      svgEl.innerHTML = out.join('');
+    }}
+
+    function refreshVisualizers() {{
+      // 1. Live ADSR Envelopes
+      document.querySelectorAll('[data-viz-type="envelope"]').forEach(el => {{
+        const a = getParamNorm(el.getAttribute('data-env-att'), 0.12);
+        const d = getParamNorm(el.getAttribute('data-env-dec'), 0.45);
+        const s = getParamNorm(el.getAttribute('data-env-sus'), 0.72);
+        const r = getParamNorm(el.getAttribute('data-env-rel'), 0.35);
+        const x1 = 10 + Math.round(a * 64);
+        const x2 = x1 + 14 + Math.round(d * 62);
+        const sy = 68 - Math.round(s * 54);
+        const x3 = Math.min(208, x2 + 44);
+        const x4 = Math.min(252, x3 + 12 + Math.round(r * 44));
+        const pts = `10,68 ${{x1}},12 ${{x2}},${{sy}} ${{x3}},${{sy}} ${{x4}},68`;
+        const poly = el.querySelector('.env-poly');
+        const line = el.querySelector('.env-line');
+        const n1 = el.querySelector('.env-n1');
+        const n2 = el.querySelector('.env-n2');
+        const n3 = el.querySelector('.env-n3');
+        if (poly) poly.setAttribute('points', pts);
+        if (line) line.setAttribute('points', pts);
+        if (n1) {{ n1.setAttribute('x', x1 - 3); n1.setAttribute('y', 9); }}
+        if (n2) {{ n2.setAttribute('x', x2 - 3); n2.setAttribute('y', sy - 3); }}
+        if (n3) {{ n3.setAttribute('x', x3 - 3); n3.setAttribute('y', sy - 3); }}
+      }});
+
+      // 2. Live Filter Frequency Response Curves
+      document.querySelectorAll('[data-viz-type="filter"]').forEach(el => {{
+        const cut = getParamNorm(el.getAttribute('data-flt-cut'), 0.65);
+        const res = getParamNorm(el.getAttribute('data-flt-res'), 0.30);
+        const cx = Math.round(32 + cut * 184);
+        const py = Math.round(36 - res * 26);
+        const knee = Math.max(12, cx - 22);
+        const drop = Math.min(250, cx + 34);
+        const strokeD = `M8,38 L${{knee}},38 Q${{cx - 8}},38 ${{cx}},${{py}} Q${{cx + 10}},38 ${{drop}},69 L252,70`;
+        const fillD = strokeD + ` L252,76 L8,76 Z`;
+        const fp = el.querySelector('.flt-fill');
+        const sp = el.querySelector('.flt-stroke');
+        const pk = el.querySelector('.flt-peak');
+        if (fp) fp.setAttribute('d', fillD);
+        if (sp) sp.setAttribute('d', strokeD);
+        if (pk) {{ pk.setAttribute('x', cx - 3); pk.setAttribute('y', py - 3); }}
+      }});
+
+      // 3. Live 4-Band Parametric EQ Curves
+      document.querySelectorAll('[data-viz-type="eq"]').forEach(el => {{
+        const yFor = (id) => Math.round(64 - getParamNorm(id, 0.5) * 52);
+        const y1 = yFor(el.getAttribute('data-eq-l'));
+        const y2 = yFor(el.getAttribute('data-eq-lm'));
+        const y3 = yFor(el.getAttribute('data-eq-hm'));
+        const y4 = yFor(el.getAttribute('data-eq-h'));
+        const line = el.querySelector('.eq-line');
+        if (line) line.setAttribute('points', `8,38 48,${{y1}} 106,${{y2}} 168,${{y3}} 224,${{y4}} 252,38`);
+      }});
+
+      // 4. Live 32-Algorithm FM Routing Diagrams
+      document.querySelectorAll('[data-viz-type="fm"]').forEach(el => {{
+        const alg = getParamRaw(el.getAttribute('data-fm-alg'), 1);
+        const fb = getParamRaw(el.getAttribute('data-fm-fb'), 0);
+        renderFmSvg(el.querySelector('svg'), alg, fb, el.querySelector('.fm-badge'));
+      }});
     }}
 
     function setMode(mode, btn) {{
@@ -735,10 +1024,14 @@ impl MetroHtmlRenderer {
       }});
     }}
 
-    // Filter to the initial active pivot cleanly on load
+    // Initialize default parameter map, active pivot, and live curves on load
     window.addEventListener('DOMContentLoaded', () => {{
+      document.querySelectorAll('[data-slider-id]').forEach(bar => {{
+        PARAM_VALUES[bar.getAttribute('data-slider-id')] = Number(bar.getAttribute('data-slider-default'));
+      }});
       const firstBtn = document.querySelector('#metro-pivot-bar button[data-pivot-btn="' + initialPivot + '"]');
       if (firstBtn) selectPivot(initialPivot, firstBtn);
+      refreshVisualizers();
     }});
 
     function toggleSwitch(el, label, binding) {{
@@ -748,21 +1041,40 @@ impl MetroHtmlRenderer {
     }}
 
     function updateSliderVisual(id, min, max, val, unit) {{
+      PARAM_VALUES[id] = val;
       const pct = max > min ? Math.max(0, Math.min(1, (val - min) / (max - min))) : 0.5;
       const fill = document.getElementById('fill-' + id);
       const thumb = document.getElementById('thumb-' + id);
       const label = document.getElementById('val-' + id);
       if (fill) fill.style.width = (pct * 100) + '%';
-      if (thumb) thumb.style.left = 'calc(' + (pct * 100) + '% - 7px)';
+      if (thumb) thumb.style.left = 'calc(' + (pct * 100) + '% - ' + (pct * 12).toFixed(2) + 'px)';
       if (label) label.innerText = val + (unit || '');
     }}
 
-    function setSlider(e, id, min, max, unit, binding) {{
-      const rect = e.currentTarget.getBoundingClientRect();
-      const pct = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+    function applySliderPointer(barEl, clientX) {{
+      const id = barEl.getAttribute('data-slider-id');
+      const min = Number(barEl.getAttribute('data-slider-min'));
+      const max = Number(barEl.getAttribute('data-slider-max'));
+      const unit = barEl.getAttribute('data-slider-unit') || '';
+      const binding = barEl.getAttribute('data-slider-binding') || '';
+      const rect = barEl.getBoundingClientRect();
+      const pct = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
       const val = Math.round(min + pct * (max - min));
-      updateSliderVisual(id, min, max, val, unit || '');
-      logMidiTx(id.toUpperCase(), val, binding || '');
+      updateSliderVisual(id, min, max, val, unit);
+      refreshVisualizers();
+      logMidiTx(id.toUpperCase(), val, binding);
+    }}
+
+    function startSliderDrag(e, barEl) {{
+      e.preventDefault();
+      applySliderPointer(barEl, e.clientX);
+      const onMove = (ev) => applySliderPointer(barEl, ev.clientX);
+      const onUp = () => {{
+        window.removeEventListener('pointermove', onMove);
+        window.removeEventListener('pointerup', onUp);
+      }};
+      window.addEventListener('pointermove', onMove);
+      window.addEventListener('pointerup', onUp);
     }}
 
     function selectSegment(groupEl, btnEl, label, binding) {{
@@ -771,9 +1083,9 @@ impl MetroHtmlRenderer {
       logMidiTx(label || 'OPTION', btnEl.textContent.trim(), binding || '');
     }}
 
-    function setDrawbar(e, trackEl, barId) {{
-      const rect = e.currentTarget.getBoundingClientRect();
-      const pct = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
+    function applyDrawbarPointer(trackEl, barId, clientY) {{
+      const rect = trackEl.getBoundingClientRect();
+      const pct = Math.max(0, Math.min(1, (clientY - rect.top) / rect.height));
       const level = Math.round(pct * 8);
       const hPct = Math.round((level / 8) * 84);
       const bar = trackEl.querySelector('.ed-drawbar-bar');
@@ -785,17 +1097,35 @@ impl MetroHtmlRenderer {
       logMidiTx(barId.toUpperCase(), level, 'DRAWBAR');
     }}
 
-    function setVertFader(e, id, min, max, binding) {{
-      const rect = e.currentTarget.getBoundingClientRect();
-      const pct = Math.max(0, Math.min(1, 1 - (e.clientY - rect.top) / rect.height));
+    function startDrawbarDrag(e, trackEl, barId) {{
+      e.preventDefault();
+      applyDrawbarPointer(trackEl, barId, e.clientY);
+      const onMove = (ev) => applyDrawbarPointer(trackEl, barId, ev.clientY);
+      const onUp = () => {{ window.removeEventListener('pointermove', onMove); window.removeEventListener('pointerup', onUp); }};
+      window.addEventListener('pointermove', onMove);
+      window.addEventListener('pointerup', onUp);
+    }}
+
+    function applyVertFaderPointer(trackEl, id, min, max, binding, clientY) {{
+      const rect = trackEl.getBoundingClientRect();
+      const pct = Math.max(0, Math.min(1, 1 - (clientY - rect.top) / rect.height));
       const val = Math.round(min + pct * (max - min));
       const fill = document.getElementById('vfill-' + id);
       const thumb = document.getElementById('vthumb-' + id);
       const label = document.getElementById('vval-' + id);
       if (fill) fill.style.height = (pct * 100) + '%';
-      if (thumb) thumb.style.bottom = 'calc(' + (pct * 100) + '% - 8px)';
+      if (thumb) thumb.style.bottom = 'calc(' + (pct * 100) + '% - ' + (pct * 16).toFixed(2) + 'px)';
       if (label) label.innerText = val + ' dB';
       logMidiTx(id.toUpperCase(), val, binding || 'FADER');
+    }}
+
+    function startVertFaderDrag(e, trackEl, id, min, max, binding) {{
+      e.preventDefault();
+      applyVertFaderPointer(trackEl, id, min, max, binding, e.clientY);
+      const onMove = (ev) => applyVertFaderPointer(trackEl, id, min, max, binding, ev.clientY);
+      const onUp = () => {{ window.removeEventListener('pointermove', onMove); window.removeEventListener('pointerup', onUp); }};
+      window.addEventListener('pointermove', onMove);
+      window.addEventListener('pointerup', onUp);
     }}
 
     function toggleFaderBtn(btn, cls, label) {{
@@ -803,10 +1133,10 @@ impl MetroHtmlRenderer {
       logMidiTx(label, btn.classList.contains(cls) ? 127 : 0, cls.toUpperCase());
     }}
 
-    function setXyPad(e, padEl, padId) {{
-      const rect = e.currentTarget.getBoundingClientRect();
-      const px = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
-      const py = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
+    function applyXyPointer(padEl, padId, clientX, clientY) {{
+      const rect = padEl.getBoundingClientRect();
+      const px = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+      const py = Math.max(0, Math.min(1, (clientY - rect.top) / rect.height));
       const vx = Math.round(px * 127);
       const vy = Math.round((1 - py) * 127);
       const dot = document.getElementById('xydot-' + padId);
@@ -814,6 +1144,15 @@ impl MetroHtmlRenderer {
       if (dot) {{ dot.style.left = (px * 100) + '%'; dot.style.top = (py * 100) + '%'; }}
       if (out) out.textContent = `X:${{vx}} · Y:${{vy}}`;
       logMidiTx('XY MORPH', vx, `X:${{vx}} Y:${{vy}}`);
+    }}
+
+    function startXyDrag(e, padEl, padId) {{
+      e.preventDefault();
+      applyXyPointer(padEl, padId, e.clientX, e.clientY);
+      const onMove = (ev) => applyXyPointer(padEl, padId, ev.clientX, ev.clientY);
+      const onUp = () => {{ window.removeEventListener('pointermove', onMove); window.removeEventListener('pointerup', onUp); }};
+      window.addEventListener('pointermove', onMove);
+      window.addEventListener('pointerup', onUp);
     }}
 
     // Metro Theme Dropdown (61 built-in hardware palettes)
@@ -940,7 +1279,7 @@ impl MetroHtmlRenderer {
     }});
   </script>
 </body>
-</html>"#,
+</html>"##,
             title = hub.title,
             subtitle = hub.subtitle,
             badge = hub.manufacturer_badge,
@@ -960,6 +1299,8 @@ impl MetroHtmlRenderer {
             specs_html = specs_html,
             banks_options_html = banks_options_html,
             presets_json = presets_json,
+            dx7_algs_json = dx7_algs_json,
+            audition_dock_html = audition_dock_html,
             sysex_banner = sysex_banner,
             initial_pivot = initial_pivot,
         )
@@ -1033,11 +1374,13 @@ impl MetroHtmlRenderer {
         match &param.widget {
             WidgetType::Slider { min, max, unit, .. } => {
                 let default_val = param.default_value.as_i64().unwrap_or(*min);
-                let pct = if *max > *min {
-                    (((default_val - *min) as f64 / (*max - *min) as f64) * 100.0).clamp(0.0, 100.0) as i64
+                let pct_f = if *max > *min {
+                    (((default_val - *min) as f64 / (*max - *min) as f64) * 100.0).clamp(0.0, 100.0)
                 } else {
-                    50
+                    50.0
                 };
+                let pct = pct_f.round() as i64;
+                let thumb_off = (pct_f / 100.0) * 12.0;
                 let unit_str = unit.as_deref().unwrap_or("");
 
                 format!(
@@ -1047,9 +1390,9 @@ impl MetroHtmlRenderer {
                         <span>{name}</span>
                         <span class="ed-param-meta">{midi_badge_html}<span class="ed-param-val" id="val-{id}">{val}{unit}</span></span>
                       </div>
-                      <div class="metro-slider-bar" data-slider-id="{id}" data-slider-min="{min}" data-slider-max="{max}" data-slider-default="{val}" data-slider-unit="{unit}" onclick="setSlider(event, '{id}', {min}, {max}, '{unit}', '{midi_badge_str}')">
+                      <div class="metro-slider-bar" data-slider-id="{id}" data-slider-min="{min}" data-slider-max="{max}" data-slider-default="{val}" data-slider-unit="{unit}" data-slider-binding="{midi_badge_str}" onpointerdown="startSliderDrag(event, this)">
                         <div class="metro-slider-fill" id="fill-{id}" style="width: {pct}%;"></div>
-                        <div class="metro-slider-thumb" id="thumb-{id}" style="left: calc({pct}% - 7px);"></div>
+                        <div class="metro-slider-thumb" id="thumb-{id}" style="left: calc({pct}% - {thumb_off:.2}px);"></div>
                       </div>
                     </div>
                     "#,
@@ -1060,6 +1403,7 @@ impl MetroHtmlRenderer {
                     min = min,
                     max = max,
                     pct = pct,
+                    thumb_off = thumb_off,
                     midi_badge_html = midi_badge_html,
                     midi_badge_str = midi_badge_str,
                 )
@@ -1073,7 +1417,7 @@ impl MetroHtmlRenderer {
                       <span style="font-size:12px;font-weight:700;">{name}</span>
                       <div style="display:flex;align-items:center;gap:8px;">
                         {midi_badge_html}
-                        <div class="metro-toggle-box {active_class}" onclick="toggleSwitch(this, '{name}', '{midi_badge_str}')">
+                        <div class="metro-toggle-box {active_class}" data-toggle-id="{id}" onclick="toggleSwitch(this, '{name}', '{midi_badge_str}')">
                           <div class="thumb"></div>
                         </div>
                         <span style="font-size:11px;font-weight:700;text-transform:uppercase;">{label}</span>
@@ -1081,6 +1425,7 @@ impl MetroHtmlRenderer {
                     </div>
                     "#,
                     name = param.name,
+                    id = param.id,
                     active_class = active_class,
                     label = on_label,
                     midi_badge_html = midi_badge_html,
@@ -1098,7 +1443,7 @@ impl MetroHtmlRenderer {
                     let cls = if idx == default_idx { "ed-seg-btn is-active" } else { "ed-seg-btn" };
                     format!(r#"<button type="button" class="{cls}" onclick="selectSegment(this.parentElement, this, '{name}', '{midi_badge_str}')">{opt}</button>"#, name = param.name, midi_badge_str = midi_badge_str)
                 }).collect();
-                let cols = options.len().clamp(1, 4);
+                let cols = if options.len() >= 5 { 3 } else { options.len().clamp(1, 4) };
 
                 format!(
                     r#"
@@ -1107,89 +1452,75 @@ impl MetroHtmlRenderer {
                         <span style="text-transform:uppercase;letter-spacing:0.06em;opacity:0.9;">{name}</span>
                         {midi_badge_html}
                       </div>
-                      <div class="ed-seg-grid" style="grid-template-columns: repeat({cols}, 1fr);">
+                      <div class="ed-seg-grid" data-seg-id="{id}" style="grid-template-columns: repeat({cols}, minmax(0, 1fr));">
                         {buttons}
                       </div>
                     </div>
                     "#,
                     name = param.name,
+                    id = param.id,
                     cols = cols,
                     buttons = buttons_html,
                     midi_badge_html = midi_badge_html,
                 )
             }
-            WidgetType::Envelope { .. } => {
+            WidgetType::Envelope { attack_id, decay_id, sustain_id, release_id, .. } => {
                 format!(
                     r##"
-                    <div class="ed-viz-box metro-card-panel">
+                    <div class="ed-viz-box metro-card-panel" data-viz-type="envelope" data-env-att="{att}" data-env-dec="{dec}" data-env-sus="{sus}" data-env-rel="{rel}">
                       <div class="ed-viz-head"><span>{name}</span><span>ADSR CONTOUR</span></div>
                       <svg viewBox="0 0 260 76" width="100%" height="76" style="background: rgba(0,0,0,0.38); display: block;">
                         <line x1="8" y1="68" x2="252" y2="68" stroke="rgba(255,255,255,0.22)" stroke-width="1" />
                         <line x1="8" y1="38" x2="252" y2="38" stroke="rgba(255,255,255,0.12)" stroke-dasharray="3 3" stroke-width="1" />
-                        <polygon points="10,68 48,12 114,32 184,32 246,68" fill="rgba(255,255,255,0.16)" />
-                        <polyline points="10,68 48,12 114,32 184,32 246,68" fill="none" stroke="#ffffff" stroke-width="2.5" />
-                        <rect x="45" y="9" width="6" height="6" fill="#ffffff" />
-                        <rect x="111" y="29" width="6" height="6" fill="#ffffff" />
-                        <rect x="181" y="29" width="6" height="6" fill="#ffffff" />
+                        <polygon class="env-poly" points="10,68 48,12 114,32 184,32 246,68" fill="rgba(255,255,255,0.16)" />
+                        <polyline class="env-line" points="10,68 48,12 114,32 184,32 246,68" fill="none" stroke="#ffffff" stroke-width="2.5" />
+                        <rect class="env-n1" x="45" y="9" width="6" height="6" fill="#ffffff" />
+                        <rect class="env-n2" x="111" y="29" width="6" height="6" fill="#ffffff" />
+                        <rect class="env-n3" x="181" y="29" width="6" height="6" fill="#ffffff" />
                       </svg>
                     </div>
                     "##,
                     name = param.name,
+                    att = attack_id,
+                    dec = decay_id,
+                    sus = sustain_id,
+                    rel = release_id,
                 )
             }
-            WidgetType::FilterCurve { filter_type, slope_db, .. } => {
+            WidgetType::FilterCurve { cutoff_id, resonance_id, filter_type, slope_db } => {
                 format!(
                     r##"
-                    <div class="ed-viz-box metro-card-panel">
+                    <div class="ed-viz-box metro-card-panel" data-viz-type="filter" data-flt-cut="{cut}" data-flt-res="{res}">
                       <div class="ed-viz-head"><span>{name}</span><span>{filter_type} · {slope_db} dB/OCT</span></div>
                       <svg viewBox="0 0 260 78" width="100%" height="78" style="background: rgba(0,0,0,0.40); display: block;">
                         <line x1="8" y1="64" x2="252" y2="64" stroke="rgba(255,255,255,0.2)" stroke-width="1" />
                         <line x1="65" y1="8" x2="65" y2="70" stroke="rgba(255,255,255,0.12)" stroke-width="1" />
                         <line x1="135" y1="8" x2="135" y2="70" stroke="rgba(255,255,255,0.12)" stroke-width="1" />
                         <line x1="200" y1="8" x2="200" y2="70" stroke="rgba(255,255,255,0.12)" stroke-width="1" />
-                        <path d="M8,36 L124,36 Q148,36 156,14 Q165,36 196,68 L252,70 L252,76 L8,76 Z" fill="rgba(255,255,255,0.14)" />
-                        <path d="M8,36 L124,36 Q148,36 156,14 Q165,36 196,68 L252,70" fill="none" stroke="#ffffff" stroke-width="2.5" />
-                        <rect x="153" y="11" width="6" height="6" fill="#38bdf8" />
+                        <path class="flt-fill" d="M8,36 L124,36 Q148,36 156,14 Q165,36 196,68 L252,70 L252,76 L8,76 Z" fill="rgba(255,255,255,0.14)" />
+                        <path class="flt-stroke" d="M8,36 L124,36 Q148,36 156,14 Q165,36 196,68 L252,70" fill="none" stroke="#ffffff" stroke-width="2.5" />
+                        <rect class="flt-peak" x="153" y="11" width="6" height="6" fill="#38bdf8" />
                       </svg>
                     </div>
                     "##,
                     name = param.name,
+                    cut = cutoff_id,
+                    res = resonance_id,
                     filter_type = filter_type,
                     slope_db = slope_db,
                 )
             }
-            WidgetType::FmAlgorithm { operator_count, .. } => {
+            WidgetType::FmAlgorithm { algorithm_id, feedback_id, operator_count } => {
                 format!(
                     r##"
-                    <div class="ed-viz-box metro-card-panel">
-                      <div class="ed-viz-head"><span>{name}</span><span>{ops}-OP · ALG 01</span></div>
-                      <svg viewBox="0 0 260 92" width="100%" height="92" style="background: rgba(0,0,0,0.42); display: block;">
-                        <!-- Feedback loop around OP 6 -->
-                        <polyline points="214,18 232,18 232,6 196,6 196,12" fill="none" stroke="#f59e0b" stroke-width="1.6" />
-                        <!-- Modulator -> Carrier routing arrows -->
-                        <line x1="70" y1="30" x2="70" y2="56" stroke="#ffffff" stroke-width="1.8" />
-                        <line x1="196" y1="26" x2="196" y2="38" stroke="#ffffff" stroke-width="1.8" />
-                        <line x1="196" y1="54" x2="196" y2="62" stroke="#ffffff" stroke-width="1.8" />
-                        <line x1="142" y1="30" x2="142" y2="56" stroke="#ffffff" stroke-width="1.8" />
-                        <!-- Modulators (top row) -->
-                        <rect x="52" y="12" width="36" height="18" fill="#1e293b" stroke="#94a3b8" stroke-width="1.4" />
-                        <text x="70" y="24" text-anchor="middle" fill="#e2e8f0" font-size="10" font-family="monospace" font-weight="700">OP 2</text>
-                        <rect x="124" y="12" width="36" height="18" fill="#1e293b" stroke="#94a3b8" stroke-width="1.4" />
-                        <text x="142" y="24" text-anchor="middle" fill="#e2e8f0" font-size="10" font-family="monospace" font-weight="700">OP 4</text>
-                        <rect x="178" y="12" width="36" height="15" fill="#1e293b" stroke="#f59e0b" stroke-width="1.6" />
-                        <text x="196" y="23" text-anchor="middle" fill="#fbbf24" font-size="10" font-family="monospace" font-weight="700">OP 6</text>
-                        <rect x="178" y="38" width="36" height="15" fill="#1e293b" stroke="#94a3b8" stroke-width="1.4" />
-                        <text x="196" y="49" text-anchor="middle" fill="#e2e8f0" font-size="10" font-family="monospace" font-weight="700">OP 5</text>
-                        <!-- Carriers (bottom output bus) -->
-                        <rect x="52" y="58" width="36" height="20" fill="#ffffff" />
-                        <text x="70" y="72" text-anchor="middle" fill="#000000" font-size="10" font-family="monospace" font-weight="900">OP 1</text>
-                        <rect x="124" y="58" width="36" height="20" fill="#ffffff" />
-                        <text x="142" y="72" text-anchor="middle" fill="#000000" font-size="10" font-family="monospace" font-weight="900">OP 3</text>
-                        <line x1="36" y1="84" x2="226" y2="84" stroke="#38bdf8" stroke-width="2" />
-                      </svg>
+                    <div class="ed-viz-box metro-card-panel" data-viz-type="fm" data-fm-alg="{alg}" data-fm-fb="{fb}">
+                      <div class="ed-viz-head"><span>{name}</span><span class="fm-badge">{ops}-OP · ALG 01 · FB 0</span></div>
+                      <svg viewBox="0 0 260 98" width="100%" height="98" style="background: rgba(0,0,0,0.44); display: block;"></svg>
                     </div>
                     "##,
                     name = param.name,
+                    alg = algorithm_id,
+                    fb = feedback_id,
                     ops = operator_count,
                 )
             }
@@ -1205,7 +1536,7 @@ impl MetroHtmlRenderer {
                         r#"
                         <div class="ed-drawbar-col">
                           <span style="font-size:9px;font-family:monospace;font-weight:700;">{lbl}</span>
-                          <div class="ed-drawbar-track" onclick="setDrawbar(event, this, '{id}')">
+                          <div class="ed-drawbar-track" onpointerdown="startDrawbarDrag(event, this, '{id}')">
                             <div class="ed-drawbar-bar" style="height:{pct}%;"></div>
                             <div class="ed-drawbar-tip" style="top:{pct}%;background:{tip_col};"></div>
                           </div>
@@ -1230,7 +1561,7 @@ impl MetroHtmlRenderer {
                     r#"
                     <div class="ed-viz-box metro-card-panel">
                       <div class="ed-viz-head"><span>{name}</span><span id="xyval-{id}">X:64 · Y:64</span></div>
-                      <div class="ed-xypad" onclick="setXyPad(event, this, '{id}')">
+                      <div class="ed-xypad" onpointerdown="startXyDrag(event, this, '{id}')">
                         <div style="position:absolute;left:50%;top:0;bottom:0;width:1px;background:rgba(255,255,255,0.2);"></div>
                         <div style="position:absolute;top:50%;left:0;right:0;height:1px;background:rgba(255,255,255,0.2);"></div>
                         <div id="xydot-{id}" style="position:absolute;left:50%;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;background:#ffffff;border:2px solid #000000;"></div>
@@ -1298,11 +1629,13 @@ impl MetroHtmlRenderer {
             }
             WidgetType::FaderStrip { channel_num, min_db, max_db, meter_level, .. } => {
                 let default_db = param.default_value.as_i64().unwrap_or(0);
-                let pct = if *max_db > *min_db {
-                    ((default_db - *min_db) as f64 / (*max_db - *min_db) as f64 * 100.0).clamp(0.0, 100.0) as i64
+                let pct_f = if *max_db > *min_db {
+                    ((default_db - *min_db) as f64 / (*max_db - *min_db) as f64 * 100.0).clamp(0.0, 100.0)
                 } else {
-                    75
+                    75.0
                 };
+                let pct = pct_f.round() as i64;
+                let vthumb_off = (pct_f / 100.0) * 16.0;
                 let ch_label = if param.name.eq_ignore_ascii_case("MASTER") {
                     "MASTER".to_string()
                 } else {
@@ -1317,9 +1650,9 @@ impl MetroHtmlRenderer {
                         <button type="button" class="ed-fader-btn" onclick="toggleFaderBtn(this, 'is-solo', '{ch_label} SOLO')">S</button>
                       </div>
                       <div class="ed-vfader-well">
-                        <div class="ed-vfader-track" onclick="setVertFader(event, '{id}', {min}, {max}, '{midi_badge_str}')">
+                        <div class="ed-vfader-track" onpointerdown="startVertFaderDrag(event, this, '{id}', {min}, {max}, '{midi_badge_str}')">
                           <div class="ed-vfader-fill" id="vfill-{id}" style="height: {pct}%;"></div>
-                          <div class="ed-vfader-thumb" id="vthumb-{id}" style="bottom: calc({pct}% - 8px);"></div>
+                          <div class="ed-vfader-thumb" id="vthumb-{id}" style="bottom: calc({pct}% - {vthumb_off:.2}px);"></div>
                         </div>
                         <div class="ed-vmeter">
                           <div class="ed-vmeter-bar" style="height: {meter}%;"></div>
@@ -1334,24 +1667,29 @@ impl MetroHtmlRenderer {
                     min = min_db,
                     max = max_db,
                     pct = pct,
+                    vthumb_off = vthumb_off,
                     meter = meter_level,
                     val = default_db,
                     midi_badge_str = midi_badge_str,
                     midi_badge_html = midi_badge_html,
                 )
             }
-            WidgetType::ParametricEq { .. } => {
+            WidgetType::ParametricEq { low_gain_id, low_mid_gain_id, high_mid_gain_id, high_gain_id } => {
                 format!(
                     r##"
-                    <div class="ed-viz-box metro-card-panel">
+                    <div class="ed-viz-box metro-card-panel" data-viz-type="eq" data-eq-l="{l}" data-eq-lm="{lm}" data-eq-hm="{hm}" data-eq-h="{h}">
                       <div class="ed-viz-head"><span>{name}</span><span>4-BAND CURVE</span></div>
                       <svg viewBox="0 0 260 76" width="100%" height="76" style="background: rgba(0,0,0,0.38); display: block;">
                         <line x1="8" y1="38" x2="252" y2="38" stroke="rgba(255,255,255,0.3)" stroke-width="1" />
-                        <polyline points="8,38 45,28 105,46 175,24 230,20 252,32" fill="none" stroke="#ffffff" stroke-width="2.5" />
+                        <polyline class="eq-line" points="8,38 48,28 106,46 168,24 224,20 252,38" fill="none" stroke="#ffffff" stroke-width="2.5" />
                       </svg>
                     </div>
                     "##,
                     name = param.name,
+                    l = low_gain_id,
+                    lm = low_mid_gain_id,
+                    hm = high_mid_gain_id,
+                    h = high_gain_id,
                 )
             }
             WidgetType::RoutingMatrix { topologies } => {
