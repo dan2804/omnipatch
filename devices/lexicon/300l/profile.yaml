@@ -20,3 +20,105 @@ banks:
 - name: Preset Programs
   type: ROM
   size: 100
+parameters:
+- id: fx_algo
+  name: DSP Engine / Algorithm
+  section: Effects
+  type: enum
+  options:
+  - Hall / Space
+  - Mod Delay
+  - Chorus / Pitch
+  - Amp / Drive
+  - Multi-Chain
+  default: Hall / Space
+  cc: 12
+- id: time_decay
+  name: Time / Decay / Rate
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 64
+  cc: 14
+- id: feedback_depth
+  name: Feedback / Depth / Gain
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 46
+  cc: 15
+- id: tone_filter
+  name: Tone / Filter Cutoff
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 80
+  cc: 74
+- id: mod_rate
+  name: Modulation Rate
+  section: LFO & Modulation
+  type: range
+  min: 0
+  max: 127
+  default: 42
+  cc: 16
+- id: mod_depth
+  name: Modulation Depth
+  section: LFO & Modulation
+  type: range
+  min: 0
+  max: 127
+  default: 32
+  cc: 93
+- id: wet_mix
+  name: Wet / Dry Mix
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 48
+  cc: 91
+- id: eq_low
+  name: EQ Low
+  section: EQ & Dynamics
+  type: range
+  min: -12
+  max: 12
+  default: 1
+  cc: 20
+  unit: ' dB'
+- id: eq_mid
+  name: EQ Mid
+  section: EQ & Dynamics
+  type: range
+  min: -12
+  max: 12
+  default: 0
+  cc: 21
+  unit: ' dB'
+- id: eq_high
+  name: EQ High
+  section: EQ & Dynamics
+  type: range
+  min: -12
+  max: 12
+  default: 2
+  cc: 22
+  unit: ' dB'
+- id: output_level
+  name: Output Level
+  section: Global
+  type: range
+  min: 0
+  max: 127
+  default: 108
+  cc: 7
+- id: bypass
+  name: Effect Active
+  section: Performance
+  type: boolean
+  default: true
+  cc: 102

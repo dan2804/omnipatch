@@ -18,3 +18,148 @@ sysex:
 banks:
 - Bank A
 - Bank B
+parameters:
+- id: algorithm
+  name: Digitone FM Algorithm
+  section: FM Algorithm
+  type: range
+  min: 1
+  max: 8
+  default: 1
+  cc: 90
+- id: feedback
+  name: FM Feedback
+  section: FM Algorithm
+  type: range
+  min: 0
+  max: 127
+  default: 36
+  cc: 75
+- id: op1_ratio
+  name: Op C Ratio
+  section: Operators 1–4
+  type: range
+  min: 0
+  max: 31
+  default: 1
+  cc: 91
+- id: op2_ratio
+  name: Op A/B Ratio
+  section: Operators 1–4
+  type: range
+  min: 0
+  max: 31
+  default: 2
+  cc: 92
+- id: harmonics
+  name: FM Harmonics
+  section: Operators 1–4
+  type: range
+  min: 0
+  max: 127
+  default: 48
+  cc: 70
+- id: detune
+  name: Operator Detune
+  section: Operators 1–4
+  type: range
+  min: 0
+  max: 127
+  default: 18
+  cc: 71
+- id: op_mix
+  name: X / Y Operator Mix
+  section: Operators 1–4
+  type: range
+  min: 0
+  max: 127
+  default: 64
+  cc: 76
+- id: filter_cutoff
+  name: Multimode Filter Cutoff
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 86
+  cc: 74
+- id: filter_resonance
+  name: Filter Resonance
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 30
+  cc: 71
+- id: base_width
+  name: Base-Width Filter
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 24
+  cc: 77
+- id: amp_attack
+  name: Amp Attack
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 4
+  cc: 104
+- id: amp_decay
+  name: Amp Decay
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 56
+  cc: 105
+- id: amp_sustain
+  name: Amp Sustain
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 92
+  cc: 106
+- id: amp_release
+  name: Amp Release
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 42
+  cc: 107
+- id: overdrive
+  name: Overdrive
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 28
+  cc: 81
+- id: chorus_send
+  name: Chorus Send
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 34
+  cc: 82
+- id: delay_send
+  name: Delay Send
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 30
+  cc: 83
+- id: reverb_send
+  name: Reverb Send
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 38
+  cc: 84

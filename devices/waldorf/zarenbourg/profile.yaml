@@ -22,3 +22,56 @@ banks:
 - name: Physical Modeled Pianos
   type: ROM
   size: 32
+parameters:
+- id: ep_model
+  name: Physical EP Model
+  section: Piano Engine
+  type: enum
+  options:
+  - Rhodes MkI
+  - Wurlitzer
+  - Clavinet
+  - CP-70
+  - FM EP
+  default: Rhodes MkI
+  cc: 14
+- id: bell_tone
+  name: Tine / Bell Hardness
+  section: Piano Engine
+  type: range
+  min: 0
+  max: 127
+  default: 68
+  cc: 74
+- id: drive
+  name: Tube Preamp Overdrive
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 34
+  cc: 71
+- id: trem_depth
+  name: Stereo Tremolo Depth
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 42
+  cc: 92
+- id: chorus
+  name: Analog Chorus
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 30
+  cc: 93
+- id: reverb
+  name: Hall / Spring Reverb
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 38
+  cc: 91

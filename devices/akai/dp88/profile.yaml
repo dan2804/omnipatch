@@ -16,3 +16,68 @@ banks:
 - name: Routing Memories
   type: RAM
   size: 32
+parameters:
+- id: fader_1
+  name: Control 1 (Volume)
+  section: Faders & Knobs
+  type: range
+  min: 0
+  max: 127
+  default: 108
+  cc: 7
+- id: fader_2
+  name: Control 2 (Modulation)
+  section: Faders & Knobs
+  type: range
+  min: 0
+  max: 127
+  default: 0
+  cc: 1
+- id: fader_3
+  name: Control 3 (Cutoff)
+  section: Faders & Knobs
+  type: range
+  min: 0
+  max: 127
+  default: 84
+  cc: 74
+- id: fader_4
+  name: Control 4 (Resonance)
+  section: Faders & Knobs
+  type: range
+  min: 0
+  max: 127
+  default: 32
+  cc: 71
+- id: fader_5
+  name: Control 5 (Attack)
+  section: Faders & Knobs
+  type: range
+  min: 0
+  max: 127
+  default: 8
+  cc: 73
+- id: fader_6
+  name: Control 6 (Release)
+  section: Faders & Knobs
+  type: range
+  min: 0
+  max: 127
+  default: 44
+  cc: 72
+- id: fader_7
+  name: Control 7 (Reverb)
+  section: Faders & Knobs
+  type: range
+  min: 0
+  max: 127
+  default: 38
+  cc: 91
+- id: fader_8
+  name: Control 8 (Pan)
+  section: Faders & Knobs
+  type: range
+  min: 0
+  max: 127
+  default: 64
+  cc: 10

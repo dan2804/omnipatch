@@ -23,3 +23,125 @@ banks:
 - name: Sampled User Kits
   count: 32
   description: User 0.2s 12-Bit Sampling Slots & Lo-Fi Beatbox Performer
+parameters:
+- id: bd_tune
+  name: Kick / Pad 1 Tune
+  section: Drum Voices
+  type: range
+  min: 0
+  max: 127
+  default: 58
+  cc: 20
+- id: bd_decay
+  name: Kick / Pad 1 Decay
+  section: Drum Voices
+  type: range
+  min: 0
+  max: 127
+  default: 72
+  cc: 21
+- id: sd_tune
+  name: Snare / Pad 2 Tune
+  section: Drum Voices
+  type: range
+  min: 0
+  max: 127
+  default: 64
+  cc: 22
+- id: sd_snap
+  name: Snare / Pad 2 Snap
+  section: Drum Voices
+  type: range
+  min: 0
+  max: 127
+  default: 76
+  cc: 23
+- id: hh_decay
+  name: Hi-Hat Decay
+  section: Drum Voices
+  type: range
+  min: 0
+  max: 127
+  default: 42
+  cc: 24
+- id: filter_cutoff
+  name: Voice / Master Filter Cutoff
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 92
+  cc: 74
+- id: filter_resonance
+  name: Filter Resonance
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 26
+  cc: 71
+- id: env_attack
+  name: Pad Attack
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 2
+  cc: 73
+- id: env_decay
+  name: Pad Decay
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 54
+  cc: 75
+- id: env_release
+  name: Pad Release
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 32
+  cc: 72
+- id: swing
+  name: Groove Swing
+  section: Sequencer
+  type: range
+  min: 50
+  max: 75
+  default: 56
+  cc: 14
+  unit: '%'
+- id: tempo
+  name: Pattern Tempo
+  section: Sequencer
+  type: range
+  min: 40
+  max: 260
+  default: 122
+  unit: ' BPM'
+- id: drive
+  name: Master Saturation / Comp
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 28
+  cc: 92
+- id: reverb
+  name: Ambience / Room Reverb
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 30
+  cc: 91
+- id: master_vol
+  name: Master Level
+  section: Global
+  type: range
+  min: 0
+  max: 127
+  default: 112
+  cc: 7

@@ -20,3 +20,74 @@ banks:
 - name: Mastering Presets
   type: ROM
   size: 100
+parameters:
+- id: eq_low_gain
+  name: 5-Band EQ Low
+  section: EQ & Dynamics
+  type: range
+  min: -12
+  max: 12
+  default: 1
+  cc: 20
+  unit: ' dB'
+- id: eq_low_mid_gain
+  name: 5-Band EQ Low-Mid
+  section: EQ & Dynamics
+  type: range
+  min: -12
+  max: 12
+  default: -1
+  cc: 21
+  unit: ' dB'
+- id: eq_high_mid_gain
+  name: 5-Band EQ High-Mid
+  section: EQ & Dynamics
+  type: range
+  min: -12
+  max: 12
+  default: 1
+  cc: 22
+  unit: ' dB'
+- id: eq_high_gain
+  name: 5-Band EQ High
+  section: EQ & Dynamics
+  type: range
+  min: -12
+  max: 12
+  default: 2
+  cc: 23
+  unit: ' dB'
+- id: mb_thresh
+  name: 3-Band Comp Threshold
+  section: EQ & Dynamics
+  type: range
+  min: -40
+  max: 0
+  default: -14
+  cc: 25
+  unit: ' dB'
+- id: mb_ratio
+  name: 3-Band Comp Ratio
+  section: EQ & Dynamics
+  type: range
+  min: 1
+  max: 10
+  default: 3
+  cc: 26
+- id: limiter_ceil
+  name: Soft-Clip Ceiling
+  section: EQ & Dynamics
+  type: range
+  min: -12
+  max: 0
+  default: -1
+  cc: 27
+  unit: ' dB'
+- id: output_level
+  name: Master Output Gain
+  section: Global
+  type: range
+  min: 0
+  max: 127
+  default: 112
+  cc: 7

@@ -20,3 +20,130 @@ banks:
 - name: Preset Combinations
   type: ROM
   size: 32
+parameters:
+- id: drawbar_16
+  name: Drawbar 16'
+  section: Drawbars
+  type: range
+  min: 0
+  max: 8
+  default: 8
+  cc: 16
+- id: drawbar_513
+  name: Drawbar 5⅓'
+  section: Drawbars
+  type: range
+  min: 0
+  max: 8
+  default: 8
+  cc: 17
+- id: drawbar_8
+  name: Drawbar 8'
+  section: Drawbars
+  type: range
+  min: 0
+  max: 8
+  default: 8
+  cc: 18
+- id: drawbar_4
+  name: Drawbar 4'
+  section: Drawbars
+  type: range
+  min: 0
+  max: 8
+  default: 5
+  cc: 19
+- id: drawbar_223
+  name: Drawbar 2⅔'
+  section: Drawbars
+  type: range
+  min: 0
+  max: 8
+  default: 0
+  cc: 20
+- id: drawbar_2
+  name: Drawbar 2'
+  section: Drawbars
+  type: range
+  min: 0
+  max: 8
+  default: 4
+  cc: 21
+- id: drawbar_135
+  name: Drawbar 1⅗'
+  section: Drawbars
+  type: range
+  min: 0
+  max: 8
+  default: 0
+  cc: 22
+- id: drawbar_113
+  name: Drawbar 1⅓'
+  section: Drawbars
+  type: range
+  min: 0
+  max: 8
+  default: 0
+  cc: 23
+- id: drawbar_1
+  name: Drawbar 1'
+  section: Drawbars
+  type: range
+  min: 0
+  max: 8
+  default: 6
+  cc: 24
+- id: perc_on
+  name: Harmonic Percussion
+  section: Organ Engine
+  type: boolean
+  default: true
+  cc: 80
+- id: perc_harm
+  name: Percussion Harmonic
+  section: Organ Engine
+  type: enum
+  options:
+  - 2nd
+  - 3rd
+  default: 3rd
+  cc: 81
+- id: vibrato_mode
+  name: Scanner Vibrato / Chorus
+  section: Organ Engine
+  type: enum
+  options:
+  - V1
+  - C1
+  - V2
+  - C2
+  - V3
+  - C3
+  default: C3
+  cc: 19
+- id: rotary_speed
+  name: Leslie Rotary Speaker
+  section: Effects
+  type: enum
+  options:
+  - Stop
+  - Chorale
+  - Tremolo
+  default: Chorale
+  cc: 68
+- id: overdrive
+  name: Tube Overdrive
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 44
+  cc: 20
+- id: reverb
+  name: Spring / Hall Reverb
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 36
+  cc: 91

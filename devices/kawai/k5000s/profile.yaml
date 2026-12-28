@@ -24,3 +24,100 @@ banks:
 - name: Studio Keyboard Presets
   count: 128
   description: Bells, Glass Organs, Celli, Vocal Formants & Arpeggios
+parameters:
+- id: harm_low
+  name: Harmonic Band 1–16
+  section: Additive Engine
+  type: range
+  min: 0
+  max: 127
+  default: 108
+  cc: 14
+- id: harm_mid
+  name: Harmonic Band 17–48
+  section: Additive Engine
+  type: range
+  min: 0
+  max: 127
+  default: 74
+  cc: 15
+- id: harm_high
+  name: Harmonic Band 49–128
+  section: Additive Engine
+  type: range
+  min: 0
+  max: 127
+  default: 42
+  cc: 16
+- id: formant_bias
+  name: 128-Band Formant Filter Bias
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 64
+  cc: 17
+- id: filter_cutoff
+  name: DCF Filter Cutoff
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 86
+  cc: 74
+- id: filter_resonance
+  name: DCF Resonance
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 30
+  cc: 71
+- id: env_attack
+  name: Harmonic Attack
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 12
+  cc: 73
+- id: env_decay
+  name: Harmonic Decay
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 56
+  cc: 75
+- id: env_sustain
+  name: Harmonic Sustain
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 94
+  cc: 79
+- id: env_release
+  name: Harmonic Release
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 48
+  cc: 72
+- id: reverb_depth
+  name: Reverb Depth
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 40
+  cc: 91
+- id: chorus_depth
+  name: Chorus / Ensemble
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 32
+  cc: 93

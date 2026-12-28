@@ -18,3 +18,92 @@ banks:
 - name: Neural Models Bank
   type: RAM
   size: 200
+parameters:
+- id: resyn1_model
+  name: Resynator / Driver 1 Model
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 24
+  cc: 14
+- id: resyn2_model
+  name: Resynator / Resonator 2 Model
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 48
+  cc: 15
+- id: xy_x
+  name: Scape / Sphere Joystick X
+  section: Performance
+  type: range
+  min: 0
+  max: 127
+  default: 64
+  cc: 16
+- id: xy_y
+  name: Scape / Sphere Joystick Y
+  section: Performance
+  type: range
+  min: 0
+  max: 127
+  default: 64
+  cc: 17
+- id: filter_cutoff
+  name: Blender / Filter Cutoff
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 84
+  cc: 74
+- id: filter_resonance
+  name: Filter Resonance
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 30
+  cc: 71
+- id: env_attack
+  name: Amp Attack
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 14
+  cc: 73
+- id: env_decay
+  name: Amp Decay
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 56
+  cc: 75
+- id: env_sustain
+  name: Amp Sustain
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 98
+  cc: 79
+- id: env_release
+  name: Amp Release
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 52
+  cc: 72
+- id: fx_reverb
+  name: Spatial Reverb
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 44
+  cc: 91

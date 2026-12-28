@@ -31,3 +31,184 @@ banks:
 - name: Bank D - Splits & Performances
   count: 128
   description: Key-Split Performance Layers, Arpeggios & Motion Synths
+parameters:
+- id: osc1_wave
+  name: Osc 1 Waveform
+  section: Oscillators
+  type: enum
+  options:
+  - Sine
+  - Triangle
+  - Sawtooth
+  - Pulse
+  - Wavetable
+  default: Sawtooth
+  cc: 20
+- id: osc1_shape
+  name: Osc 1 Shape / PW
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 64
+  cc: 21
+- id: osc2_wave
+  name: Osc 2 Waveform
+  section: Oscillators
+  type: enum
+  options:
+  - Sine
+  - Triangle
+  - Sawtooth
+  - Pulse
+  - Wavetable
+  default: Sawtooth
+  cc: 24
+- id: osc2_detune
+  name: Osc 2 Fine Detune
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 68
+  cc: 26
+- id: sub_osc
+  name: Sub Oscillator
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 46
+  cc: 29
+- id: ring_mod
+  name: Ring Mod / Noise
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 0
+  cc: 30
+- id: filter_type
+  name: Analog Filter Type
+  section: Filter
+  type: enum
+  options:
+  - Classic 24dB
+  - Classic 12dB
+  - Acid 24dB
+  - BP
+  - HP
+  default: Classic 24dB
+  cc: 106
+- id: filter_cutoff
+  name: Filter Cutoff
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 82
+  cc: 74
+- id: filter_resonance
+  name: Filter Resonance
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 36
+  cc: 71
+- id: filter_overdrive
+  name: Pre-Filter Overdrive
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 28
+  cc: 114
+- id: filter_env_amt
+  name: Filter Mod Env Depth
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 84
+  cc: 105
+- id: amp_attack
+  name: Amp Attack
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 6
+  cc: 90
+- id: amp_decay
+  name: Amp Decay
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 56
+  cc: 91
+- id: amp_sustain
+  name: Amp Sustain
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 104
+  cc: 92
+- id: amp_release
+  name: Amp Release
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 44
+  cc: 93
+- id: lfo1_rate
+  name: LFO 1 Speed
+  section: LFO & Modulation
+  type: range
+  min: 0
+  max: 127
+  default: 44
+  cc: 18
+- id: lfo2_rate
+  name: LFO 2 Speed
+  section: LFO & Modulation
+  type: range
+  min: 0
+  max: 127
+  default: 30
+  cc: 19
+- id: glide
+  name: Glide / Portamento
+  section: LFO & Modulation
+  type: range
+  min: 0
+  max: 127
+  default: 10
+  cc: 5
+- id: fx_dist
+  name: Analog Distortion
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 22
+  cc: 94
+- id: fx_chorus
+  name: Chorus Mix
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 34
+  cc: 93
+- id: fx_reverb
+  name: Delay / Reverb Mix
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 38
+  cc: 84

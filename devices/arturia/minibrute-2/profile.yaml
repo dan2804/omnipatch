@@ -17,3 +17,124 @@ sysex:
     dump_patch: F0 00 20 6B 04 01 [prog] F7
 banks:
 - Preset Patches
+parameters:
+- id: osc1_wave
+  name: Osc 1 Wave / Digital Type
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 48
+  cc: 9
+- id: osc1_metalizer
+  name: Metalizer / Timbre
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 34
+  cc: 12
+- id: osc1_ultrasaw
+  name: UltraSaw / Shape
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 42
+  cc: 13
+- id: osc2_tune
+  name: Osc 2 Pitch / Sub
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 64
+  cc: 14
+- id: filter_cutoff
+  name: Steiner-Parker Cutoff
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 82
+  cc: 74
+- id: filter_resonance
+  name: Steiner-Parker Resonance
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 36
+  cc: 71
+- id: brute_factor
+  name: Brute Factor / Ladder Drive
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 30
+  cc: 18
+- id: filter_env_amt
+  name: Filter Env Amount
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 82
+  cc: 24
+- id: amp_attack
+  name: Amp Attack
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 6
+  cc: 73
+- id: amp_decay
+  name: Amp Decay
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 56
+  cc: 75
+- id: amp_sustain
+  name: Amp Sustain
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 102
+  cc: 28
+- id: amp_release
+  name: Amp Release
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 44
+  cc: 72
+- id: lfo_rate
+  name: LFO 1 Rate
+  section: LFO & Modulation
+  type: range
+  min: 0
+  max: 127
+  default: 44
+  cc: 3
+- id: glide
+  name: Glide Time
+  section: LFO & Modulation
+  type: range
+  min: 0
+  max: 127
+  default: 10
+  cc: 5
+- id: fx_mix
+  name: Stereo Mod / Delay / Reverb
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 36
+  cc: 91

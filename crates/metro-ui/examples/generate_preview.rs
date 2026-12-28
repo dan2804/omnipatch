@@ -37,6 +37,9 @@ fn main() -> anyhow::Result<()> {
         ("roland/v-synth-gt/profile.yaml", "editor_roland_vsynth_gt.html"),
         ("yamaha/montage/profile.yaml", "editor_yamaha_montage.html"),
         ("korg/minilogue-xd/profile.yaml", "editor_korg_minilogue_xd.html"),
+        ("access/virus-ti/profile.yaml", "editor_access_virus_ti.html"),
+        ("waldorf/blofeld/profile.yaml", "editor_waldorf_blofeld.html"),
+        ("strymon/bigsky/profile.yaml", "editor_strymon_bigsky.html"),
     ];
     for (rel, out_name) in flagship_profiles {
         let full = dev_root.join(rel);

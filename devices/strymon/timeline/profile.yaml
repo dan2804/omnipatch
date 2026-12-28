@@ -168,3 +168,83 @@ banks:
 - Bank 148
 - Bank 149
 - Bank 150
+parameters:
+- id: machine
+  name: Delay Machine
+  section: Effects
+  type: enum
+  options:
+  - dTape
+  - dBucket
+  - Digital
+  - Dual
+  - Pattern
+  - Reverse
+  - Ice
+  - Duck
+  - Swell
+  - Lo-Fi
+  default: dTape
+  cc: 19
+- id: time
+  name: Delay Time
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 58
+  cc: 3
+- id: repeats
+  name: Repeats / Feedback
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 46
+  cc: 9
+- id: mix
+  name: Delay Mix
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 48
+  cc: 14
+- id: filter
+  name: Tape / Bucket Filter
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 72
+  cc: 15
+- id: grit
+  name: Tape Saturation / Grit
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 28
+  cc: 16
+- id: mod_speed
+  name: Mod Speed
+  section: LFO & Modulation
+  type: range
+  min: 0
+  max: 127
+  default: 36
+  cc: 17
+- id: mod_depth
+  name: Mod Depth
+  section: LFO & Modulation
+  type: range
+  min: 0
+  max: 127
+  default: 32
+  cc: 18
+- id: bypass
+  name: Bypass Engage
+  section: Performance
+  type: boolean
+  default: true
+  cc: 102

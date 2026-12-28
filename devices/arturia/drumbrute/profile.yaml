@@ -19,3 +19,84 @@ banks:
 - name: Analog Drum Kits & Patterns
   count: 64
   description: Dual Analog Kicks, Snappy Snares, Rim, Claps & Color Saturation
+parameters:
+- id: kick1_pitch
+  name: Kick 1 Pitch
+  section: Drum Voices
+  type: range
+  min: 0
+  max: 127
+  default: 56
+  cc: 20
+- id: kick1_decay
+  name: Kick 1 Decay
+  section: Drum Voices
+  type: range
+  min: 0
+  max: 127
+  default: 74
+  cc: 21
+- id: kick1_impact
+  name: Kick Impact / FM
+  section: Drum Voices
+  type: range
+  min: 0
+  max: 127
+  default: 48
+  cc: 22
+- id: snare_tone
+  name: Snare Tone
+  section: Drum Voices
+  type: range
+  min: 0
+  max: 127
+  default: 64
+  cc: 24
+- id: snare_snap
+  name: Snare Snap
+  section: Drum Voices
+  type: range
+  min: 0
+  max: 127
+  default: 78
+  cc: 25
+- id: hat_decay
+  name: Hi-Hat Decay
+  section: Drum Voices
+  type: range
+  min: 0
+  max: 127
+  default: 44
+  cc: 26
+- id: filter_cutoff
+  name: Steiner-Parker Master Cutoff
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 92
+  cc: 74
+- id: filter_resonance
+  name: Steiner-Parker Resonance
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 28
+  cc: 71
+- id: swing
+  name: Polyrhythm Swing
+  section: Sequencer
+  type: range
+  min: 50
+  max: 75
+  default: 54
+  unit: '%'
+- id: tempo
+  name: Pattern Tempo
+  section: Sequencer
+  type: range
+  min: 40
+  max: 260
+  default: 124
+  unit: ' BPM'

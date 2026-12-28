@@ -16,3 +16,195 @@ sysex:
     dump_patch: F0 21 00 01 [prog] F7
 banks:
 - Internal Bank
+parameters:
+- id: osc1_wave
+  name: Osc 1 Wave / Engine
+  section: Oscillators
+  type: enum
+  options:
+  - Sawtooth
+  - Pulse
+  - Triangle
+  - Wavetable / FM
+  - Super / Noise
+  default: Sawtooth
+  cc: 14
+- id: osc1_shape
+  name: Osc 1 Shape / PW
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 64
+  cc: 15
+- id: osc2_wave
+  name: Osc 2 Wave / Engine
+  section: Oscillators
+  type: enum
+  options:
+  - Sawtooth
+  - Pulse
+  - Triangle
+  - Sub / Sync
+  default: Sawtooth
+  cc: 16
+- id: osc2_detune
+  name: Osc 2 Detune / Pitch
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 68
+  cc: 17
+- id: osc_mix
+  name: Osc 1 / 2 Mix
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 64
+  cc: 18
+- id: sub_noise
+  name: Sub Osc / Noise
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 32
+  cc: 19
+- id: filter_cutoff
+  name: Filter Cutoff
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 84
+  cc: 74
+- id: filter_resonance
+  name: Filter Resonance
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 34
+  cc: 71
+- id: filter_env_amt
+  name: Filter Env Depth
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 80
+  cc: 24
+- id: filter_drive
+  name: Filter Drive / Saturation
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 24
+  cc: 25
+- id: filter_attack
+  name: Filter Attack
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 8
+  cc: 50
+- id: filter_decay
+  name: Filter Decay
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 54
+  cc: 51
+- id: filter_sustain
+  name: Filter Sustain
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 56
+  cc: 52
+- id: filter_release
+  name: Filter Release
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 42
+  cc: 53
+- id: amp_attack
+  name: Amp Attack
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 4
+  cc: 73
+- id: amp_decay
+  name: Amp Decay
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 60
+  cc: 75
+- id: amp_sustain
+  name: Amp Sustain
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 106
+  cc: 79
+- id: amp_release
+  name: Amp Release
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 46
+  cc: 72
+- id: lfo1_rate
+  name: LFO 1 Rate
+  section: LFO & Modulation
+  type: range
+  min: 0
+  max: 127
+  default: 42
+  cc: 3
+- id: lfo1_depth
+  name: LFO 1 Mod Depth
+  section: LFO & Modulation
+  type: range
+  min: 0
+  max: 127
+  default: 22
+  cc: 1
+- id: portamento
+  name: Glide / Portamento
+  section: LFO & Modulation
+  type: range
+  min: 0
+  max: 127
+  default: 10
+  cc: 5
+- id: chorus_mix
+  name: Chorus / Ensemble
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 34
+  cc: 93
+- id: reverb_mix
+  name: Delay / Reverb Mix
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 38
+  cc: 91

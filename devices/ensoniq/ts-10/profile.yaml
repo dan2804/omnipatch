@@ -18,3 +18,100 @@ sysex:
 banks:
 - User ROM
 - User RAM
+parameters:
+- id: wave_select
+  name: Transwave / Wave Select
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 18
+  cc: 14
+- id: transwave_pos
+  name: Transwave Start / Index
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 48
+  cc: 15
+- id: osc_detune
+  name: Oscillator Detune
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 68
+  cc: 16
+- id: filter_cutoff
+  name: Filter 1 Cutoff (LP / Curtis)
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 84
+  cc: 74
+- id: filter_resonance
+  name: Filter Resonance
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 32
+  cc: 71
+- id: filter2_cutoff
+  name: Filter 2 Cutoff (HP / LP)
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 24
+  cc: 75
+- id: env_attack
+  name: Amp Env Attack
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 8
+  cc: 73
+- id: env_decay
+  name: Amp Env Decay
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 56
+  cc: 24
+- id: env_sustain
+  name: Amp Env Sustain
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 98
+  cc: 25
+- id: env_release
+  name: Amp Env Release
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 46
+  cc: 72
+- id: lfo_rate
+  name: LFO Rate
+  section: LFO & Modulation
+  type: range
+  min: 0
+  max: 127
+  default: 42
+  cc: 3
+- id: fx_mix
+  name: Ensoniq ESP FX Mix
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 38
+  cc: 91

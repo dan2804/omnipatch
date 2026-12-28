@@ -167,3 +167,83 @@ banks:
 - Bank 148
 - Bank 149
 - Bank 150
+parameters:
+- id: machine
+  name: Reverb Machine
+  section: Effects
+  type: enum
+  options:
+  - Room
+  - Hall
+  - Plate
+  - Spring
+  - Swell
+  - Bloom
+  - Cloud
+  - Chorale
+  - Shimmer
+  - Magneto
+  default: Cloud
+  cc: 19
+- id: decay
+  name: Decay Time
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 76
+  cc: 17
+- id: pre_delay
+  name: Pre-Delay
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 28
+  cc: 18
+- id: mix
+  name: Wet / Dry Mix
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 52
+  cc: 15
+- id: tone
+  name: Tone Filter
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 74
+  cc: 3
+- id: mod
+  name: Modulation Depth
+  section: LFO & Modulation
+  type: range
+  min: 0
+  max: 127
+  default: 42
+  cc: 14
+- id: param1
+  name: Param 1 (Low End / Shift)
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 56
+  cc: 9
+- id: param2
+  name: Param 2 (Diffusion / Size)
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 68
+  cc: 16
+- id: bypass
+  name: Bypass Engage
+  section: Performance
+  type: boolean
+  default: true
+  cc: 102

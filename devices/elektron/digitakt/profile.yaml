@@ -24,3 +24,140 @@ banks:
 - Project Bank 6
 - Project Bank 7
 - Project Bank 8
+parameters:
+- id: synth_tune
+  name: Track / Machine Tune
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 64
+  cc: 16
+- id: synth_param1
+  name: Synth / Sample Param A
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 54
+  cc: 17
+- id: synth_param2
+  name: Synth / Sample Param B
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 48
+  cc: 18
+- id: bit_reduce
+  name: Bit / Sample Rate Reduce
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 0
+  cc: 20
+- id: filter_cutoff
+  name: Filter Cutoff Frequency
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 86
+  cc: 74
+- id: filter_resonance
+  name: Filter Resonance
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 32
+  cc: 71
+- id: filter_env
+  name: Filter Env Depth
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 78
+  cc: 77
+- id: amp_attack
+  name: Amp Attack
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 4
+  cc: 78
+- id: amp_decay
+  name: Amp Hold / Decay
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 52
+  cc: 79
+- id: amp_sustain
+  name: Amp Sustain
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 84
+  cc: 80
+- id: amp_release
+  name: Amp Release
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 38
+  cc: 81
+- id: lfo1_speed
+  name: LFO 1 Speed
+  section: LFO & Modulation
+  type: range
+  min: 0
+  max: 127
+  default: 46
+  cc: 102
+- id: lfo1_depth
+  name: LFO 1 Depth
+  section: LFO & Modulation
+  type: range
+  min: 0
+  max: 127
+  default: 24
+  cc: 109
+- id: overdrive
+  name: Analog / Track Overdrive
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 26
+  cc: 82
+- id: delay_send
+  name: Delay Send
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 32
+  cc: 84
+- id: reverb_send
+  name: Reverb Send
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 36
+  cc: 85
+- id: track_level
+  name: Track Volume
+  section: Global
+  type: range
+  min: 0
+  max: 127
+  default: 108
+  cc: 7

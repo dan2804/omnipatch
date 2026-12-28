@@ -24,3 +24,101 @@ banks:
 - name: User Programs
   type: RAM
   size: 128
+parameters:
+- id: vast_algo
+  name: V.A.S.T. DSP Algorithm
+  section: V.A.S.T. Engine
+  type: range
+  min: 1
+  max: 31
+  default: 1
+  cc: 14
+- id: keymap_pitch
+  name: Keymap Pitch
+  section: Oscillators
+  type: range
+  min: -24
+  max: 24
+  default: 0
+  cc: 15
+  unit: ' st'
+- id: shaper_amt
+  name: DSP Shaper / Wrap
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 24
+  cc: 16
+- id: filter_cutoff
+  name: V.A.S.T. Filter Cutoff
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 86
+  cc: 74
+- id: filter_resonance
+  name: V.A.S.T. Resonance
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 28
+  cc: 71
+- id: env_attack
+  name: AMPENV Attack
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 8
+  cc: 73
+- id: env_decay
+  name: AMPENV Decay
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 58
+  cc: 75
+- id: env_sustain
+  name: AMPENV Sustain
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 102
+  cc: 79
+- id: env_release
+  name: AMPENV Release
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 48
+  cc: 72
+- id: lfo1_rate
+  name: LFO 1 Rate
+  section: LFO & Modulation
+  type: range
+  min: 0
+  max: 127
+  default: 40
+  cc: 76
+- id: kdfx_wet
+  name: KDFX Wet / Dry
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 40
+  cc: 91
+- id: kdfx_mod
+  name: KDFX Chorus / Delay
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 32
+  cc: 93

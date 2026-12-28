@@ -21,3 +21,92 @@ banks:
 - name: Preset Multi
   type: ROM
   size: 32
+parameters:
+- id: src1_wave
+  name: Source 1 Wave (1–256)
+  section: Oscillators
+  type: range
+  min: 1
+  max: 256
+  default: 12
+  cc: 14
+- id: src2_wave
+  name: Source 2 Wave (1–256)
+  section: Oscillators
+  type: range
+  min: 1
+  max: 256
+  default: 34
+  cc: 15
+- id: src3_wave
+  name: Source 3 Wave (1–256)
+  section: Oscillators
+  type: range
+  min: 1
+  max: 256
+  default: 68
+  cc: 18
+- id: src4_wave
+  name: Source 4 Wave (1–256)
+  section: Oscillators
+  type: range
+  min: 1
+  max: 256
+  default: 92
+  cc: 19
+- id: vector_x
+  name: VM Joystick X (S1↔S3)
+  section: Performance
+  type: range
+  min: 0
+  max: 127
+  default: 64
+  cc: 16
+- id: vector_y
+  name: VM Joystick Y (S2↔S4)
+  section: Performance
+  type: range
+  min: 0
+  max: 127
+  default: 64
+  cc: 17
+- id: env_attack
+  name: DDA Attack
+  section: Envelopes
+  type: range
+  min: 0
+  max: 100
+  default: 10
+  cc: 73
+- id: env_decay
+  name: DDA Decay
+  section: Envelopes
+  type: range
+  min: 0
+  max: 100
+  default: 54
+  cc: 75
+- id: env_sustain
+  name: DDA Sustain
+  section: Envelopes
+  type: range
+  min: 0
+  max: 100
+  default: 88
+  cc: 79
+- id: env_release
+  name: DDA Release
+  section: Envelopes
+  type: range
+  min: 0
+  max: 100
+  default: 44
+  cc: 72
+- id: lfo_speed
+  name: LFO Speed
+  section: LFO & Modulation
+  type: range
+  min: 0
+  max: 100
+  default: 40
+  cc: 3

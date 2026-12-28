@@ -18,3 +18,71 @@ banks:
 - name: Factory Presets
   type: ROM
   size: 128
+parameters:
+- id: routing
+  name: 4-Unit Parallel Routing
+  section: Effects
+  type: enum
+  options:
+  - 4 Independent
+  - Dual Stereo
+  - Series 4-Chain
+  - 2+2 Split
+  default: Dual Stereo
+  cc: 12
+- id: unit_a_mix
+  name: DSP Unit A Wet/Dry
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 48
+  cc: 14
+- id: unit_b_mix
+  name: DSP Unit B Wet/Dry
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 44
+  cc: 15
+- id: unit_c_mix
+  name: DSP Unit C Wet/Dry
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 36
+  cc: 16
+- id: unit_d_mix
+  name: DSP Unit D Wet/Dry
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 40
+  cc: 17
+- id: rev_decay
+  name: Reverb Decay
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 68
+  cc: 91
+- id: delay_fb
+  name: Delay Feedback
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 42
+  cc: 94
+- id: output_level
+  name: Master Output
+  section: Global
+  type: range
+  min: 0
+  max: 127
+  default: 108
+  cc: 7

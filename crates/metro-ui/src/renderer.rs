@@ -233,6 +233,19 @@ impl MetroHtmlRenderer {
       background-color: #f9f9fb;
       border: 1px solid #e2e2e8;
     }}
+    body.mode-light .ed-hero {{ border-bottom-color: rgba(17,17,22,0.16); }}
+    body.mode-light .ed-pivot-bar {{ border-bottom-color: rgba(17,17,22,0.16); }}
+    body.mode-light .metro-pivot-btn {{ color: rgba(17,17,22,0.52); }}
+    body.mode-light .metro-pivot-btn:hover {{ color: #111116; }}
+    body.mode-light .metro-pivot-btn.is-active {{ color: #111116; border-bottom-color: var(--accent); }}
+    body.mode-light .ed-col-head {{ border-bottom-color: rgba(17,17,22,0.18); }}
+    body.mode-light .ed-col-foot {{ border-top-color: rgba(17,17,22,0.14); }}
+    body.mode-light .metro-slider-bar {{ background: rgba(17,17,22,0.16); border-color: rgba(17,17,22,0.22); }}
+    body.mode-light .metro-slider-fill {{ background: var(--col-bg); }}
+    body.mode-light .ed-seg-btn {{ background: #f2f3f7; border-color: rgba(17,17,22,0.28); color: #111116; }}
+    body.mode-light .ed-seg-btn.is-active {{ background: #111116; border-color: #111116; color: #ffffff; }}
+    body.mode-light .ed-cc-tag {{ background: rgba(17,17,22,0.1); border-color: rgba(17,17,22,0.2); color: #111116; }}
+    body.mode-light .ed-viz-box {{ background: #161822 !important; color: #ffffff; border-color: #161822; }}
 
     body.mode-dark {{
       background-color: #0b0c10;

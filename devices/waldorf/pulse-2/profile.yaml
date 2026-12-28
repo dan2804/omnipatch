@@ -25,3 +25,209 @@ banks:
 - Bank 3
 - Bank 4
 - Bank 5
+parameters:
+- id: osc1_wt
+  name: Osc 1 Wavetable / Wave
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 24
+  cc: 31
+- id: osc1_pw
+  name: Osc 1 Wave Position / PW
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 56
+  cc: 33
+- id: osc2_wt
+  name: Osc 2 Wavetable / Wave
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 48
+  cc: 39
+- id: osc2_pw
+  name: Osc 2 Wave Position / PW
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 64
+  cc: 41
+- id: osc2_detune
+  name: Osc 2 Detune
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 68
+  cc: 36
+- id: osc1_level
+  name: Mixer Osc 1
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 108
+  cc: 52
+- id: osc2_level
+  name: Mixer Osc 2
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 94
+  cc: 56
+- id: ring_mod
+  name: Ring Modulator
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 0
+  cc: 54
+- id: filter1_type
+  name: Filter 1 Type
+  section: Filter
+  type: enum
+  options:
+  - LP 24dB
+  - LP 12dB
+  - PPG 24dB
+  - BP 12dB
+  - HP 12dB
+  - Comb
+  default: LP 24dB
+  cc: 68
+- id: filter_cutoff
+  name: Filter 1 Cutoff
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 84
+  cc: 69
+- id: filter_resonance
+  name: Filter 1 Resonance
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 34
+  cc: 70
+- id: filter_drive
+  name: Filter Drive / Curve
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 26
+  cc: 71
+- id: filter2_cutoff
+  name: Filter 2 Cutoff
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 96
+  cc: 80
+- id: filter_attack
+  name: Filter Attack
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 8
+  cc: 95
+- id: filter_decay
+  name: Filter Decay
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 56
+  cc: 96
+- id: filter_sustain
+  name: Filter Sustain
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 54
+  cc: 97
+- id: filter_release
+  name: Filter Release
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 44
+  cc: 100
+- id: amp_attack
+  name: Amp Attack
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 4
+  cc: 101
+- id: amp_decay
+  name: Amp Decay
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 62
+  cc: 102
+- id: amp_sustain
+  name: Amp Sustain
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 108
+  cc: 103
+- id: amp_release
+  name: Amp Release
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 46
+  cc: 106
+- id: lfo1_speed
+  name: LFO 1 Speed
+  section: LFO & Modulation
+  type: range
+  min: 0
+  max: 127
+  default: 42
+  cc: 16
+- id: lfo2_speed
+  name: LFO 2 Speed
+  section: LFO & Modulation
+  type: range
+  min: 0
+  max: 127
+  default: 28
+  cc: 20
+- id: fx1_mix
+  name: FX 1 (Chorus / Phaser / Drive)
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 32
+  cc: 93
+- id: fx2_mix
+  name: FX 2 (Delay / Reverb)
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 38
+  cc: 91

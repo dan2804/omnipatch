@@ -30,3 +30,57 @@ banks:
 - name: EQ Memories
   type: RAM
   size: 100
+parameters:
+- id: eq_low_gain
+  name: Low Shelf Gain
+  section: EQ & Dynamics
+  type: range
+  min: -12
+  max: 12
+  default: 2
+  cc: 20
+  unit: ' dB'
+- id: eq_low_mid_gain
+  name: Low-Mid Band Gain
+  section: EQ & Dynamics
+  type: range
+  min: -12
+  max: 12
+  default: -1
+  cc: 21
+  unit: ' dB'
+- id: eq_high_mid_gain
+  name: High-Mid Band Gain
+  section: EQ & Dynamics
+  type: range
+  min: -12
+  max: 12
+  default: 2
+  cc: 22
+  unit: ' dB'
+- id: eq_high_gain
+  name: High Shelf Gain
+  section: EQ & Dynamics
+  type: range
+  min: -12
+  max: 12
+  default: 3
+  cc: 23
+  unit: ' dB'
+- id: eq_range
+  name: Boost/Cut Scale
+  section: EQ & Dynamics
+  type: range
+  min: 6
+  max: 12
+  default: 12
+  cc: 24
+  unit: ' dB'
+- id: output_level
+  name: Output Trim
+  section: Global
+  type: range
+  min: 0
+  max: 127
+  default: 108
+  cc: 7

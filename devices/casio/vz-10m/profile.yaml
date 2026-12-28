@@ -28,3 +28,108 @@ banks:
 - name: Preset Bank 4 - Leads, Bass & FX
   count: 64
   description: Punchy Resonance Basses, Digital Bells & Sci-Fi Sweeps
+parameters:
+- id: comb_mode
+  name: iPD Line Combination
+  section: iPD Modules
+  type: enum
+  options:
+  - Mix
+  - Phase Mod
+  - Ring Mod
+  default: Phase Mod
+  cc: 14
+- id: m1_wave
+  name: Module 1 Waveform
+  section: iPD Modules
+  type: enum
+  options:
+  - Sine
+  - Saw 1
+  - Saw 2
+  - Saw 3
+  - Saw 4
+  - Saw 5
+  - Noise
+  default: Sine
+  cc: 15
+- id: m1_detune
+  name: Module 1 Detune
+  section: iPD Modules
+  type: range
+  min: 0
+  max: 127
+  default: 64
+  cc: 16
+- id: m2_depth
+  name: Module 2 Phase Depth
+  section: iPD Modules
+  type: range
+  min: 0
+  max: 127
+  default: 78
+  cc: 17
+- id: m3_depth
+  name: Module 3 Phase Depth
+  section: iPD Modules
+  type: range
+  min: 0
+  max: 127
+  default: 54
+  cc: 18
+- id: m4_depth
+  name: Module 4 Phase Depth
+  section: iPD Modules
+  type: range
+  min: 0
+  max: 127
+  default: 42
+  cc: 19
+- id: env_attack
+  name: DCA Attack
+  section: Envelopes
+  type: range
+  min: 0
+  max: 99
+  default: 10
+  cc: 73
+- id: env_decay
+  name: DCA Decay
+  section: Envelopes
+  type: range
+  min: 0
+  max: 99
+  default: 52
+  cc: 75
+- id: env_sustain
+  name: DCA Sustain
+  section: Envelopes
+  type: range
+  min: 0
+  max: 99
+  default: 86
+  cc: 79
+- id: env_release
+  name: DCA Release
+  section: Envelopes
+  type: range
+  min: 0
+  max: 99
+  default: 42
+  cc: 72
+- id: vibrato_rate
+  name: Vibrato Rate
+  section: LFO & Modulation
+  type: range
+  min: 0
+  max: 99
+  default: 44
+  cc: 3
+- id: vibrato_depth
+  name: Vibrato Depth
+  section: LFO & Modulation
+  type: range
+  min: 0
+  max: 99
+  default: 20
+  cc: 1

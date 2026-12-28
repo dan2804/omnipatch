@@ -20,3 +20,60 @@ banks:
 - name: Filter Presets
   type: ROM
   size: 64
+parameters:
+- id: filter_cutoff
+  name: 24dB Analog Cutoff
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 78
+  cc: 74
+- id: filter_resonance
+  name: Analog Resonance
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 44
+  cc: 71
+- id: env_mod
+  name: Envelope Follower Mod
+  section: Filter
+  type: range
+  min: 0
+  max: 127
+  default: 64
+  cc: 16
+- id: lfo_rate
+  name: LFO Rate
+  section: LFO & Modulation
+  type: range
+  min: 0
+  max: 127
+  default: 42
+  cc: 3
+- id: lfo_depth
+  name: LFO Cutoff Depth
+  section: LFO & Modulation
+  type: range
+  min: 0
+  max: 127
+  default: 28
+  cc: 1
+- id: pan
+  name: Stereo Pan
+  section: Global
+  type: range
+  min: 0
+  max: 127
+  default: 64
+  cc: 10
+- id: vca_level
+  name: Output VCA Level
+  section: Global
+  type: range
+  min: 0
+  max: 127
+  default: 108
+  cc: 7

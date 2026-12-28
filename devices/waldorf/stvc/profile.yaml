@@ -24,3 +24,84 @@ banks:
 - name: 16-Band Vocoder & Solo
   count: 64
   description: Robotic Formant Vocoders, Carrier Choirs & Solo Leads
+parameters:
+- id: str_reg
+  name: Strings Registration
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 56
+  cc: 70
+- id: str_ens
+  name: String Ensemble Effect
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 74
+  cc: 76
+- id: solo_tone
+  name: Solo Tone (Bass/EP/Clavi/Synth)
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 64
+  cc: 78
+- id: balance
+  name: Strings / Solo Balance
+  section: Oscillators
+  type: range
+  min: 0
+  max: 127
+  default: 64
+  cc: 84
+- id: str_cresc
+  name: Strings Crescendo (Attack)
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 32
+  cc: 73
+- id: str_rel
+  name: Strings Release
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 54
+  cc: 72
+- id: solo_attack
+  name: Solo Attack
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 8
+  cc: 82
+- id: solo_decay
+  name: Solo Decay
+  section: Envelopes
+  type: range
+  min: 0
+  max: 127
+  default: 58
+  cc: 83
+- id: animate_depth
+  name: Animate / Phaser Depth
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 36
+  cc: 93
+- id: reverb
+  name: Reverb Mix
+  section: Effects
+  type: range
+  min: 0
+  max: 127
+  default: 42
+  cc: 91

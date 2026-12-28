@@ -18,3 +18,50 @@ banks:
 - name: Arp Setups
   type: RAM
   size: 64
+parameters:
+- id: tempo
+  name: Master Arp Tempo
+  section: Sequencer
+  type: range
+  min: 30
+  max: 260
+  default: 120
+  unit: ' BPM'
+- id: arp_mode
+  name: Arp Pattern Mode
+  section: Sequencer
+  type: enum
+  options:
+  - Up
+  - Down
+  - Up/Down
+  - Random
+  - Echo
+  - Chord
+  default: Up
+  cc: 14
+- id: octave_range
+  name: Octave Span
+  section: Sequencer
+  type: range
+  min: 1
+  max: 4
+  default: 2
+  cc: 15
+- id: gate_len
+  name: Gate Length
+  section: Sequencer
+  type: range
+  min: 1
+  max: 127
+  default: 72
+  cc: 16
+- id: swing
+  name: Swing Feel
+  section: Sequencer
+  type: range
+  min: 50
+  max: 75
+  default: 54
+  cc: 17
+  unit: '%'
