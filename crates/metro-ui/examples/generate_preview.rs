@@ -1,4 +1,8 @@
-use metro_ui::{create_juno_106_hub, MetroHtmlRenderer, MetroHub, StudioWorkspace};
+use metro_ui::{
+    create_juno_106_hub, render_librarian_to_html, seed_librarian_from_registry, MetroHtmlRenderer,
+    MetroHub, StudioWorkspace,
+};
+use omnipatch_librarian::LibrarianDb;
 use omnipatch_midi::MidiRouter;
 use omnipatch_profile::ProfileRegistry;
 use std::fs;
@@ -22,9 +26,18 @@ fn main() -> anyhow::Result<()> {
     let patchbay_path = out_dir.join("metro_patchbay_demo.html");
     fs::write(&patchbay_path, MetroHtmlRenderer::render_patchbay_to_html(&router, &theme))?;
 
-    // Export 5 flagship individual hardware editors directly from real `devices/*/*/profile.yaml` files
-    let mut reg = ProfileRegistry::new();
+    let lib_db = LibrarianDb::open_in_memory()?;
+    let mut full_reg = ProfileRegistry::new();
     let dev_root = Path::new("devices");
+    if dev_root.is_dir() {
+        let _ = full_reg.load_dir(dev_root);
+    }
+    let _ = seed_librarian_from_registry(&lib_db, &full_reg, 4);
+    let librarian_path = out_dir.join("metro_librarian_demo.html");
+    fs::write(&librarian_path, render_librarian_to_html(&lib_db, &theme))?;
+
+    // Export flagship individual hardware editors directly from real `devices/*/*/profile.yaml` files
+    let mut reg = ProfileRegistry::new();
     let flagship_profiles = [
         ("roland/juno-106/profile.yaml", "editor_roland_juno106.html"),
         ("yamaha/dx7/profile.yaml", "editor_yamaha_dx7.html"),
@@ -56,10 +69,11 @@ fn main() -> anyhow::Result<()> {
     }
 
     println!(
-        "Generated Metro UI HTML exports:\n  - {}\n  - {}\n  - {}",
+        "Generated Metro UI HTML exports:\n  - {}\n  - {}\n  - {}\n  - {}",
         hub_path.display(),
         studio_path.display(),
         patchbay_path.display(),
+        librarian_path.display(),
     );
     Ok(())
 }

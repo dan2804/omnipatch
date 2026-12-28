@@ -13,6 +13,7 @@ native-midi = ["omnipatch-midi/native-midi"]
 
 [dependencies]
 omnipatch-core = { path = "../omnipatch-core" }
+omnipatch-librarian = { path = "../omnipatch-librarian" }
 omnipatch-midi = { path = "../omnipatch-midi" }
 omnipatch-profile = { path = "../omnipatch-profile" }
 serde.workspace = true

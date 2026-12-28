@@ -9,6 +9,7 @@
 pub mod fm_algorithms;
 pub mod icon;
 pub mod layout;
+pub mod librarian_ui;
 pub mod midi_bridge;
 pub mod profile_hub;
 pub mod registry;
@@ -25,6 +26,12 @@ pub use icon::{SynthGlyph, SynthHardwareGraphic};
 pub use layout::{
     AppBarAction, DeviceCapabilities, DeviceClass, MetroColumn, MetroHub, MetroPivotItem,
     MetroTile, SynthCapabilities, TileSize,
+};
+#[cfg(feature = "native")]
+pub use librarian_ui::native_librarian::render_native_librarian;
+pub use librarian_ui::{
+    category_accent_hex, render_librarian_to_html, seed_librarian_from_registry,
+    LibrarianUiAction, LibrarianViewMode, LibrarianViewState,
 };
 pub use midi_bridge::{EditorMidiEngine, MidiConnectionConfig, MidiDirection, MidiLogEntry};
 pub use registry::{HardwareRegistry, HardwareRule, ResolvedHardware};
@@ -1869,5 +1876,19 @@ mod tests {
         assert!(dumped >= 25, "Expected full Subsequent 37 CC dump, sent {dumped}");
         engine.send_panic().expect("panic");
         assert!(engine.tx_count > 30);
+    }
+
+    #[test]
+    fn test_metro_librarian_seeding_and_html_render() {
+        let db = omnipatch_librarian::LibrarianDb::open_in_memory().expect("in-memory librarian");
+        let reg = omnipatch_profile::ProfileRegistry::new();
+        let seeded = seed_librarian_from_registry(&db, &reg, 4);
+        assert!(seeded >= 20);
+        let (_, theme) = create_juno_106_hub();
+        let html = render_librarian_to_html(&db, &theme);
+        assert!(html.contains("PATCH LIBRARIAN"));
+        assert!(html.contains("A-11 String Ens 1"));
+        assert!(html.contains("E.PIANO 1"));
+        assert!(html.contains("Cloud Ethereal Ambient"));
     }
 }

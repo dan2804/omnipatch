@@ -12,9 +12,12 @@ use metro_ui::{
         metro_theme_dropdown, render_native_hub, render_native_patchbay, render_native_studio,
         MetroDeviceDropdownState, MetroDeviceOption, MetroThemeDropdownState, StudioUiAction,
     },
-    DeviceClass, DeviceConnectionStatus, EditorMidiEngine, HardwarePaletteResolver, MetroHub,
-    MetroTheme, MidiDirection, ParameterStore, StudioFilter, StudioWorkspace, VibrancyMode,
+    DeviceClass, DeviceConnectionStatus, EditorMidiEngine, HardwarePaletteResolver,
+    LibrarianUiAction, LibrarianViewState, MetroHub, MetroTheme, MidiDirection, ParameterStore,
+    StudioFilter, StudioWorkspace, VibrancyMode, render_native_librarian,
+    seed_librarian_from_registry,
 };
+use omnipatch_librarian::LibrarianDb;
 use omnipatch_midi::MidiRouter;
 
 const SHOWCASE_MODELS: &[(&str, &str)] = &[
@@ -114,6 +117,7 @@ const SHOWCASE_MODELS: &[(&str, &str)] = &[
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 enum ActiveView {
     MyStudio,
+    PatchLibrarian,
     MidiPatchbay,
     ParameterHub,
 }
@@ -124,6 +128,8 @@ struct MetroDesktopApp {
     catalog_entries: Vec<(String, String, DeviceClass)>,
     studio: StudioWorkspace,
     studio_filter: StudioFilter,
+    librarian_db: LibrarianDb,
+    librarian_state: LibrarianViewState,
     router: MidiRouter,
     selected_route_id: Option<String>,
     hub: MetroHub,
@@ -174,6 +180,8 @@ impl Default for MetroDesktopApp {
         store.reset_from_hub(&hub);
         store.clear_pending_tx();
         let midi_engine = EditorMidiEngine::new_default();
+        let librarian_db = LibrarianDb::open_in_memory().expect("Failed to initialize SQLite LibrarianDb");
+        let _ = seed_librarian_from_registry(&librarian_db, &registry, 6);
         let studio = StudioWorkspace::pro_rig_studio();
         let router = MidiRouter::demo_studio_patchbay();
         let selected_route_id = router.routes.first().map(|r| r.id.clone());
@@ -184,6 +192,8 @@ impl Default for MetroDesktopApp {
             catalog_entries,
             studio,
             studio_filter: StudioFilter::default(),
+            librarian_db,
+            librarian_state: LibrarianViewState::default(),
             router,
             selected_route_id,
             hub,
@@ -430,6 +440,10 @@ impl eframe::App for MetroDesktopApp {
                         let view_tabs = [
                             (ActiveView::ParameterHub, "HUB".to_string()),
                             (
+                                ActiveView::PatchLibrarian,
+                                format!("LIBRARIAN ({})", self.librarian_db.total_patches().unwrap_or(0)),
+                            ),
+                            (
                                 ActiveView::MidiPatchbay,
                                 format!("PATCHBAY ({})", self.router.active_route_count()),
                             ),
@@ -640,6 +654,62 @@ impl eframe::App for MetroDesktopApp {
                         );
                     }
                     StudioUiAction::None => {}
+                }
+            }
+            ActiveView::PatchLibrarian => {
+                match render_native_librarian(
+                    ui,
+                    &self.librarian_db,
+                    &mut self.librarian_state,
+                    &self.theme,
+                ) {
+                    LibrarianUiAction::OpenInEditor {
+                        device_name,
+                        patch_name,
+                    } => {
+                        let mfg = device_name.split_whitespace().next().unwrap_or("");
+                        self.select_device(mfg, &device_name);
+                        self.hub.active_patch_name = patch_name;
+                        self.view = ActiveView::ParameterHub;
+                    }
+                    LibrarianUiAction::SendPatchToHardware(patch) => {
+                        match self
+                            .midi_engine
+                            .send_raw(format!("PATCH SYSEX · {}", patch.patch_name), &patch.sysex_data)
+                        {
+                            Ok(()) => {
+                                self.status_line = format!(
+                                    "TX PATCH SYSEX · {} ({} B) → {}",
+                                    patch.patch_name,
+                                    patch.sysex_data.len(),
+                                    self.midi_engine.active_output_name()
+                                );
+                            }
+                            Err(e) => self.status_line = format!("MIDI TX ERROR · {e}"),
+                        }
+                    }
+                    LibrarianUiAction::ExportBankSyx {
+                        device_name,
+                        bank_name,
+                        bytes,
+                    } => {
+                        let safe = format!("{device_name}_{bank_name}")
+                            .chars()
+                            .map(|c| if c.is_ascii_alphanumeric() { c } else { '_' })
+                            .collect::<String>();
+                        let out_path = format!("target/{safe}.syx");
+                        match std::fs::write(&out_path, &bytes) {
+                            Ok(()) => {
+                                self.status_line = format!(
+                                    "EXPORTED BANK .SYX · {out_path} ({} bytes)",
+                                    bytes.len()
+                                );
+                            }
+                            Err(e) => self.status_line = format!("EXPORT ERROR · {e}"),
+                        }
+                    }
+                    LibrarianUiAction::Status(msg) => self.status_line = msg,
+                    LibrarianUiAction::None => {}
                 }
             }
             ActiveView::MidiPatchbay => {
