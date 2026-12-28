@@ -1695,4 +1695,83 @@ mod tests {
             );
         }
     }
+
+    #[test]
+    fn test_architecture_aware_individual_editors_and_all_profiles() {
+        use std::path::Path;
+
+        let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../devices");
+        let mut loader = omnipatch_profile::loader::ProfileRegistry::new();
+        loader.load_dir(&root).expect("Failed to load devices directory");
+        assert!(
+            loader.profiles.len() >= 950,
+            "Expected ~976 profiles loaded, got {}",
+            loader.profiles.len()
+        );
+
+        // 1. Subtractive Analog: Roland Juno-106 -> FilterCurve + Envelope + Effects + exact min/max
+        let juno = loader.find_by_name("Roland Juno-106").expect("Juno-106 missing");
+        let (juno_hub, juno_theme) = MetroHub::from_profile(juno);
+        assert!(juno_hub.columns.iter().any(|c| c.parameters.iter().any(|p| matches!(p.widget, WidgetType::FilterCurve { .. }))));
+        assert!(juno_hub.columns.iter().any(|c| c.parameters.iter().any(|p| matches!(p.widget, WidgetType::Envelope { .. }))));
+        assert!(juno_hub.capabilities.has_effects);
+        let juno_html = MetroHtmlRenderer::render_to_html(&juno_hub, &juno_theme);
+        assert!(juno_html.contains("LOWPASS · 24 dB/OCT"));
+        assert!(juno_html.contains("ADSR CONTOUR"));
+
+        // 2. 6-Op FM: Yamaha DX7 -> FmAlgorithm widget + real 1..32 FM Algorithm range
+        let dx7 = loader.find_by_name("Yamaha DX7").expect("DX7 missing");
+        let (dx7_hub, dx7_theme) = MetroHub::from_profile(dx7);
+        assert!(dx7_hub.columns.iter().any(|c| c.parameters.iter().any(|p| matches!(p.widget, WidgetType::FmAlgorithm { operator_count: 6, .. }))));
+        let alg_param = dx7_hub.columns.iter().flat_map(|c| c.parameters.iter()).find(|p| p.id == "algorithm").expect("DX7 algorithm missing");
+        if let WidgetType::Slider { min, max, .. } = alg_param.widget {
+            assert_eq!((min, max), (1, 32));
+        } else {
+            panic!("DX7 algorithm should be Slider(1..32)");
+        }
+        let dx7_html = MetroHtmlRenderer::render_to_html(&dx7_hub, &dx7_theme);
+        assert!(dx7_html.contains("6-OP · ALG 01"));
+
+        // 3. Drawbar Organ: Hammond XB-2 -> 9-bar DrawbarBank
+        let xb2 = loader.find_by_name("XB-2").expect("Hammond XB-2 missing");
+        let (xb2_hub, xb2_theme) = MetroHub::from_profile(xb2);
+        assert!(xb2_hub.columns.iter().any(|c| c.parameters.iter().any(|p| matches!(p.widget, WidgetType::DrawbarBank { .. }))));
+        let xb2_html = MetroHtmlRenderer::render_to_html(&xb2_hub, &xb2_theme);
+        assert!(xb2_html.contains("0–8 HARMONIC"));
+
+        // 4. Vector Synth: Korg Wavestation -> XyPad
+        let ws = loader.find_by_name("Korg Wavestation").expect("Wavestation missing");
+        let (ws_hub, _) = MetroHub::from_profile(ws);
+        assert!(ws_hub.columns.iter().any(|c| c.parameters.iter().any(|p| matches!(p.widget, WidgetType::XyPad { .. }))));
+
+        // 5. Dual-COSM Guitar Multi-FX: Roland VG-99 -> RoutingMatrix + all 8 COSM params + Footswitch
+        let vg99 = loader.find_by_name("VG-99").expect("VG-99 missing");
+        let (vg99_hub, _) = MetroHub::from_profile(vg99);
+        assert!(vg99_hub.columns.iter().any(|c| c.parameters.iter().any(|p| matches!(p.widget, WidgetType::RoutingMatrix { .. }))));
+        assert!(vg99_hub.columns.iter().any(|c| c.parameters.iter().any(|p| matches!(p.widget, WidgetType::Footswitch { .. }))));
+        let vg_param_count: usize = vg99_hub
+            .columns
+            .iter()
+            .filter(|c| c.id.starts_with("pedal_tone_"))
+            .map(|c| c.parameters.len())
+            .sum();
+        assert_eq!(vg_param_count, vg99.parameters.len());
+
+        // 6. Store Compare A/B + Init + Randomize roundtrip
+        let store = ParameterStore::new();
+        store.reset_from_hub(&juno_hub);
+        let init_snap = store.snapshot();
+        assert_eq!(store.get_i64("vcf_cutoff"), Some(80));
+        store.randomize_from_hub(&juno_hub, 42);
+        let rnd_cut = store.get_i64("vcf_cutoff");
+        assert!(rnd_cut.is_some());
+        store.restore_snapshot(&init_snap);
+        assert_eq!(store.get_i64("vcf_cutoff"), Some(80));
+
+        // 7. Smoke-test EVERY loaded profile builds a non-empty MetroHub cleanly
+        for prof in loader.all() {
+            let (hub, _theme) = MetroHub::from_profile(prof);
+            assert!(!hub.columns.is_empty(), "Profile '{}' built 0 columns", prof.name);
+        }
+    }
 }

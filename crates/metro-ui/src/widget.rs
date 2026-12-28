@@ -79,6 +79,35 @@ pub enum WidgetType {
     RoutingMatrix {
         topologies: Vec<String>,
     },
+    /// Interactive subtractive / digital filter frequency response curve (cutoff + resonance)
+    FilterCurve {
+        cutoff_id: String,
+        resonance_id: String,
+        #[serde(default = "default_filter_type")]
+        filter_type: String,
+        #[serde(default = "default_slope_db")]
+        slope_db: u8,
+    },
+    /// Interactive FM carrier / modulator algorithm diagram (e.g. Yamaha DX7 32 algorithms / 6-Op)
+    FmAlgorithm {
+        algorithm_id: String,
+        feedback_id: String,
+        #[serde(default = "default_op_count")]
+        operator_count: u8,
+    },
+    /// Interactive 9-bar vertical harmonic drawbar console (Hammond / B-3 / VK / Nord Electro)
+    DrawbarBank {
+        drawbar_ids: Vec<String>,
+        drawbar_labels: Vec<String>,
+        drawbar_colors: Vec<String>,
+    },
+    /// Interactive 2D XY vector / morph / Kaoss / trackball surface
+    XyPad {
+        x_id: String,
+        y_id: String,
+        x_label: String,
+        y_label: String,
+    },
 }
 
 fn default_step() -> i64 { 1 }
@@ -87,6 +116,9 @@ fn default_off_label() -> String { "OFF".to_string() }
 fn default_tracks() -> Vec<String> { vec!["gate".to_string(), "velocity".to_string()] }
 fn default_meter() -> u8 { 72 }
 fn default_led_color() -> String { "#22c55e".to_string() }
+fn default_filter_type() -> String { "LOWPASS".to_string() }
+fn default_slope_db() -> u8 { 24 }
+fn default_op_count() -> u8 { 6 }
 
 /// Definition of an editable parameter in a Metro UI view
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -258,8 +290,110 @@ impl ParameterDef {
         }
     }
 
+    pub fn new_filter_curve(
+        id: &str,
+        name: &str,
+        cutoff_id: &str,
+        resonance_id: &str,
+        filter_type: &str,
+        slope_db: u8,
+    ) -> Self {
+        Self {
+            id: id.to_string(),
+            name: name.to_string(),
+            subtitle: Some(format!("{filter_type} {slope_db} dB/OCT")),
+            widget: WidgetType::FilterCurve {
+                cutoff_id: cutoff_id.to_string(),
+                resonance_id: resonance_id.to_string(),
+                filter_type: filter_type.to_string(),
+                slope_db,
+            },
+            default_value: serde_json::json!({}),
+            midi_binding: None,
+        }
+    }
+
+    pub fn new_fm_algorithm(
+        id: &str,
+        name: &str,
+        algorithm_id: &str,
+        feedback_id: &str,
+        operator_count: u8,
+    ) -> Self {
+        Self {
+            id: id.to_string(),
+            name: name.to_string(),
+            subtitle: Some(format!("{operator_count}-OP FM ROUTING")),
+            widget: WidgetType::FmAlgorithm {
+                algorithm_id: algorithm_id.to_string(),
+                feedback_id: feedback_id.to_string(),
+                operator_count,
+            },
+            default_value: serde_json::json!(1),
+            midi_binding: None,
+        }
+    }
+
+    pub fn new_drawbar_bank(id: &str, name: &str, drawbar_ids: Vec<String>) -> Self {
+        let labels = ["16'", "5⅓'", "8'", "4'", "2⅔'", "2'", "1⅗'", "1⅓'", "1'"];
+        let colors = [
+            "#8B5A2B", "#8B5A2B", "#F2F0E6", "#F2F0E6", "#2B2F36", "#F2F0E6", "#2B2F36",
+            "#2B2F36", "#F2F0E6",
+        ];
+        let count = drawbar_ids.len().clamp(1, 9);
+        Self {
+            id: id.to_string(),
+            name: name.to_string(),
+            subtitle: Some("HARMONIC DRAWBARS 0–8".to_string()),
+            widget: WidgetType::DrawbarBank {
+                drawbar_ids: drawbar_ids.into_iter().take(count).collect(),
+                drawbar_labels: labels[..count].iter().map(|s| s.to_string()).collect(),
+                drawbar_colors: colors[..count].iter().map(|s| s.to_string()).collect(),
+            },
+            default_value: serde_json::json!([8, 8, 8, 0, 0, 0, 0, 0, 0]),
+            midi_binding: None,
+        }
+    }
+
+    pub fn new_xy_pad(id: &str, name: &str, x_id: &str, y_id: &str, x_label: &str, y_label: &str) -> Self {
+        Self {
+            id: id.to_string(),
+            name: name.to_string(),
+            subtitle: Some(format!("{x_label} × {y_label}")),
+            widget: WidgetType::XyPad {
+                x_id: x_id.to_string(),
+                y_id: y_id.to_string(),
+                x_label: x_label.to_string(),
+                y_label: y_label.to_string(),
+            },
+            default_value: serde_json::json!([64, 64]),
+            midi_binding: None,
+        }
+    }
+
     pub fn with_midi_cc(mut self, cc: u8) -> Self {
         self.midi_binding = Some(serde_json::json!({ "type": "cc", "cc": cc }));
         self
+    }
+
+    pub fn with_midi_nrpn(mut self, nrpn: u16) -> Self {
+        self.midi_binding = Some(serde_json::json!({ "type": "nrpn", "nrpn": nrpn }));
+        self
+    }
+
+    pub fn with_sysex_addr(mut self, addr: &str) -> Self {
+        self.midi_binding = Some(serde_json::json!({ "type": "sysex", "addr": addr }));
+        self
+    }
+
+    /// Formats a compact human-readable MIDI binding badge (e.g. `CC 74`, `NRPN 12`, `SYX 04 12`).
+    pub fn midi_badge(&self) -> Option<String> {
+        let b = self.midi_binding.as_ref()?;
+        match b.get("type").and_then(|v| v.as_str()) {
+            Some("cc") => b.get("cc").and_then(|v| v.as_u64()).map(|cc| format!("CC {cc}")),
+            Some("nrpn") => b.get("nrpn").and_then(|v| v.as_u64()).map(|n| format!("NRPN {n}")),
+            Some("sysex") => b.get("addr").and_then(|v| v.as_str()).map(|a| format!("SYX {a}")),
+            _ => None,
+        }
     }
 }

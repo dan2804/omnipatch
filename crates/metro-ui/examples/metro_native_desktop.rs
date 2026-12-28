@@ -1,4 +1,6 @@
+use std::path::Path;
 use eframe::egui;
+use omnipatch_profile::ProfileRegistry;
 use metro_ui::{
     create_akai_ewi4000s_hub, create_eventide_h3000_hub, create_juno_106_hub,
     create_mackie_d8b_hub, create_panasonic_wrda7_hub, create_roland_vg99_hub,
@@ -118,6 +120,8 @@ enum ActiveView {
 
 struct MetroDesktopApp {
     view: ActiveView,
+    registry: ProfileRegistry,
+    catalog_entries: Vec<(String, String, DeviceClass)>,
     studio: StudioWorkspace,
     studio_filter: StudioFilter,
     router: MidiRouter,
@@ -133,13 +137,47 @@ struct MetroDesktopApp {
 
 impl Default for MetroDesktopApp {
     fn default() -> Self {
-        let (hub, theme) = create_juno_106_hub();
+        let mut registry = ProfileRegistry::new();
+        for candidate in ["devices", "../../devices"] {
+            let p = Path::new(candidate);
+            if p.is_dir() {
+                let _ = registry.load_dir(p);
+                break;
+            }
+        }
+
+        let mut catalog_entries: Vec<(String, String, DeviceClass)> = registry
+            .all()
+            .into_iter()
+            .map(|p| {
+                let cls = DeviceClass::for_device(&p.category, &p.name);
+                (p.manufacturer.clone(), p.name.clone(), cls)
+            })
+            .collect();
+        catalog_entries.sort_by(|a, b| a.0.cmp(&b.0).then(a.1.cmp(&b.1)));
+
+        if catalog_entries.is_empty() {
+            catalog_entries = SHOWCASE_MODELS
+                .iter()
+                .map(|&(mfg, model)| (mfg.to_string(), model.to_string(), DeviceClass::for_model(model)))
+                .collect();
+        }
+
+        let (hub, theme) = if let Some(prof) = registry.find_by_name("Roland Juno-106") {
+            MetroHub::from_profile(prof)
+        } else {
+            create_juno_106_hub()
+        };
         let store = ParameterStore::new();
+        store.reset_from_hub(&hub);
         let studio = StudioWorkspace::pro_rig_studio();
         let router = MidiRouter::demo_studio_patchbay();
         let selected_route_id = router.routes.first().map(|r| r.id.clone());
+        let profile_count = catalog_entries.len();
         Self {
             view: ActiveView::MyStudio,
+            registry,
+            catalog_entries,
             studio,
             studio_filter: StudioFilter::default(),
             router,
@@ -147,8 +185,10 @@ impl Default for MetroDesktopApp {
             hub,
             theme,
             store,
-            current_model: "Juno-106".to_string(),
-            status_line: "READY · 16 MIDI DEVICES · 7 PATCHBAY ROUTES · NATIVE RUST ENGINE".to_string(),
+            current_model: "Roland Juno-106".to_string(),
+            status_line: format!(
+                "READY · {profile_count} REAL DEVICE PROFILES · 16 STUDIO DEVICES · 7 PATCHBAY ROUTES"
+            ),
             device_dropdown: MetroDeviceDropdownState::default(),
             theme_dropdown: MetroThemeDropdownState::default(),
         }
@@ -159,6 +199,34 @@ impl MetroDesktopApp {
     fn select_device(&mut self, mfg: &str, model: &str) {
         self.current_model = model.to_string();
         let prev_mode = self.theme.mode;
+
+        // First try loading the real declarative `profile.yaml` for this exact instrument!
+        let matched_profile = self
+            .registry
+            .find_by_name(model)
+            .or_else(|| self.registry.find_by_name(&format!("{mfg} {model}")))
+            .cloned();
+
+        if let Some(profile) = matched_profile {
+            let (new_hub, mut new_theme) = MetroHub::from_profile(&profile);
+            new_theme.mode = prev_mode;
+            self.theme = new_theme;
+            self.store.reset_from_hub(&new_hub);
+            let col_count = new_hub.columns.len();
+            let param_count = profile.parameters.len();
+            self.hub = new_hub;
+            self.status_line = format!(
+                "PROFILE EDITOR · {} {} · {} PARAMS · {} MODULES ({})",
+                profile.manufacturer.to_uppercase(),
+                profile.name,
+                param_count,
+                col_count,
+                self.theme.name
+            );
+            return;
+        }
+
+        // Fallback to built-in showcase hubs if profile directory isn't present
         self.theme = HardwarePaletteResolver::resolve(mfg, model);
         self.theme.mode = prev_mode;
 
@@ -247,6 +315,7 @@ impl MetroDesktopApp {
             }
         };
         new_hub.apply_theme(&self.theme);
+        self.store.reset_from_hub(&new_hub);
         self.hub = new_hub;
         self.status_line = format!("LOADED HUB · {} {} ({})", mfg.to_uppercase(), model, self.theme.name);
     }
@@ -288,12 +357,13 @@ impl eframe::App for MetroDesktopApp {
                     ui.add_space(12.0);
 
                     let accent = hex_to_color32(&self.theme.palette.accent_primary);
-                    let device_options: Vec<MetroDeviceOption<'_>> = SHOWCASE_MODELS
+                    let device_options: Vec<MetroDeviceOption<'_>> = self
+                        .catalog_entries
                         .iter()
-                        .map(|&(mfg, model)| MetroDeviceOption {
-                            manufacturer: mfg,
-                            model,
-                            class: DeviceClass::for_model(model),
+                        .map(|(mfg, model, cls)| MetroDeviceOption {
+                            manufacturer: mfg.as_str(),
+                            model: model.as_str(),
+                            class: *cls,
                         })
                         .collect();
 
@@ -306,8 +376,8 @@ impl eframe::App for MetroDesktopApp {
                         accent,
                         &mut self.device_dropdown,
                     ) {
-                        let (mfg, model) = SHOWCASE_MODELS[idx];
-                        self.select_device(mfg, model);
+                        let (mfg, model, _) = self.catalog_entries[idx].clone();
+                        self.select_device(&mfg, &model);
                         self.view = ActiveView::ParameterHub;
                     }
 

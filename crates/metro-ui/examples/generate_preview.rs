@@ -1,5 +1,6 @@
-use metro_ui::{create_juno_106_hub, MetroHtmlRenderer, StudioWorkspace};
+use metro_ui::{create_juno_106_hub, MetroHtmlRenderer, MetroHub, StudioWorkspace};
 use omnipatch_midi::MidiRouter;
+use omnipatch_profile::ProfileRegistry;
 use std::fs;
 use std::path::Path;
 
@@ -20,6 +21,30 @@ fn main() -> anyhow::Result<()> {
     let _ = router.process_incoming("in_daw_seq", &[0xF8]);
     let patchbay_path = out_dir.join("metro_patchbay_demo.html");
     fs::write(&patchbay_path, MetroHtmlRenderer::render_patchbay_to_html(&router, &theme))?;
+
+    // Export 5 flagship individual hardware editors directly from real `devices/*/*/profile.yaml` files
+    let mut reg = ProfileRegistry::new();
+    let dev_root = Path::new("devices");
+    let flagship_profiles = [
+        ("roland/juno-106/profile.yaml", "editor_roland_juno106.html"),
+        ("yamaha/dx7/profile.yaml", "editor_yamaha_dx7.html"),
+        ("hammond/xb-2/profile.yaml", "editor_hammond_xb2.html"),
+        ("roland/vg-99/profile.yaml", "editor_roland_vg99.html"),
+        ("yamaha/dm2000vcm/profile.yaml", "editor_yamaha_dm2000.html"),
+    ];
+    for (rel, out_name) in flagship_profiles {
+        let full = dev_root.join(rel);
+        if full.is_file() {
+            if let Ok(key) = reg.load_file(&full) {
+                if let Some(prof) = reg.profiles.get(&key) {
+                    let (ed_hub, ed_theme) = MetroHub::from_profile(prof);
+                    let dest = out_dir.join(out_name);
+                    fs::write(&dest, MetroHtmlRenderer::render_to_html(&ed_hub, &ed_theme))?;
+                    println!("  - {}", dest.display());
+                }
+            }
+        }
+    }
 
     println!(
         "Generated Metro UI HTML exports:\n  - {}\n  - {}\n  - {}",

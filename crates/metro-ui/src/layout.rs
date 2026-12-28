@@ -453,6 +453,18 @@ pub struct MetroHub {
     pub manufacturer_badge: String,
     pub active_patch_name: String,
     #[serde(default)]
+    pub device_manufacturer: String,
+    #[serde(default)]
+    pub device_model: String,
+    #[serde(default)]
+    pub hardware_specs: Vec<String>,
+    #[serde(default)]
+    pub patch_banks: Vec<String>,
+    #[serde(default)]
+    pub preset_names: Vec<String>,
+    #[serde(default)]
+    pub sysex_summary: String,
+    #[serde(default)]
     pub device_class: DeviceClass,
     pub capabilities: SynthCapabilities,
     pub active_pivot: MetroPivotItem,
@@ -468,6 +480,12 @@ impl MetroHub {
             subtitle: subtitle.to_string(),
             manufacturer_badge: badge.to_string(),
             active_patch_name: "DEFAULT PRESET".to_string(),
+            device_manufacturer: badge.to_string(),
+            device_model: title.to_string(),
+            hardware_specs: Vec::new(),
+            patch_banks: Vec::new(),
+            preset_names: Vec::new(),
+            sysex_summary: String::new(),
             device_class: DeviceClass::Synthesizer,
             capabilities: SynthCapabilities::default(),
             active_pivot: MetroPivotItem::Voice,
@@ -475,11 +493,39 @@ impl MetroHub {
             tiles: Vec::new(),
             app_bar_actions: vec![
                 AppBarAction { id: "audition".into(), label: "audition".into(), icon_glyph: "▶".into() },
-                AppBarAction { id: "save".into(), label: "save".into(), icon_glyph: "💾".into() },
-                AppBarAction { id: "export".into(), label: "export .syx".into(), icon_glyph: "⤓".into() },
+                AppBarAction { id: "init".into(), label: "init patch".into(), icon_glyph: "↺".into() },
+                AppBarAction { id: "randomize".into(), label: "randomize".into(), icon_glyph: "⚄".into() },
                 AppBarAction { id: "compare".into(), label: "compare a/b".into(), icon_glyph: "⇄".into() },
+                AppBarAction { id: "send".into(), label: "send dump".into(), icon_glyph: "⤒".into() },
+                AppBarAction { id: "fetch".into(), label: "fetch dump".into(), icon_glyph: "⤓".into() },
             ],
         }
+    }
+
+    pub fn with_device_identity(mut self, manufacturer: &str, model: &str) -> Self {
+        self.device_manufacturer = manufacturer.to_string();
+        self.device_model = model.to_string();
+        self
+    }
+
+    pub fn with_hardware_specs(mut self, specs: Vec<String>) -> Self {
+        self.hardware_specs = specs;
+        self
+    }
+
+    pub fn with_patch_banks(mut self, banks: Vec<String>) -> Self {
+        self.patch_banks = banks;
+        self
+    }
+
+    pub fn with_preset_names(mut self, presets: Vec<String>) -> Self {
+        self.preset_names = presets;
+        self
+    }
+
+    pub fn with_sysex_summary(mut self, summary: &str) -> Self {
+        self.sysex_summary = summary.to_string();
+        self
     }
 
     pub fn with_device_class(mut self, class: DeviceClass) -> Self {

@@ -1592,6 +1592,26 @@ pub mod native_ui {
                         }
                     }
                     WidgetType::FaderStrip { .. } => {}
+                    WidgetType::FilterCurve { cutoff_id, resonance_id, filter_type, slope_db } => {
+                        let cut = store.get_i64(cutoff_id).unwrap_or(80).clamp(0, 127) as f32 / 127.0;
+                        let res = store.get_i64(resonance_id).unwrap_or(32).clamp(0, 127) as f32 / 127.0;
+                        metro_filter_curve(ui, &param.name, filter_type, *slope_db, cut, res, col_bg);
+                        ui.add_space(8.0);
+                    }
+                    WidgetType::FmAlgorithm { algorithm_id, feedback_id, operator_count } => {
+                        let alg = store.get_i64(algorithm_id).unwrap_or(1).clamp(1, 32);
+                        let fb = store.get_i64(feedback_id).unwrap_or(0).clamp(0, 7);
+                        metro_fm_algorithm(ui, &param.name, alg, fb, *operator_count, col_bg);
+                        ui.add_space(8.0);
+                    }
+                    WidgetType::DrawbarBank { drawbar_ids, drawbar_labels, drawbar_colors } => {
+                        metro_drawbar_bank(ui, &param.name, drawbar_ids, drawbar_labels, drawbar_colors, store);
+                        ui.add_space(8.0);
+                    }
+                    WidgetType::XyPad { x_id, y_id, x_label, y_label } => {
+                        metro_xy_pad(ui, &param.name, (x_id, y_id), (x_label, y_label), store, col_bg);
+                        ui.add_space(8.0);
+                    }
                 }
                 idx += 1;
             }
@@ -1609,6 +1629,197 @@ pub mod native_ui {
                 });
             }
         });
+    }
+
+    fn metro_filter_curve(
+        ui: &mut Ui,
+        label: &str,
+        filter_type: &str,
+        slope_db: u8,
+        cutoff_norm: f32,
+        res_norm: f32,
+        accent: Color32,
+    ) {
+        ui.horizontal(|ui| {
+            ui.label(egui::RichText::new(label).strong().size(11.0).color(Color32::WHITE));
+            ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                ui.label(
+                    egui::RichText::new(format!("{filter_type} · {slope_db} dB/OCT"))
+                        .monospace()
+                        .size(10.0)
+                        .color(Color32::from_gray(200)),
+                );
+            });
+        });
+        let (rect, _) = ui.allocate_exact_size(vec2(ui.available_width(), 74.0), Sense::hover());
+        let p = ui.painter();
+        p.rect_filled(rect, Rounding::ZERO, Color32::from_black_alpha(120));
+        p.rect_stroke(rect, Rounding::ZERO, Stroke::new(1.0f32, Color32::from_white_alpha(60)));
+        let base_y = rect.min.y + rect.height() * 0.45;
+        let cut_x = rect.min.x + 16.0 + cutoff_norm * (rect.width() - 48.0);
+        let peak_y = (base_y - res_norm * (rect.height() * 0.36)).max(rect.min.y + 6.0);
+        let pts = vec![
+            pos2(rect.min.x + 4.0, base_y),
+            pos2((cut_x - 18.0).max(rect.min.x + 8.0), base_y),
+            pos2(cut_x, peak_y),
+            pos2((cut_x + 28.0).min(rect.max.x - 4.0), rect.max.y - 6.0),
+            pos2(rect.max.x - 4.0, rect.max.y - 6.0),
+        ];
+        p.add(egui::Shape::line(pts, Stroke::new(2.5f32, Color32::WHITE)));
+        p.rect_filled(Rect::from_center_size(pos2(cut_x, peak_y), vec2(7.0, 7.0)), Rounding::ZERO, accent);
+    }
+
+    fn metro_fm_algorithm(
+        ui: &mut Ui,
+        label: &str,
+        alg: i64,
+        feedback: i64,
+        op_count: u8,
+        accent: Color32,
+    ) {
+        ui.horizontal(|ui| {
+            ui.label(egui::RichText::new(label).strong().size(11.0).color(Color32::WHITE));
+            ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                ui.label(
+                    egui::RichText::new(format!("{op_count}-OP · ALG {alg:02} · FB {feedback}"))
+                        .monospace()
+                        .size(10.0)
+                        .color(Color32::from_gray(210)),
+                );
+            });
+        });
+        let (rect, _) = ui.allocate_exact_size(vec2(ui.available_width(), 86.0), Sense::hover());
+        let p = ui.painter();
+        p.rect_filled(rect, Rounding::ZERO, Color32::from_black_alpha(130));
+        p.rect_stroke(rect, Rounding::ZERO, Stroke::new(1.0f32, Color32::from_white_alpha(60)));
+        let carriers: usize = match alg % 4 {
+            1 => 2,
+            2 => 3,
+            3 => 4,
+            _ => 2,
+        };
+        let box_w = 36.0;
+        let box_h = 18.0;
+        let top_y = rect.min.y + 16.0;
+        let bot_y = rect.max.y - 26.0;
+        let ops = op_count.clamp(4, 6) as usize;
+        for i in 0..ops {
+            let is_carrier = i < carriers;
+            let col = if is_carrier { i } else { i - carriers };
+            let denom = if is_carrier { carriers.max(1) } else { (ops - carriers).max(1) };
+            let cx = rect.min.x + (col as f32 + 0.5) * (rect.width() / denom as f32);
+            let cy = if is_carrier { bot_y } else { top_y };
+            let r = Rect::from_center_size(pos2(cx, cy), vec2(box_w, box_h));
+            let fill = if is_carrier { Color32::WHITE } else { Color32::from_rgb(30, 41, 59) };
+            let fg = if is_carrier { Color32::BLACK } else { Color32::WHITE };
+            p.rect_filled(r, Rounding::ZERO, fill);
+            p.rect_stroke(r, Rounding::ZERO, Stroke::new(1.2f32, if i + 1 == ops { Color32::from_rgb(245, 158, 11) } else { accent }));
+            p.text(
+                r.center(),
+                egui::Align2::CENTER_CENTER,
+                format!("OP {}", i + 1),
+                egui::FontId::monospace(10.0),
+                fg,
+            );
+            if !is_carrier {
+                p.line_segment([pos2(cx, r.max.y), pos2(cx, bot_y - box_h * 0.5)], Stroke::new(1.5f32, Color32::from_white_alpha(180)));
+            }
+        }
+        p.line_segment(
+            [pos2(rect.min.x + 12.0, rect.max.y - 7.0), pos2(rect.max.x - 12.0, rect.max.y - 7.0)],
+            Stroke::new(2.0f32, accent),
+        );
+    }
+
+    fn metro_drawbar_bank(
+        ui: &mut Ui,
+        label: &str,
+        ids: &[String],
+        labels: &[String],
+        colors: &[String],
+        store: &ParameterStore,
+    ) {
+        ui.label(egui::RichText::new(label).strong().size(11.0).color(Color32::WHITE));
+        let count = ids.len().max(1);
+        let col_w = ((ui.available_width() - 8.0) / count as f32).max(24.0);
+        ui.horizontal(|ui| {
+            for (i, id) in ids.iter().enumerate() {
+                let mut val = store.get_i64(id).unwrap_or(if i < 3 { 8 } else { 0 }).clamp(0, 8);
+                let tip_col = colors.get(i).map(|h| hex_to_color32(h)).unwrap_or(Color32::WHITE);
+                let foot = labels.get(i).map(String::as_str).unwrap_or("");
+                ui.vertical(|ui| {
+                    ui.set_width(col_w - 4.0);
+                    ui.label(egui::RichText::new(foot).monospace().size(9.0).color(Color32::WHITE));
+                    let (rect, resp) = ui.allocate_exact_size(vec2(col_w - 6.0, 74.0), Sense::click_and_drag());
+                    if resp.clicked() || resp.dragged() {
+                        if let Some(pos) = resp.interact_pointer_pos() {
+                            let frac = ((pos.y - rect.min.y) / rect.height()).clamp(0.0, 1.0);
+                            val = (frac * 8.0).round() as i64;
+                            store.set_i64(id, val);
+                        }
+                    }
+                    let p = ui.painter();
+                    p.rect_filled(rect, Rounding::ZERO, Color32::from_black_alpha(120));
+                    let pull_h = (val as f32 / 8.0) * (rect.height() - 12.0);
+                    p.rect_filled(
+                        Rect::from_min_size(pos2(rect.min.x + 2.0, rect.min.y), vec2(rect.width() - 4.0, pull_h)),
+                        Rounding::ZERO,
+                        Color32::from_gray(200),
+                    );
+                    p.rect_filled(
+                        Rect::from_min_size(pos2(rect.min.x, rect.min.y + pull_h), vec2(rect.width(), 12.0)),
+                        Rounding::ZERO,
+                        tip_col,
+                    );
+                    ui.label(egui::RichText::new(format!("{val}")).monospace().strong().size(10.0).color(Color32::WHITE));
+                });
+            }
+        });
+    }
+
+    fn metro_xy_pad(
+        ui: &mut Ui,
+        label: &str,
+        ids: (&str, &str),
+        axis_labels: (&str, &str),
+        store: &ParameterStore,
+        accent: Color32,
+    ) {
+        let (x_id, y_id) = ids;
+        let (x_label, y_label) = axis_labels;
+        let mut vx = store.get_i64(x_id).unwrap_or(64).clamp(0, 127);
+        let mut vy = store.get_i64(y_id).unwrap_or(64).clamp(0, 127);
+        ui.horizontal(|ui| {
+            ui.label(egui::RichText::new(label).strong().size(11.0).color(Color32::WHITE));
+            ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                ui.label(
+                    egui::RichText::new(format!("X:{vx} · Y:{vy}"))
+                        .monospace()
+                        .size(10.0)
+                        .color(Color32::from_gray(210)),
+                );
+            });
+        });
+        let (rect, resp) = ui.allocate_exact_size(vec2(ui.available_width(), 116.0), Sense::click_and_drag());
+        if resp.clicked() || resp.dragged() {
+            if let Some(pos) = resp.interact_pointer_pos() {
+                vx = (((pos.x - rect.min.x) / rect.width()).clamp(0.0, 1.0) * 127.0).round() as i64;
+                vy = ((1.0 - ((pos.y - rect.min.y) / rect.height()).clamp(0.0, 1.0)) * 127.0).round() as i64;
+                store.set_i64(x_id, vx);
+                store.set_i64(y_id, vy);
+            }
+        }
+        let p = ui.painter();
+        p.rect_filled(rect, Rounding::ZERO, Color32::from_black_alpha(130));
+        p.rect_stroke(rect, Rounding::ZERO, Stroke::new(1.0f32, Color32::from_white_alpha(70)));
+        p.line_segment([pos2(rect.center().x, rect.min.y), pos2(rect.center().x, rect.max.y)], Stroke::new(1.0f32, Color32::from_white_alpha(40)));
+        p.line_segment([pos2(rect.min.x, rect.center().y), pos2(rect.max.x, rect.center().y)], Stroke::new(1.0f32, Color32::from_white_alpha(40)));
+        let px = rect.min.x + (vx as f32 / 127.0) * rect.width();
+        let py = rect.max.y - (vy as f32 / 127.0) * rect.height();
+        p.rect_filled(Rect::from_center_size(pos2(px, py), vec2(10.0, 10.0)), Rounding::ZERO, Color32::WHITE);
+        p.rect_stroke(Rect::from_center_size(pos2(px, py), vec2(10.0, 10.0)), Rounding::ZERO, Stroke::new(1.5f32, accent));
+        p.text(pos2(rect.min.x + 6.0, rect.max.y - 6.0), egui::Align2::LEFT_BOTTOM, x_label, egui::FontId::monospace(9.0), Color32::from_gray(190));
+        p.text(pos2(rect.max.x - 6.0, rect.min.y + 6.0), egui::Align2::RIGHT_TOP, y_label, egui::FontId::monospace(9.0), Color32::from_gray(190));
     }
 
     /// Renders the complete Metro Hub natively in immediate mode
@@ -1633,35 +1844,83 @@ pub mod native_ui {
         }
         ui.add_space(stripe_height + 12.0);
 
-        // Header Title Strip
+        // Header Title Strip + Patch Actions (Init / Randomize)
         ui.horizontal(|ui| {
             ui.label(
                 egui::RichText::new(&hub.title)
-                    .size(46.0)
+                    .size(44.0)
                     .color(Color32::WHITE)
                     .strong(),
             );
-            ui.add_space(12.0);
+            ui.add_space(10.0);
             ui.label(
                 egui::RichText::new(&hub.subtitle)
-                    .size(20.0)
+                    .size(16.0)
                     .monospace()
-                    .color(Color32::from_gray(180)),
+                    .color(Color32::from_gray(185)),
             );
 
             ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                let accent = hex_to_color32(&theme.palette.accent_primary);
+                if ui
+                    .add(
+                        egui::Button::new(egui::RichText::new(" ⚄ RANDOM ").monospace().strong().size(11.0).color(Color32::WHITE))
+                            .fill(Color32::from_black_alpha(150))
+                            .rounding(Rounding::ZERO),
+                    )
+                    .clicked()
+                {
+                    let seed = ui.input(|i| (i.time * 10000.0) as u64);
+                    store.randomize_from_hub(hub, seed);
+                }
+                if ui
+                    .add(
+                        egui::Button::new(egui::RichText::new(" ↺ INIT ").monospace().strong().size(11.0).color(Color32::WHITE))
+                            .fill(Color32::from_black_alpha(150))
+                            .rounding(Rounding::ZERO),
+                    )
+                    .clicked()
+                {
+                    store.reset_from_hub(hub);
+                }
+                ui.add_space(8.0);
                 ui.label(
-                    egui::RichText::new(&hub.active_patch_name)
+                    egui::RichText::new(format!("  {}  ", hub.active_patch_name))
                         .monospace()
                         .strong()
-                        .size(15.0)
-                        .color(Color32::WHITE)
-                        .background_color(Color32::from_black_alpha(150)),
+                        .size(14.0)
+                        .color(contrast_text_for(accent))
+                        .background_color(accent),
                 );
             });
         });
 
-        ui.add_space(8.0);
+        // Hardware Specs & SysEx Strip
+        if !hub.hardware_specs.is_empty() || !hub.sysex_summary.is_empty() {
+            ui.horizontal_wrapped(|ui| {
+                for spec in &hub.hardware_specs {
+                    ui.label(
+                        egui::RichText::new(format!(" {spec} "))
+                            .monospace()
+                            .size(10.0)
+                            .color(Color32::WHITE)
+                            .background_color(Color32::from_black_alpha(130)),
+                    );
+                }
+                if !hub.sysex_summary.is_empty() {
+                    ui.label(
+                        egui::RichText::new(format!(" {} ", hub.sysex_summary))
+                            .monospace()
+                            .strong()
+                            .size(10.0)
+                            .color(hex_to_color32(&theme.palette.accent_primary))
+                            .background_color(Color32::from_black_alpha(160)),
+                    );
+                }
+            });
+        }
+
+        ui.add_space(6.0);
 
         // METRO PIVOT BAR: Only shows active capabilities (No clutter!)
         let active_pivots = hub.capabilities.active_pivots();

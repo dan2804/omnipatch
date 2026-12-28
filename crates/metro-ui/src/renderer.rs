@@ -121,17 +121,57 @@ impl MetroHtmlRenderer {
 
         // RENDER ONLY THE ACTIVE CAPABILITY PIVOTS (No dummy/empty tabs for missing features!)
         let active_pivots = hub.capabilities.active_pivots();
+        let initial_pivot = active_pivots
+            .first()
+            .map(|p| p.id_str())
+            .unwrap_or("voice");
         let mut pivot_nav_html = String::new();
         for (idx, pivot) in active_pivots.iter().enumerate() {
             let is_first = idx == 0;
-            let active_class = if is_first { "text-white border-b-4 border-white font-bold opacity-100" } else { "text-white/60 hover:text-white border-b-4 border-transparent font-light" };
+            let active_class = if is_first { "is-active" } else { "" };
             pivot_nav_html.push_str(&format!(
-                r#"<button class="pb-2 text-xl font-light tracking-tight lowercase cursor-pointer transition {active_class}" data-pivot-btn="{id}" onclick="selectPivot('{id}', this)">{label}</button>"#,
+                r#"<button class="metro-pivot-btn {active_class}" data-pivot-btn="{id}" onclick="selectPivot('{id}', this)">{label}</button>"#,
                 id = pivot.id_str(),
                 label = pivot.label(),
                 active_class = active_class,
             ));
         }
+        // Add an "all modules" panorama toggle when there are multiple pivots
+        if active_pivots.len() > 1 {
+            pivot_nav_html.push_str(
+                r#"<button class="metro-pivot-btn" data-pivot-btn="all" onclick="selectPivot('all', this)">all modules</button>"#,
+            );
+        }
+
+        // Custom photo-verified Windows 8 Metro hardware icon for this exact instrument!
+        let hw_icon_svg = crate::icon::SynthHardwareGraphic::svg_for_device(
+            &hub.device_manufacturer,
+            &hub.device_model,
+            150,
+            60,
+        );
+
+        let specs_html: String = hub
+            .hardware_specs
+            .iter()
+            .map(|s| format!(r#"<span class="ed-spec-pill">{s}</span>"#))
+            .collect();
+
+        let banks_options_html: String = if hub.patch_banks.is_empty() {
+            r#"<option>User Bank A</option>"#.to_string()
+        } else {
+            hub.patch_banks
+                .iter()
+                .map(|b| format!(r#"<option>{b}</option>"#))
+                .collect()
+        };
+
+        let presets_json = serde_json::to_string(&hub.preset_names).unwrap_or_else(|_| "[]".to_string());
+        let sysex_banner = if hub.sysex_summary.is_empty() {
+            "MIDI CC / SYSEX".to_string()
+        } else {
+            hub.sysex_summary.clone()
+        };
 
         format!(
             r#"<!DOCTYPE html>
@@ -332,24 +372,161 @@ impl MetroHtmlRenderer {
     .metro-dd-row-name {{ font-size: 12px; font-weight: 600; flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }}
     .metro-dd-row-badge {{ font-size: 9.5px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; opacity: 0.65; }}
     .metro-dd-row.is-active .metro-dd-row-badge {{ opacity: 1; font-weight: 700; color: #000000; }}
+
+    /* 100%-Offline Individual Hardware Editor Layout CSS */
+    html, body {{ margin: 0; padding: 0; min-height: 100vh; }}
+    .ed-ribbon {{ height: 6px; width: 100%; display: flex; }}
+    .ed-topbar {{
+      padding: 10px 28px; background: rgba(0,0,0,0.48); border-bottom: 1px solid rgba(255,255,255,0.12);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+      position: relative; z-index: 40;
+    }}
+    .ed-topbar-left, .ed-topbar-right {{ display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }}
+    .ed-badge {{ font-size: 11px; font-weight: 900; letter-spacing: 0.12em; text-transform: uppercase; padding: 4px 10px; color: #000000; font-family: 'JetBrains Mono', monospace; }}
+    .ed-brand {{ font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; font-family: 'JetBrains Mono', monospace; color: rgba(255,255,255,0.82); }}
+    .ed-btn-group {{ display: inline-flex; align-items: center; border: 1px solid rgba(255,255,255,0.22); background: rgba(0,0,0,0.34); padding: 2px; gap: 2px; }}
+    .ed-btn-mode {{
+      padding: 5px 10px; font-size: 11px; font-weight: 700; text-transform: uppercase; border: none;
+      background: transparent; color: rgba(255,255,255,0.75); cursor: pointer; font-family: inherit;
+    }}
+    .ed-btn-mode.is-active, .ed-btn-mode:hover {{ background: #ffffff; color: #000000; }}
+    .ed-main {{ flex: 1; padding: 18px 28px 28px; overflow-x: auto; }}
+    .ed-hero {{
+      display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap;
+      border-bottom: 1px solid rgba(255,255,255,0.16); padding-bottom: 12px; margin-bottom: 12px;
+    }}
+    .ed-hero-left {{ display: flex; align-items: center; gap: 16px; min-width: 0; flex: 1 1 540px; }}
+    .ed-hw-frame {{
+      background: rgba(10,12,18,0.68); border: 1px solid rgba(255,255,255,0.2);
+      padding: 6px 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }}
+    .ed-title-block {{ display: flex; flex-direction: column; gap: 5px; min-width: 0; }}
+    .ed-title-row {{ display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }}
+    .ed-subtitle {{ font-size: 12px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; opacity: 0.78; letter-spacing: 0.06em; }}
+    .ed-specs {{ display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }}
+    .ed-spec-pill {{
+      font-size: 10px; font-family: 'JetBrains Mono', monospace; font-weight: 700; letter-spacing: 0.08em;
+      padding: 2px 7px; background: rgba(0,0,0,0.42); border: 1px solid rgba(255,255,255,0.22); color: rgba(255,255,255,0.9);
+    }}
+    .ed-patch-dock {{
+      display: flex; flex-direction: column; align-items: flex-end; gap: 8px;
+    }}
+    .ed-patch-bar {{
+      display: flex; align-items: center; gap: 6px; background: rgba(0,0,0,0.48);
+      border: 2px solid rgba(255,255,255,0.85); padding: 6px 10px;
+    }}
+    .ed-bank-select {{
+      background: #141720; color: #ffffff; border: 1px solid rgba(255,255,255,0.28);
+      padding: 4px 8px; font-size: 11px; font-family: 'JetBrains Mono', monospace; font-weight: 700;
+    }}
+    .ed-step-btn {{
+      background: rgba(255,255,255,0.14); color: #ffffff; border: 1px solid rgba(255,255,255,0.3);
+      padding: 4px 8px; font-size: 11px; font-weight: 900; cursor: pointer;
+    }}
+    .ed-step-btn:hover {{ background: #ffffff; color: #000000; }}
+    .ed-patch-name {{ font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 700; padding: 0 8px; min-width: 190px; text-align: center; }}
+    .ed-actions {{ display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }}
+    .ed-action-btn {{
+      padding: 4px 10px; font-size: 10.5px; font-family: 'JetBrains Mono', monospace; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.06em; cursor: pointer;
+      background: rgba(0,0,0,0.42); color: #ffffff; border: 1px solid rgba(255,255,255,0.32);
+    }}
+    .ed-action-btn:hover, .ed-action-btn.is-active {{ background: var(--accent); color: #000000; border-color: var(--accent); }}
+    .ed-midi-pill {{
+      padding: 4px 10px; font-size: 10px; font-family: 'JetBrains Mono', monospace; font-weight: 700;
+      background: #0c0e14; color: #38bdf8; border: 1px solid rgba(56,189,248,0.45);
+    }}
+    .ed-pivot-bar {{
+      display: flex; align-items: center; gap: 26px; border-bottom: 1px solid rgba(255,255,255,0.14);
+      padding-bottom: 4px; margin-bottom: 16px; flex-wrap: wrap;
+    }}
+    .metro-pivot-btn {{
+      background: transparent; border: none; border-bottom: 4px solid transparent; padding: 0 0 8px 0;
+      font-size: 20px; font-weight: 300; letter-spacing: -0.02em; text-transform: lowercase;
+      color: rgba(255,255,255,0.62); cursor: pointer; font-family: inherit;
+    }}
+    .metro-pivot-btn:hover {{ color: #ffffff; }}
+    .metro-pivot-btn.is-active {{ color: #ffffff; border-bottom-color: #ffffff; font-weight: 700; }}
+    .ed-columns {{ display: flex; align-items: stretch; gap: 20px; padding-bottom: 18px; overflow-x: auto; }}
+    .metro-col-surface {{ padding: 18px 20px; display: flex; flex-direction: column; justify-content: space-between; flex-shrink: 0; }}
+    .ed-col-head {{
+      display: flex; justify-content: space-between; align-items: baseline; gap: 10px;
+      padding-bottom: 8px; margin-bottom: 14px; border-bottom: 1px solid rgba(255,255,255,0.28);
+    }}
+    .ed-col-title {{ font-size: 23px; font-weight: 300; letter-spacing: -0.02em; text-transform: lowercase; margin: 0; }}
+    .ed-col-sub {{ font-size: 10px; font-family: 'JetBrains Mono', monospace; font-weight: 700; text-transform: uppercase; opacity: 0.8; }}
+    .ed-col-body {{ display: flex; flex-direction: column; gap: 13px; }}
+    .ed-col-foot {{
+      margin-top: 16px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.22);
+      display: flex; justify-content: space-between; font-size: 10.5px; font-family: 'JetBrains Mono', monospace; opacity: 0.85;
+    }}
+    .ed-param-head {{ display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; margin-bottom: 5px; }}
+    .ed-param-meta {{ display: inline-flex; align-items: center; gap: 6px; }}
+    .ed-cc-tag {{
+      font-size: 9px; font-family: 'JetBrains Mono', monospace; font-weight: 700; padding: 1px 5px;
+      background: rgba(0,0,0,0.34); border: 1px solid rgba(255,255,255,0.25); opacity: 0.88;
+    }}
+    .ed-param-val {{ font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 900; }}
+    .ed-toggle-row {{ display: flex; align-items: center; justify-content: space-between; padding: 9px 11px; }}
+    .ed-seg-grid {{ display: grid; gap: 4px; }}
+    .ed-seg-btn {{
+      padding: 7px 6px; font-size: 11px; font-weight: 700; cursor: pointer; font-family: inherit;
+      border: 1px solid currentColor; background: rgba(0,0,0,0.22); color: inherit;
+    }}
+    .ed-seg-btn.is-active {{ border: 2px solid #ffffff; background: #ffffff; color: #000000; font-weight: 900; }}
+    .ed-viz-box {{ padding: 10px 12px; color: #ffffff; background: rgba(0,0,0,0.34) !important; }}
+    .ed-viz-head {{ display: flex; justify-content: space-between; align-items: center; font-size: 10.5px; font-family: 'JetBrains Mono', monospace; font-weight: 700; text-transform: uppercase; margin-bottom: 8px; color: rgba(255,255,255,0.92); }}
+    .ed-fader-bank {{ display: grid; grid-template-columns: repeat(8, 1fr); gap: 8px; align-items: stretch; }}
+    .ed-fader-strip {{
+      background: rgba(0,0,0,0.36); border: 1px solid rgba(255,255,255,0.22); padding: 8px 6px;
+      display: flex; flex-direction: column; align-items: center; gap: 7px; color: #ffffff;
+    }}
+    .ed-fader-ch {{ font-size: 10px; font-family: 'JetBrains Mono', monospace; font-weight: 900; letter-spacing: 0.06em; }}
+    .ed-fader-btns {{ display: flex; gap: 3px; width: 100%; }}
+    .ed-fader-btn {{
+      flex: 1; padding: 3px 0; font-size: 9px; font-family: 'JetBrains Mono', monospace; font-weight: 900;
+      border: 1px solid rgba(255,255,255,0.3); background: rgba(0,0,0,0.4); color: #ffffff; cursor: pointer;
+    }}
+    .ed-fader-btn.is-mute {{ background: #dc2626; border-color: #dc2626; }}
+    .ed-fader-btn.is-solo {{ background: #eab308; color: #000000; border-color: #eab308; }}
+    .ed-vfader-well {{ display: flex; align-items: stretch; justify-content: center; gap: 6px; height: 186px; width: 100%; padding: 4px 0; }}
+    .ed-vfader-track {{ width: 10px; height: 100%; background: rgba(0,0,0,0.65); border: 1px solid rgba(255,255,255,0.22); position: relative; cursor: pointer; }}
+    .ed-vfader-fill {{ position: absolute; left: 0; right: 0; bottom: 0; background: rgba(255,255,255,0.45); }}
+    .ed-vfader-thumb {{ position: absolute; left: -6px; right: -6px; height: 16px; background: #ffffff; border: 2px solid #000000; pointer-events: none; }}
+    .ed-vmeter {{ width: 7px; height: 100%; background: rgba(0,0,0,0.65); position: relative; overflow: hidden; }}
+    .ed-vmeter-bar {{ position: absolute; left: 0; right: 0; bottom: 0; background: linear-gradient(to top, #22c55e 0%, #22c55e 68%, #eab308 86%, #ef4444 100%); }}
+    .ed-fader-db {{ font-size: 10px; font-family: 'JetBrains Mono', monospace; font-weight: 700; opacity: 0.92; }}
+    .ed-fader-row {{ display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 10px; }}
+    .ed-stomp-row {{ display: flex; align-items: center; justify-content: space-between; padding: 11px 12px; cursor: pointer; }}
+    .ed-drawbars {{ display: grid; grid-template-columns: repeat(9, 1fr); gap: 5px; align-items: end; padding-top: 6px; }}
+    .ed-drawbar-col {{ display: flex; flex-direction: column; align-items: center; gap: 4px; }}
+    .ed-drawbar-track {{ width: 100%; height: 84px; background: rgba(0,0,0,0.42); border: 1px solid rgba(255,255,255,0.2); position: relative; cursor: pointer; }}
+    .ed-drawbar-bar {{ position: absolute; left: 2px; right: 2px; top: 0; background: #cfd5de; }}
+    .ed-drawbar-tip {{ position: absolute; left: 0; right: 0; height: 12px; border: 1px solid #000000; }}
+    .ed-xypad {{ width: 100%; height: 132px; background: rgba(0,0,0,0.44); border: 1px solid rgba(255,255,255,0.28); position: relative; cursor: crosshair; }}
+    .ed-seq-grid {{ display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; }}
+    .ed-seq-pad {{ padding: 6px 2px; border: 1px solid currentColor; text-align: center; cursor: pointer; font-size: 10px; font-family: 'JetBrains Mono', monospace; }}
+    .ed-tiles-grid {{ display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 14px; }}
+    .is-hidden {{ display: none !important; }}
   </style>
 </head>
-<body class="{mode_class} min-h-screen flex flex-col justify-between" id="metro-root" style="
+<body class="{mode_class}" id="metro-root" style="
   --page-bg: {page_bg};
   --accent: {accent};
+  display: flex; flex-direction: column;
 ">
 
   <!-- Multi-Stripe Accent Ribbon -->
-  <div class="h-1.5 w-full flex" id="metro-stripe-ribbon">
+  <div class="ed-ribbon" id="metro-stripe-ribbon">
     {stripes_html}
   </div>
 
-  <!-- Header -->
-  <header class="px-8 py-3 bg-black/40 border-b border-white/10 flex flex-wrap items-center justify-between gap-4 relative z-40">
-    <div class="flex items-center gap-4">
-      <div class="flex items-center gap-2">
-        <span id="metro-header-badge" class="text-xs font-black uppercase tracking-widest px-2.5 py-1 text-black font-mono" style="background-color: {accent}">{badge}</span>
-        <span class="text-sm font-bold tracking-widest uppercase font-mono">METRO UI ENGINE</span>
+  <!-- Top Command Bar -->
+  <header class="ed-topbar">
+    <div class="ed-topbar-left">
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span id="metro-header-badge" class="ed-badge" style="background-color: {accent}">{badge}</span>
+        <span class="ed-brand">OMNIPATCH EDITOR</span>
       </div>
 
       <!-- Metro Theme Dropdown (all 61 hardware palettes) -->
@@ -387,86 +564,167 @@ impl MetroHtmlRenderer {
     </div>
 
     <!-- Mode & View Switchers -->
-    <div class="flex items-center gap-3">
-      <div class="flex items-center border border-white/20 bg-black/30 p-0.5">
-        <button class="px-3 py-1 text-xs font-bold uppercase cursor-pointer bg-white text-black" onclick="setMode('solid')">Solid Color</button>
-        <button class="px-3 py-1 text-xs font-bold uppercase cursor-pointer opacity-70 hover:opacity-100" onclick="setMode('light')">Surface Light</button>
-        <button class="px-3 py-1 text-xs font-bold uppercase cursor-pointer opacity-70 hover:opacity-100" onclick="setMode('dark')">Neon Dark</button>
+    <div class="ed-topbar-right">
+      <div class="ed-btn-group">
+        <button class="ed-btn-mode is-active" onclick="setMode('solid', this)">Solid Color</button>
+        <button class="ed-btn-mode" onclick="setMode('light', this)">Surface Light</button>
+        <button class="ed-btn-mode" onclick="setMode('dark', this)">Neon Dark</button>
       </div>
 
-      <div class="flex items-center border border-white/20 bg-black/30 p-0.5">
-        <button class="px-4 py-1 text-xs font-bold uppercase cursor-pointer bg-white text-black" id="tab-hub" onclick="switchView('hub')">Hub Panorama</button>
-        <button class="px-4 py-1 text-xs font-bold uppercase cursor-pointer opacity-70 hover:opacity-100" id="tab-tiles" onclick="switchView('tiles')">Start Screen Tiles</button>
+      <div class="ed-btn-group">
+        <button class="ed-btn-mode is-active" id="tab-hub" onclick="switchView('hub')">Editor Panorama</button>
+        <button class="ed-btn-mode" id="tab-tiles" onclick="switchView('tiles')">Start Tiles</button>
       </div>
     </div>
   </header>
 
-  <!-- Main Panoramic Canvas -->
-  <main class="flex-1 px-8 pt-5 pb-4 overflow-x-auto">
-    <div id="view-hub" class="space-y-4">
-      <!-- Title & Active Patch Strip -->
-      <div class="flex items-baseline justify-between border-b border-white/15 pb-3">
-        <div class="flex items-baseline gap-4">
-          <h1 class="metro-title-huge">{title}</h1>
-          <span class="text-xl font-light font-mono uppercase opacity-90">{subtitle}</span>
+  <!-- Main Panoramic Editor Canvas -->
+  <main class="ed-main">
+    <div id="view-hub">
+      <!-- Hardware Identity Hero + Patch & SysEx Strip -->
+      <div class="ed-hero">
+        <div class="ed-hero-left">
+          <div class="ed-hw-frame">{hw_icon_svg}</div>
+          <div class="ed-title-block">
+            <div class="ed-title-row">
+              <h1 class="metro-title-huge" style="margin:0;">{title}</h1>
+              <span class="ed-subtitle">{subtitle}</span>
+            </div>
+            <div class="ed-specs">
+              {specs_html}
+              <span class="ed-spec-pill" style="border-color:var(--accent);color:var(--accent);">{sysex_banner}</span>
+            </div>
+          </div>
         </div>
-        <div class="bg-black/40 border-2 border-white px-5 py-2 flex items-center gap-4">
-          <span class="text-xs font-bold uppercase tracking-wider opacity-75">Active:</span>
-          <span class="text-base font-bold font-mono tracking-wide">{active_patch}</span>
+
+        <div class="ed-patch-dock">
+          <div class="ed-patch-bar">
+            <select class="ed-bank-select" aria-label="Patch Bank">{banks_options_html}</select>
+            <button type="button" class="ed-step-btn" onclick="stepPreset(-1)">◀</button>
+            <span class="ed-patch-name" id="ed-active-patch">{active_patch}</span>
+            <button type="button" class="ed-step-btn" onclick="stepPreset(1)">▶</button>
+          </div>
+          <div class="ed-actions">
+            <button type="button" class="ed-action-btn" onclick="compareAB(this)">⇄ Compare A/B</button>
+            <button type="button" class="ed-action-btn" onclick="initPatch()">↺ Init</button>
+            <button type="button" class="ed-action-btn" onclick="randomizePatch()">⚄ Random</button>
+            <button type="button" class="ed-action-btn" onclick="sendDump()">⤒ Send Dump</button>
+            <span class="ed-midi-pill" id="ed-midi-tx">TX READY · {sysex_banner}</span>
+          </div>
         </div>
       </div>
 
-      <!-- METRO CAPABILITY PIVOT BAR (SoundDiver Modular Architecture) -->
-      <!-- Only renders modules this specific synthesizer actually possesses! -->
-      <nav class="flex items-center gap-8 border-b border-white/10 pb-1" id="metro-pivot-bar">
+      <!-- METRO CAPABILITY PIVOT BAR -->
+      <nav class="ed-pivot-bar" id="metro-pivot-bar">
         {pivot_nav_html}
       </nav>
 
       <!-- Panoramic Columns -->
-      <div class="flex gap-6 pb-6 pt-2" id="metro-columns-container">
+      <div class="ed-columns" id="metro-columns-container">
         {columns_html}
       </div>
     </div>
 
     <!-- Start Screen Live Tiles -->
-    <div id="view-tiles" class="hidden space-y-6 pb-6">
-      <div class="flex items-baseline gap-4 border-b border-white/15 pb-4">
-        <h1 class="metro-title-huge">start screen</h1>
-        <span class="text-xl font-light font-mono uppercase opacity-75">interactive live tiles</span>
+    <div id="view-tiles" class="is-hidden">
+      <div class="ed-hero">
+        <div class="ed-title-row">
+          <h1 class="metro-title-huge" style="margin:0;">start screen</h1>
+          <span class="ed-subtitle">interactive live tiles</span>
+        </div>
       </div>
-      <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-3.5 auto-rows-[140px]">
+      <div class="ed-tiles-grid">
         {tiles_html}
       </div>
     </div>
   </main>
 
   <script>
-    function setMode(mode) {{
+    const PRESET_LIST = {presets_json};
+    let presetIndex = 0;
+    let compareState = 'A';
+    const initialPivot = "{initial_pivot}";
+
+    function logMidiTx(label, val, binding) {{
+      const el = document.getElementById('ed-midi-tx');
+      if (!el) return;
+      const hexVal = (Math.max(0, Math.min(127, parseInt(val, 10) || 0))).toString(16).toUpperCase().padStart(2, '0');
+      el.textContent = binding ? `TX ${{binding}} · ${{label}} = ${{val}} (0x${{hexVal}})` : `TX · ${{label}} = ${{val}} (0x${{hexVal}})`;
+    }}
+
+    function stepPreset(delta) {{
+      if (!PRESET_LIST.length) return;
+      presetIndex = (presetIndex + delta + PRESET_LIST.length) % PRESET_LIST.length;
+      const el = document.getElementById('ed-active-patch');
+      if (el) el.textContent = PRESET_LIST[presetIndex];
+      logMidiTx('PROGRAM', presetIndex, 'PC');
+    }}
+
+    function compareAB(btn) {{
+      compareState = compareState === 'A' ? 'B' : 'A';
+      btn.classList.toggle('is-active', compareState === 'B');
+      btn.textContent = compareState === 'A' ? '⇄ Compare A/B' : '⇄ Buffer B (Live)';
+      logMidiTx('COMPARE BUFFER', compareState === 'A' ? 0 : 1, 'BUF');
+    }}
+
+    function initPatch() {{
+      document.querySelectorAll('[data-slider-default]').forEach(bar => {{
+        const id = bar.getAttribute('data-slider-id');
+        const min = Number(bar.getAttribute('data-slider-min'));
+        const max = Number(bar.getAttribute('data-slider-max'));
+        const def = Number(bar.getAttribute('data-slider-default'));
+        updateSliderVisual(id, min, max, def, bar.getAttribute('data-slider-unit') || '');
+      }});
+      logMidiTx('INIT PATCH', 0, 'SYSEX');
+    }}
+
+    function randomizePatch() {{
+      document.querySelectorAll('[data-slider-default]').forEach(bar => {{
+        const id = bar.getAttribute('data-slider-id');
+        if (id.includes('master') || id === 'level' || id === 'vca_level') return;
+        const min = Number(bar.getAttribute('data-slider-min'));
+        const max = Number(bar.getAttribute('data-slider-max'));
+        const rnd = Math.round(min + Math.random() * (max - min));
+        updateSliderVisual(id, min, max, rnd, bar.getAttribute('data-slider-unit') || '');
+      }});
+      logMidiTx('RANDOMIZE PATCH', 127, 'GEN');
+    }}
+
+    function sendDump() {{
+      logMidiTx('BULK DUMP TX', 127, '{sysex_banner}');
+    }}
+
+    function setMode(mode, btn) {{
       const r = document.getElementById('metro-root');
-      r.className = r.className.replace(/mode-(solid|light|dark)/g, '');
+      r.className = r.className.replace(/mode-(solid|light|dark)/g, '').trim();
       r.classList.add('mode-' + mode);
+      if (btn && btn.parentElement) {{
+        btn.parentElement.querySelectorAll('button').forEach(b => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+      }}
     }}
 
     function switchView(view) {{
       const hub = document.getElementById('view-hub');
       const tiles = document.getElementById('view-tiles');
+      const th = document.getElementById('tab-hub');
+      const tt = document.getElementById('tab-tiles');
       if (view === 'hub') {{
-        hub.classList.remove('hidden');
-        tiles.classList.add('hidden');
+        hub.classList.remove('is-hidden');
+        tiles.classList.add('is-hidden');
+        th.classList.add('is-active');
+        tt.classList.remove('is-active');
       }} else {{
-        hub.classList.add('hidden');
-        tiles.classList.remove('hidden');
+        hub.classList.add('is-hidden');
+        tiles.classList.remove('is-hidden');
+        tt.classList.add('is-active');
+        th.classList.remove('is-active');
       }}
     }}
 
     function selectPivot(pivotId, btnEl) {{
-      // Update pivot active tab highlight
-      document.querySelectorAll('#metro-pivot-bar button').forEach(b => {{
-        b.className = 'pb-2 text-xl font-light tracking-tight lowercase cursor-pointer transition text-white/60 hover:text-white border-b-4 border-transparent font-light';
-      }});
-      btnEl.className = 'pb-2 text-xl font-light tracking-tight lowercase cursor-pointer transition text-white border-b-4 border-white font-bold opacity-100';
-
-      // Filter columns: if a column has data-pivot matching, highlight or filter
+      document.querySelectorAll('#metro-pivot-bar button').forEach(b => b.classList.remove('is-active'));
+      if (btnEl) btnEl.classList.add('is-active');
       document.querySelectorAll('.metro-col-surface').forEach(col => {{
         const colPivot = col.getAttribute('data-pivot');
         if (!colPivot || colPivot === pivotId || pivotId === 'all') {{
@@ -477,27 +735,85 @@ impl MetroHtmlRenderer {
       }});
     }}
 
-    function toggleSwitch(el) {{
+    // Filter to the initial active pivot cleanly on load
+    window.addEventListener('DOMContentLoaded', () => {{
+      const firstBtn = document.querySelector('#metro-pivot-bar button[data-pivot-btn="' + initialPivot + '"]');
+      if (firstBtn) selectPivot(initialPivot, firstBtn);
+    }});
+
+    function toggleSwitch(el, label, binding) {{
       el.classList.toggle('is-on');
+      const isOn = el.classList.contains('is-on');
+      logMidiTx(label || 'TOGGLE', isOn ? 127 : 0, binding || '');
     }}
 
-    function setSlider(e, id, min, max) {{
-      const rect = e.currentTarget.getBoundingClientRect();
-      const pct = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
-      const val = Math.round(min + pct * (max - min));
+    function updateSliderVisual(id, min, max, val, unit) {{
+      const pct = max > min ? Math.max(0, Math.min(1, (val - min) / (max - min))) : 0.5;
       const fill = document.getElementById('fill-' + id);
       const thumb = document.getElementById('thumb-' + id);
       const label = document.getElementById('val-' + id);
       if (fill) fill.style.width = (pct * 100) + '%';
       if (thumb) thumb.style.left = 'calc(' + (pct * 100) + '% - 7px)';
-      if (label) label.innerText = val;
+      if (label) label.innerText = val + (unit || '');
     }}
 
-    function selectSegment(groupEl, btnEl) {{
-      groupEl.querySelectorAll('button').forEach(b => {{
-        b.className = 'py-2 text-xs font-bold cursor-pointer border border-current bg-black/20 hover:bg-black/40';
-      }});
-      btnEl.className = 'py-2 text-xs font-bold cursor-pointer border-2 border-white bg-white text-black font-black';
+    function setSlider(e, id, min, max, unit, binding) {{
+      const rect = e.currentTarget.getBoundingClientRect();
+      const pct = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      const val = Math.round(min + pct * (max - min));
+      updateSliderVisual(id, min, max, val, unit || '');
+      logMidiTx(id.toUpperCase(), val, binding || '');
+    }}
+
+    function selectSegment(groupEl, btnEl, label, binding) {{
+      groupEl.querySelectorAll('button').forEach(b => b.classList.remove('is-active'));
+      btnEl.classList.add('is-active');
+      logMidiTx(label || 'OPTION', btnEl.textContent.trim(), binding || '');
+    }}
+
+    function setDrawbar(e, trackEl, barId) {{
+      const rect = e.currentTarget.getBoundingClientRect();
+      const pct = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
+      const level = Math.round(pct * 8);
+      const hPct = Math.round((level / 8) * 84);
+      const bar = trackEl.querySelector('.ed-drawbar-bar');
+      const tip = trackEl.querySelector('.ed-drawbar-tip');
+      const num = document.getElementById('dbval-' + barId);
+      if (bar) bar.style.height = hPct + '%';
+      if (tip) tip.style.top = hPct + '%';
+      if (num) num.textContent = level;
+      logMidiTx(barId.toUpperCase(), level, 'DRAWBAR');
+    }}
+
+    function setVertFader(e, id, min, max, binding) {{
+      const rect = e.currentTarget.getBoundingClientRect();
+      const pct = Math.max(0, Math.min(1, 1 - (e.clientY - rect.top) / rect.height));
+      const val = Math.round(min + pct * (max - min));
+      const fill = document.getElementById('vfill-' + id);
+      const thumb = document.getElementById('vthumb-' + id);
+      const label = document.getElementById('vval-' + id);
+      if (fill) fill.style.height = (pct * 100) + '%';
+      if (thumb) thumb.style.bottom = 'calc(' + (pct * 100) + '% - 8px)';
+      if (label) label.innerText = val + ' dB';
+      logMidiTx(id.toUpperCase(), val, binding || 'FADER');
+    }}
+
+    function toggleFaderBtn(btn, cls, label) {{
+      btn.classList.toggle(cls);
+      logMidiTx(label, btn.classList.contains(cls) ? 127 : 0, cls.toUpperCase());
+    }}
+
+    function setXyPad(e, padEl, padId) {{
+      const rect = e.currentTarget.getBoundingClientRect();
+      const px = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      const py = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
+      const vx = Math.round(px * 127);
+      const vy = Math.round((1 - py) * 127);
+      const dot = document.getElementById('xydot-' + padId);
+      const out = document.getElementById('xyval-' + padId);
+      if (dot) {{ dot.style.left = (px * 100) + '%'; dot.style.top = (py * 100) + '%'; }}
+      if (out) out.textContent = `X:${{vx}} · Y:${{vy}}`;
+      logMidiTx('XY MORPH', vx, `X:${{vx}} Y:${{vy}}`);
     }}
 
     // Metro Theme Dropdown (61 built-in hardware palettes)
@@ -640,21 +956,38 @@ impl MetroHtmlRenderer {
             pivot_nav_html = pivot_nav_html,
             columns_html = columns_html,
             tiles_html = tiles_html,
+            hw_icon_svg = hw_icon_svg,
+            specs_html = specs_html,
+            banks_options_html = banks_options_html,
+            presets_json = presets_json,
+            sysex_banner = sysex_banner,
+            initial_pivot = initial_pivot,
         )
     }
 
     fn render_column(col: &MetroColumn, _col_num: usize) -> String {
         let mut params_html = String::new();
-        for param in &col.parameters {
-            params_html.push_str(&Self::render_parameter(param));
+        let all_faders = !col.parameters.is_empty()
+            && col
+                .parameters
+                .iter()
+                .all(|p| matches!(p.widget, WidgetType::FaderStrip { .. }));
+
+        if all_faders {
+            params_html.push_str(r#"<div class="ed-fader-bank">"#);
+            for param in &col.parameters {
+                params_html.push_str(&Self::render_parameter(param));
+            }
+            params_html.push_str("</div>");
+        } else {
+            for param in &col.parameters {
+                params_html.push_str(&Self::render_parameter(param));
+            }
         }
 
         let footer_html = if col.footer_labels.len() >= 2 {
             format!(
-                r#"<div class="mt-4 pt-3 border-t border-current/20 flex justify-between text-[11px] font-mono opacity-80">
-                     <span>{}</span>
-                     <span>{}</span>
-                   </div>"#,
+                r#"<div class="ed-col-foot"><span>{}</span><span>{}</span></div>"#,
                 col.footer_labels[0], col.footer_labels[1]
             )
         } else {
@@ -665,13 +998,13 @@ impl MetroHtmlRenderer {
 
         format!(
             r#"
-            <div class="metro-col-surface p-5 flex flex-col justify-between flex-shrink-0" data-pivot="{pivot_id}" style="--col-bg: {color}; --col-text: {text_color}; width: {width}px;">
+            <div class="metro-col-surface" data-pivot="{pivot_id}" style="--col-bg: {color}; --col-text: {text_color}; width: {width}px;">
               <div>
-                <div class="flex justify-between items-baseline mb-4 border-b border-current/30 pb-2">
-                  <h2 class="text-2xl font-light tracking-tight lowercase">{title}</h2>
-                  <span class="text-xs font-mono font-bold uppercase opacity-80">{sub}</span>
+                <div class="ed-col-head">
+                  <h2 class="ed-col-title">{title}</h2>
+                  <span class="ed-col-sub">{sub}</span>
                 </div>
-                <div class="space-y-4">
+                <div class="ed-col-body">
                   {params_html}
                 </div>
               </div>
@@ -690,20 +1023,31 @@ impl MetroHtmlRenderer {
     }
 
     fn render_parameter(param: &ParameterDef) -> String {
+        let midi_badge_str = param.midi_badge().unwrap_or_default();
+        let midi_badge_html = if midi_badge_str.is_empty() {
+            String::new()
+        } else {
+            format!(r#"<span class="ed-cc-tag">{midi_badge_str}</span>"#)
+        };
+
         match &param.widget {
             WidgetType::Slider { min, max, unit, .. } => {
                 let default_val = param.default_value.as_i64().unwrap_or(*min);
-                let pct = if *max > *min { ((default_val - *min) as f64 / (*max - *min) as f64 * 100.0) as i64 } else { 50 };
+                let pct = if *max > *min {
+                    (((default_val - *min) as f64 / (*max - *min) as f64) * 100.0).clamp(0.0, 100.0) as i64
+                } else {
+                    50
+                };
                 let unit_str = unit.as_deref().unwrap_or("");
 
                 format!(
                     r#"
                     <div>
-                      <div class="flex justify-between text-xs font-bold mb-1">
+                      <div class="ed-param-head">
                         <span>{name}</span>
-                        <span class="font-mono text-sm font-black" id="val-{id}">{val}{unit}</span>
+                        <span class="ed-param-meta">{midi_badge_html}<span class="ed-param-val" id="val-{id}">{val}{unit}</span></span>
                       </div>
-                      <div class="metro-slider-bar" onclick="setSlider(event, '{id}', {min}, {max})">
+                      <div class="metro-slider-bar" data-slider-id="{id}" data-slider-min="{min}" data-slider-max="{max}" data-slider-default="{val}" data-slider-unit="{unit}" onclick="setSlider(event, '{id}', {min}, {max}, '{unit}', '{midi_badge_str}')">
                         <div class="metro-slider-fill" id="fill-{id}" style="width: {pct}%;"></div>
                         <div class="metro-slider-thumb" id="thumb-{id}" style="left: calc({pct}% - 7px);"></div>
                       </div>
@@ -716,6 +1060,8 @@ impl MetroHtmlRenderer {
                     min = min,
                     max = max,
                     pct = pct,
+                    midi_badge_html = midi_badge_html,
+                    midi_badge_str = midi_badge_str,
                 )
             }
             WidgetType::Toggle { on_label, .. } => {
@@ -723,19 +1069,22 @@ impl MetroHtmlRenderer {
                 let active_class = if is_on { "is-on" } else { "" };
                 format!(
                     r#"
-                    <div class="flex items-center justify-between p-2.5 metro-card-panel">
-                      <span class="text-xs font-bold">{name}</span>
-                      <div class="flex items-center gap-2">
-                        <div class="metro-toggle-box {active_class}" onclick="toggleSwitch(this)">
+                    <div class="ed-toggle-row metro-card-panel">
+                      <span style="font-size:12px;font-weight:700;">{name}</span>
+                      <div style="display:flex;align-items:center;gap:8px;">
+                        {midi_badge_html}
+                        <div class="metro-toggle-box {active_class}" onclick="toggleSwitch(this, '{name}', '{midi_badge_str}')">
                           <div class="thumb"></div>
                         </div>
-                        <span class="text-xs font-bold uppercase">{label}</span>
+                        <span style="font-size:11px;font-weight:700;text-transform:uppercase;">{label}</span>
                       </div>
                     </div>
                     "#,
                     name = param.name,
                     active_class = active_class,
                     label = on_label,
+                    midi_badge_html = midi_badge_html,
+                    midi_badge_str = midi_badge_str,
                 )
             }
             WidgetType::SegmentGroup { options } => {
@@ -746,52 +1095,178 @@ impl MetroHtmlRenderer {
                     .or_else(|| param.default_value.as_u64().map(|n| n as usize))
                     .unwrap_or(0);
                 let buttons_html: String = options.iter().enumerate().map(|(idx, opt)| {
-                    let is_active = idx == default_idx;
-                    let style = if is_active {
-                        "border-2 border-white bg-white text-black font-black"
-                    } else {
-                        "border border-current bg-black/20 hover:bg-black/40"
-                    };
-                    format!(r#"<button class="py-2 text-xs font-bold cursor-pointer {style}" onclick="selectSegment(this.parentElement, this)">{opt}</button>"#)
+                    let cls = if idx == default_idx { "ed-seg-btn is-active" } else { "ed-seg-btn" };
+                    format!(r#"<button type="button" class="{cls}" onclick="selectSegment(this.parentElement, this, '{name}', '{midi_badge_str}')">{opt}</button>"#, name = param.name, midi_badge_str = midi_badge_str)
                 }).collect();
+                let cols = options.len().clamp(1, 4);
 
                 format!(
                     r#"
                     <div>
-                      <span class="text-xs font-bold uppercase tracking-wider block mb-2 opacity-90">{name}</span>
-                      <div class="grid grid-cols-{count} gap-1">
+                      <div class="ed-param-head">
+                        <span style="text-transform:uppercase;letter-spacing:0.06em;opacity:0.9;">{name}</span>
+                        {midi_badge_html}
+                      </div>
+                      <div class="ed-seg-grid" style="grid-template-columns: repeat({cols}, 1fr);">
                         {buttons}
                       </div>
                     </div>
                     "#,
                     name = param.name,
-                    count = options.len().max(1),
+                    cols = cols,
                     buttons = buttons_html,
+                    midi_badge_html = midi_badge_html,
+                )
+            }
+            WidgetType::Envelope { .. } => {
+                format!(
+                    r##"
+                    <div class="ed-viz-box metro-card-panel">
+                      <div class="ed-viz-head"><span>{name}</span><span>ADSR CONTOUR</span></div>
+                      <svg viewBox="0 0 260 76" width="100%" height="76" style="background: rgba(0,0,0,0.38); display: block;">
+                        <line x1="8" y1="68" x2="252" y2="68" stroke="rgba(255,255,255,0.22)" stroke-width="1" />
+                        <line x1="8" y1="38" x2="252" y2="38" stroke="rgba(255,255,255,0.12)" stroke-dasharray="3 3" stroke-width="1" />
+                        <polygon points="10,68 48,12 114,32 184,32 246,68" fill="rgba(255,255,255,0.16)" />
+                        <polyline points="10,68 48,12 114,32 184,32 246,68" fill="none" stroke="#ffffff" stroke-width="2.5" />
+                        <rect x="45" y="9" width="6" height="6" fill="#ffffff" />
+                        <rect x="111" y="29" width="6" height="6" fill="#ffffff" />
+                        <rect x="181" y="29" width="6" height="6" fill="#ffffff" />
+                      </svg>
+                    </div>
+                    "##,
+                    name = param.name,
+                )
+            }
+            WidgetType::FilterCurve { filter_type, slope_db, .. } => {
+                format!(
+                    r##"
+                    <div class="ed-viz-box metro-card-panel">
+                      <div class="ed-viz-head"><span>{name}</span><span>{filter_type} · {slope_db} dB/OCT</span></div>
+                      <svg viewBox="0 0 260 78" width="100%" height="78" style="background: rgba(0,0,0,0.40); display: block;">
+                        <line x1="8" y1="64" x2="252" y2="64" stroke="rgba(255,255,255,0.2)" stroke-width="1" />
+                        <line x1="65" y1="8" x2="65" y2="70" stroke="rgba(255,255,255,0.12)" stroke-width="1" />
+                        <line x1="135" y1="8" x2="135" y2="70" stroke="rgba(255,255,255,0.12)" stroke-width="1" />
+                        <line x1="200" y1="8" x2="200" y2="70" stroke="rgba(255,255,255,0.12)" stroke-width="1" />
+                        <path d="M8,36 L124,36 Q148,36 156,14 Q165,36 196,68 L252,70 L252,76 L8,76 Z" fill="rgba(255,255,255,0.14)" />
+                        <path d="M8,36 L124,36 Q148,36 156,14 Q165,36 196,68 L252,70" fill="none" stroke="#ffffff" stroke-width="2.5" />
+                        <rect x="153" y="11" width="6" height="6" fill="#38bdf8" />
+                      </svg>
+                    </div>
+                    "##,
+                    name = param.name,
+                    filter_type = filter_type,
+                    slope_db = slope_db,
+                )
+            }
+            WidgetType::FmAlgorithm { operator_count, .. } => {
+                format!(
+                    r##"
+                    <div class="ed-viz-box metro-card-panel">
+                      <div class="ed-viz-head"><span>{name}</span><span>{ops}-OP · ALG 01</span></div>
+                      <svg viewBox="0 0 260 92" width="100%" height="92" style="background: rgba(0,0,0,0.42); display: block;">
+                        <!-- Feedback loop around OP 6 -->
+                        <polyline points="214,18 232,18 232,6 196,6 196,12" fill="none" stroke="#f59e0b" stroke-width="1.6" />
+                        <!-- Modulator -> Carrier routing arrows -->
+                        <line x1="70" y1="30" x2="70" y2="56" stroke="#ffffff" stroke-width="1.8" />
+                        <line x1="196" y1="26" x2="196" y2="38" stroke="#ffffff" stroke-width="1.8" />
+                        <line x1="196" y1="54" x2="196" y2="62" stroke="#ffffff" stroke-width="1.8" />
+                        <line x1="142" y1="30" x2="142" y2="56" stroke="#ffffff" stroke-width="1.8" />
+                        <!-- Modulators (top row) -->
+                        <rect x="52" y="12" width="36" height="18" fill="#1e293b" stroke="#94a3b8" stroke-width="1.4" />
+                        <text x="70" y="24" text-anchor="middle" fill="#e2e8f0" font-size="10" font-family="monospace" font-weight="700">OP 2</text>
+                        <rect x="124" y="12" width="36" height="18" fill="#1e293b" stroke="#94a3b8" stroke-width="1.4" />
+                        <text x="142" y="24" text-anchor="middle" fill="#e2e8f0" font-size="10" font-family="monospace" font-weight="700">OP 4</text>
+                        <rect x="178" y="12" width="36" height="15" fill="#1e293b" stroke="#f59e0b" stroke-width="1.6" />
+                        <text x="196" y="23" text-anchor="middle" fill="#fbbf24" font-size="10" font-family="monospace" font-weight="700">OP 6</text>
+                        <rect x="178" y="38" width="36" height="15" fill="#1e293b" stroke="#94a3b8" stroke-width="1.4" />
+                        <text x="196" y="49" text-anchor="middle" fill="#e2e8f0" font-size="10" font-family="monospace" font-weight="700">OP 5</text>
+                        <!-- Carriers (bottom output bus) -->
+                        <rect x="52" y="58" width="36" height="20" fill="#ffffff" />
+                        <text x="70" y="72" text-anchor="middle" fill="#000000" font-size="10" font-family="monospace" font-weight="900">OP 1</text>
+                        <rect x="124" y="58" width="36" height="20" fill="#ffffff" />
+                        <text x="142" y="72" text-anchor="middle" fill="#000000" font-size="10" font-family="monospace" font-weight="900">OP 3</text>
+                        <line x1="36" y1="84" x2="226" y2="84" stroke="#38bdf8" stroke-width="2" />
+                      </svg>
+                    </div>
+                    "##,
+                    name = param.name,
+                    ops = operator_count,
+                )
+            }
+            WidgetType::DrawbarBank { drawbar_ids, drawbar_labels, drawbar_colors } => {
+                let default_levels = [8, 8, 8, 5, 0, 4, 0, 0, 6];
+                let mut cols = String::new();
+                for (i, id) in drawbar_ids.iter().enumerate() {
+                    let lbl = drawbar_labels.get(i).map(String::as_str).unwrap_or("");
+                    let tip_col = drawbar_colors.get(i).map(String::as_str).unwrap_or("#f2f0e6");
+                    let lvl = default_levels.get(i).copied().unwrap_or(4);
+                    let pct = (lvl * 84) / 8;
+                    cols.push_str(&format!(
+                        r#"
+                        <div class="ed-drawbar-col">
+                          <span style="font-size:9px;font-family:monospace;font-weight:700;">{lbl}</span>
+                          <div class="ed-drawbar-track" onclick="setDrawbar(event, this, '{id}')">
+                            <div class="ed-drawbar-bar" style="height:{pct}%;"></div>
+                            <div class="ed-drawbar-tip" style="top:{pct}%;background:{tip_col};"></div>
+                          </div>
+                          <span style="font-size:10px;font-family:monospace;font-weight:900;" id="dbval-{id}">{lvl}</span>
+                        </div>
+                        "#
+                    ));
+                }
+                format!(
+                    r#"
+                    <div class="ed-viz-box metro-card-panel">
+                      <div class="ed-viz-head"><span>{name}</span><span>0–8 HARMONIC</span></div>
+                      <div class="ed-drawbars">{cols}</div>
+                    </div>
+                    "#,
+                    name = param.name,
+                    cols = cols,
+                )
+            }
+            WidgetType::XyPad { x_label, y_label, .. } => {
+                format!(
+                    r#"
+                    <div class="ed-viz-box metro-card-panel">
+                      <div class="ed-viz-head"><span>{name}</span><span id="xyval-{id}">X:64 · Y:64</span></div>
+                      <div class="ed-xypad" onclick="setXyPad(event, this, '{id}')">
+                        <div style="position:absolute;left:50%;top:0;bottom:0;width:1px;background:rgba(255,255,255,0.2);"></div>
+                        <div style="position:absolute;top:50%;left:0;right:0;height:1px;background:rgba(255,255,255,0.2);"></div>
+                        <div id="xydot-{id}" style="position:absolute;left:50%;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;background:#ffffff;border:2px solid #000000;"></div>
+                        <span style="position:absolute;left:6px;bottom:4px;font-size:9px;font-family:monospace;opacity:0.75;">{x_label}</span>
+                        <span style="position:absolute;right:6px;top:4px;font-size:9px;font-family:monospace;opacity:0.75;">{y_label}</span>
+                      </div>
+                    </div>
+                    "#,
+                    name = param.name,
+                    id = param.id,
+                    x_label = x_label,
+                    y_label = y_label,
                 )
             }
             WidgetType::StepSequencer { steps, tracks } => {
                 let mut pads_html = String::new();
                 for step in 1..=*steps {
                     let is_downbeat = step % 4 == 1;
-                    let pad_style = if is_downbeat { "bg-white text-black font-black" } else { "bg-black/30 text-white font-bold" };
+                    let pad_style = if is_downbeat {
+                        "background:#ffffff;color:#000000;font-weight:900;"
+                    } else {
+                        "background:rgba(0,0,0,0.32);color:inherit;font-weight:700;"
+                    };
                     pads_html.push_str(&format!(
-                        r#"<div class="p-2 border border-current text-center cursor-pointer {pad_style}">
-                             <div class="text-[10px]">{step}</div>
-                             <div class="h-6 mt-1 bg-current opacity-60"></div>
+                        r#"<div class="ed-seq-pad" style="{pad_style}">
+                             <div>{step}</div>
+                             <div style="height:18px;margin-top:4px;background:currentColor;opacity:0.6;"></div>
                            </div>"#
                     ));
                 }
 
                 format!(
                     r#"
-                    <div class="p-3 metro-card-panel">
-                      <div class="flex justify-between items-center mb-2">
-                        <span class="text-xs font-bold uppercase">{name}</span>
-                        <span class="text-[10px] font-mono opacity-80">{tracks}</span>
-                      </div>
-                      <div class="grid grid-cols-8 gap-1">
-                        {pads}
-                      </div>
+                    <div class="ed-viz-box metro-card-panel">
+                      <div class="ed-viz-head"><span>{name}</span><span>{tracks}</span></div>
+                      <div class="ed-seq-grid">{pads}</div>
                     </div>
                     "#,
                     name = param.name,
@@ -804,13 +1279,13 @@ impl MetroHtmlRenderer {
                 let state_txt = if is_on { "ENGAGED" } else { "BYPASSED" };
                 format!(
                     r#"
-                    <div class="p-3 metro-card-panel flex items-center justify-between cursor-pointer" style="border-top: 4px solid {led};">
+                    <div class="ed-stomp-row metro-card-panel" style="border-top: 4px solid {led};" onclick="logMidiTx('{name}', 127, '{midi_badge_str}')">
                       <div>
-                        <div class="text-sm font-bold">{name}</div>
-                        <div class="text-[10px] font-mono opacity-80">{caption} · {state_txt}</div>
+                        <div style="font-size:13px;font-weight:700;">{name}</div>
+                        <div style="font-size:10px;font-family:monospace;opacity:0.82;">{caption} · {state_txt}</div>
                       </div>
-                      <div class="w-7 h-7 border-2 border-white flex items-center justify-center bg-black/50">
-                        <div class="w-3 h-3" style="background-color: {led};"></div>
+                      <div style="width:28px;height:28px;border:2px solid #ffffff;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.5);">
+                        <div style="width:12px;height:12px;background-color: {led};"></div>
                       </div>
                     </div>
                     "#,
@@ -818,43 +1293,61 @@ impl MetroHtmlRenderer {
                     name = param.name,
                     caption = caption,
                     state_txt = state_txt,
+                    midi_badge_str = midi_badge_str,
                 )
             }
-            WidgetType::FaderStrip { channel_num, min_db, max_db, .. } => {
+            WidgetType::FaderStrip { channel_num, min_db, max_db, meter_level, .. } => {
                 let default_db = param.default_value.as_i64().unwrap_or(0);
                 let pct = if *max_db > *min_db {
                     ((default_db - *min_db) as f64 / (*max_db - *min_db) as f64 * 100.0).clamp(0.0, 100.0) as i64
                 } else {
                     75
                 };
+                let ch_label = if param.name.eq_ignore_ascii_case("MASTER") {
+                    "MASTER".to_string()
+                } else {
+                    format!("CH {channel_num:02}")
+                };
                 format!(
                     r#"
-                    <div class="p-2.5 metro-card-panel flex items-center justify-between gap-3">
-                      <span class="text-xs font-mono font-bold">CH {ch:02} · {name}</span>
-                      <div class="flex-1 metro-slider-bar" onclick="setSlider(event, '{id}', {min}, {max})">
-                        <div class="metro-slider-fill" id="fill-{id}" style="width: {pct}%;"></div>
-                        <div class="metro-slider-thumb" id="thumb-{id}" style="left: calc({pct}% - 7px);"></div>
+                    <div class="ed-fader-strip">
+                      <span class="ed-fader-ch">{ch_label}</span>
+                      <div class="ed-fader-btns">
+                        <button type="button" class="ed-fader-btn" onclick="toggleFaderBtn(this, 'is-mute', '{ch_label} MUTE')">M</button>
+                        <button type="button" class="ed-fader-btn" onclick="toggleFaderBtn(this, 'is-solo', '{ch_label} SOLO')">S</button>
                       </div>
-                      <span class="text-xs font-mono font-black" id="val-{id}">{val} dB</span>
+                      <div class="ed-vfader-well">
+                        <div class="ed-vfader-track" onclick="setVertFader(event, '{id}', {min}, {max}, '{midi_badge_str}')">
+                          <div class="ed-vfader-fill" id="vfill-{id}" style="height: {pct}%;"></div>
+                          <div class="ed-vfader-thumb" id="vthumb-{id}" style="bottom: calc({pct}% - 8px);"></div>
+                        </div>
+                        <div class="ed-vmeter">
+                          <div class="ed-vmeter-bar" style="height: {meter}%;"></div>
+                        </div>
+                      </div>
+                      <span class="ed-fader-db" id="vval-{id}">{val} dB</span>
+                      {midi_badge_html}
                     </div>
                     "#,
-                    ch = channel_num,
-                    name = param.name,
+                    ch_label = ch_label,
                     id = param.id,
                     min = min_db,
                     max = max_db,
                     pct = pct,
+                    meter = meter_level,
                     val = default_db,
+                    midi_badge_str = midi_badge_str,
+                    midi_badge_html = midi_badge_html,
                 )
             }
             WidgetType::ParametricEq { .. } => {
                 format!(
                     r##"
-                    <div class="p-3 metro-card-panel">
-                      <div class="text-xs font-bold uppercase mb-2">{name}</div>
-                      <svg viewBox="0 0 260 72" width="100%" height="72" style="background: rgba(0,0,0,0.35); display: block;">
-                        <line x1="8" y1="36" x2="252" y2="36" stroke="rgba(255,255,255,0.35)" stroke-width="1" />
-                        <polyline points="8,36 45,28 105,42 175,24 230,20 252,32" fill="none" stroke="#ffffff" stroke-width="2.5" />
+                    <div class="ed-viz-box metro-card-panel">
+                      <div class="ed-viz-head"><span>{name}</span><span>4-BAND CURVE</span></div>
+                      <svg viewBox="0 0 260 76" width="100%" height="76" style="background: rgba(0,0,0,0.38); display: block;">
+                        <line x1="8" y1="38" x2="252" y2="38" stroke="rgba(255,255,255,0.3)" stroke-width="1" />
+                        <polyline points="8,38 45,28 105,46 175,24 230,20 252,32" fill="none" stroke="#ffffff" stroke-width="2.5" />
                       </svg>
                     </div>
                     "##,
@@ -863,25 +1356,35 @@ impl MetroHtmlRenderer {
             }
             WidgetType::RoutingMatrix { topologies } => {
                 let buttons_html: String = topologies.iter().enumerate().map(|(idx, opt)| {
-                    let style = if idx == 0 {
-                        "border-2 border-white bg-white text-black font-black"
-                    } else {
-                        "border border-current bg-black/20 hover:bg-black/40"
-                    };
-                    format!(r#"<button class="py-1.5 text-[11px] font-bold cursor-pointer {style}" onclick="selectSegment(this.parentElement, this)">{opt}</button>"#)
+                    let cls = if idx == 0 { "ed-seg-btn is-active" } else { "ed-seg-btn" };
+                    format!(r#"<button type="button" class="{cls}" onclick="selectSegment(this.parentElement, this, '{name}', 'ROUTE')">{opt}</button>"#, name = param.name)
                 }).collect();
                 format!(
                     r#"
-                    <div class="p-3 metro-card-panel space-y-2">
-                      <div class="text-xs font-bold uppercase">{name}</div>
-                      <div class="grid grid-cols-2 gap-1">{buttons}</div>
+                    <div class="ed-viz-box metro-card-panel">
+                      <div class="ed-viz-head"><span>{name}</span><span>DSP TOPOLOGY</span></div>
+                      <div class="ed-seg-grid" style="grid-template-columns: repeat(2, 1fr);">{buttons}</div>
                     </div>
                     "#,
                     name = param.name,
                     buttons = buttons_html,
                 )
             }
-            _ => String::new(),
+            WidgetType::ValueTile { unit, caption } => {
+                let val = param.default_value.as_i64().unwrap_or(0);
+                format!(
+                    r#"
+                    <div class="ed-viz-box metro-card-panel">
+                      <div class="ed-viz-head"><span>{name}</span><span>{cap}</span></div>
+                      <div style="font-size:34px;font-weight:200;font-family:monospace;line-height:1;">{val}{unit}</div>
+                    </div>
+                    "#,
+                    name = param.name,
+                    cap = caption.as_deref().unwrap_or(""),
+                    val = val,
+                    unit = unit.as_deref().unwrap_or(""),
+                )
+            }
         }
     }
 
